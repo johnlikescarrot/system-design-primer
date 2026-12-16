@@ -10,6 +10,8 @@ A concise visual edition of the scaling concepts, design interview method, and w
 
 For a **75-minute narrated edition** with 23 chapters, all eight worked designs, six object-oriented exercises, captions, and tested TypeScript sources, see the [Reasoning-First Masterclass](reasoning-masterclass/README.md). It uses synthetic English narration and an OpenDesign-compatible HyperFrames source with offline MP4 export.
 
+A separate [13-minute workload-first visual companion](short-masterclass/system-design-masterclass.mp4) includes selectable captions, an original ambient bed, and a detailed [study guide and editable TypeScript/HyperFrames source](short-masterclass/README.md). It is a compact overview (no spoken narration), alongside the longer lessons above.
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>
