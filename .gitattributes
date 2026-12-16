@@ -1,1 +1,4 @@
 *.ipynb linguist-language=Python
+
+# Ignore patterns from independent course pipelines are additive.
+.gitignore merge=union

@@ -6,7 +6,7 @@ A narrated, chaptered masterclass derived from the **entire checked-in System De
 
 **Final film rendered and verified:** 02:35:44.208 · **243.45 MB** (243,451,055 bytes) · 1920 × 1080 H.264 / AAC · **33 chapters, 203 lessons, 20,328 narration words**. Includes 2,514 selectable English caption cues, SRT/VTT sidecars, transcript, chapter times, and interview workbook.
 
-[MP4 release download](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4) · [Release and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717) · [Measured verification](output/verification.json). Release upload is pending; the links become available when the checksum-gated publishing workflow succeeds.
+[MP4 release download](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4) · [Release and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717) · [Measured verification](output/verification.json). Published by the [checksum-gated workflow](https://github.com/johnlikescarrot/system-design-primer/actions/runs/49848284200). GitHub reports the same 243,451,055-byte size and SHA-256 as the locally verified MP4.
 
 SHA-256: `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`.
 
