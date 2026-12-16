@@ -4,6 +4,10 @@
 
 # The System Design Primer
 
+## Video tutorial
+
+A captioned visual masterclass synthesizing the core scaling concepts, design interview method, and worked architectures is available as [`system-design-masterclass.mp4`](system-design-masterclass.mp4). The video is a concise, silent visual edition; see [`video/TRANSCRIPT.md`](video/TRANSCRIPT.md) for the complete on-screen text and [`video/README.md`](video/README.md) for rebuild and OpenDesign handoff notes.
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>
