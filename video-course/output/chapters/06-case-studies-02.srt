@@ -1,0 +1,312 @@
+1
+00:00:00,450 --> 00:00:04,920
+The social graph exercise finds the shortest path between two people.
+
+2
+00:00:05,220 --> 00:00:12,557
+It assumes one hundred million users, fifty friends per user on average, and
+one billion friend searches per month.
+
+3
+00:00:12,857 --> 00:00:17,791
+That is roughly five billion friend relationships and four hundred searches
+per second.
+
+4
+00:00:18,091 --> 00:00:24,825
+The graph does not fit on one machine, and edges are unweighted, so
+breadth-first search is the natural algorithm.
+
+5
+00:00:25,125 --> 00:00:32,788
+The primer deliberately avoids specialized graph databases to make the data
+structure and distribution decisions explicit.
+
+6
+00:00:33,088 --> 00:00:37,929
+A person record stores an identifier, name, and friend identifiers.
+
+7
+00:00:38,229 --> 00:00:45,706
+The service must find which machine owns a person, fetch neighbors, and track
+visited identifiers across the traversal.
+
+8
+00:00:46,006 --> 00:00:53,622
+The interview challenge is not just implementing breadth-first search; it is
+controlling network calls and memory when the graph is distributed.
+
+9
+00:00:54,822 --> 00:01:02,009
+A distributed breadth-first search uses a queue, visited identifiers, and
+parent pointers to reconstruct the path.
+
+10
+00:01:02,309 --> 00:01:09,658
+The graph service asks a lookup service which person server owns each
+identifier, then fetches that person’s neighbors.
+
+11
+00:01:09,958 --> 00:01:16,041
+Naively doing this one person at a time creates excessive network calls, so
+batch lookups where possible.
+
+12
+00:01:16,341 --> 00:01:22,611
+The primer suggests caching complete or partial traversals and using
+bidirectional search from both endpoints.
+
+13
+00:01:22,911 --> 00:01:29,900
+Geographic sharding can improve locality because friends often live near each
+other, but it can still create hot partitions.
+
+14
+00:01:30,200 --> 00:01:35,134
+The search must bound work, handle missing people, and avoid revisiting nodes.
+
+15
+00:01:35,434 --> 00:01:40,162
+In an interview, explain the difference between algorithmic complexity and
+
+16
+00:01:40,162 --> 00:01:45,465
+distributed cost: a small number of graph hops can still mean many remote
+requests.
+
+17
+00:01:46,665 --> 00:01:51,391
+The query cache exercise stores recent web search results in memory.
+
+18
+00:01:51,691 --> 00:01:57,774
+It assumes ten million users and ten billion queries per month, about four
+thousand requests per second.
+
+19
+00:01:58,074 --> 00:02:02,550
+A query plus title and snippet is roughly two hundred seventy bytes; storing
+
+20
+00:02:02,550 --> 00:02:07,026
+every unique result would require about two point seven terabytes per month.
+
+21
+00:02:07,326 --> 00:02:14,303
+That is not feasible in a limited cache, so the design favors popular queries
+and evicts cold entries.
+
+22
+00:02:14,603 --> 00:02:23,252
+The query API normalizes input, checks the cache, and on a miss queries the
+reverse index and document service before populating the cache.
+
+23
+00:02:23,553 --> 00:02:28,661
+Cached results can become stale when pages change, disappear, or rankings
+change.
+
+24
+00:02:28,961 --> 00:02:37,018
+A TTL is a simple policy, but invalidation and refresh strategies depend on
+freshness requirements and traffic patterns.
+
+25
+00:02:38,218 --> 00:02:43,269
+The primer implements least recently used caching with a hash map and a doubly
+linked list.
+
+26
+00:02:43,569 --> 00:02:48,514
+The map provides constant-time lookup to a node, while the list tracks
+recency.
+
+27
+00:02:48,814 --> 00:02:50,927
+Every hit moves the node to the head.
+
+28
+00:02:51,227 --> 00:02:55,895
+At capacity, a new entry evicts the tail and removes its map entry.
+
+29
+00:02:56,195 --> 00:03:01,976
+The implementation must keep head and tail pointers consistent and handle
+empty and single-item lists.
+
+30
+00:03:02,276 --> 00:03:09,289
+At cluster scale, independent caches per machine reduce hit rate, while
+duplicating the full cache wastes memory.
+
+31
+00:03:09,589 --> 00:03:15,231
+Sharding by a query hash is more efficient, and consistent hashing reduces
+movement when nodes change.
+
+32
+00:03:15,531 --> 00:03:18,086
+Hot queries may still need special handling.
+
+33
+00:03:18,386 --> 00:03:25,410
+In an interview, explain both the data structure and how the distributed cache
+would recover after a node failure.
+
+34
+00:03:26,610 --> 00:03:32,658
+The sales ranking exercise calculates the most popular products by category
+over the past week.
+
+35
+00:03:32,958 --> 00:03:41,306
+It assumes ten million products, one thousand categories, one billion
+transactions per month, and one hundred billion reads per month.
+
+36
+00:03:41,606 --> 00:03:48,839
+At forty bytes per transaction, that is about forty gigabytes per month and
+one point four four terabytes in three years.
+
+37
+00:03:49,139 --> 00:03:53,528
+Average traffic is four hundred writes and forty thousand reads per second.
+
+38
+00:03:53,828 --> 00:03:59,714
+Results must update hourly, with more popular products potentially needing
+faster updates.
+
+39
+00:04:00,014 --> 00:04:05,714
+Products may belong to multiple categories, but category changes and
+subcategories are out of scope.
+
+40
+00:04:06,014 --> 00:04:14,072
+The design separates ingestion and aggregation from the read path, because a
+ranking query should not scan raw transactions at request time.
+
+41
+00:04:14,372 --> 00:04:19,457
+The important distinction is between fresh data and a precomputed,
+read-optimized view.
+
+42
+00:04:20,657 --> 00:04:26,624
+The primer stores raw sales logs in object storage and uses a two-stage
+MapReduce job.
+
+43
+00:04:26,924 --> 00:04:33,205
+The first mapper emits category and product identifiers with quantities for
+transactions in the past week.
+
+44
+00:04:33,505 --> 00:04:36,257
+The reducer sums quantities for each pair.
+
+45
+00:04:36,557 --> 00:04:44,324
+The second stage emits category and quantity as a composite key so the
+distributed sort produces ordered results by category.
+
+46
+00:04:44,624 --> 00:04:49,012
+The output is written to a ranking table that the read API can query directly.
+
+47
+00:04:49,312 --> 00:04:57,730
+The read path is heavily skewed, so cache popular categories and use replicas
+or other scaling patterns when measured load requires them.
+
+48
+00:04:58,030 --> 00:05:02,349
+The pipeline should be idempotent and able to rerun a window without
+double-counting.
+
+49
+00:05:02,649 --> 00:05:06,596
+A failed job should not replace a good ranking table with partial data.
+
+50
+00:05:06,896 --> 00:05:13,340
+This is a useful example of separating a write-heavy analytical pipeline from
+a read-heavy serving layer.
+
+51
+00:05:14,540 --> 00:05:21,099
+The AWS exercise starts with one EC2 instance running a web server and
+database.
+
+52
+00:05:21,399 --> 00:05:25,172
+This is enough for a few users and makes the first bottlenecks visible.
+
+53
+00:05:25,472 --> 00:05:29,617
+Vertical scaling is simple but expensive and has no redundancy.
+
+54
+00:05:29,917 --> 00:05:35,803
+As load grows, move static content to object storage and separate the database
+from the application.
+
+55
+00:05:36,103 --> 00:05:45,043
+Add a load balancer and multiple web and application servers across
+availability zones, then separate tiers so each can scale independently.
+
+56
+00:05:45,343 --> 00:05:55,258
+The primer uses MySQL, S3, CloudFront, and ELB as examples, but the underlying
+principles apply to other platforms.
+
+57
+00:05:55,558 --> 00:06:00,144
+Each step should follow benchmarking and profiling, not a predetermined
+checklist.
+
+58
+00:06:00,444 --> 00:06:08,339
+The interview goal is to show how a simple design becomes reliable and
+scalable while preserving clear ownership and failure boundaries.
+
+59
+00:06:09,539 --> 00:06:19,280
+At larger scale, the AWS example assumes a one hundred-to-one read/write
+ratio, forty thousand average reads and four hundred writes per second.
+
+60
+00:06:19,580 --> 00:06:25,001
+One kilobyte per write yields about one terabyte per month and thirty-six
+terabytes in three years.
+
+61
+00:06:25,301 --> 00:06:30,654
+Hot reads can be served by a memory cache, and read replicas can reduce
+primary load.
+
+62
+00:06:30,954 --> 00:06:37,049
+Autoscaling groups can react to traffic, but scaling takes time and must
+account for downstream limits.
+
+63
+00:06:37,349 --> 00:06:43,374
+Queues and workers can separate expensive tasks such as thumbnail generation
+from synchronous requests.
+
+64
+00:06:43,674 --> 00:06:52,266
+If the primary database remains a bottleneck, consider federation, sharding,
+denormalization, or moving suitable data to NoSQL.
+
+65
+00:06:52,566 --> 00:06:57,744
+Continue monitoring at host, aggregate, log, and external-service levels.
+
+66
+00:06:58,044 --> 00:07:03,408
+The lesson is iterative scaling, not a claim that one architecture fits every
+workload.
