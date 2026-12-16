@@ -475,7 +475,7 @@ Watch from 02:22:36 (measured).
 
 ## 32 · Mock interview · A high-demand ticket sale
 
-Watch from 02:27:18 (estimated).
+Watch from 02:27:18 (measured).
 
 - **Minute 0–5: establish the contract** — Browse an event, hold a seat, pay, and confirm; Never sell one seat twice; Queueing is acceptable; a paid-but-unconfirmed state needs recovery.
 - **Minute 5–10: estimate and isolate the hot path** — Assume 100,000 browse RPS and 2,000 purchase attempts/s; Cache event pages separately from seat authority; One event may dominate the entire load.
@@ -490,7 +490,7 @@ Watch from 02:27:18 (estimated).
 
 ## 33 · A practice system that keeps improving
 
-Watch from 02:31:39 (estimated).
+Watch from 02:31:47 (measured).
 
 - **Use breadth first, then deliberate depth** — Short timeline: method and core trade-offs; Medium timeline: eight cases and targeted deep dives; Long timeline: implementation, failure drills, and primary sources.
 - **Practice active recall, not passive familiarity** — Explain a mechanism without looking; Draw a design before comparing solutions; Use the 56 source flashcards and your own counterexamples.

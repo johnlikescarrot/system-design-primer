@@ -2710,8 +2710,8 @@
       ],
       "extension": true,
       "start": 8838.375,
-      "duration": 260.66666666666606,
-      "ready": false
+      "duration": 269.04166666666606,
+      "ready": true
     },
     {
       "id": "33",
@@ -2785,9 +2785,9 @@
         }
       ],
       "extension": false,
-      "start": 9099.041666666666,
-      "duration": 222.25,
-      "ready": false
+      "start": 9107.416666666666,
+      "duration": 236.79166666666788,
+      "ready": true
     }
   ],
   "scenes": [
@@ -16638,55 +16638,63 @@
       ],
       "extension": true,
       "start": 8838.375,
-      "duration": 45.25,
+      "duration": 42.125,
       "sentences": [
         {
           "text": "Let us run a compact mock interview.",
           "spoken": "Let us run a compact mock interview.",
           "start": 0.8,
-          "duration": 2.8
+          "duration": 2.176,
+          "path": ".cache/speech/3ab1bfbe6ec629171d5cb94f.wav"
         },
         {
           "text": "The prompt is to design a high-demand ticket sale.",
           "spoken": "The prompt is to design a high-demand ticket sale.",
-          "start": 3.72,
-          "duration": 3.6
+          "start": 3.096,
+          "duration": 2.9226666666666667,
+          "path": ".cache/speech/86500ce7507ccaec15390305.wav"
         },
         {
           "text": "I would first clarify assigned seats versus general admission, fairness, geographic scope, payment integration, and expected bursts.",
           "spoken": "I would first clarify assigned seats versus general admission, fairness, geographic scope, payment integration, and expected bursts.",
-          "start": 7.44,
-          "duration": 6.8
+          "start": 6.1386666666666665,
+          "duration": 8.384,
+          "path": ".cache/speech/490fb25261221edba28a0950.wav"
         },
         {
           "text": "We will support browsing, a short seat hold, payment, and confirmation.",
           "spoken": "We will support browsing, a short seat hold, payment, and confirmation.",
-          "start": 14.36,
-          "duration": 4.4
+          "start": 14.642666666666667,
+          "duration": 4.1386666666666665,
+          "path": ".cache/speech/94be3401e464f3f9be3ca47c.wav"
         },
         {
           "text": "Our central invariant is that a seat is confirmed to at most one order for an event.",
           "spoken": "Our central invariant is that a seat is confirmed to at most one order for an event.",
-          "start": 18.88,
-          "duration": 6.8
+          "start": 18.901333333333334,
+          "duration": 5.034666666666666,
+          "path": ".cache/speech/3e1de91c8b5d9d9d282f00d7.wav"
         },
         {
           "text": "We can place users in a waiting room and show pending states.",
           "spoken": "We can place users in a waiting room and show pending states.",
-          "start": 25.8,
-          "duration": 4.8
+          "start": 24.056,
+          "duration": 3.498666666666667,
+          "path": ".cache/speech/f73d29317c80ddf6f23bf510.wav"
         },
         {
           "text": "Search recommendations and resale are out of scope.",
           "spoken": "Search recommendations and resale are out of scope.",
-          "start": 30.72,
-          "duration": 3.2
+          "start": 27.674666666666667,
+          "duration": 3.008,
+          "path": ".cache/speech/8e4b49f946ff5522e6951874.wav"
         },
         {
           "text": "A payment success after a hold expires needs an explicit reconciliation or refund policy, so I will not hide that case behind a generic error response.",
           "spoken": "A payment success after a hold expires needs an explicit reconciliation or refund policy, so I will not hide that case behind a generic error response.",
-          "start": 34.04,
-          "duration": 10.4
+          "start": 30.802666666666667,
+          "duration": 10.496,
+          "path": ".cache/speech/42a90431cd57e0f79066697c.wav"
         }
       ]
     },
@@ -16710,44 +16718,50 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8883.625,
-      "duration": 43,
+      "start": 8880.5,
+      "duration": 44.791666666666664,
       "sentences": [
         {
           "text": "For this mock, assume one hundred thousand event-page reads per second at peak and two thousand purchase attempts per second.",
           "spoken": "For this mock, assume one hundred thousand event-page reads per second at peak and two thousand purchase attempts per second.",
           "start": 0.8,
-          "duration": 8
+          "duration": 7.274666666666667,
+          "path": ".cache/speech/360a2563b04df392c1b2d8ff.wav"
         },
         {
           "text": "These are stated workload assumptions, not vendor benchmarks.",
           "spoken": "These are stated workload assumptions, not vendor benchmarks.",
-          "start": 8.92,
-          "duration": 3.2
+          "start": 8.194666666666667,
+          "duration": 3.52,
+          "path": ".cache/speech/ec7bd8858d5d9b8fa780e8ef.wav"
         },
         {
           "text": "Cache static event details and media at the edge.",
           "spoken": "Cache static event details and media at the edge.",
-          "start": 12.24,
-          "duration": 3.6
+          "start": 11.834666666666667,
+          "duration": 2.8586666666666667,
+          "path": ".cache/speech/bec94bc16e9759bbc7dbca32.wav"
         },
         {
           "text": "Seat availability can be a slightly delayed display projection, but final allocation must consult authoritative state.",
           "spoken": "Seat availability can be a slightly delayed display projection, but final allocation must consult authoritative state.",
-          "start": 15.96,
-          "duration": 6.4
+          "start": 14.813333333333333,
+          "duration": 7.530666666666667,
+          "path": ".cache/speech/fe41d94e2ea911ee796abcad.wav"
         },
         {
           "text": "One extremely popular event may dominate traffic, so hashing only event identifier might leave the allocation path on one hot owner.",
           "spoken": "One extremely popular event may dominate traffic, so hashing only event identifier might leave the allocation path on one hot owner.",
-          "start": 22.48,
-          "duration": 8.4
+          "start": 22.464,
+          "duration": 9.322666666666667,
+          "path": ".cache/speech/e625db59ff0b06aa52988bb5.wav"
         },
         {
           "text": "I would estimate the number of seats, transaction cost, hold churn, payment latency, and provider limits before deciding whether to partition by event, section, or another ownership boundary.",
           "spoken": "I would estimate the number of seats, transaction cost, hold churn, payment latency, and provider limits before deciding whether to partition by event, section, or another ownership boundary.",
-          "start": 31,
-          "duration": 11.2
+          "start": 31.906666666666666,
+          "duration": 12.074666666666667,
+          "path": ".cache/speech/c57c9377d86c28a0dfbfb0b2.wav"
         }
       ]
     },
@@ -16770,44 +16784,50 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8926.625,
-      "duration": 41.833333333333336,
+      "start": 8925.291666666666,
+      "duration": 41.416666666666664,
       "sentences": [
         {
           "text": "The baseline has an edge and waiting room, a browse API and cache, an inventory-and-order owner backed by a transactional database, and an asynchronous payment workflow.",
           "spoken": "The baseline has an edge and waiting room, a browse A P I and cache, an inventory-and-order owner backed by a transactional database, and an asynchronous payment workflow.",
           "start": 0.8,
-          "duration": 10.4
+          "duration": 10.688,
+          "path": ".cache/speech/9a07a7ddc12055da48fb2d1a.wav"
         },
         {
           "text": "The hold API takes event, seat set, and an idempotency identity.",
           "spoken": "The hold A P I takes event, seat set, and an idempotency identity.",
-          "start": 11.32,
-          "duration": 4.4
+          "start": 11.608,
+          "duration": 4.352,
+          "path": ".cache/speech/d5f74008dba199925bb8d147.wav"
         },
         {
           "text": "It authorizes the user and conditionally reserves the requested seats in one appropriate transaction.",
           "spoken": "It authorizes the user and conditionally reserves the requested seats in one appropriate transaction.",
-          "start": 15.84,
-          "duration": 5.6
+          "start": 16.08,
+          "duration": 6.378666666666667,
+          "path": ".cache/speech/3463fbaed39217dafa45d407.wav"
         },
         {
           "text": "Checkout references the hold and creates a durable payment intent.",
           "spoken": "Checkout references the hold and creates a durable payment intent.",
-          "start": 21.56,
-          "duration": 4
+          "start": 22.578666666666667,
+          "duration": 4.032,
+          "path": ".cache/speech/cdc89dc18352069df40573ca.wav"
         },
         {
           "text": "A status API exposes pending, confirmed, expired, and recovery states.",
           "spoken": "A status A P I exposes pending, confirmed, expired, and recovery states.",
-          "start": 25.68,
-          "duration": 4
+          "start": 26.730666666666668,
+          "duration": 5.141333333333334,
+          "path": ".cache/speech/ed9a65c9f478061db5afe2e8.wav"
         },
         {
           "text": "I would draw the authoritative write path in a different color from cached discovery so it is impossible to mistake the seat map for the source of truth.",
           "spoken": "I would draw the authoritative write path in a different color from cached discovery so it is impossible to mistake the seat map for the source of truth.",
-          "start": 29.8,
-          "duration": 11.2
+          "start": 31.992,
+          "duration": 8.597333333333333,
+          "path": ".cache/speech/e40a216aa1d1e9ac3c9b415c.wav"
         }
       ]
     },
@@ -16830,50 +16850,57 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8968.458333333334,
-      "duration": 43.125,
+      "start": 8966.708333333334,
+      "duration": 44.958333333333336,
       "sentences": [
         {
           "text": "The deep dive is the transition from held inventory to a confirmed order.",
           "spoken": "The deep dive is the transition from held inventory to a confirmed order.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 4.458666666666667,
+          "path": ".cache/speech/c124e4dee4087025626f7c38.wav"
         },
         {
           "text": "I would specify a state machine and conditional transaction that validates the hold owner and version and prevents a conflicting confirmation.",
           "spoken": "I would specify a state machine and conditional transaction that validates the hold owner and version and prevents a conflicting confirmation.",
-          "start": 6.12,
-          "duration": 8.4
+          "start": 5.378666666666667,
+          "duration": 8.768,
+          "path": ".cache/speech/e7802e53f28260098767c22c.wav"
         },
         {
           "text": "Payment is external, so it cannot be assumed atomic with our database.",
           "spoken": "Payment is external, so it cannot be assumed atomic with our database.",
-          "start": 14.64,
-          "duration": 4.8
+          "start": 14.266666666666667,
+          "duration": 4.245333333333333,
+          "path": ".cache/speech/1abf5f2b850d2b5527ac67ba.wav"
         },
         {
           "text": "Persist intent and process callbacks idempotently.",
           "spoken": "Persist intent and process callbacks idempotently.",
-          "start": 19.56,
-          "duration": 2.4
+          "start": 18.632,
+          "duration": 3.1786666666666665,
+          "path": ".cache/speech/04c59b929f46848fc8d06b1e.wav"
         },
         {
           "text": "A late callback after expiry follows a documented recovery path.",
           "spoken": "A late callback after expiry follows a documented recovery path.",
-          "start": 22.08,
-          "duration": 4
+          "start": 21.930666666666667,
+          "duration": 4.416,
+          "path": ".cache/speech/0f94b8628198006bcb08799c.wav"
         },
         {
           "text": "Use an outbox to publish committed order events to fulfillment and notification services.",
           "spoken": "Use an outbox to publish committed order events to fulfillment and notification services.",
-          "start": 26.2,
-          "duration": 5.2
+          "start": 26.466666666666665,
+          "duration": 5.610666666666667,
+          "path": ".cache/speech/ee505aefcd8ae440e1b4b146.wav"
         },
         {
           "text": "I would test concurrent checkout, duplicate requests, process crashes, delayed callbacks, and database failover rather than claiming that a distributed lock makes the whole purchase exactly once.",
           "spoken": "I would test concurrent checkout, duplicate requests, process crashes, delayed callbacks, and database failover rather than claiming that a distributed lock makes the whole purchase exactly once.",
-          "start": 31.52,
-          "duration": 10.8
+          "start": 32.19733333333333,
+          "duration": 11.925333333333333,
+          "path": ".cache/speech/8508b5a72c58307b41522a19.wav"
         }
       ]
     },
@@ -16896,44 +16923,50 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 9011.583333333334,
-      "duration": 42.208333333333336,
+      "start": 9011.666666666666,
+      "duration": 44.083333333333336,
       "sentences": [
         {
           "text": "For overload, keep browsing mostly at the edge and admit purchase work at a rate the allocation database and provider can sustain.",
           "spoken": "For overload, keep browsing mostly at the edge and admit purchase work at a rate the allocation database and provider can sustain.",
           "start": 0.8,
-          "duration": 8.8
+          "duration": 8.298666666666668,
+          "path": ".cache/speech/752a4761349f8018bd1cc696.wav"
         },
         {
           "text": "A waiting room can improve fairness and prevent a thundering herd, but its admission tokens need expiry and replay protection.",
           "spoken": "A waiting room can improve fairness and prevent a thundering herd, but its admission tokens need expiry and replay protection.",
-          "start": 9.72,
-          "duration": 8
+          "start": 9.218666666666667,
+          "duration": 7.701333333333333,
+          "path": ".cache/speech/34688a7ef95243a6e08adc65.wav"
         },
         {
           "text": "Bound queues and in-flight transactions.",
           "spoken": "Bound queues and in-flight transactions.",
-          "start": 17.84,
-          "duration": 2
+          "start": 17.04,
+          "duration": 2.3253333333333335,
+          "path": ".cache/speech/db7de414a38c2176ee2dc42e.wav"
         },
         {
           "text": "During a payment-provider outage, retain pending intents or stop new checkout according to policy rather than exhausting all workers with retries.",
           "spoken": "During a payment-provider outage, retain pending intents or stop new checkout according to policy rather than exhausting all workers with retries.",
-          "start": 19.96,
-          "duration": 8.4
+          "start": 19.485333333333333,
+          "duration": 9.514666666666667,
+          "path": ".cache/speech/89fe8b77248be0cb6b8ac3cc.wav"
         },
         {
           "text": "During inventory-owner failure, fail over with fencing and the required durability.",
           "spoken": "During inventory-owner failure, fail over with fencing and the required durability.",
-          "start": 28.48,
-          "duration": 4.4
+          "start": 29.12,
+          "duration": 5.0986666666666665,
+          "path": ".cache/speech/ebd46b9ff0364614b6a96b05.wav"
         },
         {
           "text": "Serve stale event descriptions if permitted, but never bypass the authoritative seat decision just to keep the purchase endpoint returning success.",
           "spoken": "Serve stale event descriptions if permitted, but never bypass the authoritative seat decision just to keep the purchase endpoint returning success.",
-          "start": 33,
-          "duration": 8.4
+          "start": 34.33866666666667,
+          "duration": 8.917333333333334,
+          "path": ".cache/speech/e569c53edf2dc04d1deb84b8.wav"
         }
       ]
     },
@@ -16956,56 +16989,64 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 9053.791666666666,
-      "duration": 45.25,
+      "start": 9055.75,
+      "duration": 51.666666666666664,
       "sentences": [
         {
           "text": "I would finish by summarizing the guarantees and costs.",
           "spoken": "I would finish by summarizing the guarantees and costs.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 3.2,
+          "path": ".cache/speech/dc7482fb80499996f205e00b.wav"
         },
         {
           "text": "Cached browsing scales separately from authoritative allocation.",
           "spoken": "Cached browsing scales separately from authoritative allocation.",
-          "start": 4.52,
-          "duration": 2.8
+          "start": 4.12,
+          "duration": 3.712,
+          "path": ".cache/speech/efb9526f13a681288d03d7bc.wav"
         },
         {
           "text": "A transactional ownership boundary prevents double confirmation.",
           "spoken": "A transactional ownership boundary prevents double confirmation.",
-          "start": 7.44,
-          "duration": 2.8
+          "start": 7.952,
+          "duration": 3.712,
+          "path": ".cache/speech/eb45ecfc07dc681a92cc0a77.wav"
         },
         {
           "text": "Durable idempotency and a payment state machine handle retries and uncertain provider outcomes.",
           "spoken": "Durable idempotency and a payment state machine handle retries and uncertain provider outcomes.",
-          "start": 10.36,
-          "duration": 5.2
+          "start": 11.784,
+          "duration": 6.378666666666667,
+          "path": ".cache/speech/5b3d576c106b71143dc877e5.wav"
         },
         {
           "text": "Admission control trades immediate access for a sustainable and fairer purchase path.",
           "spoken": "Admission control trades immediate access for a sustainable and fairer purchase path.",
-          "start": 15.68,
-          "duration": 4.8
+          "start": 18.282666666666668,
+          "duration": 5.141333333333334,
+          "path": ".cache/speech/1075ad92ebbea81b07962cea.wav"
         },
         {
           "text": "The main risks are a hot event owner, payment reconciliation, hold-expiry races, and failover correctness.",
           "spoken": "The main risks are a hot event owner, payment reconciliation, hold-expiry races, and failover correctness.",
-          "start": 20.6,
-          "duration": 6
+          "start": 23.544,
+          "duration": 6.954666666666666,
+          "path": ".cache/speech/d8b13f58229e2b3b8b218e4b.wav"
         },
         {
           "text": "My next steps would be load testing the allocation transaction with realistic contention, testing recovery during a live hold, and auditing reconciliation.",
           "spoken": "My next steps would be load testing the allocation transaction with realistic contention, testing recovery during a live hold, and auditing reconciliation.",
-          "start": 26.72,
-          "duration": 8.8
+          "start": 30.618666666666666,
+          "duration": 9.749333333333333,
+          "path": ".cache/speech/bd03e064c119e11d31ad806a.wav"
         },
         {
           "text": "That is a coherent design argument: requirements, mechanisms, trade-offs, and evidence still needed, not just a final diagram full of recognizable brands.",
           "spoken": "That is a coherent design argument: requirements, mechanisms, trade-offs, and evidence still needed, not just a final diagram full of recognizable brands.",
-          "start": 35.64,
-          "duration": 8.8
+          "start": 40.488,
+          "duration": 10.346666666666666,
+          "path": ".cache/speech/a335b0d10d0c160edcad6984.wav"
         }
       ]
     },
@@ -17033,50 +17074,57 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9099.041666666666,
-      "duration": 44.333333333333336,
+      "start": 9107.416666666666,
+      "duration": 46.041666666666664,
       "sentences": [
         {
           "text": "Adapt the study plan to your time and target role.",
           "spoken": "Adapt the study plan to your time and target role.",
           "start": 0.8,
-          "duration": 4
+          "duration": 2.688,
+          "path": ".cache/speech/755a7344d61580da08029ef8.wav"
         },
         {
           "text": "With a short timeline, learn the four-step method, capacity arithmetic, consistency, storage, caching, queues, and one complete case.",
           "spoken": "With a short timeline, learn the four-step method, capacity arithmetic, consistency, storage, caching, queues, and one complete case.",
-          "start": 4.92,
-          "duration": 7.2
+          "start": 3.608,
+          "duration": 8.298666666666668,
+          "path": ".cache/speech/e39228e7a09dc895fc3ead4f.wav"
         },
         {
           "text": "With more time, work all eight Primer cases and revisit weak mechanisms.",
           "spoken": "With more time, work all eight Primer cases and revisit weak mechanisms.",
-          "start": 12.24,
-          "duration": 4.8
+          "start": 12.026666666666667,
+          "duration": 4.522666666666667,
+          "path": ".cache/speech/8f1d9be7172dfd7d67bb861a.wav"
         },
         {
           "text": "With a longer runway, implement small components, inspect real query plans, run load tests, and study failure reports and primary papers.",
           "spoken": "With a longer runway, implement small components, inspect real query plans, run load tests, and study failure reports and primary papers.",
-          "start": 17.16,
-          "duration": 8.4
+          "start": 16.669333333333334,
+          "duration": 9.152,
+          "path": ".cache/speech/7aea5f00def8c7f6be7f74c0.wav"
         },
         {
           "text": "Senior candidates should practice ownership boundaries, migrations, reliability, cost, and organizational constraints as well as throughput.",
           "spoken": "Senior candidates should practice ownership boundaries, migrations, reliability, cost, and organizational constraints as well as throughput.",
-          "start": 25.68,
-          "duration": 6.4
+          "start": 25.941333333333333,
+          "duration": 8.618666666666666,
+          "path": ".cache/speech/f906be248eaf4425cd178b6f.wav"
         },
         {
           "text": "The source explicitly says you do not need to know everything to prepare for an interview.",
           "spoken": "The source explicitly says you do not need to know everything to prepare for an interview.",
-          "start": 32.2,
-          "duration": 6.4
+          "start": 34.68,
+          "duration": 4.8213333333333335,
+          "path": ".cache/speech/8f0a3617dc28255146363f9c.wav"
         },
         {
           "text": "Use that advice to prioritize understanding rather than chasing an impossible checklist.",
           "spoken": "Use that advice to prioritize understanding rather than chasing an impossible checklist.",
-          "start": 38.72,
-          "duration": 4.8
+          "start": 39.62133333333333,
+          "duration": 5.610666666666667,
+          "path": ".cache/speech/ec3489dea6585bd586e3e68e.wav"
         }
       ]
     },
@@ -17105,44 +17153,50 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9143.375,
-      "duration": 43,
+      "start": 9153.458333333334,
+      "duration": 44.916666666666664,
       "sentences": [
         {
           "text": "The three original Anki decks contain forty-two concept notes, eight system-design exercises, and six object-design exercises.",
           "spoken": "The three original Anki decks contain forty-two concept notes, eight system-design exercises, and six object-design exercises.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 9.024,
+          "path": ".cache/speech/dbe5903a73807561a75d3c52.wav"
         },
         {
           "text": "They are useful prompts for active recall, but memorizing a flashcard answer is not the same as reasoning under changed constraints.",
           "spoken": "They are useful prompts for active recall, but memorizing a flashcard answer is not the same as reasoning under changed constraints.",
-          "start": 7.32,
-          "duration": 8.4
+          "start": 9.944,
+          "duration": 8.170666666666667,
+          "path": ".cache/speech/37482d3581766a4cd88a408c.wav"
         },
         {
           "text": "Explain why a cache can serve stale data, write a tiny counterexample to an unsafe algorithm, and redraw a design from memory.",
           "spoken": "Explain why a cache can serve stale data, write a tiny counterexample to an unsafe algorithm, and redraw a design from memory.",
-          "start": 15.84,
-          "duration": 8.8
+          "start": 18.234666666666666,
+          "duration": 8.405333333333333,
+          "path": ".cache/speech/adcd0383121ffa7db55209e9.wav"
         },
         {
           "text": "Add your own cards for decisions you repeatedly miss.",
           "spoken": "Add your own cards for decisions you repeatedly miss.",
-          "start": 24.76,
-          "duration": 3.6
+          "start": 26.76,
+          "duration": 3.1786666666666665,
+          "path": ".cache/speech/6ede0a2b7378c55b9ff857e6.wav"
         },
         {
           "text": "After each practice session, record one incorrect assumption, one trade-off you could not explain, and one failure mode you overlooked.",
           "spoken": "After each practice session, record one incorrect assumption, one trade-off you could not explain, and one failure mode you overlooked.",
-          "start": 28.48,
-          "duration": 8
+          "start": 30.058666666666667,
+          "duration": 8.512,
+          "path": ".cache/speech/a4678f202511f302d3612309.wav"
         },
         {
           "text": "Review those items on a spaced schedule rather than repeatedly rereading the easiest chapter.",
           "spoken": "Review those items on a spaced schedule rather than repeatedly rereading the easiest chapter.",
-          "start": 36.6,
-          "duration": 5.6
+          "start": 38.690666666666665,
+          "duration": 5.418666666666667,
+          "path": ".cache/speech/885ebbbd7cb66a6d2f39991f.wav"
         }
       ]
     },
@@ -17170,68 +17224,78 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9186.375,
-      "duration": 44.708333333333336,
+      "start": 9198.375,
+      "duration": 45.208333333333336,
       "sentences": [
         {
           "text": "Use a rubric after every mock.",
           "spoken": "Use a rubric after every mock.",
           "start": 0.8,
-          "duration": 2.4
+          "duration": 1.92,
+          "path": ".cache/speech/b9fa45459b8dc070608f3af8.wav"
         },
         {
           "text": "Did you clarify the product and define the main invariant?",
           "spoken": "Did you clarify the product and define the main invariant?",
-          "start": 3.32,
-          "duration": 4
+          "start": 2.84,
+          "duration": 3.264,
+          "path": ".cache/speech/0de8f9a383a54869117ac50d.wav"
         },
         {
           "text": "Were estimates connected to actual decisions?",
           "spoken": "Were estimates connected to actual decisions?",
-          "start": 7.44,
-          "duration": 2.4
+          "start": 6.224,
+          "duration": 2.453333333333333,
+          "path": ".cache/speech/afe33a769534f86f3445b770.wav"
         },
         {
           "text": "Did you trace one read and one write completely, including APIs, data layout, and ownership?",
           "spoken": "Did you trace one read and one write completely, including A P I s, data layout, and ownership?",
-          "start": 9.96,
-          "duration": 6
+          "start": 8.797333333333333,
+          "duration": 5.824,
+          "path": ".cache/speech/8297fdf21231e9c067052c01.wav"
         },
         {
           "text": "Did you justify consistency and freshness per workflow?",
           "spoken": "Did you justify consistency and freshness per workflow?",
-          "start": 16.08,
-          "duration": 3.2
+          "start": 14.741333333333333,
+          "duration": 3.328,
+          "path": ".cache/speech/1bd4f9aa4d3ceea3e8ab24aa.wav"
         },
         {
           "text": "Did you identify the dominant bottleneck and handle overload, retries, and partial failure?",
           "spoken": "Did you identify the dominant bottleneck and handle overload, retries, and partial failure?",
-          "start": 19.4,
-          "duration": 5.2
+          "start": 18.189333333333334,
+          "duration": 5.568,
+          "path": ".cache/speech/9b605567f935812c58385dc6.wav"
         },
         {
           "text": "Did you cover security, recovery, observability, and an evolution path?",
           "spoken": "Did you cover security, recovery, observability, and an evolution path?",
-          "start": 24.72,
-          "duration": 4
+          "start": 23.877333333333333,
+          "duration": 4.330666666666667,
+          "path": ".cache/speech/93369f5f53eaf10ff5014bee.wav"
         },
         {
           "text": "Finally, was the explanation structured and responsive to feedback?",
           "spoken": "Finally, was the explanation structured and responsive to feedback?",
-          "start": 28.84,
-          "duration": 3.6
+          "start": 28.328,
+          "duration": 4.1386666666666665,
+          "path": ".cache/speech/225c6644db8bd255063980ab.wav"
         },
         {
           "text": "Score each area and choose one targeted drill for the next session.",
           "spoken": "Score each area and choose one targeted drill for the next session.",
-          "start": 32.56,
-          "duration": 4.8
+          "start": 32.586666666666666,
+          "duration": 3.925333333333333,
+          "path": ".cache/speech/0a0172da2147d688233153ff.wav"
         },
         {
           "text": "A detailed rubric produces more improvement than judging whether your diagram resembles a famous company's architecture.",
           "spoken": "A detailed rubric produces more improvement than judging whether your diagram resembles a famous company's architecture.",
-          "start": 37.48,
-          "duration": 6.4
+          "start": 36.632,
+          "duration": 7.744,
+          "path": ".cache/speech/eef9e3eb7db64ba9daf9ecb8.wav"
         }
       ]
     },
@@ -17259,50 +17323,57 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9231.083333333334,
-      "duration": 43.125,
+      "start": 9243.583333333334,
+      "duration": 49.5,
       "sentences": [
         {
           "text": "The Primer links to company architectures, engineering blogs, and systems such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and distributed tracing.",
           "spoken": "The Primer links to company architectures, engineering blogs, and systems such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and distributed tracing.",
           "start": 0.8,
-          "duration": 8.4
+          "duration": 10.773333333333333,
+          "path": ".cache/speech/adf57dfd7410e0997422bb7e.wav"
         },
         {
           "text": "Use these as paths to deeper study.",
           "spoken": "Use these as paths to deeper study.",
-          "start": 9.32,
-          "duration": 2.8
+          "start": 11.693333333333333,
+          "duration": 2.0906666666666665,
+          "path": ".cache/speech/75ec385338dacac659119271.wav"
         },
         {
           "text": "Ask which workload and organizational constraint motivated each choice, what changed over time, and what failed.",
           "spoken": "Ask which workload and organizational constraint motivated each choice, what changed over time, and what failed.",
-          "start": 12.24,
-          "duration": 6.4
+          "start": 13.904,
+          "duration": 6.997333333333334,
+          "path": ".cache/speech/f8b2201df95dfa2bf5e20c44.wav"
         },
         {
           "text": "Historic architecture articles are snapshots, not current authoritative specifications.",
           "spoken": "Historic architecture articles are snapshots, not current authoritative specifications.",
-          "start": 18.76,
-          "duration": 3.6
+          "start": 21.021333333333335,
+          "duration": 5.482666666666667,
+          "path": ".cache/speech/0e366e5389bdac5b83188179.wav"
         },
         {
           "text": "The Dynamo paper and the DynamoDB service are related historically but are not interchangeable descriptions.",
           "spoken": "The Dynamo paper and the DynamoDB service are related historically but are not interchangeable descriptions.",
-          "start": 22.48,
-          "duration": 6
+          "start": 26.624,
+          "duration": 7.296,
+          "path": ".cache/speech/02a445efaac09aef9572a0d9.wav"
         },
         {
           "text": "Verify current vendor behavior and prices before production use.",
           "spoken": "Verify current vendor behavior and prices before production use.",
-          "start": 28.6,
-          "duration": 3.6
+          "start": 34.04,
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/283c12322426e4ffa7b7c008.wav"
         },
         {
           "text": "The transferable lesson is the relationship between constraints and mechanisms, not the exact set of technologies a company happened to use in one published year.",
           "spoken": "The transferable lesson is the relationship between constraints and mechanisms, not the exact set of technologies a company happened to use in one published year.",
-          "start": 32.32,
-          "duration": 10
+          "start": 38.34133333333333,
+          "duration": 10.325333333333333,
+          "path": ".cache/speech/d306d7e2d7691ef91aff625b.wav"
         }
       ]
     },
@@ -17330,73 +17401,83 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9274.208333333334,
-      "duration": 47.083333333333336,
+      "start": 9293.083333333334,
+      "duration": 51.125,
       "sentences": [
         {
           "text": "You now have a method that transfers across feeds, crawlers, finance, graphs, caches, rankings, media, chat, collaboration, and transactional workflows.",
           "spoken": "You now have a method that transfers across feeds, crawlers, finance, graphs, caches, rankings, media, chat, collaboration, and transactional workflows.",
           "start": 0.8,
-          "duration": 8
+          "duration": 10.197333333333333,
+          "path": ".cache/speech/ab098ac5b947a5007202b757.wav"
         },
         {
           "text": "Start with the contract.",
           "spoken": "Start with the contract.",
-          "start": 8.92,
-          "duration": 1.6
+          "start": 11.117333333333333,
+          "duration": 1.3866666666666667,
+          "path": ".cache/speech/facf1772a7d732eab54d0f1a.wav"
         },
         {
           "text": "Estimate the workload with units and uncertainty.",
           "spoken": "Estimate the workload with units and uncertainty.",
-          "start": 10.64,
-          "duration": 2.8
+          "start": 12.624,
+          "duration": 2.8586666666666667,
+          "path": ".cache/speech/39b1baf3abf1737115201b8c.wav"
         },
         {
           "text": "Draw the simplest viable read and write paths.",
           "spoken": "Draw the simplest viable read and write paths.",
-          "start": 13.56,
-          "duration": 3.2
+          "start": 15.602666666666666,
+          "duration": 2.8586666666666667,
+          "path": ".cache/speech/006dff3a178196724b1aab90.wav"
         },
         {
           "text": "Deep-dive the core invariant and access pattern.",
           "spoken": "Deep-dive the core invariant and access pattern.",
-          "start": 16.88,
-          "duration": 2.8
+          "start": 18.581333333333333,
+          "duration": 2.8586666666666667,
+          "path": ".cache/speech/368e6ad8475ceff54a5949b7.wav"
         },
         {
           "text": "Add scale where measured limits demand it.",
           "spoken": "Add scale where measured limits demand it.",
-          "start": 19.8,
-          "duration": 2.8
+          "start": 21.56,
+          "duration": 2.1333333333333333,
+          "path": ".cache/speech/3b439058f574b6be68652e33.wav"
         },
         {
           "text": "Walk through failure, retries, recovery, security, observability, cost, and migration.",
           "spoken": "Walk through failure, retries, recovery, security, observability, cost, and migration.",
-          "start": 22.72,
-          "duration": 4
+          "start": 23.813333333333333,
+          "duration": 5.44,
+          "path": ".cache/speech/6b8fcbf06f2f74f842d15fde.wav"
         },
         {
           "text": "Then summarize what the system guarantees, what it deliberately approximates, and what must be validated next.",
           "spoken": "Then summarize what the system guarantees, what it deliberately approximates, and what must be validated next.",
-          "start": 26.84,
-          "duration": 6.4
+          "start": 29.373333333333335,
+          "duration": 6.592,
+          "path": ".cache/speech/12f2599e3191bdec1ff691a0.wav"
         },
         {
           "text": "This course adapts the System Design Primer by Donne Martin and contributors under Creative Commons Attribution four point zero, with original explanations and corrections.",
           "spoken": "This course adapts the System Design Primer by Donne Martin and contributors under Creative Commons Attribution four point zero, with original explanations and corrections.",
-          "start": 33.36,
-          "duration": 9.6
+          "start": 36.08533333333333,
+          "duration": 10.944,
+          "path": ".cache/speech/7d178cef5131d5729e69b050.wav"
         },
         {
           "text": "Keep testing your assumptions: everything is a trade-off.",
           "spoken": "Keep testing your assumptions: everything is a trade-off.",
-          "start": 43.08,
-          "duration": 3.2
+          "start": 47.14933333333333,
+          "duration": 3.1573333333333333,
+          "path": ".cache/speech/881b6ec75aec60a0ab7c373e.wav"
         }
       ]
     }
   ],
-  "duration": 9321.291666666666,
-  "ready": false,
+  "duration": 9344.208333333334,
+  "ready": true,
   "narrationWords": 20328
 }

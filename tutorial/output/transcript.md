@@ -1,6 +1,6 @@
 # System Design: From First Principles to Production
 
-Production draft: some timing remains estimated. 20,328 spoken words.
+Measured narration timing. 20,328 spoken words.
 
 Adapted from Donne Martin and contributors, System Design Primer (CC BY 4.0). Extensions and corrections are identified in the source map. Synthetic local Kokoro narration.
 
@@ -1162,19 +1162,19 @@ Let us run a compact mock interview. The prompt is to design a high-demand ticke
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:28:03 · 32-02 · Minute 5–10: estimate and isolate the hot path
+## 02:28:00 · 32-02 · Minute 5–10: estimate and isolate the hot path
 
 For this mock, assume one hundred thousand event-page reads per second at peak and two thousand purchase attempts per second. These are stated workload assumptions, not vendor benchmarks. Cache static event details and media at the edge. Seat availability can be a slightly delayed display projection, but final allocation must consult authoritative state. One extremely popular event may dominate traffic, so hashing only event identifier might leave the allocation path on one hot owner. I would estimate the number of seats, transaction cost, hold churn, payment latency, and provider limits before deciding whether to partition by event, section, or another ownership boundary.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:28:46 · 32-03 · Minute 10–20: draw the baseline and APIs
+## 02:28:45 · 32-03 · Minute 10–20: draw the baseline and APIs
 
 The baseline has an edge and waiting room, a browse API and cache, an inventory-and-order owner backed by a transactional database, and an asynchronous payment workflow. The hold API takes event, seat set, and an idempotency identity. It authorizes the user and conditionally reserves the requested seats in one appropriate transaction. Checkout references the hold and creates a durable payment intent. A status API exposes pending, confirmed, expired, and recovery states. I would draw the authoritative write path in a different color from cached discovery so it is impossible to mistake the seat map for the source of truth.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:29:28 · 32-04 · Minute 20–30: prove the critical transition
+## 02:29:26 · 32-04 · Minute 20–30: prove the critical transition
 
 The deep dive is the transition from held inventory to a confirmed order. I would specify a state machine and conditional transaction that validates the hold owner and version and prevents a conflicting confirmation. Payment is external, so it cannot be assumed atomic with our database. Persist intent and process callbacks idempotently. A late callback after expiry follows a documented recovery path. Use an outbox to publish committed order events to fulfillment and notification services. I would test concurrent checkout, duplicate requests, process crashes, delayed callbacks, and database failover rather than claiming that a distributed lock makes the whole purchase exactly once.
 
@@ -1186,37 +1186,37 @@ For overload, keep browsing mostly at the edge and admit purchase work at a rate
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:30:53 · 32-06 · Minute 40–45: summarize the argument
+## 02:30:55 · 32-06 · Minute 40–45: summarize the argument
 
 I would finish by summarizing the guarantees and costs. Cached browsing scales separately from authoritative allocation. A transactional ownership boundary prevents double confirmation. Durable idempotency and a payment state machine handle retries and uncertain provider outcomes. Admission control trades immediate access for a sustainable and fairer purchase path. The main risks are a hot event owner, payment reconciliation, hold-expiry races, and failover correctness. My next steps would be load testing the allocation transaction with realistic contention, testing recovery during a live hold, and auditing reconciliation. That is a coherent design argument: requirements, mechanisms, trade-offs, and evidence still needed, not just a final diagram full of recognizable brands.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:31:39 · 33-01 · Use breadth first, then deliberate depth
+## 02:31:47 · 33-01 · Use breadth first, then deliberate depth
 
 Adapt the study plan to your time and target role. With a short timeline, learn the four-step method, capacity arithmetic, consistency, storage, caching, queues, and one complete case. With more time, work all eight Primer cases and revisit weak mechanisms. With a longer runway, implement small components, inspect real query plans, run load tests, and study failure reports and primary papers. Senior candidates should practice ownership boundaries, migrations, reliability, cost, and organizational constraints as well as throughput. The source explicitly says you do not need to know everything to prepare for an interview. Use that advice to prioritize understanding rather than chasing an impossible checklist.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:32:23 · 33-02 · Practice active recall, not passive familiarity
+## 02:32:33 · 33-02 · Practice active recall, not passive familiarity
 
 The three original Anki decks contain forty-two concept notes, eight system-design exercises, and six object-design exercises. They are useful prompts for active recall, but memorizing a flashcard answer is not the same as reasoning under changed constraints. Explain why a cache can serve stale data, write a tiny counterexample to an unsafe algorithm, and redraw a design from memory. Add your own cards for decisions you repeatedly miss. After each practice session, record one incorrect assumption, one trade-off you could not explain, and one failure mode you overlooked. Review those items on a spaced schedule rather than repeatedly rereading the easiest chapter.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:33:06 · 33-03 · Score the reasoning, not the box count
+## 02:33:18 · 33-03 · Score the reasoning, not the box count
 
 Use a rubric after every mock. Did you clarify the product and define the main invariant? Were estimates connected to actual decisions? Did you trace one read and one write completely, including APIs, data layout, and ownership? Did you justify consistency and freshness per workflow? Did you identify the dominant bottleneck and handle overload, retries, and partial failure? Did you cover security, recovery, observability, and an evolution path? Finally, was the explanation structured and responsive to feedback? Score each area and choose one targeted drill for the next session. A detailed rubric produces more improvement than judging whether your diagram resembles a famous company's architecture.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:33:51 · 33-04 · Learn from real architectures carefully
+## 02:34:03 · 33-04 · Learn from real architectures carefully
 
 The Primer links to company architectures, engineering blogs, and systems such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and distributed tracing. Use these as paths to deeper study. Ask which workload and organizational constraint motivated each choice, what changed over time, and what failed. Historic architecture articles are snapshots, not current authoritative specifications. The Dynamo paper and the DynamoDB service are related historically but are not interchangeable descriptions. Verify current vendor behavior and prices before production use. The transferable lesson is the relationship between constraints and mechanisms, not the exact set of technologies a company happened to use in one published year.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:34:34 · 33-05 · The reusable design checklist
+## 02:34:53 · 33-05 · The reusable design checklist
 
 You now have a method that transfers across feeds, crawlers, finance, graphs, caches, rankings, media, chat, collaboration, and transactional workflows. Start with the contract. Estimate the workload with units and uncertainty. Draw the simplest viable read and write paths. Deep-dive the core invariant and access pattern. Add scale where measured limits demand it. Walk through failure, retries, recovery, security, observability, cost, and migration. Then summarize what the system guarantees, what it deliberately approximates, and what must be validated next. This course adapts the System Design Primer by Donne Martin and contributors under Creative Commons Attribution four point zero, with original explanations and corrections. Keep testing your assumptions: everything is a trade-off.
 

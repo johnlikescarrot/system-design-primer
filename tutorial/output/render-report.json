@@ -1,0 +1,835 @@
+{
+  "renderer": "TypeScript sparse capture of OpenDesign HyperFrames compositions",
+  "motionFps": 24,
+  "staticHolds": "Intentional variable-frame-rate holds between explanatory changes",
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "chapter": "01",
+      "hash": "1fe5ca12ffaf1edd568ab00b40e7a45e02eb892992f6c306307dbbba1f0a69a2",
+      "frames": 177,
+      "duration": 214.75,
+      "bytes": 2562306,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 5,
+      "browserErrors": []
+    },
+    {
+      "chapter": "02",
+      "hash": "1b792fa20ede6348df45a5f844230c080e439e419ca62c51748d15a18b4a5abf",
+      "frames": 213,
+      "duration": 269.1666666666667,
+      "bytes": 3023061,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "03",
+      "hash": "1e5d51197d9dedbcff9bd1d598a4fb49fddda7e5b2f17e13bd51344326ff5243",
+      "frames": 211,
+      "duration": 264.12499999999994,
+      "bytes": 3180773,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "04",
+      "hash": "b59ac126d4e3eb84f9c21193cbc305a9e769df3781eeb33d4c2408556d00f497",
+      "frames": 207,
+      "duration": 263.5,
+      "bytes": 3082211,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "05",
+      "hash": "8f3e8f75b53557bcb33db5e62fe002843135822090d59d9e317ebd7200faa8fb",
+      "frames": 209,
+      "duration": 274.66666666666663,
+      "bytes": 3210344,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "06",
+      "hash": "5342b13a519fb832c74b20305b7d77e0079670fe8f6d3ffb0b3a42dddf8480e8",
+      "frames": 210,
+      "duration": 266.79166666666674,
+      "bytes": 3340539,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "07",
+      "hash": "376e8e12dca473e78168e0906dc44418581c8b8e8de7ce873bce648313f7a4e2",
+      "frames": 207,
+      "duration": 277.33333333333326,
+      "bytes": 3215158,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "08",
+      "hash": "2acfa83de96ef72104724e51cd9021abe3744f40f7565c20c6697b200d7eaa6d",
+      "frames": 209,
+      "duration": 288.58333333333326,
+      "bytes": 3369421,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "09",
+      "hash": "f33511f9c6469ceef1b3d6c870c1c591d9cba18632a0d6ec71c8b4f30acbd50e",
+      "frames": 208,
+      "duration": 276.2083333333335,
+      "bytes": 3351611,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "10",
+      "hash": "c2145826d345fc92782458241c9c0057d5403a1c6ec0fb40e161252d241e3dc7",
+      "frames": 208,
+      "duration": 277.0833333333335,
+      "bytes": 3459663,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "11",
+      "hash": "4c74f432a55680106fbfda6ed6a11ba5c158e509a84c5e6626dedc3858e24a9e",
+      "frames": 208,
+      "duration": 266.875,
+      "bytes": 3263173,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "12",
+      "hash": "bdc6f2b6254963afca27b921f069cc278ab234a1a53a2e92a7bccd6305f43bcb",
+      "frames": 206,
+      "duration": 273.0416666666665,
+      "bytes": 3352684,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "13",
+      "hash": "59782c3da85162f6d11fc4670410f66637e0a51e3b037e4dc63818597183b619",
+      "frames": 206,
+      "duration": 283.375,
+      "bytes": 3368464,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "14",
+      "hash": "0b97ee8e068a76967f5b7f17983399badf88c0554a4c3bbc79d795c2d72631f1",
+      "frames": 207,
+      "duration": 295.875,
+      "bytes": 3179770,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "15",
+      "hash": "928a20a1721339540896012e8806c1b9e5ae23a23d885738bd29fd3af39e62d2",
+      "frames": 208,
+      "duration": 277.4166666666665,
+      "bytes": 3351455,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "16",
+      "hash": "615b717f04f4a49c722506ef72d8df6dbb319b6ef859c3f1e9538ed80ffd4655",
+      "frames": 243,
+      "duration": 324.62500000000045,
+      "bytes": 3930468,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "17",
+      "hash": "bb7d05752ff49f3a8c4e90aadfa438306c86efd7be2b77b944ae47dbc892b33e",
+      "frames": 243,
+      "duration": 316.75,
+      "bytes": 4036156,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "18",
+      "hash": "9bdfff6645dc11a7753d868ea086af6bf538a396bac796b08f285c691fe481c5",
+      "frames": 243,
+      "duration": 333.875,
+      "bytes": 3876049,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "19",
+      "hash": "75e7d44a999da3ecf3da9b1fa72c7ed2f3fd99ed9f4adfe9d8c37c134f33797f",
+      "frames": 241,
+      "duration": 330.5,
+      "bytes": 4019236,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "20",
+      "hash": "18986334aaab0aade7d402528f198777bb0f9789e5d5417b7f380b17ab572262",
+      "frames": 204,
+      "duration": 270.75,
+      "bytes": 3335506,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "21",
+      "hash": "a1888d381238d4b67d9d7bf40de7689ba0c6cd6c523439bfdd4c33585b0addd8",
+      "frames": 207,
+      "duration": 264.5,
+      "bytes": 3278559,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "22",
+      "hash": "53d81d851578bad4ad652ff8eeb631bf9f2ee1dc64c86245c563f334686d22d5",
+      "frames": 241,
+      "duration": 304.41666666666606,
+      "bytes": 3989889,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "23",
+      "hash": "027ae64e40202f8da4abee21345f3dc665b064cfe8463ae9f94ef390aca6f749",
+      "frames": 244,
+      "duration": 327.83333333333394,
+      "bytes": 4095676,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "24",
+      "hash": "f009c476e2aace4d7c5f826361bb9b885d2818bf0721cd4b4e5b9fe810f18dfa",
+      "frames": 207,
+      "duration": 269.29166666666606,
+      "bytes": 3385065,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "25",
+      "hash": "8e810e03e37bb06e044dabb8eda2bb1ca7f6d0636009e27d0db11b66946de924",
+      "frames": 209,
+      "duration": 281.20833333333394,
+      "bytes": 3547644,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "26",
+      "hash": "02f68be74c5c3cdac94577aad7d908954792317231c2adc7cc04ad5a4de63092",
+      "frames": 241,
+      "duration": 326,
+      "bytes": 4244416,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 7,
+      "browserErrors": []
+    },
+    {
+      "chapter": "27",
+      "hash": "d421b6e7f397fe64e3edf7d9cdc57519561f489296ba22638b704b57be0d756d",
+      "frames": 212,
+      "duration": 286.04166666666606,
+      "bytes": 3588502,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "28",
+      "hash": "9e2c41a450fa3c570399b67491f44697c75c03c382038d49cb242fc04d1cb958",
+      "frames": 209,
+      "duration": 287.08333333333394,
+      "bytes": 3449618,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "29",
+      "hash": "3da25fa67e939bf5d66634718c685c06f908925603ef259cac03983ce94037fb",
+      "frames": 210,
+      "duration": 279.45833333333303,
+      "bytes": 3655480,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "30",
+      "hash": "0ccd980ee69bd14c43fe30560cabe96c74a5beffbc286e19efdfba4d4ff45282",
+      "frames": 207,
+      "duration": 285.33333333333394,
+      "bytes": 3331422,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "31",
+      "hash": "bb5cdc592b832e9cab4bd2403bb80c3b7427f5c6a0cd02324423efb3f0c93a96",
+      "frames": 208,
+      "duration": 281.91666666666606,
+      "bytes": 3559089,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "32",
+      "hash": "e3356e4112010c05087fbbfceabcb9571bc96d7cb431cf66f45c90760b3e8c03",
+      "frames": 209,
+      "duration": 269.04166666666606,
+      "bytes": 3656238,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 6,
+      "browserErrors": []
+    },
+    {
+      "chapter": "33",
+      "hash": "6057b5104181ce1f8a615b7fcbaaff82fc079d12fe173553adf294e03b573288",
+      "frames": 180,
+      "duration": 236.79166666666788,
+      "bytes": 2947743,
+      "runtime": {
+        "ready": true,
+        "api": "window.__player.seek",
+        "keys": [
+          "play",
+          "pause",
+          "seek",
+          "getTime",
+          "getDuration",
+          "isPlaying",
+          "getMainTimeline"
+        ],
+        "registered": [
+          "main"
+        ]
+      },
+      "layoutLessonsAudited": 5,
+      "browserErrors": []
+    }
+  ],
+  "bytes": 174953143
+}

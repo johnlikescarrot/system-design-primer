@@ -9505,553 +9505,553 @@ The purpose of object design is to make behavior understandable and safe to
 change, not to maximize the number of patterns named in the answer.
 
 2377
-02:27:19.175 --> 02:27:21.975
+02:27:19.175 --> 02:27:21.351
 Let us run a compact mock interview.
 
 2378
-02:27:22.095 --> 02:27:25.695
+02:27:21.471 --> 02:27:24.394
 The prompt is to design a high-demand ticket sale.
 
 2379
-02:27:25.815 --> 02:27:29.552
+02:27:24.514 --> 02:27:29.122
 I would first clarify assigned seats versus general admission, fairness,
 
 2380
-02:27:29.552 --> 02:27:32.615
+02:27:29.122 --> 02:27:32.898
 geographic scope, payment integration, and expected bursts.
 
 2381
-02:27:32.735 --> 02:27:37.135
+02:27:33.018 --> 02:27:37.156
 We will support browsing, a short seat hold, payment, and confirmation.
 
 2382
-02:27:37.255 --> 02:27:43.318
+02:27:37.276 --> 02:27:41.765
 Our central invariant is that a seat is confirmed to at most one order for
 
 2383
-02:27:43.318 --> 02:27:44.055
+02:27:41.765 --> 02:27:42.311
 an event.
 
 2384
-02:27:44.175 --> 02:27:48.975
+02:27:42.431 --> 02:27:45.930
 We can place users in a waiting room and show pending states.
 
 2385
-02:27:49.095 --> 02:27:52.295
+02:27:46.050 --> 02:27:49.058
 Search recommendations and resale are out of scope.
 
 2386
-02:27:52.415 --> 02:27:57.546
+02:27:49.178 --> 02:27:54.356
 A payment success after a hold expires needs an explicit reconciliation or
 
 2387
-02:27:57.546 --> 02:28:02.815
+02:27:54.356 --> 02:27:59.674
 refund policy, so I will not hide that case behind a generic error response.
 
 2388
-02:28:04.425 --> 02:28:09.135
+02:28:01.300 --> 02:28:05.583
 For this mock, assume one hundred thousand event-page reads per second at
 
 2389
-02:28:09.135 --> 02:28:12.425
+02:28:05.583 --> 02:28:08.575
 peak and two thousand purchase attempts per second.
 
 2390
-02:28:12.545 --> 02:28:15.745
+02:28:08.695 --> 02:28:12.215
 These are stated workload assumptions, not vendor benchmarks.
 
 2391
-02:28:15.865 --> 02:28:19.465
+02:28:12.335 --> 02:28:15.193
 Cache static event details and media at the edge.
 
 2392
-02:28:19.585 --> 02:28:23.578
+02:28:15.313 --> 02:28:20.012
 Seat availability can be a slightly delayed display projection, but final
 
 2393
-02:28:23.578 --> 02:28:25.985
+02:28:20.012 --> 02:28:22.844
 allocation must consult authoritative state.
 
 2394
-02:28:26.105 --> 02:28:30.658
+02:28:22.964 --> 02:28:28.017
 One extremely popular event may dominate traffic, so hashing only event
 
 2395
-02:28:30.658 --> 02:28:34.505
+02:28:28.017 --> 02:28:32.287
 identifier might leave the allocation path on one hot owner.
 
 2396
-02:28:34.625 --> 02:28:39.069
+02:28:32.407 --> 02:28:37.198
 I would estimate the number of seats, transaction cost, hold churn, payment
 
 2397
-02:28:39.069 --> 02:28:43.514
+02:28:37.198 --> 02:28:41.990
 latency, and provider limits before deciding whether to partition by event,
 
 2398
-02:28:43.514 --> 02:28:45.825
+02:28:41.990 --> 02:28:44.481
 section, or another ownership boundary.
 
 2399
-02:28:47.425 --> 02:28:51.722
+02:28:46.092 --> 02:28:50.508
 The baseline has an edge and waiting room, a browse API and cache, an
 
 2400
-02:28:51.722 --> 02:28:55.957
+02:28:50.508 --> 02:28:54.860
 inventory-and-order owner backed by a transactional database, and an
 
 2401
-02:28:55.957 --> 02:28:57.825
+02:28:54.860 --> 02:28:56.780
 asynchronous payment workflow.
 
 2402
-02:28:57.945 --> 02:29:02.345
+02:28:56.900 --> 02:29:01.252
 The hold API takes event, seat set, and an idempotency identity.
 
 2403
-02:29:02.465 --> 02:29:06.721
+02:29:01.372 --> 02:29:06.219
 It authorizes the user and conditionally reserves the requested seats in one
 
 2404
-02:29:06.721 --> 02:29:08.065
+02:29:06.219 --> 02:29:07.750
 appropriate transaction.
 
 2405
-02:29:08.185 --> 02:29:12.185
+02:29:07.870 --> 02:29:11.902
 Checkout references the hold and creates a durable payment intent.
 
 2406
-02:29:12.305 --> 02:29:16.305
+02:29:12.022 --> 02:29:17.164
 A status API exposes pending, confirmed, expired, and recovery states.
 
 2407
-02:29:16.425 --> 02:29:21.914
+02:29:17.284 --> 02:29:21.497
 I would draw the authoritative write path in a different color from cached
 
 2408
-02:29:21.914 --> 02:29:27.180
+02:29:21.497 --> 02:29:25.539
 discovery so it is impossible to mistake the seat map for the source of
 
 2409
-02:29:27.180 --> 02:29:27.625
+02:29:25.539 --> 02:29:25.881
 truth.
 
 2410
-02:29:29.258 --> 02:29:34.458
+02:29:27.508 --> 02:29:31.967
 The deep dive is the transition from held inventory to a confirmed order.
 
 2411
-02:29:34.578 --> 02:29:38.987
+02:29:32.087 --> 02:29:36.689
 I would specify a state machine and conditional transaction that validates
 
 2412
-02:29:38.987 --> 02:29:42.978
+02:29:36.689 --> 02:29:40.855
 the hold owner and version and prevents a conflicting confirmation.
 
 2413
-02:29:43.098 --> 02:29:47.898
+02:29:40.975 --> 02:29:45.220
 Payment is external, so it cannot be assumed atomic with our database.
 
 2414
-02:29:48.018 --> 02:29:50.418
+02:29:45.340 --> 02:29:48.519
 Persist intent and process callbacks idempotently.
 
 2415
-02:29:50.538 --> 02:29:54.538
+02:29:48.639 --> 02:29:53.055
 A late callback after expiry follows a documented recovery path.
 
 2416
-02:29:54.658 --> 02:29:58.558
+02:29:53.175 --> 02:29:57.383
 Use an outbox to publish committed order events to fulfillment and
 
 2417
-02:29:58.558 --> 02:29:59.858
+02:29:57.383 --> 02:29:58.786
 notification services.
 
 2418
-02:29:59.978 --> 02:30:03.895
+02:29:58.906 --> 02:30:03.231
 I would test concurrent checkout, duplicate requests, process crashes,
 
 2419
-02:30:03.895 --> 02:30:07.701
+02:30:03.231 --> 02:30:07.433
 delayed callbacks, and database failover rather than claiming that a
 
 2420
-02:30:07.701 --> 02:30:10.778
+02:30:07.433 --> 02:30:10.831
 distributed lock makes the whole purchase exactly once.
 
 2421
-02:30:12.383 --> 02:30:17.500
+02:30:12.467 --> 02:30:17.291
 For overload, keep browsing mostly at the edge and admit purchase work at a
 
 2422
-02:30:17.500 --> 02:30:21.183
+02:30:17.291 --> 02:30:20.765
 rate the allocation database and provider can sustain.
 
 2423
-02:30:21.303 --> 02:30:26.039
+02:30:20.885 --> 02:30:25.445
 A waiting room can improve fairness and prevent a thundering herd, but its
 
 2424
-02:30:26.039 --> 02:30:29.303
+02:30:25.445 --> 02:30:28.587
 admission tokens need expiry and replay protection.
 
 2425
-02:30:29.423 --> 02:30:31.423
+02:30:28.707 --> 02:30:31.032
 Bound queues and in-flight transactions.
 
 2426
-02:30:31.543 --> 02:30:35.510
+02:30:31.152 --> 02:30:35.645
 During a payment-provider outage, retain pending intents or stop new
 
 2427
-02:30:35.510 --> 02:30:39.477
+02:30:35.645 --> 02:30:40.138
 checkout according to policy rather than exhausting all workers with
 
 2428
-02:30:39.477 --> 02:30:39.943
+02:30:40.138 --> 02:30:40.667
 retries.
 
 2429
-02:30:40.063 --> 02:30:43.873
+02:30:40.787 --> 02:30:45.201
 During inventory-owner failure, fail over with fencing and the required
 
 2430
-02:30:43.873 --> 02:30:44.463
+02:30:45.201 --> 02:30:45.885
 durability.
 
 2431
-02:30:44.583 --> 02:30:48.349
+02:30:46.005 --> 02:30:50.003
 Serve stale event descriptions if permitted, but never bypass the
 
 2432
-02:30:48.349 --> 02:30:52.520
+02:30:50.003 --> 02:30:54.431
 authoritative seat decision just to keep the purchase endpoint returning
 
 2433
-02:30:52.520 --> 02:30:52.983
+02:30:54.431 --> 02:30:54.923
 success.
 
 2434
-02:30:54.592 --> 02:30:58.192
+02:30:56.550 --> 02:30:59.750
 I would finish by summarizing the guarantees and costs.
 
 2435
-02:30:58.312 --> 02:31:01.112
+02:30:59.870 --> 02:31:03.582
 Cached browsing scales separately from authoritative allocation.
 
 2436
-02:31:01.232 --> 02:31:04.032
+02:31:03.702 --> 02:31:07.414
 A transactional ownership boundary prevents double confirmation.
 
 2437
-02:31:04.152 --> 02:31:08.356
+02:31:07.534 --> 02:31:12.691
 Durable idempotency and a payment state machine handle retries and uncertain
 
 2438
-02:31:08.356 --> 02:31:09.352
+02:31:12.691 --> 02:31:13.913
 provider outcomes.
 
 2439
-02:31:09.472 --> 02:31:13.472
+02:31:14.033 --> 02:31:18.317
 Admission control trades immediate access for a sustainable and fairer
 
 2440
-02:31:13.472 --> 02:31:14.272
+02:31:18.317 --> 02:31:19.174
 purchase path.
 
 2441
-02:31:14.392 --> 02:31:18.563
+02:31:19.294 --> 02:31:24.129
 The main risks are a hot event owner, payment reconciliation, hold-expiry
 
 2442
-02:31:18.563 --> 02:31:20.392
+02:31:24.129 --> 02:31:26.249
 races, and failover correctness.
 
 2443
-02:31:20.512 --> 02:31:24.365
+02:31:26.369 --> 02:31:30.638
 My next steps would be load testing the allocation transaction with
 
 2444
-02:31:24.365 --> 02:31:28.449
+02:31:30.638 --> 02:31:35.162
 realistic contention, testing recovery during a live hold, and auditing
 
 2445
-02:31:28.449 --> 02:31:29.312
+02:31:35.162 --> 02:31:36.118
 reconciliation.
 
 2446
-02:31:29.432 --> 02:31:33.658
+02:31:36.238 --> 02:31:41.207
 That is a coherent design argument: requirements, mechanisms, trade-offs,
 
 2447
-02:31:33.658 --> 02:31:37.826
+02:31:41.207 --> 02:31:46.108
 and evidence still needed, not just a final diagram full of recognizable
 
 2448
-02:31:37.826 --> 02:31:38.232
+02:31:46.108 --> 02:31:46.585
 brands.
 
 2449
-02:31:39.842 --> 02:31:43.842
+02:31:48.217 --> 02:31:50.905
 Adapt the study plan to your time and target role.
 
 2450
-02:31:43.962 --> 02:31:47.834
+02:31:51.025 --> 02:31:55.488
 With a short timeline, learn the four-step method, capacity arithmetic,
 
 2451
-02:31:47.834 --> 02:31:51.162
+02:31:55.488 --> 02:31:59.323
 consistency, storage, caching, queues, and one complete case.
 
 2452
-02:31:51.282 --> 02:31:56.082
+02:31:59.443 --> 02:32:03.966
 With more time, work all eight Primer cases and revisit weak mechanisms.
 
 2453
-02:31:56.202 --> 02:32:00.834
+02:32:04.086 --> 02:32:09.133
 With a longer runway, implement small components, inspect real query plans,
 
 2454
-02:32:00.834 --> 02:32:04.602
+02:32:09.133 --> 02:32:13.238
 run load tests, and study failure reports and primary papers.
 
 2455
-02:32:04.722 --> 02:32:07.807
+02:32:13.358 --> 02:32:17.512
 Senior candidates should practice ownership boundaries, migrations,
 
 2456
-02:32:07.807 --> 02:32:11.122
+02:32:17.512 --> 02:32:21.977
 reliability, cost, and organizational constraints as well as throughput.
 
 2457
-02:32:11.242 --> 02:32:16.707
+02:32:22.097 --> 02:32:26.214
 The source explicitly says you do not need to know everything to prepare for
 
 2458
-02:32:16.707 --> 02:32:17.642
+02:32:26.214 --> 02:32:26.918
 an interview.
 
 2459
-02:32:17.762 --> 02:32:21.403
+02:32:27.038 --> 02:32:31.294
 Use that advice to prioritize understanding rather than chasing an
 
 2460
-02:32:21.403 --> 02:32:22.562
+02:32:31.294 --> 02:32:32.649
 impossible checklist.
 
 2461
-02:32:24.175 --> 02:32:27.657
+02:32:34.258 --> 02:32:39.167
 The three original Anki decks contain forty-two concept notes, eight
 
 2462
-02:32:27.657 --> 02:32:30.575
+02:32:39.167 --> 02:32:43.282
 system-design exercises, and six object-design exercises.
 
 2463
-02:32:30.695 --> 02:32:35.568
+02:32:43.402 --> 02:32:48.143
 They are useful prompts for active recall, but memorizing a flashcard answer
 
 2464
-02:32:35.568 --> 02:32:39.095
+02:32:48.143 --> 02:32:51.573
 is not the same as reasoning under changed constraints.
 
 2465
-02:32:39.215 --> 02:32:44.495
+02:32:51.693 --> 02:32:56.736
 Explain why a cache can serve stale data, write a tiny counterexample to an
 
 2466
-02:32:44.495 --> 02:32:48.015
+02:32:56.736 --> 02:33:00.098
 unsafe algorithm, and redraw a design from memory.
 
 2467
-02:32:48.135 --> 02:32:51.735
+02:33:00.218 --> 02:33:03.397
 Add your own cards for decisions you repeatedly miss.
 
 2468
-02:32:51.855 --> 02:32:56.333
+02:33:03.517 --> 02:33:08.281
 After each practice session, record one incorrect assumption, one trade-off
 
 2469
-02:32:56.333 --> 02:32:59.855
+02:33:08.281 --> 02:33:12.029
 you could not explain, and one failure mode you overlooked.
 
 2470
-02:32:59.975 --> 02:33:04.601
+02:33:12.149 --> 02:33:16.625
 Review those items on a spaced schedule rather than repeatedly rereading the
 
 2471
-02:33:04.601 --> 02:33:05.575
+02:33:16.625 --> 02:33:17.568
 easiest chapter.
 
 2472
-02:33:07.175 --> 02:33:09.575
+02:33:19.175 --> 02:33:21.095
 Use a rubric after every mock.
 
 2473
-02:33:09.695 --> 02:33:13.695
+02:33:21.215 --> 02:33:24.479
 Did you clarify the product and define the main invariant?
 
 2474
-02:33:13.815 --> 02:33:16.215
+02:33:24.599 --> 02:33:27.052
 Were estimates connected to actual decisions?
 
 2475
-02:33:16.335 --> 02:33:20.884
+02:33:27.172 --> 02:33:31.588
 Did you trace one read and one write completely, including APIs, data
 
 2476
-02:33:20.884 --> 02:33:22.335
+02:33:31.588 --> 02:33:32.996
 layout, and ownership?
 
 2477
-02:33:22.455 --> 02:33:25.655
+02:33:33.116 --> 02:33:36.444
 Did you justify consistency and freshness per workflow?
 
 2478
-02:33:25.775 --> 02:33:30.051
+02:33:36.564 --> 02:33:41.142
 Did you identify the dominant bottleneck and handle overload, retries, and
 
 2479
-02:33:30.051 --> 02:33:30.975
+02:33:41.142 --> 02:33:42.132
 partial failure?
 
 2480
-02:33:31.095 --> 02:33:35.095
+02:33:42.252 --> 02:33:46.583
 Did you cover security, recovery, observability, and an evolution path?
 
 2481
-02:33:35.215 --> 02:33:38.815
+02:33:46.703 --> 02:33:50.842
 Finally, was the explanation structured and responsive to feedback?
 
 2482
-02:33:38.935 --> 02:33:43.735
+02:33:50.962 --> 02:33:54.887
 Score each area and choose one targeted drill for the next session.
 
 2483
-02:33:43.855 --> 02:33:47.566
+02:33:55.007 --> 02:33:59.497
 A detailed rubric produces more improvement than judging whether your
 
 2484
-02:33:47.566 --> 02:33:50.255
+02:33:59.497 --> 02:34:02.751
 diagram resembles a famous company's architecture.
 
 2485
-02:33:51.883 --> 02:33:55.716
+02:34:04.383 --> 02:34:09.299
 The Primer links to company architectures, engineering blogs, and systems
 
 2486
-02:33:55.716 --> 02:33:59.233
+02:34:09.299 --> 02:34:13.810
 such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and
 
 2487
-02:33:59.233 --> 02:34:00.283
+02:34:13.810 --> 02:34:15.157
 distributed tracing.
 
 2488
-02:34:00.403 --> 02:34:03.203
+02:34:15.277 --> 02:34:17.367
 Use these as paths to deeper study.
 
 2489
-02:34:03.323 --> 02:34:07.705
+02:34:17.487 --> 02:34:22.278
 Ask which workload and organizational constraint motivated each choice, what
 
 2490
-02:34:07.705 --> 02:34:09.723
+02:34:22.278 --> 02:34:24.485
 changed over time, and what failed.
 
 2491
-02:34:09.843 --> 02:34:12.815
+02:34:24.605 --> 02:34:29.131
 Historic architecture articles are snapshots, not current authoritative
 
 2492
-02:34:12.815 --> 02:34:13.443
+02:34:29.131 --> 02:34:30.087
 specifications.
 
 2493
-02:34:13.563 --> 02:34:17.713
+02:34:30.207 --> 02:34:35.253
 The Dynamo paper and the DynamoDB service are related historically but are
 
 2494
-02:34:17.713 --> 02:34:19.563
+02:34:35.253 --> 02:34:37.503
 not interchangeable descriptions.
 
 2495
-02:34:19.683 --> 02:34:23.283
+02:34:37.623 --> 02:34:41.805
 Verify current vendor behavior and prices before production use.
 
 2496
-02:34:23.403 --> 02:34:27.591
+02:34:41.925 --> 02:34:46.248
 The transferable lesson is the relationship between constraints and
 
 2497
-02:34:27.591 --> 02:34:32.216
+02:34:46.248 --> 02:34:51.024
 mechanisms, not the exact set of technologies a company happened to use in
 
 2498
-02:34:32.216 --> 02:34:33.403
+02:34:51.024 --> 02:34:52.250
 one published year.
 
 2499
-02:34:35.008 --> 02:34:38.688
+02:34:53.883 --> 02:34:58.574
 You now have a method that transfers across feeds, crawlers, finance,
 
 2500
-02:34:38.688 --> 02:34:42.475
+02:34:58.574 --> 02:35:03.401
 graphs, caches, rankings, media, chat, collaboration, and transactional
 
 2501
-02:34:42.475 --> 02:34:43.008
+02:35:03.401 --> 02:35:04.081
 workflows.
 
 2502
-02:34:43.128 --> 02:34:44.728
+02:35:04.201 --> 02:35:05.587
 Start with the contract.
 
 2503
-02:34:44.848 --> 02:34:47.648
+02:35:05.707 --> 02:35:08.566
 Estimate the workload with units and uncertainty.
 
 2504
-02:34:47.768 --> 02:34:50.968
+02:35:08.686 --> 02:35:11.545
 Draw the simplest viable read and write paths.
 
 2505
-02:34:51.088 --> 02:34:53.888
+02:35:11.665 --> 02:35:14.523
 Deep-dive the core invariant and access pattern.
 
 2506
-02:34:54.008 --> 02:34:56.808
+02:35:14.643 --> 02:35:16.777
 Add scale where measured limits demand it.
 
 2507
-02:34:56.928 --> 02:35:00.458
+02:35:16.897 --> 02:35:21.697
 Walk through failure, retries, recovery, security, observability, cost, and
 
 2508
-02:35:00.458 --> 02:35:00.928
+02:35:21.697 --> 02:35:22.337
 migration.
 
 2509
-02:35:01.048 --> 02:35:04.747
+02:35:22.457 --> 02:35:26.267
 Then summarize what the system guarantees, what it deliberately
 
 2510
-02:35:04.747 --> 02:35:07.448
+02:35:26.267 --> 02:35:29.049
 approximates, and what must be validated next.
 
 2511
-02:35:07.568 --> 02:35:11.860
+02:35:29.169 --> 02:35:34.061
 This course adapts the System Design Primer by Donne Martin and contributors
 
 2512
-02:35:11.860 --> 02:35:15.531
+02:35:34.061 --> 02:35:38.246
 under Creative Commons Attribution four point zero, with original
 
 2513
-02:35:15.531 --> 02:35:17.168
+02:35:38.246 --> 02:35:40.113
 explanations and corrections.
 
 2514
-02:35:17.288 --> 02:35:20.488
+02:35:40.233 --> 02:35:43.390
 Keep testing your assumptions: everything is a trade-off.

@@ -1,4 +1,4 @@
-PROVISIONAL · SOME TIMINGS STILL ESTIMATED
+MEASURED FINAL CHAPTERS
 
 00:00:00  Think in guarantees
 00:03:34  Turn ambiguity into a contract
@@ -32,4 +32,4 @@ PROVISIONAL · SOME TIMINGS STILL ESTIMATED
 02:17:51  Object design · Data structures that survive edge cases
 02:22:36  Object design · Model behavior and lifecycle
 02:27:18  Mock interview · A high-demand ticket sale
-02:31:39  A practice system that keeps improving
+02:31:47  A practice system that keeps improving

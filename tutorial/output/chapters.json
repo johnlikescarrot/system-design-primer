@@ -220,14 +220,14 @@
     "id": "32",
     "title": "Mock interview · A high-demand ticket sale",
     "start": 8838.375,
-    "duration": 260.66666666666606,
-    "timing": "estimated"
+    "duration": 269.04166666666606,
+    "timing": "measured"
   },
   {
     "id": "33",
     "title": "A practice system that keeps improving",
-    "start": 9099.041666666666,
-    "duration": 222.25,
-    "timing": "estimated"
+    "start": 9107.416666666666,
+    "duration": 236.79166666666788,
+    "timing": "measured"
   }
 ]
