@@ -77,7 +77,7 @@ const levels: SceneModel = {
 };
 
 /* ---------- request-cycle animation helper for the update-strategy scenes ---------- */
-type CycleStep = { from: [number, number]; to: [number, number]; label?: string; color: string; p: number };
+type CycleStep = { from: [number, number]; to: [number, number]; label?: string; color: string; p: number; at?: number };
 
 function drawCycle(
   ctx: Ctx,
@@ -89,8 +89,9 @@ function drawCycle(
     if (s.p <= 0) return;
     arrow(ctx, s.from[0], s.from[1], s.to[0], s.to[1], rgba(s.color, 0.85), { lw: 3, p: ease.outCubic(s.p), head: 14 });
     if (s.label && s.p > 0.5) {
-      const mx = (s.from[0] + s.to[0]) / 2;
-      const my = (s.from[1] + s.to[1]) / 2;
+      const k = s.at ?? 0.5;
+      const mx = s.from[0] + (s.to[0] - s.from[0]) * k;
+      const my = s.from[1] + (s.to[1] - s.from[1]) * k;
       ctx.save();
       ctx.globalAlpha *= clamp((s.p - 0.5) * 2);
       const tw_ = measure(ctx, s.label, mono(16, 700)) + 18;
@@ -119,9 +120,9 @@ const cacheAside: SceneModel = {
   draw(ctx, t) {
     const y = sceneHeader(ctx, t, { kicker: 'CACHE UPDATE STRATEGY', title: 'Cache-aside (lazy loading)', deck: 'The application owns the logic: check cache, fall back to the database, populate on the way back.' });
     // layout boxes
-    const app = { x: 100, y: y + 70, w: 260, h: 100, label: 'Application', c: P.amber };
-    const cache = { x: 620, y: y + 20, w: 260, h: 100, label: 'Cache', c: P.violet };
-    const db = { x: 620, y: y + 230, w: 260, h: 100, label: 'Database', c: P.green };
+    const app = { x: 100, y: y + 100, w: 260, h: 104, label: 'Application', c: P.amber };
+    const cache = { x: 620, y: y + 36, w: 260, h: 134, label: 'Cache', c: P.violet };
+    const db = { x: 620, y: y + 280, w: 260, h: 100, label: 'Database', c: P.green };
     [app, cache, db].forEach((b, i) => {
       const e = ent(t, 0.3 + i * 0.2, { dir: 'up', dist: 20, dur: 0.45 });
       if (e.a <= 0) return;
@@ -131,20 +132,20 @@ const cacheAside: SceneModel = {
       text(ctx, b.label, b.x + b.w / 2, b.y + b.h / 2 + 9, { font: sans(26, 700), color: P.fg, align: 'center' });
       ctx.restore();
     });
-    // cycle: 0..2.4s get cache -> miss, 2.4..4.8 db read, 4.8..7.2 cache set, then loop
+    // cycle: 0..1.6s get from cache, 1.6..2.4 miss back, 2.4..4.0 select from db, 4.4..6.0 row back, 6.4..7.6 populate
     const cyc = (t - 1.0) % 8.0;
     const t0 = cyc < 0 ? cyc + 8 : cyc;
-    const p1 = clamp(t0 / 1.6);
-    const p2 = clamp((t0 - 2.0) / 1.6);
-    const p3 = clamp((t0 - 4.4) / 1.6);
+    const p1 = clamp(t0 / 1.5);
+    const p2 = clamp((t0 - 2.6) / 1.4);
+    const p3 = clamp((t0 - 4.6) / 1.4);
     const p4 = clamp((t0 - 6.4) / 1.2);
-    const hit = false;
+    // arrows are spread across three vertical lanes so labels never collide
     drawCycle(ctx, [
-      { from: [364, app.y + 50], to: [612, cache.y + 50], label: 'get(key)', color: P.amber, p: p1 },
-      { from: [612, cache.y + 100], to: [364, app.y + 110], label: 'MISS', color: P.red, p: p1 > 0.9 ? clamp((t0 - 1.6) / 0.5) : 0 },
-      { from: [750, cache.y + 104], to: [750, db.y - 6], label: 'SELECT', color: P.green, p: p2 },
-      { from: [750, db.y - 6], to: [750, cache.y + 104], label: 'row', color: P.green, p: p3 },
-      { from: [612, cache.y + 80], to: [364, app.y + 76], label: 'set(key, value)', color: P.violet, p: p4 },
+      { from: [362, app.y + 16], to: [618, app.y + 16], label: 'get(key)', color: P.amber, p: p1, at: 0.34 },
+      { from: [618, app.y + 46], to: [362, app.y + 46], label: 'MISS', color: P.red, p: p1 > 0.9 ? clamp((t0 - 1.5) / 0.5) : 0, at: 0.66 },
+      { from: [690, cache.y + 136], to: [690, db.y - 6], label: 'SELECT', color: P.green, p: p2 },
+      { from: [810, db.y - 6], to: [810, cache.y + 136], label: 'row', color: P.green, p: p3 },
+      { from: [618, app.y + 76], to: [362, app.y + 76], label: 'set(k, v)', color: P.violet, p: p4, at: 0.5 },
     ], { x: 0, y: 0, w: 0, h: 0 });
 
     // hit path teleport arrow label
@@ -152,13 +153,13 @@ const cacheAside: SceneModel = {
     if (hitA > 0) {
       ctx.save();
       ctx.globalAlpha *= hitA;
-      roundRect(ctx, 100, y + 380, 760, 62, 12);
+      roundRect(ctx, 100, y + 404, 780, 62, 12);
       ctx.fillStyle = rgba(P.green, 0.1);
       ctx.fill();
       ctx.strokeStyle = rgba(P.green, 0.45);
       ctx.lineWidth = 1.3;
       ctx.stroke();
-      text(ctx, 'On a HIT: return straight from the cache \u2014 no database trip.', 130, y + 418, {
+      text(ctx, 'On a HIT: return straight from the cache \u2014 no database trip.', 128, y + 442, {
         font: sans(21, 500), color: P.green, maxW: 700,
       });
       ctx.restore();

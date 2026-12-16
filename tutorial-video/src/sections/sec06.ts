@@ -110,22 +110,6 @@ const clock: SceneModel = {
     const by = y + 60;
     const bw = 1720;
     const total = 45;
-    const grow = ease.outQuint(prog(t, 0.5, 1.4));
-    let cx = bx;
-    phases.forEach((p, i) => {
-      const w = (bw * p.min) / total;
-      const pw = w * clamp(grow * 1.2 - i * 0.1);
-      if (pw > 0) {
-        roundRect(ctx, cx, by, Math.max(4, pw - 4), 72, 12);
-        ctx.fillStyle = rgba(p.c, 0.22);
-        ctx.fill();
-        ctx.strokeStyle = rgba(p.c, 0.7);
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-        if (pw > 90) text(ctx, `${p.min}m`, cx + pw / 2 - 2, by + 46, { font: mono(26, 700), color: p.c, align: 'center' });
-      }
-      cx += w;
-    });
     // labels
     phases.forEach((p, i) => {
       const a = clamp(prog(t, 1.2 + i * 0.25, 0.45));
@@ -138,13 +122,65 @@ const clock: SceneModel = {
       text(ctx, p.note, x0 + w / 2, by + 148, { font: sans(18, 400), color: P.fgDim, align: 'center', maxW: w - 16, lh: 1.25 });
       ctx.restore();
     });
-    // moving playhead
-    const px = bx + bw * clamp(t / 18, 0, 1);
-    line(ctx, px, by - 22, px, by + 92, rgba(P.fg, 0.55), 2);
-    ctx.beginPath();
-    ctx.arc(px, by - 22, 7, 0, Math.PI * 2);
-    ctx.fillStyle = P.fg;
-    ctx.fill();
+    // replay the interview: a work clock runs through the 45-minute budget and the
+    // playhead marks which phase you should be in, filling each block as it passes.
+    const cycle = 14; // seconds per pass through the full 45-minute budget
+    const wProgress = ((t - 1.2) / cycle) % 1;
+    let accMin = 0;
+    phases.forEach((p, i) => {
+      const x0 = bx + (bw * accMin) / total;
+      const w = (bw * p.min) / total;
+      const local = clamp((wProgress * total - accMin) / p.min);
+      if (local > 0) {
+        ctx.save();
+        roundRect(ctx, x0, by, Math.max(4, w - 4), 72, 12);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x0, by, Math.max(4, (w - 4) * local), 72);
+        ctx.clip();
+        roundRect(ctx, x0, by, Math.max(4, w - 4), 72, 12);
+        ctx.fillStyle = rgba(p.c, 0.42);
+        ctx.fill();
+        ctx.restore();
+        roundRect(ctx, x0, by, Math.max(4, w - 4), 72, 12);
+        ctx.strokeStyle = rgba(p.c, 0.75);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        if (w > 90) text(ctx, `${p.min}m`, x0 + w / 2 - 2, by + 46, { font: mono(26, 700), color: P.fg, align: 'center' });
+        ctx.restore();
+      }
+      accMin += p.min;
+    });
+    if (wProgress > 0 || t > 0.9) {
+      const px = bx + bw * wProgress;
+      line(ctx, px, by - 26, px, by + 96, rgba(P.fg, 0.6), 2);
+      ctx.beginPath();
+      ctx.arc(px, by - 26, 7, 0, Math.PI * 2);
+      ctx.fillStyle = P.fg;
+      ctx.fill();
+      const workMin = Math.round(wProgress * total);
+      text(ctx, `minute ${String(workMin).padStart(2, '0')} of 45`, px, by - 42, {
+        font: mono(17, 700), color: P.fg, align: px > 1560 ? 'right' : px < 240 ? 'left' : 'center',
+      });
+    }
+
+    // checkpoints under the timeline: what the interviewer should have heard by each minute
+    const marks = [
+      { at: 'At minute 5', c: P.amber, head: 'Scope agreed', body: 'Use cases ranked, constraints and assumptions stated out loud.' },
+      { at: 'At minute 15', c: P.cyan, head: 'Sketch on the board', body: 'Clients, API, services, data stores — with arrows and read/write paths.' },
+      { at: 'At minute 35', c: P.green, head: 'Bottlenecks named', body: 'Each one paired with the pattern that fixes it and what the fix costs.' },
+    ];
+    marks.forEach((m, i) => {
+      const e = ent(t, 3.6 + i * 0.4, { dir: 'up', dist: 22, dur: 0.5 });
+      if (e.a <= 0) return;
+      const mx = 100 + i * 580;
+      withEnt(ctx, e, mx + 270, 668, () => {
+        panel(ctx, mx, 600, 540, 152, { r: 16, fill: rgba(m.c, 0.07), stroke: rgba(m.c, 0.42), lw: 1.4 });
+        text(ctx, m.at.toUpperCase(), mx + 28, 634, { font: mono(16, 700), color: m.c, ls: 2 });
+        text(ctx, m.head, mx + 28, 676, { font: sans(25, 700), color: P.fg, maxW: 480 });
+        text(ctx, m.body, mx + 28, 708, { font: sans(19, 400), color: P.fgDim, maxW: 484, lh: 1.28 });
+      });
+    });
 
     callout(ctx, t, {
       text: 'Biggest failure mode: 30 minutes in one component\u2019s weeds, never reaching scale.',

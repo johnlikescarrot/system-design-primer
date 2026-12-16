@@ -161,40 +161,40 @@ const tcpUdp: SceneModel = {
         ],
         verdict: 'Lowest latency, loss tolerated',
       },
-    ], { y: y + 10, h: 430, w: 1720, gap: 34, t0: 0.4, size: 22 });
+    ], { y: y + 6, h: 380, w: 1720, gap: 34, t0: 0.4, size: 21 });
 
     // packet animations
-    const by = y + 452;
+    const by = y + 404;
     const e1 = ent(t, 1.8, { dir: 'left', dist: 20, dur: 0.45 });
     if (e1.a > 0) {
       ctx.save();
       ctx.globalAlpha *= e1.a;
-      text(ctx, 'Reliable stream', 100, by + 8, { font: mono(18, 700), color: P.cyan });
+      text(ctx, 'Reliable stream', 100, by + 10, { font: mono(17, 700), color: P.cyan });
       for (let i = 0; i < 6; i++) {
         const p = ((t * 0.55 + i * 0.16) % 1 + 1) % 1;
-        packet(ctx, 300 + i * 230, by, 300 + (i + 1) * 230, by, p, P.cyan, 7);
-        text(ctx, `${i + 1}`, 300 + i * 230 + 115, by + 38, { font: mono(15, 700), color: P.fgMute, align: 'center' });
+        packet(ctx, 300 + i * 230, by, 300 + (i + 1) * 230, by, p, P.cyan, 6.5);
+        text(ctx, `${i + 1}`, 300 + i * 230 + 115, by + 32, { font: mono(15, 700), color: P.fgMute, align: 'center' });
       }
-      text(ctx, 'ack \u2190', 1740, by + 38, { font: mono(15, 700), color: P.green, align: 'right' });
+      text(ctx, 'ack \u2190', 1740, by + 32, { font: mono(15, 700), color: P.green, align: 'right' });
       ctx.restore();
     }
     const e2 = ent(t, 2.6, { dir: 'left', dist: 20, dur: 0.45 });
     if (e2.a > 0) {
       ctx.save();
       ctx.globalAlpha *= e2.a;
-      text(ctx, 'Best-effort datagrams', 100, by + 96, { font: mono(18, 700), color: P.amber });
+      text(ctx, 'Best-effort datagrams', 100, by + 88, { font: mono(17, 700), color: P.amber });
       for (let i = 0; i < 12; i++) {
         const p = ((t * 0.7 + i * 0.083) % 1 + 1) % 1;
         const drop = i === 4 || i === 9;
         if (drop && p > 0.45 && p < 0.7) continue;
-        const yy = by + 88 + Math.sin(i * 2.1 + t * 2) * 14;
+        const yy = by + 76 + Math.sin(i * 2.1 + t * 2) * 13;
         packet(ctx, 300 + i * 118, yy, 300 + (i + 1) * 118, yy, p, i % 3 === 0 ? P.red : P.amber, 5.5);
       }
       ctx.restore();
     }
     callout(ctx, t, {
       text: 'Need the lowest latency? Late data is worse than loss? Implement your own error correction? Then UDP.',
-      x: 100, y: 912, w: 1720, t0: 4.2, color: P.amber, icon: '\u2192', size: 21, h: 52,
+      x: 100, y: 904, w: 1720, t0: 4.2, color: P.amber, icon: '\u2192', size: 21, h: 52,
     });
   },
 };

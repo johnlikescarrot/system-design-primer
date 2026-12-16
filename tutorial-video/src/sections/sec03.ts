@@ -449,29 +449,29 @@ const sqlOrNosql: SceneModel = {
           'Very high throughput for IOPS',
         ],
       },
-    ], { y: y + 10, h: 450, w: 1720, gap: 34, t0: 0.4, size: 23 });
+    ], { y: y + 6, h: 386, w: 1720, gap: 34, t0: 0.4, size: 22 });
     // sample data
     const sx = 100;
-    const sy = y + 490;
+    const sy = y + 410;
     const sa = clamp(prog(t, 2.6, 0.5));
     if (sa > 0) {
       ctx.save();
       ctx.globalAlpha *= sa;
-      panel(ctx, sx, sy, 1720, 150, { r: 18, fill: rgba(P.green, 0.07), stroke: rgba(P.green, 0.4), lw: 1.4 });
-      text(ctx, 'DATA WELL SUITED TO NOSQL', sx + 32, sy + 44, { font: mono(19, 700), color: P.green, ls: 2.2 });
+      panel(ctx, sx, sy, 1720, 168, { r: 18, fill: rgba(P.green, 0.07), stroke: rgba(P.green, 0.4), lw: 1.4 });
+      text(ctx, 'DATA WELL SUITED TO NOSQL', sx + 32, sy + 42, { font: mono(19, 700), color: P.green, ls: 2.2 });
       const items = ['Rapid ingest of clickstream and log data', 'Leaderboard or scoring data', 'Temporary data: a shopping cart', 'Frequently accessed hot tables', 'Metadata / lookup tables'];
       let cx = sx + 32;
-      let cy = sy + 78;
+      let cy = sy + 66;
       items.forEach((it, i) => {
         const w = measure(ctx, it, sans(20, 500)) + 20;
         if (cx + w > sx + 1690) {
           cx = sx + 32;
-          cy += 44;
+          cy += 42;
         }
-        roundRect(ctx, cx, cy, w, 34, 9);
+        roundRect(ctx, cx, cy, w, 32, 9);
         ctx.fillStyle = rgba(P.green, 0.12);
         ctx.fill();
-        text(ctx, it, cx + 12, cy + 24, { font: sans(20, 500), color: P.fg });
+        text(ctx, it, cx + 12, cy + 23, { font: sans(20, 500), color: P.fg });
         cx += w + 10;
       });
       ctx.restore();

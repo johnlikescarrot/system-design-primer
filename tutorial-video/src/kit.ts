@@ -294,8 +294,30 @@ export function columns(
       ctx.fillStyle = accent;
       ctx.fill();
       text(ctx, c.title, cx + 32, y + 66, { font: sans(34, 700), color: P.fg, maxW: cw - 64 });
-      let yy = y + 118;
-      ctx.font = sans(size, 400);
+
+      // fit pass: shrink text size and item gap until every item clears the verdict pill
+      const padBottom = c.verdict ? 96 : 28;
+      const avail = h - 118 - padBottom;
+      const layout = (sz: number, gapY: number) => {
+        ctx.font = sans(sz, 400);
+        const lines = c.items.map((it) => wrapText(ctx, it, cw - 92));
+        const total = lines.reduce((a, l) => a + l.length * sz * 1.34 + gapY, 0) - gapY;
+        return { lines, total };
+      };
+      let sz = size;
+      let gapY = 12;
+      let lay = layout(sz, gapY);
+      while (lay.total > avail && sz > 17) {
+        sz -= 1;
+        lay = layout(sz, gapY);
+      }
+      while (lay.total > avail && gapY > 4) {
+        gapY -= 2;
+        lay = layout(sz, gapY);
+      }
+
+      let yy = y + 110;
+      ctx.font = sans(sz, 400);
       c.items.forEach((it, k) => {
         const ia = clamp(prog(t, t0 + 0.35 + i * stagger + k * 0.12, 0.35));
         if (ia <= 0) return;
@@ -303,17 +325,17 @@ export function columns(
         ctx.globalAlpha *= ia;
         // tick
         ctx.beginPath();
-        ctx.arc(cx + 40, yy - size * 0.32 + 2, 4, 0, Math.PI * 2);
+        ctx.arc(cx + 40, yy - sz * 0.32 + 2, 4, 0, Math.PI * 2);
         ctx.fillStyle = accent;
         ctx.fill();
-        const wrapped = wrapText(ctx, it, cw - 92);
-        ctx.font = sans(size, 400);
+        wrapText(ctx, it, cw - 92);
+        ctx.font = sans(sz, 400);
         ctx.fillStyle = P.fgDim;
-        wrapped.forEach((wline) => {
+        lay.lines[k].forEach((wline) => {
           ctx.fillText(wline, cx + 56, yy);
-          yy += size * 1.34;
+          yy += sz * 1.34;
         });
-        yy += 12;
+        yy += gapY;
         ctx.restore();
       });
       if (c.verdict) {
