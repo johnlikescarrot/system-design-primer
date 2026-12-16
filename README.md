@@ -10,6 +10,8 @@ A concise visual edition of the scaling concepts, design interview method, and w
 
 For a **75-minute narrated edition** with 23 chapters, all eight worked designs, six object-oriented exercises, captions, and tested TypeScript sources, see the [Reasoning-First Masterclass](reasoning-masterclass/README.md). It uses synthetic English narration and an OpenDesign-compatible HyperFrames source with offline MP4 export.
 
+A separate [13-minute workload-first visual companion](short-masterclass/system-design-masterclass.mp4) includes selectable captions, an original ambient bed, and a detailed [study guide and editable TypeScript/HyperFrames source](short-masterclass/README.md). It is a compact overview (no spoken narration), alongside the longer lessons above.
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>
@@ -63,12 +65,6 @@ The provided [Anki flashcard decks](https://apps.ankiweb.net/) use spaced repeti
 * [Object oriented design exercises deck](https://github.com/donnemartin/system-design-primer/tree/master/resources/flash_cards/OO%20Design.apkg)
 
 Great for use while on-the-go.
-
-## Video tutorial
-
-Watch the [13-minute System Design Masterclass MP4](short-masterclass/system-design-masterclass.mp4) — a 1080p, caption-led overview of workload-first system design and interview practice. It includes an English subtitle track and an original ambient music bed; it has no spoken voice-over.
-
-The [video study guide and production notes](short-masterclass/README.md) include the transcript, interview framework, estimation crib sheet, design-decision notes, worked-solution map, and practice plans. Editable TypeScript storyboard and OpenDesign/HyperFrames source are in `short-masterclass/src/` and `short-masterclass/open-design-hyperframes/`.
 
 ### Coding Resource: Interactive Coding Challenges
 

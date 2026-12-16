@@ -17,7 +17,7 @@ This is a broad tutorial and interview-prep resource, not a literal guarantee of
 ### Rebuild the MP4 (Linux x64)
 
 ```bash
-cd video
+cd short-masterclass
 npm ci
 npm run typecheck
 npm run render
