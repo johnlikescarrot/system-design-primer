@@ -45,6 +45,7 @@ async function main() {
       if (existsSync(join(dir,'new-audio.wav'))) unlinkSync(join(dir,'new-audio.wav'));
       await run(process.execPath,[tsx,'speech.ts',join(dir,'narration.txt'),join(dir,'new-audio.wav')]);
       copyFileSync(join(dir,'new-audio.wav'),join(dir,'audio.wav'));
+      unlinkSync(join(dir,'new-audio.wav'));
     }
     const voice=wavDuration(readFileSync(join(dir,'audio.wav')));
     // Whole 5-fps frames; audio has 0.4s lead-in and >= 1.2s review space.
@@ -90,17 +91,19 @@ async function main() {
   console.log(`COMPLETE: ${clock(total,'.')} / ${manifest.length} scenes / ${(statSync(join(OUT,'system-design-masterclass.mp4')).size/1e6).toFixed(2)} MB`);
 }
 function makeComposition(total:number) {
-  const comp=resolve('.hyperframes-cache/masterclass'); mkdirSync(comp,{recursive:true});
+  const comp=resolve('.hyperframes-cache/masterclass'); mkdirSync(join(comp,'assets'),{recursive:true});
   let clips='',tweens='';
   manifest.forEach(m=>{
     let start=m.start;
     m.phases.forEach((d:number,p:number)=>{
       const id=`s${m.id}p${p}`;
-      clips+=`<img id="${id}" src="../../output/${m.id}/phase-${p}.svg" data-start="${start.toFixed(3)}" data-duration="${d.toFixed(3)}" data-track-index="0" alt="${escape(m.title)}" style="position:absolute;inset:0;width:1280px;height:720px"/>\n`;
+      copyFileSync(join(OUT,m.id,`phase-${p}.svg`),join(comp,'assets',`${m.id}-${p}.svg`));
+      clips+=`<img id="${id}" src="assets/${m.id}-${p}.svg" data-start="${start.toFixed(3)}" data-duration="${d.toFixed(3)}" data-track-index="0" alt="${escape(m.title)}" style="position:absolute;inset:0;width:1280px;height:720px"/>\n`;
       tweens+=`tl.from('#${id}',{opacity:0,duration:0.2},${start.toFixed(3)});\n`;
       start+=d;
     });
-    clips+=`<audio id="a${m.id}" src="../../output/${m.id}/audio.wav" data-start="${(m.start+.4).toFixed(3)}" data-duration="${m.voiceDuration.toFixed(3)}" data-track-index="1" data-volume="0.75"></audio>\n`;
+    copyFileSync(join(OUT,m.id,'clip.mp4'),join(comp,'assets',`${m.id}.mp4`));
+    clips+=`<audio id="a${m.id}" src="assets/${m.id}.mp4" data-start="${m.start.toFixed(3)}" data-duration="${m.duration.toFixed(3)}" data-track-index="1" data-volume="1"></audio>\n`;
   });
   let html=readFileSync('vendor/od-blank.html','utf8').replaceAll('1920','1280').replaceAll('1080','720').replace('https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js','./gsap.min.js');
   html=html.replace('data-duration="10"',`data-duration="${total.toFixed(3)}"`).replace('    ></div>',`    >${clips}</div>`).replace('window.__timelines["main"] = tl;',`window.__timelines["main"] = tl;\n${tweens}`);
@@ -108,7 +111,7 @@ function makeComposition(total:number) {
   writeFileSync(join(comp,'index.html'),html);
   copyFileSync(require.resolve('gsap/dist/gsap.min.js'),join(comp,'gsap.min.js'));
   writeFileSync(join(comp,'meta.json'),JSON.stringify({id:'masterclass',name:'System Design Masterclass'},null,2));
-  writeFileSync(join(comp,'hyperframes.json'),JSON.stringify({$schema:'https://hyperframes.heygen.com/schema/hyperframes.json',paths:{blocks:'compositions',components:'compositions/components',assets:'../../output'}},null,2));
+  writeFileSync(join(comp,'hyperframes.json'),JSON.stringify({$schema:'https://hyperframes.heygen.com/schema/hyperframes.json',paths:{blocks:'compositions',components:'compositions/components',assets:'assets'}},null,2));
 }
 // Keep module imports side-effect free for unit tests.
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) main().catch(e=>{console.error(e);process.exitCode=1});

@@ -23,7 +23,7 @@ export function architecture(title: string, index: number, total: number): strin
     const x1 = sameRow ? ax+185 : ax+92, y1 = sameRow ? ay+29 : ay+(by>ay?58:0);
     const x2 = sameRow ? bx : bx+92, y2 = sameRow ? by+29 : by+(by>ay?0:58);
     svg += `<path d="M${x1},${y1} L${x2},${y2}" stroke="#81b4fc" stroke-width="2" fill="none" marker-end="url(#arrow)"/>`;
-    const tx = (x1+x2)/2, ty=(y1+y2)/2-9;
+    const tx = (x1+x2)/2, ty=(y1+y2)/2-(sameRow?45:9);
     svg += `<rect x="${tx-label.length*3.6-5}" y="${ty-16}" width="${label.length*7.2+10}" height="22" rx="3" fill="#0b101b"/>`;
     svg += `<text x="${tx}" y="${ty}" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#b9cce8">${escape(label)}</text>`;
   });

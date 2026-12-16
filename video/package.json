@@ -6,7 +6,9 @@
     "build": "tsx build.ts",
     "test": "tsx --test tests.ts",
     "typecheck": "tsc --noEmit",
-    "coverage": "tsx coverage.ts"
+    "coverage": "tsx coverage.ts",
+    "validate": "tsx validate.ts",
+    "lint:composition": "hyperframes lint .hyperframes-cache/masterclass --json"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +22,8 @@
     "typescript": "7.0.2"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "hyperframes": "0.10.46"
+  }
 }
