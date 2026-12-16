@@ -1,0 +1,2321 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.190
+Welcome to the System Design Field Manual.
+
+00:00:03.490 --> 00:00:10.816
+This is a complete, practical course for designing large-scale systems and for
+preparing for system design interviews.
+
+00:00:11.116 --> 00:00:17.536
+We will move from first principles through databases, networking, caching,
+queues, and reliability.
+
+00:00:17.836 --> 00:00:26.346
+Then we will work through every system design solution in the primer, its
+object-oriented exercises, and the additional interview prompts.
+
+00:00:26.646 --> 00:00:29.793
+The goal is not to memorize a famous architecture.
+
+00:00:30.093 --> 00:00:34.720
+It is to learn a repeatable way to turn ambiguous requirements into a
+defensible
+
+00:00:34.720 --> 00:00:39.636
+design, explain trade-offs, and identify what would fail first when the system
+grows.
+
+00:00:39.936 --> 00:00:42.409
+You can watch in order or jump to a chapter.
+
+00:00:42.709 --> 00:00:47.295
+Every chapter includes concrete examples and questions to practice aloud.
+
+00:00:47.595 --> 00:00:51.867
+The original primer is credited throughout and in the companion materials.
+
+00:00:53.067 --> 00:00:59.639
+The primer is an organized collection of open-source resources, not a
+checklist that every candidate must memorize.
+
+00:00:59.939 --> 00:01:07.868
+The study guide recommends a short, medium, or long path depending on your
+experience, role, company, and time available.
+
+00:01:08.168 --> 00:01:12.162
+For a short timeline, aim for breadth and solve a few problems.
+
+00:01:12.462 --> 00:01:17.431
+For a medium timeline, solve many problems and go deeper in selected areas.
+
+00:01:17.731 --> 00:01:22.921
+For a long timeline, solve most problems and deepen your understanding of the
+trade-offs.
+
+00:01:23.221 --> 00:01:25.299
+This course mirrors that progression.
+
+00:01:25.599 --> 00:01:29.837
+Pause after each worked example and redraw the diagram from memory.
+
+00:01:30.137 --> 00:01:33.921
+Read the original solution only after you have tried it yourself.
+
+00:01:34.221 --> 00:01:44.160
+The repository also includes three Anki decks: system design concepts, system
+design exercises, and object-oriented exercises.
+
+00:01:44.459 --> 00:01:50.079
+Spaced repetition is useful for terminology; it does not replace explaining a
+design aloud.
+
+00:01:51.279 --> 00:01:55.923
+The interview is an open-ended conversation, and you are expected to lead it.
+
+00:01:56.223 --> 00:01:58.765
+Start with requirements, not technology.
+
+00:01:59.065 --> 00:02:06.856
+Ask who uses the system, what they are trying to do, what the inputs and
+outputs are, and how much data and traffic are expected.
+
+00:02:07.156 --> 00:02:13.529
+Ask about the read-to-write ratio, expected latency, availability, and data
+retention.
+
+00:02:13.830 --> 00:02:19.298
+Clarify whether consistency, privacy, or regulatory constraints matter.
+
+00:02:19.598 --> 00:02:23.801
+Then state your assumptions and explicitly identify what is out of scope.
+
+00:02:24.101 --> 00:02:30.765
+A good candidate says, for example, that this version supports anonymous
+pastes but not accounts or editing.
+
+00:02:31.065 --> 00:02:34.734
+The point is not to ask an endless list of questions.
+
+00:02:35.034 --> 00:02:39.516
+It is to narrow ambiguity to a design you can explain in the available time
+and to
+
+00:02:39.516 --> 00:02:43.834
+give the interviewer an opportunity to correct you before you commit to a
+path.
+
+00:02:45.034 --> 00:02:50.282
+Use rough numbers to reveal bottlenecks, not to pretend you know exact
+production traffic.
+
+00:02:50.582 --> 00:02:54.529
+The primer uses about two and a half million seconds per month.
+
+00:02:54.829 --> 00:02:58.998
+One request per second is therefore about two and a half million requests
+
+00:02:58.998 --> 00:03:03.281
+per month; four hundred requests per second is about one billion per month.
+
+00:03:03.581 --> 00:03:09.525
+If you have one hundred billion reads per month, that is about forty thousand
+reads per second on average.
+
+00:03:09.825 --> 00:03:14.257
+If each of one billion writes contains one kilobyte, that is about one
+
+00:03:14.257 --> 00:03:19.195
+terabyte per month, or thirty-six terabytes in three years before replication.
+
+00:03:19.495 --> 00:03:23.872
+State a peak factor separately, because averages can hide spikes.
+
+00:03:24.172 --> 00:03:34.307
+Convert bytes, time, and request rates explicitly, and explain which dimension
+dominates: storage, bandwidth, memory, or compute.
+
+00:03:34.607 --> 00:03:39.507
+If the interviewer does not want calculations, summarize the result and move
+on.
+
+00:03:40.707 --> 00:03:43.655
+The second step is to sketch a high-level design.
+
+00:03:43.955 --> 00:03:47.961
+Draw the client, entry point, service, and data store.
+
+00:03:48.261 --> 00:03:51.872
+Add only the components needed to explain the core workflows.
+
+00:03:52.172 --> 00:03:56.850
+Trace a read and a write through the diagram and say what happens when each
+step fails.
+
+00:03:57.150 --> 00:04:02.665
+Identify the source of truth, which operations are synchronous, and which can
+happen later.
+
+00:04:02.965 --> 00:04:07.017
+Do not jump directly to a final diagram with dozens of boxes.
+
+00:04:07.317 --> 00:04:11.009
+Interviewers want to see how your design evolves under constraints.
+
+00:04:11.309 --> 00:04:19.308
+A simple first drawing creates a shared mental model and makes it easy to
+introduce a cache, queue, or replica when evidence shows it is useful.
+
+00:04:19.608 --> 00:04:23.509
+Every component must earn its place by solving a problem you can name.
+
+00:04:24.709 --> 00:04:30.247
+Once the high-level picture is clear, dive into the component that makes the
+problem interesting.
+
+00:04:30.547 --> 00:04:35.493
+For a link shortener, that might be generating unique identifiers and handling
+collisions.
+
+00:04:35.793 --> 00:04:40.089
+For a timeline, it might be fanout, ordering, and hot accounts.
+
+00:04:40.389 --> 00:04:46.844
+Define the API contract and data model, including primary keys, indexes, and
+ownership.
+
+00:04:47.144 --> 00:04:51.614
+Explain what must remain true even when requests are retried or a node fails.
+
+00:04:51.914 --> 00:04:55.791
+For a write, decide whether an idempotency key is needed.
+
+00:04:56.091 --> 00:04:59.737
+For a read, decide whether stale data is acceptable.
+
+00:05:00.037 --> 00:05:03.334
+Describe the failure path, not only the happy path.
+
+00:05:03.634 --> 00:05:07.024
+Ask how much code the interviewer expects before writing it.
+
+00:05:07.324 --> 00:05:14.279
+The goal is to show that you can turn a vague requirement into a concrete
+mechanism without losing sight of the larger architecture.
+
+00:05:15.479 --> 00:05:17.894
+The fourth step is scaling the design.
+
+00:05:18.194 --> 00:05:23.395
+Start with a bottleneck that follows from your assumptions, then select a
+mechanism to remove it.
+
+00:05:23.695 --> 00:05:28.513
+If the application is stateless and CPU-bound, horizontal scaling may help.
+
+00:05:28.813 --> 00:05:34.676
+If reads overwhelm a database, consider caching or replicas, but account for
+stale data.
+
+00:05:34.976 --> 00:05:41.466
+If writes are the bottleneck, federation or sharding may help, but cross-shard
+transactions become harder.
+
+00:05:41.766 --> 00:05:49.243
+The primer’s AWS example uses a loop: benchmark, profile, address the
+bottleneck, then repeat.
+
+00:05:49.543 --> 00:05:53.490
+Never present the final architecture as if it appeared fully formed.
+
+00:05:53.790 --> 00:06:00.617
+Explain how you would observe the system, what metric would trigger a change,
+and what new complexity that change introduces.
+
+00:06:00.917 --> 00:06:07.105
+A good design is a sequence of defensible trade-offs, not a collection of
+fashionable technologies.
+
+00:06:08.305 --> 00:06:12.787
+A system design interview is also a communication exercise.
+
+00:06:13.087 --> 00:06:16.035
+Use a visible structure and keep track of time.
+
+00:06:16.335 --> 00:06:24.497
+Spend a few minutes clarifying requirements, sketch the high-level design,
+dive into the hardest component, then scale and summarize.
+
+00:06:24.797 --> 00:06:28.930
+If you are unsure, state a reasonable assumption and invite correction.
+
+00:06:29.230 --> 00:06:33.642
+Do not hide uncertainty behind jargon or list products without explaining why
+they help.
+
+00:06:33.942 --> 00:06:37.553
+Explain alternatives, including why you did not choose them.
+
+00:06:37.853 --> 00:06:43.193
+When the interviewer redirects you, adapt rather than defending a plan that no
+longer fits.
+
+00:06:43.493 --> 00:06:49.461
+At the end, recap the core invariants, the main bottleneck, and what you would
+measure after launch.
+
+00:06:49.761 --> 00:06:56.390
+A strong candidate can explain the architecture in one minute without naming a
+vendor, then go deeper when asked.
+
+00:06:57.590 --> 00:07:02.861
+Performance and scalability sound similar, but they diagnose different
+problems.
+
+00:07:03.161 --> 00:07:07.399
+A performance problem means the system is slow for a single user.
+
+00:07:07.699 --> 00:07:13.051
+A scalability problem means it is fast for one user but slows as load
+increases.
+
+00:07:13.351 --> 00:07:20.979
+A scalable system gains performance roughly in proportion to the resources
+added, although real systems have diminishing returns.
+
+00:07:21.279 --> 00:07:27.281
+Latency is the time to perform an action; throughput is the number of actions
+completed per unit of time.
+
+00:07:27.581 --> 00:07:35.789
+Aim for high throughput with acceptable latency, and measure percentiles such
+as p95 and p99 rather than only averages.
+
+00:07:36.089 --> 00:07:40.002
+Averages hide the slow requests that damage user experience.
+
+00:07:40.302 --> 00:07:46.509
+The primer’s first learning resources introduce vertical scaling, horizontal
+scaling, caching, load
+
+00:07:46.509 --> 00:07:53.154
+balancing, replication, and partitioning; those are the mechanisms we will
+evaluate throughout the course.
+
+00:07:54.354 --> 00:08:02.748
+The CAP theorem says that during a network partition, a distributed system
+must choose between consistency and availability for an operation.
+
+00:08:03.048 --> 00:08:07.754
+Here consistency means a read sees the latest completed write or returns an
+
+00:08:07.754 --> 00:08:12.835
+error; availability means every request receives a response, even if it is
+stale.
+
+00:08:13.135 --> 00:08:18.395
+Networks are unreliable, so partition tolerance is not a feature you can
+simply turn off.
+
+00:08:18.695 --> 00:08:23.374
+A CP choice may wait or return an error rather than expose stale data.
+
+00:08:23.674 --> 00:08:27.725
+An AP choice may return the available copy and reconcile later.
+
+00:08:28.025 --> 00:08:35.351
+CAP is not a permanent label for an entire product, and it does not say you
+must sacrifice consistency when there is no partition.
+
+00:08:35.651 --> 00:08:41.689
+Also, the C in CAP is different from the C in ACID, which refers to database
+invariants.
+
+00:08:42.889 --> 00:08:48.136
+Consistency patterns describe what clients observe when there are multiple
+copies of data.
+
+00:08:48.436 --> 00:08:53.614
+Weak consistency is best effort: after a write, reads may or may not see it.
+
+00:08:53.914 --> 00:09:00.207
+This is acceptable for real-time voice or games where a missed update is less
+useful than the next live update.
+
+00:09:00.507 --> 00:09:07.728
+Eventual consistency means replicas converge if writes stop; DNS and email are
+familiar examples.
+
+00:09:08.028 --> 00:09:14.367
+Strong consistency means a read sees a completed write, generally through
+synchronous coordination or a quorum.
+
+00:09:14.667 --> 00:09:22.504
+It is useful for transactions and invariants, but increases coordination cost
+and can reduce availability during a partition.
+
+00:09:22.804 --> 00:09:29.340
+Many products combine these models: a payment ledger may require strong
+guarantees while recommendations can lag.
+
+00:09:29.641 --> 00:09:35.527
+State the guarantee at the operation level, and describe how clients detect or
+tolerate staleness.
+
+00:09:36.727 --> 00:09:41.951
+Availability is often expressed as a percentage of time the service is usable.
+
+00:09:42.251 --> 00:09:48.904
+Three nines, or ninety-nine point nine percent, allows about eight hours and
+forty-six minutes of downtime a year.
+
+00:09:49.204 --> 00:09:53.151
+Four nines allows about fifty-two minutes and thirty-six seconds.
+
+00:09:53.451 --> 00:09:58.798
+When components are in sequence, their availability multiplies, so two
+independent ninety-nine
+
+00:09:58.798 --> 00:10:03.633
+point nine percent components provide about ninety-nine point eight percent
+together.
+
+00:10:03.933 --> 00:10:08.997
+In parallel, the probability that both fail is the product of their failure
+probabilities,
+
+00:10:08.997 --> 00:10:13.836
+so two independent components can yield ninety-nine point nine nine nine nine
+percent.
+
+00:10:14.136 --> 00:10:20.882
+The independence assumption matters: shared power, networking, or a bad
+deployment can fail both together.
+
+00:10:21.182 --> 00:10:27.103
+Active-passive failover keeps a standby; active-active spreads traffic across
+both.
+
+00:10:27.403 --> 00:10:32.674
+Failover adds hardware and complexity and may lose writes if replication lags.
+
+00:10:33.874 --> 00:10:37.450
+The domain name system translates names into addresses.
+
+00:10:37.750 --> 00:10:44.716
+A browser or operating system may cache the result; otherwise a recursive
+resolver asks authoritative servers.
+
+00:10:45.016 --> 00:10:51.863
+The A record points a name to an IPv4 address, AAAA points to IPv6, CNAME
+aliases
+
+00:10:51.863 --> 00:10:58.541
+one name to another, NS identifies nameservers, and MX identifies mail
+servers.
+
+00:10:58.841 --> 00:11:04.635
+Time to live controls how long a result can be cached and therefore how
+quickly a routing change propagates.
+
+00:11:04.935 --> 00:11:11.750
+Managed DNS services can route traffic using weighted round robin, latency, or
+geography.
+
+00:11:12.050 --> 00:11:18.586
+This helps with maintenance, experiments, and regional routing, but DNS is
+still a dependency.
+
+00:11:18.886 --> 00:11:24.540
+DNS attacks or misconfiguration can make an otherwise healthy service
+unreachable.
+
+00:11:24.840 --> 00:11:30.448
+Caching mitigates lookup latency, but it can also delay recovery after an
+address change.
+
+00:11:31.648 --> 00:11:40.216
+A content delivery network is a globally distributed set of proxy servers that
+serves content close to users and reduces work at the origin.
+
+00:11:40.516 --> 00:11:44.954
+Push CDNs receive new content when you upload it and give you control over
+
+00:11:44.954 --> 00:11:49.572
+expiration and updates; they suit smaller or infrequently changing libraries.
+
+00:11:49.872 --> 00:11:54.133
+Pull CDNs fetch content from the origin when a user first requests it.
+
+00:11:54.433 --> 00:12:00.168
+The first request is slower, but hot content stays near users and storage is
+used more efficiently.
+
+00:12:00.468 --> 00:12:04.218
+Both approaches need a cache key and invalidation strategy.
+
+00:12:04.518 --> 00:12:10.068
+If content changes before its TTL expires, users may see stale data.
+
+00:12:10.368 --> 00:12:16.730
+CDN costs must be weighed against origin bandwidth, latency, and operational
+complexity.
+
+00:12:17.030 --> 00:12:26.573
+Modern CDNs can also cache some dynamic responses, but only when headers, user
+identity, and authorization rules are handled correctly.
+
+00:12:27.773 --> 00:12:33.021
+Load balancers distribute requests across healthy resources and help prevent
+overload.
+
+00:12:33.321 --> 00:12:38.592
+Layer four balancing uses transport information such as IP addresses and
+ports.
+
+00:12:38.892 --> 00:12:46.949
+Layer seven can inspect application data such as paths, headers, and cookies,
+allowing routing by service or customer class.
+
+00:12:47.249 --> 00:12:52.648
+Algorithms include random, round robin, weighted round robin, and
+least-loaded.
+
+00:12:52.948 --> 00:13:01.470
+TLS termination and session persistence can be useful, but sticky sessions are
+not a substitute for stateless application servers.
+
+00:13:01.770 --> 00:13:07.454
+Horizontal scaling adds commodity machines instead of buying a larger machine;
+it improves
+
+00:13:07.454 --> 00:13:13.391
+resilience and can lower cost, but introduces coordination and downstream
+connection pressure.
+
+00:13:13.691 --> 00:13:21.145
+The load balancer itself can become a bottleneck or a single point of failure,
+so production designs usually require redundancy.
+
+00:13:22.345 --> 00:13:28.951
+A reverse proxy centralizes access to internal services and presents a unified
+public interface.
+
+00:13:29.251 --> 00:13:38.423
+It can hide backend details, restrict connections, terminate TLS, compress
+responses, cache results, and serve static content.
+
+00:13:38.723 --> 00:13:45.758
+Unlike a load balancer, a reverse proxy can provide value even when there is
+only one application server.
+
+00:13:46.058 --> 00:13:50.621
+Products such as NGINX and HAProxy can perform both roles.
+
+00:13:50.921 --> 00:13:55.124
+The trade-off is added complexity and another potential failure point.
+
+00:13:55.424 --> 00:14:01.049
+In a design interview, explain why the proxy exists: perhaps it handles
+authentication
+
+00:14:01.049 --> 00:14:06.152
+at the edge, centralizes rate limits, or shields a changing internal topology.
+
+00:14:06.452 --> 00:14:10.666
+Do not add it merely because architecture diagrams often contain it.
+
+00:14:10.966 --> 00:14:15.308
+If it is critical, discuss redundancy and how failures are detected.
+
+00:14:16.508 --> 00:14:22.464
+Separating the web and application layers allows them to scale and be
+configured independently.
+
+00:14:22.764 --> 00:14:30.810
+The web tier can proxy requests while application services implement business
+logic; workers can perform asynchronous tasks.
+
+00:14:31.110 --> 00:14:37.240
+Microservices are independently deployable modules with clear interfaces and a
+business purpose.
+
+00:14:37.540 --> 00:14:44.726
+They can help autonomous teams move quickly, but add operational, deployment,
+and observability complexity.
+
+00:14:45.026 --> 00:14:53.734
+Service discovery tools such as Consul, etcd, and ZooKeeper track registered
+names, addresses, ports, and health.
+
+00:14:54.034 --> 00:14:58.213
+In an interview, do not assume microservices are mandatory.
+
+00:14:58.513 --> 00:15:04.667
+A modular monolith can be simpler until clear boundaries and operational needs
+justify extraction.
+
+00:15:04.967 --> 00:15:11.132
+Explain which service owns data and how callers discover it, retry it, and
+observe failures.
+
+00:15:12.332 --> 00:15:19.379
+A relational database organizes data into tables and is a strong default for
+structured records and relationships.
+
+00:15:19.679 --> 00:15:22.581
+ACID describes transaction guarantees.
+
+00:15:22.881 --> 00:15:25.865
+Atomicity means a transaction is all or nothing.
+
+00:15:26.165 --> 00:15:30.182
+Consistency means it preserves declared database invariants.
+
+00:15:30.482 --> 00:15:36.531
+Isolation defines how concurrent transactions interact; stronger isolation can
+cost throughput.
+
+00:15:36.831 --> 00:15:40.140
+Durability means committed changes survive failures.
+
+00:15:40.440 --> 00:15:43.865
+The C in ACID is not the same as CAP consistency.
+
+00:15:44.165 --> 00:15:49.180
+A relational database also offers indexes, joins, and mature tooling.
+
+00:15:49.480 --> 00:15:59.151
+Scaling it can involve primary-replica replication, multi-primary replication,
+federation, sharding, denormalization, and query tuning.
+
+00:15:59.451 --> 00:16:06.673
+Start with a schema that reflects the business invariants, and choose a
+scaling technique only after identifying the bottleneck.
+
+00:16:06.973 --> 00:16:12.278
+Do not equate SQL with an inability to scale, or NoSQL with automatic
+scalability.
+
+00:16:13.478 --> 00:16:19.400
+Primary-replica replication lets one primary accept writes while replicas
+serve reads.
+
+00:16:19.700 --> 00:16:24.459
+It improves read capacity and provides redundancy, but asynchronous replicas
+
+00:16:24.459 --> 00:16:28.906
+can lag, and a failed primary may lose writes that were not replicated.
+
+00:16:29.206 --> 00:16:35.487
+Promotion requires logic and fencing so the old primary cannot accept
+conflicting writes after recovery.
+
+00:16:35.787 --> 00:16:41.215
+Multi-primary replication lets multiple nodes accept writes, which can improve
+
+00:16:41.215 --> 00:16:46.434
+availability, but introduces conflict resolution and synchronization costs.
+
+00:16:46.734 --> 00:16:51.854
+The more replicas you add, the more replication work and potential lag there
+may be.
+
+00:16:52.154 --> 00:16:58.307
+Replication is not a substitute for backups, and it does not automatically
+give you strong consistency.
+
+00:16:58.607 --> 00:17:03.567
+In an interview, state whether reads may lag, how a failed primary is
+detected,
+
+00:17:03.567 --> 00:17:08.150
+and whether a write is acknowledged before it is durable on another node.
+
+00:17:09.350 --> 00:17:16.421
+Federation splits databases by function: users, products, and forums might
+live in separate databases.
+
+00:17:16.721 --> 00:17:23.489
+It reduces contention and improves locality, but cross-database joins and
+routing become more complex.
+
+00:17:23.789 --> 00:17:30.732
+Sharding splits rows of the same dataset across machines, for example by user
+identifier or geography.
+
+00:17:31.032 --> 00:17:36.558
+It can distribute reads and writes and reduce index size, but hot keys can
+overload a shard.
+
+00:17:36.858 --> 00:17:43.604
+Rebalancing data is operationally expensive; consistent hashing can reduce how
+much data moves when nodes change.
+
+00:17:43.904 --> 00:17:49.442
+A shard key should match the dominant access pattern and avoid concentrating
+power users.
+
+00:17:49.742 --> 00:17:56.255
+Cross-shard transactions and joins are difficult, so prefer keeping frequently
+accessed records together.
+
+00:17:56.555 --> 00:18:02.778
+Explain how you route a request, recover a failed shard, and move data when
+capacity changes.
+
+00:18:03.978 --> 00:18:07.159
+SQL tuning begins with measurement, not guesses.
+
+00:18:07.459 --> 00:18:10.756
+Benchmark realistic load and profile slow queries.
+
+00:18:11.056 --> 00:18:15.468
+Choose appropriate types, use decimal for currency, avoid storing large
+
+00:18:15.468 --> 00:18:20.066
+blobs when an object store is better, and set constraints when applicable.
+
+00:18:20.366 --> 00:18:29.038
+Index columns used in filters, joins, grouping, and sorting, but remember that
+each index consumes storage and adds write work.
+
+00:18:29.338 --> 00:18:34.702
+A B-tree index supports logarithmic lookup and ordered access; it is not free.
+
+00:18:35.002 --> 00:18:42.073
+Partition hot tables when it improves locality, and consider denormalization
+when repeated joins dominate reads.
+
+00:18:42.373 --> 00:18:48.328
+Denormalization duplicates data and can slow writes, so establish how copies
+stay consistent.
+
+00:18:48.629 --> 00:18:54.258
+The primer also mentions query caches, but engine-specific behavior changes
+over time;
+
+00:18:54.258 --> 00:19:00.215
+validate current documentation and benchmark before relying on a database’s
+internal cache.
+
+00:19:01.415 --> 00:19:03.819
+NoSQL is not one database model.
+
+00:19:04.119 --> 00:19:09.877
+Key-value stores offer fast lookup by key and shift complex querying into
+application code.
+
+00:19:10.177 --> 00:19:15.599
+Document stores group fields into flexible documents and may offer query
+languages.
+
+00:19:15.899 --> 00:19:24.200
+Wide-column stores organize data by row key and column families and are useful
+for very large datasets and selective key ranges.
+
+00:19:24.500 --> 00:19:30.108
+Graph databases represent nodes and relationships and optimize traversals
+across them.
+
+00:19:30.408 --> 00:19:36.257
+The primer describes BASE as basically available, soft state, and eventual
+consistency,
+
+00:19:36.257 --> 00:19:42.308
+but modern NoSQL products vary widely and some offer transactions and stronger
+guarantees.
+
+00:19:42.608 --> 00:19:47.635
+Choose based on access patterns, consistency needs, and operational maturity.
+
+00:19:47.935 --> 00:19:52.888
+Do not choose a graph database simply because a product has social features; a
+graph
+
+00:19:52.888 --> 00:19:57.606
+service can also be built with simpler stores when the access pattern is
+narrow.
+
+00:19:58.806 --> 00:20:06.771
+SQL is attractive when data is structured, schemas are stable, joins are
+important, and transactions preserve business rules.
+
+00:20:07.071 --> 00:20:16.997
+NoSQL is attractive for flexible schemas, very large datasets, simple access
+paths, or high-throughput workloads such as clickstreams and logs.
+
+00:20:17.297 --> 00:20:23.729
+The primer lists hot tables, leaderboards, temporary carts, and metadata
+lookups as examples.
+
+00:20:24.029 --> 00:20:27.744
+Neither category is universally faster or more reliable.
+
+00:20:28.044 --> 00:20:37.135
+Many real systems combine them: relational records for money or accounts,
+object storage for large blobs, and a key-value cache for hot reads.
+
+00:20:37.435 --> 00:20:43.217
+This is called polyglot persistence, but it adds synchronization and
+operational complexity.
+
+00:20:43.517 --> 00:20:51.005
+Choose a default that minimizes uncertainty, then introduce another store only
+when a concrete workload or invariant justifies it.
+
+00:20:52.205 --> 00:20:58.753
+Caching can occur at the client, CDN, web server, database, or application
+layer.
+
+00:20:59.053 --> 00:21:05.125
+In-memory stores such as Redis and Memcached reduce latency and protect
+databases from hot keys.
+
+00:21:05.425 --> 00:21:10.263
+Redis also provides data structures such as lists and sorted sets and optional
+
+00:21:10.263 --> 00:21:14.667
+persistence; Memcached is simpler and commonly used for object caching.
+
+00:21:14.967 --> 00:21:21.132
+You can cache rows, query results, fully assembled objects, or rendered HTML.
+
+00:21:21.432 --> 00:21:25.994
+Query-result caching is hard to invalidate when any underlying row changes.
+
+00:21:26.294 --> 00:21:32.935
+Object caching is easier to reason about if the application owns the object
+and its invalidation rules.
+
+00:21:33.235 --> 00:21:39.168
+Avoid file-based caches on individual application servers when you need to
+clone or autoscale them.
+
+00:21:39.468 --> 00:21:45.586
+The key design questions are what to cache, where, for how long, and how stale
+data is detected.
+
+00:21:46.786 --> 00:21:55.192
+Cache-aside, also called lazy loading, lets the application read the cache,
+fetch from storage on a miss, and populate the cache.
+
+00:21:55.492 --> 00:22:01.007
+It only stores requested data, but misses cost extra trips and data can become
+stale.
+
+00:22:01.307 --> 00:22:05.544
+Write-through writes to the cache and synchronously to storage, so subsequent
+
+00:22:05.544 --> 00:22:09.341
+reads are current, but writes are slower and cold nodes may be empty.
+
+00:22:09.641 --> 00:22:13.858
+Write-behind acknowledges the cache immediately and persists asynchronously;
+
+00:22:13.858 --> 00:22:17.687
+it improves write performance but risks data loss if the cache fails.
+
+00:22:17.987 --> 00:22:25.022
+Refresh-ahead updates hot entries before expiration to reduce misses, but
+incorrect predictions waste resources.
+
+00:22:25.322 --> 00:22:28.933
+Choose based on read/write patterns and failure tolerance.
+
+00:22:29.233 --> 00:22:34.364
+A TTL is a useful safety net, but it is not a correctness guarantee.
+
+00:22:35.564 --> 00:22:37.782
+A cache is not a magic speedup.
+
+00:22:38.082 --> 00:22:42.761
+It adds consistency, invalidation, and operational complexity.
+
+00:22:43.061 --> 00:22:49.632
+When a popular key expires, many requests can hit the database simultaneously,
+causing a stampede.
+
+00:22:49.932 --> 00:22:55.482
+Request coalescing, jittered expirations, and stale-while-revalidate patterns
+can help.
+
+00:22:55.782 --> 00:22:58.742
+Hot keys may need replication or special handling.
+
+00:22:59.042 --> 00:23:04.766
+If a cache node fails, the replacement may be empty and latency may spike
+while it warms.
+
+00:23:05.066 --> 00:23:12.136
+Least recently used eviction keeps recently touched entries, but it does not
+guarantee a good hit rate for every workload.
+
+00:23:12.436 --> 00:23:20.877
+Use versioned keys or explicit invalidation when correctness matters, and
+monitor hit rate, memory pressure, and database load.
+
+00:23:21.177 --> 00:23:27.969
+If the database is the source of truth, make sure the system still behaves
+correctly when the cache is unavailable.
+
+00:23:29.169 --> 00:23:34.358
+Asynchronous workflows reduce request time when expensive work does not need
+to finish inline.
+
+00:23:34.658 --> 00:23:40.034
+A producer enqueues a job, a worker processes it, and the user can be notified
+later.
+
+00:23:40.334 --> 00:23:47.230
+Message queues deliver messages; task queues such as Celery also provide
+scheduling and task execution.
+
+00:23:47.530 --> 00:23:53.061
+Redis can be a simple broker but may lose messages, RabbitMQ requires protocol
+
+00:23:53.061 --> 00:23:58.734
+and operational knowledge, and hosted queues such as SQS can deliver
+duplicates.
+
+00:23:59.034 --> 00:24:04.792
+Design workers to be idempotent and use acknowledgments, retries, and
+dead-letter handling.
+
+00:24:05.092 --> 00:24:10.584
+If a queue grows without bound, memory pressure and disk access can make the
+system slower.
+
+00:24:10.884 --> 00:24:18.117
+Apply back pressure by bounding capacity and returning a retryable response
+such as HTTP 503.
+
+00:24:18.417 --> 00:24:21.505
+Clients can retry with exponential backoff and jitter.
+
+00:24:22.705 --> 00:24:27.639
+HTTP is a request-response protocol over lower-level transports.
+
+00:24:27.939 --> 00:24:30.540
+The method is part of the API contract.
+
+00:24:30.840 --> 00:24:35.403
+GET is safe and idempotent, meaning repeated calls should not change the
+resource.
+
+00:24:35.703 --> 00:24:38.535
+PUT and DELETE are idempotent, though not safe.
+
+00:24:38.835 --> 00:24:43.619
+POST creates resources or triggers processing and is not inherently
+idempotent.
+
+00:24:43.919 --> 00:24:48.621
+PATCH is not inherently idempotent unless the operation is designed that way.
+
+00:24:48.921 --> 00:24:54.272
+The primer’s table notes that some responses can be cached when freshness
+information
+
+00:24:54.272 --> 00:24:59.498
+is present, but cache behavior also depends on status, headers, and
+intermediaries.
+
+00:24:59.798 --> 00:25:07.100
+Use standard status codes rather than inventing your own, and consider
+idempotency keys for retryable side effects.
+
+00:25:07.400 --> 00:25:16.235
+HTTP is an application protocol; it can run over TCP or, in HTTP/3, QUIC over
+UDP.
+
+00:25:17.435 --> 00:25:22.442
+TCP provides a reliable, ordered byte stream using handshakes, sequence
+
+00:25:22.442 --> 00:25:28.012
+numbers, acknowledgments, retransmission, flow control, and congestion
+control.
+
+00:25:28.312 --> 00:25:35.777
+It is useful when data must arrive intact, such as for databases, web traffic,
+email, or SSH.
+
+00:25:36.077 --> 00:25:41.801
+Keeping many TCP connections open can consume memory, so connection pooling
+matters.
+
+00:25:42.101 --> 00:25:47.035
+UDP sends datagrams without connection setup or delivery guarantees.
+
+00:25:47.335 --> 00:25:53.663
+Packets can arrive out of order or not at all, and UDP itself does not
+implement congestion control.
+
+00:25:53.963 --> 00:26:00.662
+It is useful when low latency matters and late data is worse than missing
+data, such as real-time voice or games.
+
+00:26:00.962 --> 00:26:04.537
+Applications can add their own reliability or correction.
+
+00:26:04.837 --> 00:26:14.021
+HTTP/3 uses QUIC over UDP, so saying that HTTP always uses TCP is no longer
+accurate.
+
+00:26:15.221 --> 00:26:18.692
+RPC makes a remote procedure look like a local call.
+
+00:26:18.992 --> 00:26:27.839
+Client and server stubs marshal arguments and results; frameworks such as
+Protobuf, Thrift, and Avro help define efficient contracts.
+
+00:26:28.139 --> 00:26:35.929
+RPC is useful for internal behavior-oriented APIs, but can couple clients to
+implementation details and make debugging harder.
+
+00:26:36.229 --> 00:26:40.548
+REST exposes resources through URIs and representations.
+
+00:26:40.848 --> 00:26:48.197
+It uses standard methods and status codes and is naturally suited to public
+HTTP APIs.
+
+00:26:48.497 --> 00:26:52.828
+Statelessness helps horizontal scaling, and cacheability can reduce load.
+
+00:26:53.128 --> 00:26:58.747
+REST can be awkward for complex operations and nested views that require
+multiple round trips.
+
+00:26:59.047 --> 00:27:03.981
+The primer contrasts operations such as signup or read-person in both styles.
+
+00:27:04.281 --> 00:27:10.504
+Choose based on clients, caching needs, versioning, and operational
+familiarity, not ideology.
+
+00:27:11.704 --> 00:27:16.163
+Security is broad, but every system design should address the basics.
+
+00:27:16.463 --> 00:27:19.121
+Encrypt data in transit and at rest.
+
+00:27:19.421 --> 00:27:27.130
+Sanitize untrusted inputs to prevent cross-site scripting and injection, and
+use parameterized queries to prevent SQL injection.
+
+00:27:27.430 --> 00:27:32.121
+Apply least privilege to users, services, and infrastructure.
+
+00:27:32.421 --> 00:27:38.806
+Do not treat authentication as authorization: a signed-in user may still not
+own the requested resource.
+
+00:27:39.106 --> 00:27:46.525
+Protect secrets, restrict network access, and log security-sensitive actions
+without leaking credentials.
+
+00:27:46.825 --> 00:27:50.563
+Rate limits protect both abuse and accidental overload.
+
+00:27:50.863 --> 00:27:56.692
+The primer notes that its security section could use updates, so do not assume
+it is exhaustive.
+
+00:27:56.992 --> 00:28:05.873
+For sensitive systems, discuss data retention, deletion, key rotation,
+auditing, and how a compromised component would be contained.
+
+00:28:07.073 --> 00:28:10.614
+A scalable design is incomplete without observability.
+
+00:28:10.914 --> 00:28:17.044
+Track latency, traffic, errors, and saturation, often called the four golden
+signals.
+
+00:28:17.344 --> 00:28:22.511
+Use structured logs with request identifiers so an event can be followed
+across services.
+
+00:28:22.811 --> 00:28:27.757
+Distributed traces reveal where time is spent across network and service
+boundaries.
+
+00:28:28.057 --> 00:28:37.914
+Define service-level objectives around user impact, then alert on error
+budgets or sustained SLO burn rather than every transient host event.
+
+00:28:38.214 --> 00:28:44.114
+The primer’s AWS example names host metrics, aggregate load-balancer metrics,
+log
+
+00:28:44.114 --> 00:28:50.160
+analysis, external performance checks, incident notifications, and error
+reporting.
+
+00:28:50.460 --> 00:28:53.839
+Those categories are more important than the specific vendors.
+
+00:28:54.139 --> 00:29:00.652
+In an interview, say what would tell you the design is unhealthy and what you
+would inspect first during an incident.
+
+00:29:01.852 --> 00:29:05.114
+Reliability is about what happens when assumptions fail.
+
+00:29:05.414 --> 00:29:10.140
+Use timeouts so a slow dependency does not consume resources indefinitely.
+
+00:29:10.440 --> 00:29:17.464
+Retry only when it is safe, with exponential backoff and jitter; idempotency
+prevents duplicate side effects.
+
+00:29:17.764 --> 00:29:23.661
+Circuit breakers stop repeated calls to a failing dependency, and bulkheads
+isolate resource pools.
+
+00:29:23.961 --> 00:29:32.263
+Define recovery point objective, or how much data loss is acceptable, and
+recovery time objective, or how long restoration may take.
+
+00:29:32.563 --> 00:29:39.041
+Replicas protect against some failures but do not replace backups or protect
+against accidental deletion.
+
+00:29:39.341 --> 00:29:42.905
+Test failover and restoration rather than assuming they work.
+
+00:29:43.205 --> 00:29:49.753
+In an interview, walk through a failure: a node dies, a queue backs up, or a
+region is partitioned.
+
+00:29:50.053 --> 00:29:54.465
+Explain how the system detects, contains, and recovers from it.
+
+00:29:55.665 --> 00:30:02.109
+When a service writes to a database and publishes an event, those operations
+can fail independently.
+
+00:30:02.409 --> 00:30:09.584
+An outbox pattern records the event in the same transaction as the business
+change, then a worker publishes it.
+
+00:30:09.884 --> 00:30:14.713
+Consumers must still tolerate duplicates because delivery can be at least
+once.
+
+00:30:15.013 --> 00:30:21.898
+Use idempotency keys, unique constraints, or deduplication records to prevent
+duplicate side effects.
+
+00:30:22.198 --> 00:30:28.479
+If data is replicated across systems, reconciliation jobs can detect and
+repair divergence.
+
+00:30:28.779 --> 00:30:33.736
+This matters for payments, analytics, and any workflow that spans services.
+
+00:30:34.036 --> 00:30:39.934
+Do not promise exactly-once processing globally without defining the
+boundaries and assumptions.
+
+00:30:40.234 --> 00:30:45.375
+The useful interview answer is to identify which operation must be atomic,
+which can be
+
+00:30:45.375 --> 00:30:50.811
+asynchronous, and how failures are recovered without losing or duplicating
+business effects.
+
+00:30:52.011 --> 00:30:59.859
+The Pastebin exercise supports anonymous users who create a paste, receive a
+randomly generated link, and read it later.
+
+00:31:00.159 --> 00:31:05.744
+Expiration is optional; analytics are monthly, and expired pastes must be
+removed.
+
+00:31:06.044 --> 00:31:11.233
+Accounts, editing, visibility controls, and custom links are out of scope.
+
+00:31:11.533 --> 00:31:18.232
+The primer assumes ten million writes and one hundred million reads per month,
+a ten-to-one read/write ratio.
+
+00:31:18.532 --> 00:31:23.256
+At about one point two seven kilobytes per paste, that is about twelve point
+seven
+
+00:31:23.256 --> 00:31:27.635
+gigabytes per month and roughly four hundred fifty gigabytes in three years.
+
+00:31:27.935 --> 00:31:33.089
+The average is four writes and forty reads per second, though peaks must be
+considered.
+
+00:31:33.389 --> 00:31:38.254
+Bitly is similar but stores a target URL instead of paste contents.
+
+00:31:38.554 --> 00:31:45.694
+The important interview move is to scope the problem before selecting storage
+and to separate average traffic from peak traffic.
+
+00:31:46.894 --> 00:31:52.037
+The primer maps a short link to metadata in SQL and paste contents in an
+object store.
+
+00:31:52.337 --> 00:32:01.161
+It discusses hashing an input with MD5 and encoding it in Base62, which uses
+letters and digits and avoids URL escaping.
+
+00:32:01.461 --> 00:32:07.881
+Seven Base62 characters provide about three and a half trillion possibilities,
+comfortably above the assumed
+
+00:32:07.881 --> 00:32:14.302
+three hundred sixty million links in three years, but collisions still require
+a uniqueness check and retry.
+
+00:32:14.602 --> 00:32:23.832
+For a new implementation, prefer a cryptographically secure random ID or a
+dedicated generator; MD5 is not a security recommendation.
+
+00:32:24.132 --> 00:32:29.681
+The read path checks metadata, then fetches content, with a cache for popular
+items.
+
+00:32:29.981 --> 00:32:33.824
+Monthly analytics can be computed asynchronously from logs.
+
+00:32:34.124 --> 00:32:39.302
+Expiration must account for metadata, object deletion, and cached copies.
+
+00:32:39.602 --> 00:32:43.875
+The write primary and read replicas can evolve as measured load demands.
+
+00:32:45.075 --> 00:32:51.483
+The Twitter exercise covers posting, home timelines, user timelines, and
+keyword search.
+
+00:32:51.783 --> 00:33:00.282
+The primer assumes one hundred million active users, five hundred million
+tweets per day, and an average fanout of ten deliveries per tweet.
+
+00:33:00.582 --> 00:33:06.445
+That produces about six thousand tweets per second and sixty thousand fanout
+deliveries per second.
+
+00:33:06.745 --> 00:33:11.613
+It also assumes two hundred fifty billion reads per month, about one hundred
+thousand
+
+00:33:11.613 --> 00:33:16.137
+per second, and ten billion searches per month, about four thousand per
+second.
+
+00:33:16.437 --> 00:33:22.405
+At roughly ten kilobytes per tweet, the example reaches one hundred fifty
+terabytes per month.
+
+00:33:22.705 --> 00:33:27.918
+These are historical exercise assumptions, not claims about Twitter today.
+
+00:33:28.218 --> 00:33:32.332
+The key design tension is that posting should be fast while the service may
+
+00:33:32.332 --> 00:33:36.391
+need to deliver a tweet to many followers and serve a read-heavy timeline.
+
+00:33:37.591 --> 00:33:44.070
+The primer stores a user’s own tweets in SQL and uses a fast store or memory
+cache for follower timelines.
+
+00:33:44.370 --> 00:33:53.460
+The fanout service finds followers, inserts tweet identifiers into their home
+timelines, updates search indexing, and queues notifications.
+
+00:33:53.760 --> 00:34:00.320
+The home timeline can fetch identifiers quickly, then hydrate tweet and user
+details with batched reads.
+
+00:34:00.620 --> 00:34:06.552
+Fanout on write is efficient for ordinary accounts but expensive for
+celebrities with millions of followers.
+
+00:34:06.852 --> 00:34:13.145
+A hybrid design can push for ordinary users and pull recent posts from very
+popular accounts at read time.
+
+00:34:13.445 --> 00:34:19.505
+Keep only recent timelines for active users in cache, and define eviction and
+rebuild behavior.
+
+00:34:19.805 --> 00:34:23.474
+Search should use an inverted index rather than scanning tweets.
+
+00:34:23.774 --> 00:34:31.019
+The critical trade-off is write amplification versus read-time aggregation,
+with a clear strategy for hot accounts.
+
+00:34:32.219 --> 00:34:39.382
+The crawler exercise starts with one billion links, refreshed about weekly,
+yielding four billion crawls per month.
+
+00:34:39.682 --> 00:34:46.184
+At five hundred kilobytes per page, that is about two petabytes per month if
+each crawl is counted as new content.
+
+00:34:46.484 --> 00:34:50.594
+Average crawl writes are about sixteen hundred per second, and one hundred
+
+00:34:50.594 --> 00:34:54.704
+billion searches per month imply about forty thousand searches per second.
+
+00:34:55.004 --> 00:34:59.887
+The exercise excludes analytics, personalization, and PageRank, and asks
+
+00:34:59.887 --> 00:35:04.907
+for a traditional design rather than relying on an existing search engine.
+
+00:35:05.207 --> 00:35:11.209
+The challenge is to avoid cycles, detect duplicates, and decide when pages
+need refreshing.
+
+00:35:11.509 --> 00:35:16.827
+Popular sites may need more frequent crawling, while unchanged or low-priority
+pages can wait.
+
+00:35:17.127 --> 00:35:23.640
+Treat these estimates as assumptions to validate, not a requirement to store
+every historical version forever.
+
+00:35:24.840 --> 00:35:30.947
+The crawler maintains a priority frontier of links to crawl and a store of
+already crawled links and signatures.
+
+00:35:31.247 --> 00:35:39.165
+It selects the highest-priority URL, checks for a similar page, and lowers
+priority when it detects a duplicate or cycle.
+
+00:35:39.465 --> 00:35:46.210
+For new pages it extracts child links, queues reverse-index work, and queues
+title and snippet generation.
+
+00:35:46.510 --> 00:35:52.362
+The primer uses a key-value store and discusses Redis sorted sets for ranked
+URLs.
+
+00:35:52.661 --> 00:35:59.291
+A MapReduce job can identify duplicate URLs, while a signature helps detect
+similar content.
+
+00:35:59.591 --> 00:36:05.953
+Search then queries the reverse index for document IDs and a document service
+for titles and snippets.
+
+00:36:06.253 --> 00:36:13.161
+In production, also respect robots rules and per-host rate limits, and avoid
+overwhelming any single site.
+
+00:36:13.461 --> 00:36:17.664
+DNS and index sharding are likely bottlenecks at the stated scale.
+
+00:36:18.864 --> 00:36:26.120
+Mint connects financial accounts, extracts transactions, categorizes spending,
+and recommends budgets.
+
+00:36:26.420 --> 00:36:33.328
+The example assumes ten million users, thirty million accounts, and five
+billion transactions per month.
+
+00:36:33.628 --> 00:36:40.977
+At fifty bytes per transaction, that is about two hundred fifty gigabytes per
+month, or nine terabytes in three years.
+
+00:36:41.277 --> 00:36:48.324
+The average is two thousand transactions per second and two hundred reads per
+second, a ten-to-one write-heavy ratio.
+
+00:36:48.624 --> 00:36:55.950
+Automatic refresh applies only to users active in the past thirty days, and
+budget notifications need not be instant.
+
+00:36:56.250 --> 00:37:02.961
+The exercise explicitly allows manual category overrides but excludes
+automatic recategorization.
+
+00:37:03.261 --> 00:37:09.646
+The most important constraints are reliable ingestion, correct aggregation,
+and sensitive data handling.
+
+00:37:09.946 --> 00:37:15.647
+Do not confuse the service’s write-heavy ingestion with the much smaller
+number of dashboard reads.
+
+00:37:16.847 --> 00:37:24.730
+The Mint design stores account metadata in SQL and queues extraction jobs so
+slow financial institutions do not block requests.
+
+00:37:25.030 --> 00:37:31.973
+Workers fetch transactions, persist raw logs, categorize each transaction, and
+update monthly spending.
+
+00:37:32.273 --> 00:37:38.380
+The category service can map sellers to categories, while user overrides must
+remain authoritative.
+
+00:37:38.680 --> 00:37:44.322
+The budget service aggregates spending and notifies users when they approach
+or exceed a budget.
+
+00:37:44.622 --> 00:37:50.218
+The primer uses MapReduce to aggregate monthly totals and suggests caching
+dashboard reads.
+
+00:37:50.518 --> 00:37:55.041
+The service must be resilient to retries and partial failures: a transaction
+
+00:37:55.041 --> 00:37:59.504
+should not be counted twice, and a failed extraction should be recoverable.
+
+00:37:59.804 --> 00:38:04.100
+In a modern design, credentials should be tokenized or stored in a secrets
+
+00:38:04.100 --> 00:38:08.628
+system, and access to financial data should be tightly controlled and audited.
+
+00:38:09.828 --> 00:38:14.298
+The social graph exercise finds the shortest path between two people.
+
+00:38:14.598 --> 00:38:21.935
+It assumes one hundred million users, fifty friends per user on average, and
+one billion friend searches per month.
+
+00:38:22.235 --> 00:38:27.169
+That is roughly five billion friend relationships and four hundred searches
+per second.
+
+00:38:27.469 --> 00:38:34.203
+The graph does not fit on one machine, and edges are unweighted, so
+breadth-first search is the natural algorithm.
+
+00:38:34.503 --> 00:38:42.166
+The primer deliberately avoids specialized graph databases to make the data
+structure and distribution decisions explicit.
+
+00:38:42.466 --> 00:38:47.307
+A person record stores an identifier, name, and friend identifiers.
+
+00:38:47.607 --> 00:38:55.084
+The service must find which machine owns a person, fetch neighbors, and track
+visited identifiers across the traversal.
+
+00:38:55.384 --> 00:39:03.000
+The interview challenge is not just implementing breadth-first search; it is
+controlling network calls and memory when the graph is distributed.
+
+00:39:04.200 --> 00:39:11.387
+A distributed breadth-first search uses a queue, visited identifiers, and
+parent pointers to reconstruct the path.
+
+00:39:11.687 --> 00:39:19.036
+The graph service asks a lookup service which person server owns each
+identifier, then fetches that person’s neighbors.
+
+00:39:19.336 --> 00:39:25.419
+Naively doing this one person at a time creates excessive network calls, so
+batch lookups where possible.
+
+00:39:25.719 --> 00:39:31.989
+The primer suggests caching complete or partial traversals and using
+bidirectional search from both endpoints.
+
+00:39:32.289 --> 00:39:39.278
+Geographic sharding can improve locality because friends often live near each
+other, but it can still create hot partitions.
+
+00:39:39.578 --> 00:39:44.512
+The search must bound work, handle missing people, and avoid revisiting nodes.
+
+00:39:44.812 --> 00:39:49.540
+In an interview, explain the difference between algorithmic complexity and
+
+00:39:49.540 --> 00:39:54.843
+distributed cost: a small number of graph hops can still mean many remote
+requests.
+
+00:39:56.043 --> 00:40:00.769
+The query cache exercise stores recent web search results in memory.
+
+00:40:01.069 --> 00:40:07.152
+It assumes ten million users and ten billion queries per month, about four
+thousand requests per second.
+
+00:40:07.452 --> 00:40:11.928
+A query plus title and snippet is roughly two hundred seventy bytes; storing
+
+00:40:11.928 --> 00:40:16.404
+every unique result would require about two point seven terabytes per month.
+
+00:40:16.704 --> 00:40:23.681
+That is not feasible in a limited cache, so the design favors popular queries
+and evicts cold entries.
+
+00:40:23.981 --> 00:40:32.630
+The query API normalizes input, checks the cache, and on a miss queries the
+reverse index and document service before populating the cache.
+
+00:40:32.931 --> 00:40:38.039
+Cached results can become stale when pages change, disappear, or rankings
+change.
+
+00:40:38.339 --> 00:40:46.396
+A TTL is a simple policy, but invalidation and refresh strategies depend on
+freshness requirements and traffic patterns.
+
+00:40:47.596 --> 00:40:52.647
+The primer implements least recently used caching with a hash map and a doubly
+linked list.
+
+00:40:52.947 --> 00:40:57.892
+The map provides constant-time lookup to a node, while the list tracks
+recency.
+
+00:40:58.192 --> 00:41:00.305
+Every hit moves the node to the head.
+
+00:41:00.605 --> 00:41:05.273
+At capacity, a new entry evicts the tail and removes its map entry.
+
+00:41:05.573 --> 00:41:11.354
+The implementation must keep head and tail pointers consistent and handle
+empty and single-item lists.
+
+00:41:11.654 --> 00:41:18.667
+At cluster scale, independent caches per machine reduce hit rate, while
+duplicating the full cache wastes memory.
+
+00:41:18.967 --> 00:41:24.609
+Sharding by a query hash is more efficient, and consistent hashing reduces
+movement when nodes change.
+
+00:41:24.909 --> 00:41:27.464
+Hot queries may still need special handling.
+
+00:41:27.764 --> 00:41:34.788
+In an interview, explain both the data structure and how the distributed cache
+would recover after a node failure.
+
+00:41:35.988 --> 00:41:42.036
+The sales ranking exercise calculates the most popular products by category
+over the past week.
+
+00:41:42.336 --> 00:41:50.684
+It assumes ten million products, one thousand categories, one billion
+transactions per month, and one hundred billion reads per month.
+
+00:41:50.984 --> 00:41:58.217
+At forty bytes per transaction, that is about forty gigabytes per month and
+one point four four terabytes in three years.
+
+00:41:58.517 --> 00:42:02.906
+Average traffic is four hundred writes and forty thousand reads per second.
+
+00:42:03.206 --> 00:42:09.092
+Results must update hourly, with more popular products potentially needing
+faster updates.
+
+00:42:09.392 --> 00:42:15.092
+Products may belong to multiple categories, but category changes and
+subcategories are out of scope.
+
+00:42:15.392 --> 00:42:23.450
+The design separates ingestion and aggregation from the read path, because a
+ranking query should not scan raw transactions at request time.
+
+00:42:23.750 --> 00:42:28.835
+The important distinction is between fresh data and a precomputed,
+read-optimized view.
+
+00:42:30.035 --> 00:42:36.002
+The primer stores raw sales logs in object storage and uses a two-stage
+MapReduce job.
+
+00:42:36.302 --> 00:42:42.583
+The first mapper emits category and product identifiers with quantities for
+transactions in the past week.
+
+00:42:42.883 --> 00:42:45.635
+The reducer sums quantities for each pair.
+
+00:42:45.935 --> 00:42:53.702
+The second stage emits category and quantity as a composite key so the
+distributed sort produces ordered results by category.
+
+00:42:54.002 --> 00:42:58.390
+The output is written to a ranking table that the read API can query directly.
+
+00:42:58.690 --> 00:43:07.108
+The read path is heavily skewed, so cache popular categories and use replicas
+or other scaling patterns when measured load requires them.
+
+00:43:07.408 --> 00:43:11.727
+The pipeline should be idempotent and able to rerun a window without
+double-counting.
+
+00:43:12.027 --> 00:43:15.974
+A failed job should not replace a good ranking table with partial data.
+
+00:43:16.274 --> 00:43:22.718
+This is a useful example of separating a write-heavy analytical pipeline from
+a read-heavy serving layer.
+
+00:43:23.918 --> 00:43:30.477
+The AWS exercise starts with one EC2 instance running a web server and
+database.
+
+00:43:30.777 --> 00:43:34.550
+This is enough for a few users and makes the first bottlenecks visible.
+
+00:43:34.850 --> 00:43:38.995
+Vertical scaling is simple but expensive and has no redundancy.
+
+00:43:39.295 --> 00:43:45.181
+As load grows, move static content to object storage and separate the database
+from the application.
+
+00:43:45.481 --> 00:43:54.421
+Add a load balancer and multiple web and application servers across
+availability zones, then separate tiers so each can scale independently.
+
+00:43:54.721 --> 00:44:04.636
+The primer uses MySQL, S3, CloudFront, and ELB as examples, but the underlying
+principles apply to other platforms.
+
+00:44:04.936 --> 00:44:09.522
+Each step should follow benchmarking and profiling, not a predetermined
+checklist.
+
+00:44:09.822 --> 00:44:17.717
+The interview goal is to show how a simple design becomes reliable and
+scalable while preserving clear ownership and failure boundaries.
+
+00:44:18.917 --> 00:44:28.658
+At larger scale, the AWS example assumes a one hundred-to-one read/write
+ratio, forty thousand average reads and four hundred writes per second.
+
+00:44:28.958 --> 00:44:34.379
+One kilobyte per write yields about one terabyte per month and thirty-six
+terabytes in three years.
+
+00:44:34.679 --> 00:44:40.032
+Hot reads can be served by a memory cache, and read replicas can reduce
+primary load.
+
+00:44:40.332 --> 00:44:46.427
+Autoscaling groups can react to traffic, but scaling takes time and must
+account for downstream limits.
+
+00:44:46.727 --> 00:44:52.752
+Queues and workers can separate expensive tasks such as thumbnail generation
+from synchronous requests.
+
+00:44:53.052 --> 00:45:01.644
+If the primary database remains a bottleneck, consider federation, sharding,
+denormalization, or moving suitable data to NoSQL.
+
+00:45:01.944 --> 00:45:07.122
+Continue monitoring at host, aggregate, log, and external-service levels.
+
+00:45:07.422 --> 00:45:12.786
+The lesson is iterative scaling, not a claim that one architecture fits every
+workload.
+
+00:45:13.986 --> 00:45:20.801
+Object-oriented interviews focus on entities, responsibilities, state, and
+interfaces.
+
+00:45:21.101 --> 00:45:25.338
+Start by clarifying the scope and listing the objects that own important
+state.
+
+00:45:25.638 --> 00:45:29.284
+Define how those objects interact and which transitions are legal.
+
+00:45:29.584 --> 00:45:34.913
+Prefer composition when a relationship is a capability rather than an is-a
+relationship.
+
+00:45:35.213 --> 00:45:43.595
+Keep invariants close to the object that owns the state, and separate
+interfaces from implementation so alternatives can be tested.
+
+00:45:43.895 --> 00:45:50.049
+The primer labels this section under development, but it includes six
+notebooks and Python scaffolds.
+
+00:45:50.349 --> 00:45:56.432
+They are intentionally incomplete in places, so treat them as exercises rather
+than production code.
+
+00:45:56.732 --> 00:46:01.527
+For each problem, explain your assumptions, sketch the classes, walk through a
+
+00:46:01.527 --> 00:46:06.752
+workflow, and identify where concurrency or invalid input could violate an
+invariant.
+
+00:46:07.952 --> 00:46:14.581
+The hash map exercise assumes integer keys, chaining for collisions, and data
+that fits in memory.
+
+00:46:14.881 --> 00:46:19.281
+A simple hash function such as key modulo table size selects a bucket.
+
+00:46:19.581 --> 00:46:23.389
+Each bucket holds a list of items with matching hash values.
+
+00:46:23.689 --> 00:46:26.394
+Lookups scan that bucket and compare keys.
+
+00:46:26.694 --> 00:46:33.788
+Average operations are constant time when distribution is good, but worst-case
+behavior degrades if many keys collide.
+
+00:46:34.088 --> 00:46:40.590
+Define how set replaces an existing key, how get reports a miss, and how
+delete removes an entry.
+
+00:46:40.890 --> 00:46:48.935
+The exercise ignores load factors for simplicity, but a real design should
+resize and rehash when the table becomes too full.
+
+00:46:49.235 --> 00:46:53.763
+Explain why a poor hash function can undermine the average complexity claim.
+
+00:46:54.963 --> 00:46:58.829
+The LRU exercise caches web query results.
+
+00:46:59.129 --> 00:47:04.017
+A hash map maps keys to nodes, and a doubly linked list tracks recency.
+
+00:47:04.317 --> 00:47:08.926
+A hit moves the node to the head; insertion at capacity removes the tail.
+
+00:47:09.226 --> 00:47:15.612
+The list must support efficient removal from arbitrary positions, which is why
+a doubly linked list is useful.
+
+00:47:15.912 --> 00:47:21.693
+The repository scaffold leaves some operations incomplete, so practice writing
+them yourself.
+
+00:47:21.993 --> 00:47:27.589
+Handle an empty list, a single node, a full cache, and updating an existing
+key.
+
+00:47:27.889 --> 00:47:34.867
+Explain why both get and set are expected constant time, and how you would
+protect shared state if multiple threads access it.
+
+00:47:35.167 --> 00:47:42.458
+The same pattern appears in the distributed query cache exercise, where
+routing and hot keys become additional concerns.
+
+00:47:43.658 --> 00:47:49.068
+The call center exercise models operators, supervisors, and directors.
+
+00:47:49.368 --> 00:47:55.754
+Calls start with operators and escalate when no operator is available or when
+an operator cannot handle them.
+
+00:47:56.054 --> 00:48:02.172
+Directors are assumed able to handle all calls; if nobody is available, the
+call is queued.
+
+00:48:02.472 --> 00:48:10.123
+The repository uses an employee abstraction, a rank enum, and call states such
+as ready, in progress, and complete.
+
+00:48:10.423 --> 00:48:15.694
+The call center dispatches calls and should be notified when a call completes
+or escalates.
+
+00:48:15.994 --> 00:48:20.302
+The scaffold leaves some notification and redispatch methods incomplete.
+
+00:48:20.602 --> 00:48:25.884
+In an interview, explain how to avoid assigning two calls to the same
+employee, how
+
+00:48:25.884 --> 00:48:31.039
+queued calls are selected, and how state changes remain atomic under
+concurrency.
+
+00:48:32.239 --> 00:48:38.021
+The deck exercise starts with a generic fifty-two-card deck and extends it for
+blackjack.
+
+00:48:38.321 --> 00:48:41.769
+A card has a value, suit, and availability.
+
+00:48:42.069 --> 00:48:45.587
+A deck tracks dealt cards and supports shuffling and dealing.
+
+00:48:45.887 --> 00:48:48.743
+A hand stores cards and computes a score.
+
+00:48:49.043 --> 00:48:53.479
+The generic abstraction should not hard-code blackjack rules: a blackjack
+
+00:48:53.479 --> 00:48:58.099
+hand can specialize scoring, including aces that may count as one or eleven.
+
+00:48:58.399 --> 00:49:05.434
+The repository scaffold leaves shuffling and possible ace scoring incomplete,
+so those are useful practice points.
+
+00:49:05.734 --> 00:49:12.480
+Discuss how to represent face cards, whether a deck can be reset, and how to
+prevent dealing the same card twice.
+
+00:49:12.780 --> 00:49:17.876
+The lesson is to separate reusable domain objects from game-specific behavior.
+
+00:49:19.076 --> 00:49:23.941
+The parking lot exercise supports motorcycles, cars, and buses.
+
+00:49:24.241 --> 00:49:28.804
+A motorcycle can use motorcycle, compact, or large spots.
+
+00:49:29.104 --> 00:49:31.762
+A car can use compact or large spots.
+
+00:49:32.062 --> 00:49:35.185
+A bus needs five consecutive large spots.
+
+00:49:35.485 --> 00:49:43.740
+The repository models vehicle size, spot size, parking spots, levels, and a
+parking lot that coordinates allocation.
+
+00:49:44.040 --> 00:49:48.649
+The key is to express the rules clearly and avoid invalid assignments.
+
+00:49:48.949 --> 00:49:55.788
+Track available spots efficiently, and define what happens when a vehicle
+leaves or when no suitable spot exists.
+
+00:49:56.088 --> 00:49:59.222
+Concurrency matters if two vehicles arrive at once.
+
+00:49:59.522 --> 00:50:06.964
+Explain how to allocate and release spots atomically, and how to find
+consecutive spaces without scanning more than necessary.
+
+00:50:08.164 --> 00:50:15.362
+The online chat exercise focuses on text conversations, users, friend
+requests, and group behavior.
+
+00:50:15.662 --> 00:50:22.942
+The repository separates user services from conversations and messages, and
+leaves many methods as scaffolds.
+
+00:50:23.242 --> 00:50:31.613
+Clarify whether users can approve or reject friend requests, remove friends,
+and add or remove participants from a conversation.
+
+00:50:31.913 --> 00:50:37.834
+Define who can send messages, how history is fetched, and what happens when a
+user leaves.
+
+00:50:38.134 --> 00:50:44.910
+The exercise is object-oriented rather than a distributed chat architecture,
+but the boundary is useful: first
+
+00:50:44.910 --> 00:50:51.810
+model the domain and state transitions, then discuss persistence and real-time
+delivery if the interviewer asks.
+
+00:50:52.110 --> 00:50:58.182
+Do not silently add media, presence, or encryption to the scope without
+stating that they are extensions.
+
+00:50:59.382 --> 00:51:05.176
+The primer also lists a circular array as a contribution opportunity, without
+a supplied solution.
+
+00:51:05.476 --> 00:51:07.531
+It is still a useful exercise.
+
+00:51:07.831 --> 00:51:16.422
+A fixed-capacity buffer stores values in an array, tracks a head index and
+size, and wraps indexes with modulo arithmetic.
+
+00:51:16.722 --> 00:51:21.482
+Define whether enqueue overwrites the oldest item when full or rejects the new
+item.
+
+00:51:21.782 --> 00:51:24.127
+Define how dequeue behaves when empty.
+
+00:51:24.427 --> 00:51:29.199
+Test wraparound, full capacity, and repeated insertion and removal.
+
+00:51:29.499 --> 00:51:35.200
+The same idea appears in bounded queues and ring buffers used for metrics or
+streaming systems.
+
+00:51:35.500 --> 00:51:40.908
+This is a good example of distinguishing repository content from an added
+exercise:
+
+00:51:40.908 --> 00:51:46.448
+the prompt is listed, but the implementation and policy choices are yours to
+explain.
+
+00:51:47.648 --> 00:51:55.055
+The additional interview questions include a file sync service like Dropbox
+and collaborative documents like Google Docs.
+
+00:51:55.355 --> 00:52:03.877
+For Dropbox, separate metadata from file chunks, hash chunks for
+deduplication, and synchronize deltas rather than uploading whole files.
+
+00:52:04.177 --> 00:52:10.179
+Handle resumable uploads, version history, and conflicts when two clients edit
+offline.
+
+00:52:10.479 --> 00:52:18.397
+For Google Docs, model edits as operations with ordering and conflict
+handling, then discuss presence and offline editing.
+
+00:52:18.697 --> 00:52:22.826
+Operational transformation and conflict-free replicated data types are
+
+00:52:22.826 --> 00:52:27.428
+possible approaches, but do not name them without explaining their trade-offs.
+
+00:52:27.728 --> 00:52:31.489
+The common interview challenge is what happens when clients disagree.
+
+00:52:31.789 --> 00:52:38.152
+Define an ordering or merge policy and say how users are informed when
+automatic resolution is not possible.
+
+00:52:39.352 --> 00:52:44.472
+The primer lists a search engine like Google and a scalable crawler as
+separate prompts.
+
+00:52:44.772 --> 00:52:49.694
+For a search engine, separate crawling, indexing, ranking, and serving.
+
+00:52:49.994 --> 00:52:57.680
+An inverted index maps terms to document identifiers; a document store
+provides titles, snippets, and metadata.
+
+00:52:57.980 --> 00:53:02.437
+Ranking can start with simple relevance and evolve into more sophisticated
+
+00:53:02.437 --> 00:53:06.955
+signals, but do not claim PageRank is required for a minimum viable design.
+
+00:53:07.255 --> 00:53:11.562
+Crawler politeness, deduplication, and freshness remain important.
+
+00:53:11.862 --> 00:53:16.355
+At serving time, cache popular queries and shard indexes when needed.
+
+00:53:16.655 --> 00:53:22.460
+Explain how updates become visible, how to handle a bad index build, and how
+to roll back.
+
+00:53:22.760 --> 00:53:27.009
+The key is to avoid treating search as one monolithic database query.
+
+00:53:28.209 --> 00:53:33.921
+A Redis-like key-value store and a Memcached-like cache are related but not
+identical prompts.
+
+00:53:34.221 --> 00:53:40.711
+A durable store must define persistence, replication, partitioning, and what
+an acknowledgment means.
+
+00:53:41.011 --> 00:53:49.278
+A cache can often be rebuilt from a source of truth, but it still needs
+eviction, TTLs, hot-key handling, and stampede protection.
+
+00:53:49.578 --> 00:53:53.119
+Both require a strategy for node failure and rebalancing.
+
+00:53:53.419 --> 00:53:59.827
+Consistent hashing can limit movement when membership changes, but hot keys
+can still overwhelm a single owner.
+
+00:54:00.127 --> 00:54:08.858
+In an interview, state whether the data is authoritative, whether it can be
+stale, and what happens if an entire cache cluster disappears.
+
+00:54:09.158 --> 00:54:14.069
+The answer changes dramatically depending on whether losing a key is
+acceptable.
+
+00:54:15.269 --> 00:54:20.528
+The primer lists Amazon-like recommendations and TinyURL as additional
+prompts.
+
+00:54:20.828 --> 00:54:25.345
+For recommendations, separate candidate generation from ranking and serving.
+
+00:54:25.645 --> 00:54:33.957
+Offline jobs can compute candidates, while an online service applies filters,
+personalization, and freshness rules.
+
+00:54:34.257 --> 00:54:40.237
+Capture feedback and consider exploration so the system does not overfit to
+yesterday’s behavior.
+
+00:54:40.537 --> 00:54:45.784
+For TinyURL, the core is a short identifier mapped to a target URL.
+
+00:54:46.084 --> 00:54:53.224
+Choose an ID strategy, enforce uniqueness, and handle collisions, expiration,
+abuse, and redirects.
+
+00:54:53.524 --> 00:54:58.946
+The read path is usually much hotter than writes, so caching and CDN behavior
+matter.
+
+00:54:59.246 --> 00:55:05.806
+In both designs, separate the authoritative state from derived or cached views
+and explain how they are rebuilt.
+
+00:55:07.006 --> 00:55:14.727
+The primer’s additional prompts include WhatsApp, Instagram, Facebook news
+feed, timeline, chat, and graph search.
+
+00:55:15.027 --> 00:55:21.157
+For chat, model message identifiers, delivery state, ordering, and offline
+queues.
+
+00:55:21.457 --> 00:55:28.121
+For photo sharing, separate upload and processing from feed delivery, and
+store media in object storage.
+
+00:55:28.421 --> 00:55:35.491
+For feeds and timelines, decide between fanout on write and pull on read, then
+account for privacy and hot accounts.
+
+00:55:35.791 --> 00:55:40.331
+Graph search needs relationship traversal and permission-aware results.
+
+00:55:40.631 --> 00:55:43.371
+Do not reuse one architecture for all of them.
+
+00:55:43.671 --> 00:55:48.758
+The interview is testing whether you can identify the hard invariant: reliable
+
+00:55:48.758 --> 00:55:53.911
+message delivery, media processing, feed freshness, or relationship
+visibility.
+
+00:55:54.211 --> 00:55:56.417
+Start with that invariant and build outward.
+
+00:55:57.617 --> 00:56:05.697
+The primer also lists a CDN, trending topics, random identifier generation,
+and top-K requests in a time interval.
+
+00:56:05.997 --> 00:56:12.476
+A CDN design needs edge routing, cache keys, invalidation, and origin
+protection.
+
+00:56:12.776 --> 00:56:21.692
+Trending requires time windows, counts, decay, and a definition of what is
+significant; a naive global counter can hide emerging topics.
+
+00:56:21.992 --> 00:56:27.276
+Identifier generation must choose between randomness, sortability,
+coordination, and
+
+00:56:27.276 --> 00:56:32.371
+collision handling; Snowflake is a useful reference, not a universal
+requirement.
+
+00:56:32.671 --> 00:56:37.931
+Top-K can use bounded structures or approximate counting when exactness is
+unnecessary.
+
+00:56:38.231 --> 00:56:46.485
+For each prompt, state the observable requirement: low latency, global
+ordering, exact counts, or approximate detection.
+
+00:56:46.785 --> 00:56:50.965
+The algorithm follows from that requirement, not the other way around.
+
+00:56:52.165 --> 00:56:58.550
+Serving data from multiple data centers requires routing, replication, and a
+clear partition policy.
+
+00:56:58.850 --> 00:57:04.145
+Decide whether writes are regional or globally coordinated and how conflicts
+are resolved.
+
+00:57:04.445 --> 00:57:12.305
+An online multiplayer card game needs authoritative state, turn ordering,
+reconnect behavior, and protection against cheating.
+
+00:57:12.605 --> 00:57:20.372
+Garbage collection is a systems prompt: model reachability, allocation,
+marking, sweeping, and pause behavior.
+
+00:57:20.672 --> 00:57:28.520
+An API rate limiter needs a key, time window, burst policy, and a decision
+about local versus shared state.
+
+00:57:28.820 --> 00:57:36.123
+Token buckets and sliding windows are common approaches, but the important
+trade-off is accuracy versus coordination cost.
+
+00:57:36.423 --> 00:57:45.444
+These prompts span infrastructure and algorithms; the same method still
+applies: scope, sketch, dive into invariants, and scale.
+
+00:57:46.644 --> 00:57:51.671
+The stock exchange prompt is a high-stakes exercise in ordering and
+correctness.
+
+00:57:51.971 --> 00:57:57.358
+Define order types, matching rules, and how price-time priority is enforced.
+
+00:57:57.658 --> 00:58:04.484
+A sequencer can establish order before a matching engine processes it, while
+market data is published separately.
+
+00:58:04.784 --> 00:58:09.324
+The ledger must prevent double execution and support audit and recovery.
+
+00:58:09.624 --> 00:58:14.570
+Discuss how to handle duplicate orders, reconnects, and a failed matching
+node.
+
+00:58:14.870 --> 00:58:19.993
+A simple design may use a single authoritative sequencer for a market, with
+replicas
+
+00:58:19.993 --> 00:58:24.750
+for recovery; scaling across markets is different from scaling one order book.
+
+00:58:25.050 --> 00:58:32.236
+Explain why global ordering and low latency can conflict, and why the system
+must not acknowledge a trade before it is durable.
+
+00:58:33.436 --> 00:58:36.339
+Two common modern prompts extend the same patterns.
+
+00:58:36.639 --> 00:58:45.822
+A notification service must deduplicate events, respect user preferences,
+prioritize urgent messages, and retry delivery without spamming.
+
+00:58:46.122 --> 00:58:50.476
+Separate event ingestion from channel delivery and track delivery state.
+
+00:58:50.776 --> 00:58:58.996
+A video streaming service must ingest media, transcode into multiple bitrates,
+store objects, and serve through a CDN.
+
+00:58:59.296 --> 00:59:06.227
+Adaptive streaming changes quality based on network conditions, while origin
+protection prevents a cache miss storm.
+
+00:59:06.527 --> 00:59:10.858
+Both systems benefit from asynchronous work and clear retry semantics.
+
+00:59:11.158 --> 00:59:15.244
+These prompts are supplemental rather than claims about the original primer.
+
+00:59:15.544 --> 00:59:20.931
+They show how to transfer the same method to new domains instead of memorizing
+a fixed set of diagrams.
+
+00:59:22.131 --> 00:59:29.515
+The primer lists distributed computing with MapReduce, consistent hashing, and
+scatter-gather as areas under development.
+
+00:59:29.815 --> 00:59:34.812
+MapReduce expresses parallel work as map, shuffle, and reduce stages; it is
+
+00:59:34.812 --> 00:59:39.742
+useful for batch aggregation and can be rerun when jobs are deterministic.
+
+00:59:40.042 --> 00:59:44.699
+Consistent hashing maps keys and nodes onto a ring so adding or removing a
+node
+
+00:59:44.699 --> 00:59:49.121
+moves only part of the key space, although virtual nodes help balance load.
+
+00:59:49.421 --> 00:59:57.954
+Scatter-gather sends a request to many shards and merges results; it must
+bound tail latency and define whether partial results are acceptable.
+
+00:59:58.254 --> 01:00:01.168
+These patterns recur throughout the worked examples.
+
+01:00:01.468 --> 01:00:10.269
+Use them when the access pattern justifies them, and be explicit about
+failures, retries, and how partial or stale results are handled.
+
+01:00:11.469 --> 01:00:23.060
+The primer’s real-world architecture list covers MapReduce, Spark, and Storm
+for processing; Bigtable, HBase, Cassandra, DynamoDB,
+
+01:00:23.060 --> 01:00:34.027
+MongoDB, Spanner, Memcached, and Redis for storage; and GFS, HDFS, Chubby,
+Dapper, Kafka, and ZooKeeper for infrastructure.
+
+01:00:34.327 --> 01:00:41.061
+The useful way to study them is to identify the problem each component solves,
+where it works, and where it does not.
+
+01:00:41.361 --> 01:00:49.163
+Look for recurring patterns such as replication, partitioning, batching,
+coordination, observability, and caching.
+
+01:00:49.463 --> 01:00:52.597
+Do not memorize every implementation detail.
+
+01:00:52.897 --> 01:00:57.297
+Ask what constraint forced the design and what trade-off the authors accepted.
+
+01:00:57.597 --> 01:01:03.542
+The companion source index preserves the original links so you can explore
+each reference in depth.
+
+01:01:04.742 --> 01:01:16.243
+The company architecture section includes Amazon, Cinchcast, DataSift,
+Dropbox, ESPN, Google, Instagram, Justin.tv, Facebook, Flickr,
+
+01:01:16.243 --> 01:01:28.264
+Mailbox, Netflix, Pinterest, Playfish, PlentyOfFish, Salesforce, Stack
+Overflow, TripAdvisor, Tumblr, Twitter, Uber, WhatsApp, and YouTube.
+
+01:01:28.564 --> 01:01:34.473
+These articles describe different traffic shapes, data sizes, and operational
+constraints.
+
+01:01:34.773 --> 01:01:39.278
+Read them critically: a historical article is not proof of a company’s current
+
+01:01:39.278 --> 01:01:43.840
+stack, and a solution that worked at one scale may be inappropriate at
+another.
+
+01:01:44.140 --> 01:01:47.925
+Extract the bottleneck, the mechanism, and the trade-off.
+
+01:01:48.225 --> 01:01:53.403
+The primer also lists company engineering blogs for targeted interview
+preparation.
+
+01:01:53.703 --> 01:01:58.707
+Choose a few relevant to the company and role, rather than trying to read
+every article.
+
+01:01:59.907 --> 01:02:04.435
+The primer’s latency table is useful for order-of-magnitude reasoning.
+
+01:02:04.735 --> 01:02:12.474
+It lists an L1 cache reference at about half a nanosecond, main memory at
+about one hundred nanoseconds, a four-kilobyte
+
+01:02:12.474 --> 01:02:20.536
+random SSD read at about one hundred fifty microseconds, and a same-datacenter
+round trip at about five hundred microseconds.
+
+01:02:20.836 --> 01:02:28.545
+An HDD seek is about ten milliseconds, and a California-to-Netherlands round
+trip is about one hundred fifty milliseconds.
+
+01:02:28.845 --> 01:02:33.420
+These are historical reference values, not promises about modern hardware.
+
+01:02:33.720 --> 01:02:39.606
+The useful insight is the gap between memory, storage, local networking, and
+wide-area networking.
+
+01:02:39.906 --> 01:02:45.827
+A design that performs many remote calls can be slower than one that does more
+local computation.
+
+01:02:46.127 --> 01:02:51.491
+Use estimates to identify which operations dominate, then benchmark real
+systems.
+
+01:02:52.691 --> 01:02:58.751
+For a short timeline, review the core topics, the four-step method, and a few
+worked problems.
+
+01:02:59.051 --> 01:03:07.445
+For a medium timeline, solve many problems and deepen selected areas such as
+databases, caching, or distributed consistency.
+
+01:03:07.745 --> 01:03:13.620
+For a long timeline, work through most exercises and read real-world
+architecture articles.
+
+01:03:13.920 --> 01:03:22.059
+The repository includes Anki decks for concepts, system design exercises, and
+object-oriented exercises.
+
+01:03:22.359 --> 01:03:26.875
+Use them for spaced repetition, but do not mistake recall for design skill.
+
+01:03:27.175 --> 01:03:33.653
+Practice aloud with a timer, redraw diagrams without notes, and ask a partner
+to challenge assumptions.
+
+01:03:33.953 --> 01:03:39.918
+The translations, contribution guide, and credits are part of the repository;
+the English primer
+
+01:03:39.918 --> 01:03:45.447
+is the source for this course, and the companion index lists the other tracked
+resources.
+
+01:03:46.647 --> 01:03:48.528
+The final checklist is simple.
+
+01:03:48.828 --> 01:03:51.487
+Clarify scope and assumptions.
+
+01:03:51.787 --> 01:03:53.888
+Draw the smallest useful system.
+
+01:03:54.188 --> 01:03:56.881
+Dive into the component that owns the hard invariant.
+
+01:03:57.181 --> 01:04:00.490
+Then scale by evidence and explain the trade-offs.
+
+01:04:00.790 --> 01:04:06.932
+For every component, say what problem it solves, what it costs, and what
+happens when it fails.
+
+01:04:07.232 --> 01:04:13.536
+Rehearse aloud, redraw without notes, and compare your solution with the
+primer after you have tried it yourself.
+
+01:04:13.836 --> 01:04:20.233
+No course can guarantee every interview question, but this method transfers
+across products and companies.
+
+01:04:20.533 --> 01:04:27.697
+The original System Design Primer is by Donne Martin and is licensed under
+Creative Commons Attribution 4.0.
+
+01:04:27.997 --> 01:04:32.989
+This independent adaptation credits that work and adds practical framing where
+noted.
+
+01:04:33.289 --> 01:04:36.052
+Thank you for studying, and keep practicing.
