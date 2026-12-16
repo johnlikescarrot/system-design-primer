@@ -1,28 +1,23 @@
-# System Design Masterclass video source
+# System Design Field Guide video
 
-## Deliverable
-
-`../system-design-masterclass.mp4` is a 1280×720, 30 fps H.264 MP4, approximately 3:51. It is a captioned visual tutorial with no audio track. The transcript is `TRANSCRIPT.md`.
+A 4:39, 1280×720, 24 fps H.264/MP4 visual tutorial built from a TypeScript scene source. It condenses the English primer's interview method and major architecture topics into 30 readable slides. The MP4 is `output/system-design-field-guide.mp4`.
 
 ## Rebuild
 
-Requires Node.js 20+ and npm. From this directory:
+Requirements: Node.js 20+, Python 3 with venv, and internet access to install dependencies. From the repository root:
 
 ```sh
+python3 -m venv .venv-video
+.venv-video/bin/pip install imageio-ffmpeg
+cd video
 npm ci
-npm run build
+npm run render
 ```
 
-The TypeScript source (`src/render.ts`) defines the 33-card teaching sequence, emits vector-based slide art, and encodes the MP4 with the pinned FFmpeg installer package. Generated PNG frames are disposable build output. The transcript is generated alongside them.
+The renderer uses TypeScript (`src/render.ts`), Sharp to rasterize slide SVGs, and FFmpeg from `imageio-ffmpeg` to encode H.264. Generated PNG frames are reproducible intermediates and intentionally not checked in. The source has been written to make it straightforward to add sections and regenerate the MP4.
 
-## OpenDesign handoff
+## Scope and source
 
-This source is a deterministic TypeScript renderer, not an OpenDesign desktop project. OpenDesign is a collaborative design-agent workspace; its README documents HyperFrames/MP4 authoring as a supported workflow. For an OpenDesign Studio production pass, use this brief and the transcript as the source of truth:
+The content is based on the repository's `README.md` (interview workflow, capacity estimation, performance/scalability, availability/consistency, DNS/CDN/load balancing, databases, caching, asynchronous work, protocols, and security) and its linked solution examples (URL shortener, Twitter/social feed, crawler, and query caching). It is a concise visual primer, not a complete substitute for the full guide, detailed case-study solutions, or interview practice. It does not claim to cover every possible system or guarantee interview outcomes. The slides are text-led and currently have no narration or soundtrack.
 
-> Create a polished long-form 16:9 educational motion-graphics video titled “Design systems that survive success.” Preserve the 33-chapter instructional order and all technical claims from `TRANSCRIPT.md`. Keep the dark navy / mint / ice palette, high-contrast typography, readable captions, and restrained motion. Animate diagrams (request path, replication, cache-aside, queue/backpressure, multi-region) with progressive reveals; add a calm, professional English narration synchronized to captions, chapter markers, and a subtle licensed music bed. Keep key terms on screen long enough to read. Render H.264 MP4 at 1920×1080, 30 fps, with AAC audio; run a visual and factual QA pass before replacing the current visual-only edition.
-
-The final MP4 in this repository is the reproducible visual edition; it is not narrated and should not be represented as a voiced course.
-
-## Scope and attribution
-
-The tutorial synthesizes the English `README.md` and the solution directory in the System Design Primer repository. It covers the guide’s interview method and worked examples, but no short video can literally cover every possible architecture or guarantee success in every interview. The linked source guide, diagrams, exercises, flashcards, code, and cited references remain the place to go deeper. Repository source: <https://github.com/johnlikescarrot/system-design-primer>.
+OpenDesign (`nexu-io/open-design`) describes itself as a collaborative design-agent workspace rather than a TypeScript video-rendering SDK. This deliverable uses a standalone TypeScript renderer and does not claim to have run inside OpenDesign. The project can be imported into or iterated on with a design workspace, but no OpenDesign-specific API was available or required for rendering.
