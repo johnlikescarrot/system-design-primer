@@ -58,6 +58,12 @@ The provided [Anki flashcard decks](https://apps.ankiweb.net/) use spaced repeti
 
 Great for use while on-the-go.
 
+## Video tutorial
+
+Watch the [System Design Masterclass MP4](video/system-design-masterclass.mp4) — a 13-minute, 1080p, caption-led overview of workload-first system design and interview practice. It includes an English subtitle track and an original ambient music bed; it has no spoken voice-over.
+
+The [video study guide and production notes](video/README.md) include the transcript, interview framework, estimation crib sheet, design-decision notes, worked-solution map, and practice plans. Editable TypeScript storyboard and OpenDesign/HyperFrames source are in `video/src/` and `video/open-design-hyperframes/`.
+
 ### Coding Resource: Interactive Coding Challenges
 
 Looking for resources to help you prep for the [**Coding Interview**](https://github.com/donnemartin/interactive-coding-challenges)?
