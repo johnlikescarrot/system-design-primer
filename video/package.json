@@ -1,0 +1,19 @@
+{
+  "name": "system-design-primer-video",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "TypeScript sources and render pipelines for the System Design Primer tutorial videos",
+  "scripts": {
+    "render": "tsx src/render.ts",
+    "build": "tsx src/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@ffmpeg-installer/linux-x64": "^4.1.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,26 @@
+00:00:00  The interview playbook
+00:01:47  Performance vs scalability
+00:02:22  Latency vs throughput
+00:02:38  Availability vs consistency
+00:04:12  Consistency patterns
+00:05:33  Availability patterns
+00:08:34  Domain name system
+00:10:36  Content delivery network
+00:13:18  Load balancer
+00:17:24  Reverse proxy (web server)
+00:19:29  Application layer
+00:21:26  Database
+00:38:29  Cache
+00:47:24  Asynchronism
+00:50:14  Communication
+01:01:19  Security
+01:01:55  Design Mint.com
+01:17:16  Design Pastebin.com (or Bit.ly)
+01:28:49  Design a key-value cache to save the results of the most recent web server queries
+01:38:41  Design Amazon's sales rank by category feature
+01:48:50  Design a system that scales to millions of users on AWS
+02:04:32  Design the data structures for a social network
+02:15:11  Design the Twitter timeline and search
+02:28:20  Design a web crawler
+02:40:43  Object design drills
+02:42:09  Final mock interview
