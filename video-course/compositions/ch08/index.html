@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ch08 — System Design Primer</title>
+    <script src="gsap.min.js"></script>
+    <style>
+:root {
+  --bg: #0b0d14; --surface: #141a28; --surface2: #1a2233;
+  --line: #27324a; --fg: #e9edf7; --muted: #97a3bd; --dim: #66738f;
+  --warm: #ffb76b; --cool: #7da4ff; --good: #5eead4; --bad: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- fonts ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400;
+  src: url("fonts/inter-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600;
+  src: url("fonts/inter-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700;
+  src: url("fonts/inter-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800;
+  src: url("fonts/inter-800.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+  src: url("fonts/jbm-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+  src: url("fonts/jbm-700.woff2") format("woff2"); font-display: block; }
+
+/* ---------- scenes ---------- */
+.scene {
+  position: absolute; inset: 0; width: 1920px; height: 1080px;
+  overflow: hidden; background: var(--bg);
+  padding: 104px 140px 150px;
+  display: flex; flex-direction: column;
+}
+.scene .eyebrow {
+  font-size: 25px; font-weight: 700; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--warm); margin-bottom: 26px;
+}
+.scene h2 {
+  font-size: 66px; line-height: 1.08; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 46px;
+}
+.scene h2 .thin { color: var(--muted); font-weight: 600; }
+.scene .lead { font-size: 32px; line-height: 1.5; color: var(--muted); max-width: 1360px; }
+.scene .note {
+  margin-top: auto; font-size: 25px; color: var(--muted);
+  border-left: 4px solid var(--warm); padding-left: 22px; font-weight: 600;
+}
+
+/* ---------- decor ---------- */
+.decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.glow {
+  position: absolute; width: 1100px; height: 1100px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,164,255,0.13) 0%, rgba(125,164,255,0) 62%);
+  top: -380px; right: -320px;
+}
+.glow.warm { background: radial-gradient(circle, rgba(255,183,107,0.11) 0%, rgba(255,183,107,0) 62%);
+  left: -340px; top: auto; bottom: -420px; right: auto; }
+.grid-lines {
+  position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(rgba(125,164,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,164,255,0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+.ghost {
+  position: absolute; right: -30px; bottom: 96px;
+  font-size: 300px; font-weight: 800; letter-spacing: -0.04em;
+  color: rgba(233,237,247,0.035); white-space: nowrap; line-height: 1;
+}
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; z-index: 90;
+  display: flex; align-items: center; padding: 0 60px; pointer-events: none; }
+#hud .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--dim); }
+#hud .chapter { margin-left: auto; font-size: 21px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+#hud .chapter b { color: var(--warm); font-weight: 800; }
+#hud-track { position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: rgba(39,50,74,0.6); }
+#hud-progress { position: absolute; inset: 0; transform-origin: left center;
+  background: linear-gradient(90deg, var(--warm), var(--cool)); }
+
+/* ---------- title scene ---------- */
+.title-wrap { margin: auto 0; max-width: 1560px; }
+.title-wrap h1 {
+  font-size: 108px; line-height: 1.03; font-weight: 800; letter-spacing: -0.03em;
+  margin: 18px 0 34px;
+}
+.title-wrap h1 em { font-style: normal; color: var(--warm); }
+.title-wrap .lead { font-size: 36px; }
+.chips { display: flex; gap: 18px; margin-top: 46px; flex-wrap: wrap; }
+.chip {
+  font-size: 25px; font-weight: 700; color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--surface);
+  padding: 14px 28px; border-radius: 999px;
+}
+.chip.hot { color: var(--warm); border-color: rgba(255,183,107,0.45); background: var(--warmSoft); }
+.chip.cold { color: var(--cool); border-color: rgba(125,164,255,0.45); background: var(--coolSoft); }
+
+/* ---------- bullets ---------- */
+.bullets { display: flex; flex-direction: column; gap: 30px; max-width: 1560px; }
+.bullet { display: flex; gap: 30px; align-items: flex-start; }
+.bullet .num {
+  flex: none; width: 62px; height: 62px; border-radius: 16px;
+  background: var(--surface2); border: 1.5px solid var(--line);
+  color: var(--warm); font-weight: 800; font-size: 27px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.bullet .txt { font-size: 34px; line-height: 1.35; font-weight: 600; padding-top: 8px; }
+.bullet .txt .sub { display: block; font-size: 25px; font-weight: 400;
+  color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+/* ---------- cards ---------- */
+.cards { display: grid; gap: 30px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.c4 { grid-template-columns: 1fr 1fr; }
+.card {
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 38px 40px; position: relative; overflow: hidden;
+}
+.card .tag {
+  position: absolute; top: 30px; right: 32px; font-size: 20px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 16px;
+  border-radius: 999px; background: var(--surface2); color: var(--muted);
+}
+.card h3 { font-size: 35px; font-weight: 800; letter-spacing: -0.01em;
+  margin-bottom: 18px; padding-right: 150px; }
+.card p { font-size: 26px; line-height: 1.48; color: var(--muted); font-weight: 400; }
+.card .tag.warm { background: var(--warmSoft); color: var(--warm); }
+.card .tag.cool { background: var(--coolSoft); color: var(--cool); }
+.card .tag.good { background: var(--goodSoft); color: var(--good); }
+.card .tag.bad { background: var(--badSoft); color: var(--bad); }
+.card.hot { border-color: rgba(255,183,107,0.5); }
+.card.cold { border-color: rgba(125,164,255,0.5); }
+
+/* ---------- split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.panel { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 40px 44px; }
+.panel.hot { border-color: rgba(255,183,107,0.5); }
+.panel.cold { border-color: rgba(125,164,255,0.5); }
+.panel h3 { font-size: 37px; font-weight: 800; margin-bottom: 26px; }
+.panel.hot h3 { color: var(--warm); }
+.panel.cold h3 { color: var(--cool); }
+.panel ul { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.panel li { font-size: 27px; line-height: 1.4; color: var(--muted);
+  padding-left: 34px; position: relative; font-weight: 500; }
+.panel li::before { content: ""; position: absolute; left: 0; top: 13px;
+  width: 14px; height: 14px; border-radius: 4px; background: var(--line); }
+.panel.hot li::before { background: var(--warm); }
+.panel.cold li::before { background: var(--cool); }
+.panel li b { color: var(--fg); font-weight: 700; }
+
+/* ---------- diagram ---------- */
+/* fixed box matching the SVG viewBox 1640x640 so user units == CSS pixels */
+.diagram { position: relative; flex: none; width: 1640px; height: 640px; margin-top: 6px; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dnode {
+  position: absolute; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 18px; padding: 18px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.dnode .l { font-size: 27px; font-weight: 800; line-height: 1.15; }
+.dnode .s { font-size: 20px; color: var(--muted); margin-top: 7px; font-weight: 500; }
+.dnode.client { border-color: rgba(125,164,255,0.65); background: rgba(125,164,255,0.08); }
+.dnode.lb { border-color: rgba(255,183,107,0.7); background: rgba(255,183,107,0.09); }
+.dnode.cache { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.07); }
+.dnode.queue { border-style: dashed; border-color: rgba(94,234,212,0.6); background: rgba(94,234,212,0.06); }
+.dnode.db { border-color: rgba(125,164,255,0.5); background: var(--surface2); }
+.dnode.hl { border-color: rgba(94,234,212,0.7); background: rgba(94,234,212,0.08); }
+.dnode.service { border-color: var(--line); }
+.dedge { fill: none; stroke-width: 3.5; }
+.dedge.solid { stroke: #97a3bd; }
+.dedge.dashed { stroke: #97a3bd; stroke-dasharray: 12 10; }
+.dedge.warm { stroke: #ffb76b; }
+.dedge.cool { stroke: #7da4ff; }
+.dedge.muted { stroke: #66738f; }
+.dlabel { font-family: Inter, sans-serif; font-size: 22px; font-weight: 700; fill: #97a3bd; }
+
+/* ---------- code ---------- */
+.code-win { background: #0d1119; border: 1.5px solid var(--line);
+  border-radius: 20px; overflow: hidden; max-width: 1500px; }
+.code-bar { display: flex; align-items: center; gap: 14px; padding: 20px 28px;
+  background: var(--surface); border-bottom: 1.5px solid var(--line); }
+.code-bar i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+.code-bar i:nth-child(1) { background: #f87171; }
+.code-bar i:nth-child(2) { background: #fbbf24; }
+.code-bar i:nth-child(3) { background: #34d399; }
+.code-bar .fn { margin-left: 16px; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--muted); }
+.code-body { padding: 30px 36px; font-family: 'JetBrains Mono', monospace; font-size: 27px;
+  line-height: 1.62; white-space: pre; }
+.code-body .ln { display: block; }
+.kw { color: #c792ea; } .str { color: #c3e88d; } .num { color: #f78c6c; }
+.com { color: #546e7a; font-style: italic; } .fn { color: #82aaff; }
+.op { color: #89ddff; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; gap: 32px; }
+.stats.s3 { grid-template-columns: 1fr 1fr 1fr; }
+.stats.s4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.stat { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 44px 38px; text-align: center; }
+.stat .v { font-size: 74px; font-weight: 800; letter-spacing: -0.03em; color: var(--warm);
+  font-family: Inter, sans-serif; line-height: 1.05; }
+.stat.cool .v { color: var(--cool); }
+.stat.good .v { color: var(--good); }
+.stat .l { font-size: 26px; font-weight: 700; margin-top: 18px; }
+.stat .s { font-size: 22px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+
+/* ---------- steps ---------- */
+.steps { display: flex; gap: 26px; align-items: stretch; }
+.step { flex: 1; background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 36px 32px; position: relative; }
+.step .n { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700;
+  color: var(--warm); letter-spacing: 0.18em; }
+.step h3 { font-size: 33px; font-weight: 800; margin: 16px 0 14px; line-height: 1.15; }
+.step p { font-size: 24px; line-height: 1.45; color: var(--muted); }
+.step.hot { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.06); }
+.arrow { align-self: center; color: var(--dim); font-size: 44px; font-weight: 800; }
+
+/* ---------- bars ---------- */
+.bars { display: flex; flex-direction: column; gap: 26px; max-width: 1620px; }
+.bar-row { display: grid; grid-template-columns: 470px 1fr 250px; gap: 28px; align-items: center; }
+.bar-row .bl { font-size: 27px; font-weight: 600; text-align: right; color: var(--fg); }
+.bar-track { height: 40px; background: var(--surface2); border-radius: 12px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 12px;
+  background: linear-gradient(90deg, var(--cool), var(--warm)); }
+.bar-fill.muted { background: var(--dim); }
+.bar-fill.warm { background: var(--warm); }
+.bar-fill.cool { background: var(--cool); }
+.bar-row .bv { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700; color: var(--muted); }
+
+/* ---------- quote ---------- */
+.quote-wrap { margin: auto 0; max-width: 1560px; }
+.quote-mark { font-size: 150px; line-height: 0.6; color: var(--warm); font-weight: 800; }
+.quote-text { font-size: 74px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 26px; }
+.quote-by { margin-top: 40px; font-size: 28px; color: var(--muted); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- outro ---------- */
+.outro-wrap { margin: auto 0; max-width: 1500px; }
+.outro-wrap h2 { font-size: 78px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 44px; }
+.recap { display: flex; flex-direction: column; gap: 24px; margin-bottom: 52px; }
+.recap .r { display: flex; gap: 24px; align-items: center; font-size: 32px; font-weight: 600; }
+.recap .r i { flex: none; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--goodSoft); color: var(--good); font-style: normal;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; }
+.next-chip { display: inline-flex; align-items: center; gap: 20px;
+  background: var(--surface); border: 1.5px solid rgba(255,183,107,0.5);
+  border-radius: 18px; padding: 26px 38px; font-size: 30px; font-weight: 700; }
+.next-chip .k { color: var(--warm); font-size: 23px; letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 800; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="127">
+<div id="s0" class="scene" data-layout-allow-occlusion style="z-index:1">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        <div class="ghost" data-layout-ignore>SYSTEM DESIGN</div>
+      </div>
+      
+      <div class="title-wrap">
+        <div class="eyebrow a0">Chapter 08 · Worked example</div>
+        <h1 class="a1">Design <em>Pastebin.com</em><br>(or Bit.ly).</h1>
+        <div class="lead a2">The classic interview question, solved with the 4-step method — requirements to scale.</div>
+        <div class="chips">
+        <span class="chip hot a3">Step 1 · Requirements</span>
+        <span class="chip cold a4">Step 2 · High level</span>
+        <span class="chip a5">Step 3 · Core</span>
+        <span class="chip hot a6">Step 4 · Scale</span>
+      </div>
+      </div>
+    </div>
+<div id="s1" class="scene" data-layout-allow-occlusion style="z-index:2">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 1 · Outline use cases and constraints</div>
+      <h2 class="a1">Back-of-the-envelope, first</h2>
+      <div class="stats s4">
+        <div class="stat a2">
+            <div class="v">10M</div>
+            <div class="l">Users</div><div class="s">10M paste writes / month</div>
+          </div>
+        <div class="stat cool a3">
+            <div class="v">100M</div>
+            <div class="l">Paste reads / month</div><div class="s">10:1 read-to-write ratio</div>
+          </div>
+        <div class="stat cool a4">
+            <div class="v">40/s</div>
+            <div class="l">Reads per second</div><div class="s">4 writes/sec average</div>
+          </div>
+        <div class="stat a5">
+            <div class="v">12.7 GB</div>
+            <div class="l">New content / month</div><div class="s">~450 GB over 3 years</div>
+          </div>
+      </div>
+      <div class="note a6">1 request/sec ≈ 2.5M requests/month — the conversion that makes mental math possible.</div>
+    </div>
+<div id="s2" class="scene" data-layout-allow-occlusion style="z-index:3">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 1 · Assumptions</div>
+      <h2 class="a1">State your assumptions out loud</h2>
+      <div class="bullets">
+        <div class="bullet a2">
+          <div class="num">01</div>
+          <div class="txt">Traffic is not evenly distributed<span class="sub">Peaks matter more than averages</span></div>
+        </div>
+        <div class="bullet a3">
+          <div class="num">02</div>
+          <div class="txt">Following a short link must be fast<span class="sub">Read path is the hot path</span></div>
+        </div>
+        <div class="bullet a4">
+          <div class="num">03</div>
+          <div class="txt">Pastes are text only · analytics can lag<span class="sub">Scope cuts what you must build</span></div>
+        </div>
+        <div class="bullet a5">
+          <div class="num">04</div>
+          <div class="txt">360 million shortlinks in 3 years<span class="sub">Sizes your key space and storage</span></div>
+        </div>
+      </div>
+      <div class="note a6">Ask: should I run the usage math? The interviewer usually says yes.</div>
+    </div>
+<div id="s3" class="scene" data-layout-allow-occlusion style="z-index:4">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 2 · High level design</div>
+      <h2 class="a1">The five boxes you draw first</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 1640 640" preserveAspectRatio="none">
+          <defs>
+            <marker id="arw-warm" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#ffb76b" />
+            </marker>
+            <marker id="arw-cool" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#7da4ff" />
+            </marker>
+            <marker id="arw-muted" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#97a3bd" />
+            </marker>
+          </defs>
+          <path class="dedge solid cool edge0" d="M 296 315 L 364 315" marker-end="url(#arw-cool)" />
+        <text class="dlabel a7" data-layout-allow-occlusion x="330" y="299" text-anchor="middle">POST /api/v1/paste</text>
+        <path class="dedge solid warm edge1" d="M 676 315 L 764 315" marker-end="url(#arw-warm)" />
+        <text class="dlabel a8" data-layout-allow-occlusion x="720" y="299" text-anchor="middle">forward</text>
+        <path class="dedge solid warm edge2" d="M 1076 251.51162790697674 L 1184 207.5581395348837" marker-end="url(#arw-warm)" />
+        <text class="dlabel a9" data-layout-allow-occlusion x="1130" y="213.53488372093022" text-anchor="middle">check + save row</text>
+        <path class="dedge solid muted edge3" d="M 1076 382.1162790697674 L 1184 428.5813953488372" marker-end="url(#arw-muted)" />
+        <text class="dlabel a10" data-layout-allow-occlusion x="1130" y="389.3488372093023" text-anchor="middle">save body</text>
+        <path class="dedge dashed good edge4" d="M 1184 164.51476793248946 L 296 295.65400843881855" marker-end="url(#arw-good)" />
+        <text class="dlabel a11" data-layout-allow-occlusion x="740" y="214.084388185654" text-anchor="middle">return shortlink</text>
+        </svg>
+        <div class="dnode client a2" style="left:40px; top:250px; width:250px; height:130px;">
+            <div class="l">Client</div><div class="s">paste text</div>
+          </div>
+        <div class="dnode lb a3" style="left:370px; top:250px; width:300px; height:130px;">
+            <div class="l">Web server</div><div class="s">reverse proxy</div>
+          </div>
+        <div class="dnode service a4" style="left:770px; top:250px; width:300px; height:130px;">
+            <div class="l">Write API</div><div class="s">generate · save</div>
+          </div>
+        <div class="dnode db a5" style="left:1190px; top:70px; width:320px; height:140px;">
+            <div class="l">SQL database</div><div class="s">shortlink → path</div>
+          </div>
+        <div class="dnode hl a6" style="left:1190px; top:430px; width:320px; height:140px;">
+            <div class="l">Object store</div><div class="s">paste content</div>
+          </div>
+      </div>
+      <div class="note a12">Relational DB as a big hash table — or swap in a key-value store and debate SQL vs NoSQL.</div>
+    </div>
+<div id="s4" class="scene" data-layout-allow-occlusion style="z-index:5">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 3 · Core component</div>
+      <h2 class="a1">Generating a unique 7-character key</h2>
+      <div class="code-win a2">
+        <div class="code-bar"><i></i><i></i><i></i><span class="fn">shorten.py</span></div>
+        <div class="code-body">
+          <span class="ln l0"># 1 · hash input that varies: ip + timestamp</span>
+          <span class="ln l1"><span class="fn">h </span><span class="op">= </span><span class="fn">md5</span><span class="op">(ip_address </span><span class="op">+ </span><span class="str">timestamp</span><span class="op">)</span></span>
+          <span class="ln l2"># 2 · base62 = [a-zA-Z0-9] — url-safe, no escaping</span>
+          <span class="ln l3"><span class="fn">key </span><span class="op">= </span><span class="fn">base_encode</span><span class="op">(h, </span><span class="kw">base</span><span class="op">=62) </span><span class="num">[:7]</span></span>
+          <span class="ln l4"># 3 · 62^7 ≈ 3.5 trillion keys >> 360M needed</span>
+          <span class="ln l5"><span class="fn">url </span><span class="op">= </span><span class="str">"pastebin.com/"</span><span class="op"> + </span><span class="fn">key</span></span>
+        </div>
+      </div>
+      <div class="note a3">Check uniqueness in the DB; on collision, regenerate. Base64 would need URL escaping — Base62 doesn't.</div>
+    </div>
+<div id="s5" class="scene" data-layout-allow-occlusion style="z-index:6">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 3 · Schema + API</div>
+      <h2 class="a1">The table, the index, the contract</h2>
+      <div class="code-win a2">
+        <div class="code-bar"><i></i><i></i><i></i><span class="fn">schema.sql + curl</span></div>
+        <div class="code-body">
+          <span class="ln l0"><span class="kw">shortlink </span><span class="fn">char(7) </span><span class="com">NOT NULL,  </span><span class="com">-- primary key</span></span>
+          <span class="ln l1"><span class="kw">expiration_length_in_minutes </span>int</span>
+          <span class="ln l2"><span class="kw">created_at </span><span class="fn">datetime </span><span class="com">-- indexed for expiry scans</span></span>
+          <span class="ln l3"><span class="kw">paste_path </span>varchar(255)</span>
+          <span class="ln l4"><span class="com"></span></span>
+          <span class="ln l5"><span class="fn">curl </span><span class="str">-X POST </span><span class="kw">--data </span><span class="str">'{ "paste_contents": "Hello!" }'</span></span>
+          <span class="ln l6"><span class="str">     https://pastebin.com/api/v1/paste</span></span>
+        </div>
+      </div>
+      <div class="note a3">PK on shortlink enforces uniqueness via the index; read 1MB from memory = 250µs, SSD 4×, disk 80×.</div>
+    </div>
+<div id="s6" class="scene" data-layout-allow-occlusion style="z-index:7">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 3 · Remaining use cases</div>
+      <h2 class="a1">Analytics and expiry — off the hot path</h2>
+      <div class="bullets">
+        <div class="bullet a2">
+          <div class="num">01</div>
+          <div class="txt">Track page views<span class="sub">Append events to a queue → workers aggregate. Never realtime in-line.</span></div>
+        </div>
+        <div class="bullet a3">
+          <div class="num">02</div>
+          <div class="txt">Delete expired pastes<span class="sub">Scan created_at + expiration on a schedule (cron), delete row + object</span></div>
+        </div>
+        <div class="bullet a4">
+          <div class="num">03</div>
+          <div class="txt">Read a paste<span class="sub">GET shortlink → lookup row → stream object from the store</span></div>
+        </div>
+      </div>
+      <div class="note a5">Anything slow or bursty becomes a queue consumer.</div>
+    </div>
+<div id="s7" class="scene" data-layout-allow-occlusion style="z-index:8">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 4 · Scale the design</div>
+      <h2 class="a1">Attack the bottlenecks, name the trade-offs</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 1640 640" preserveAspectRatio="none">
+          <defs>
+            <marker id="arw-warm" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#ffb76b" />
+            </marker>
+            <marker id="arw-cool" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#7da4ff" />
+            </marker>
+            <marker id="arw-muted" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#97a3bd" />
+            </marker>
+          </defs>
+          <path class="dedge solid cool edge0" d="M 306 252.1 L 414 202.15" marker-end="url(#arw-cool)" />
+        
+        <path class="dedge solid warm edge1" d="M 570 206 L 570 424" marker-end="url(#arw-warm)" />
+        <text class="dlabel a8" data-layout-allow-occlusion x="570" y="299" text-anchor="middle">read</text>
+        <path class="dedge dashed muted edge2" d="M 668.5945945945946 424 L 951.4054054054054 206" marker-end="url(#arw-muted)" />
+        <text class="dlabel a9" data-layout-allow-occlusion x="810" y="299" text-anchor="middle">miss</text>
+        <path class="dedge solid warm edge3" d="M 726 130 L 894 130" marker-end="url(#arw-warm)" />
+        <text class="dlabel a10" data-layout-allow-occlusion x="810" y="114" text-anchor="middle">writes</text>
+        <path class="dedge solid good edge4" d="M 668.5945945945946 206 L 951.4054054054054 424" marker-end="url(#arw-good)" />
+        <text class="dlabel a11" data-layout-allow-occlusion x="810" y="299" text-anchor="middle">fire-and-forget</text>
+        <path class="dedge solid good edge5" d="M 1206 500 L 1324 500" marker-end="url(#arw-good)" />
+        
+        </svg>
+        <div class="dnode lb a2" style="left:40px; top:240px; width:260px; height:150px;">
+            <div class="l">Load balancer</div><div class="s">L7 · round robin</div>
+          </div>
+        <div class="dnode service a3" style="left:420px; top:60px; width:300px; height:140px;">
+            <div class="l">Web servers</div><div class="s">stateless · scale out</div>
+          </div>
+        <div class="dnode cache a4" style="left:420px; top:430px; width:300px; height:140px;">
+            <div class="l">Cache</div><div class="s">hot shortlinks</div>
+          </div>
+        <div class="dnode db a5" style="left:900px; top:60px; width:300px; height:140px;">
+            <div class="l">Sharded SQL</div><div class="s">by shortlink</div>
+          </div>
+        <div class="dnode queue a6" style="left:900px; top:430px; width:300px; height:140px;">
+            <div class="l">Queue</div><div class="s">analytics</div>
+          </div>
+        <div class="dnode hl a7" style="left:1330px; top:430px; width:260px; height:140px;">
+            <div class="l">Workers</div><div class="s">aggregate</div>
+          </div>
+      </div>
+      <div class="note a12">Cache-aside on reads · shard the writes · replicate for analytics · queue the events.</div>
+    </div>
+<div id="s8" class="scene" data-layout-allow-occlusion style="z-index:9">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Additional talking points</div>
+      <h2 class="a1">What else to raise in the room</h2>
+      <div class="cards c4">
+        <div class="card cold a2">
+            <span class="tag cool">Debate</span>
+            <h3>NoSQL?</h3>
+            <p>A key-value store maps shortlink → path naturally — but you lose joins. Defend your choice.</p>
+          </div>
+        <div class="card hot a3">
+            <span class="tag warm">Speed</span>
+            <h3>Caching</h3>
+            <p>Hot links dominate: LRU cache in front of the DB, TTL on mutable rows.</p>
+          </div>
+        <div class="card  a4">
+            <span class="tag good">Queue</span>
+            <h3>Asynchronism</h3>
+            <p>Analytics and cleanup leave the request path via queues and microservices.</p>
+          </div>
+        <div class="card  a5">
+            <span class="tag bad">Edge</span>
+            <h3>Security</h3>
+            <p>Rate limit writes, scan pastes for malware, expire by default.</p>
+          </div>
+      </div>
+      <div class="note a6">End with latency numbers: memory 250µs/MB vs disk 80× slower — that's why caching wins.</div>
+    </div>
+<div id="s9" class="scene" data-layout-allow-occlusion style="z-index:10">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        <div class="ghost" data-layout-ignore>KEEP BUILDING</div>
+      </div>
+      
+      <div class="outro-wrap">
+        <div class="eyebrow a0">Chapter 08 recap</div>
+        <h2 class="a1">Worked example recap</h2>
+        <div class="recap">
+          <div class="r a2"><i>&#10003;</i><span>Requirements → math → boxes → core → scale</span></div>
+          <div class="r a3"><i>&#10003;</i><span>MD5 + Base62 → 7 chars → 3.5T key space</span></div>
+          <div class="r a4"><i>&#10003;</i><span>PK index for uniqueness, index on created_at</span></div>
+          <div class="r a5"><i>&#10003;</i><span>Cache reads, shard writes, queue the rest</span></div>
+        </div>
+        <div class="next-chip a6"><span class="k">Next</span><span>Chapter 09 · Worked Examples: Timeline & Web Crawler</span></div>
+      </div>
+    </div>
+      <div id="hud">
+        <div class="brand">System Design Primer</div>
+        <div class="chapter"><b>CH 08</b> &nbsp;·&nbsp; Worked Example: URL Shortener</div>
+        <div id="hud-track"><div id="hud-progress"></div></div>
+      </div>
+    </div>
+    <script>
+  var tl = gsap.timeline({ paused: true });
+  tl.from("#s0 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 0.3);
+  tl.from("#s0 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 0.46);
+  tl.from("#s0 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 0.62);
+  tl.to("#s0 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+  tl.to("#s0 .ghost", { x: -70, duration: 7, ease: "none" }, 0);
+  tl.from("#s1 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 7.45);
+  tl.from("#s1 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 7.61);
+  tl.from("#s1 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 7.77);
+  tl.from("#s1 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 7.93);
+  tl.from("#s1 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 8.09);
+  tl.from("#s1 .a5", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 8.25);
+  tl.from("#s1 .a6", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 8.41);
+  tl.to("#s1 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7);
+  tl.from("#s2 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 21.45);
+  tl.from("#s2 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 21.61);
+  tl.from("#s2 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 21.77);
+  tl.from("#s2 .a3", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 21.93);
+  tl.from("#s2 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 22.09);
+  tl.from("#s2 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 22.25);
+  tl.from("#s2 .a6", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 22.41);
+  tl.to("#s2 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21);
+  tl.from("#s3 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 31.45);
+  tl.from("#s3 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 31.61);
+  tl.from("#s3 .a2", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power3.out" }), 31.77);
+  tl.from("#s3 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 31.93);
+  tl.from("#s3 .a4", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "back.out(1.15)" }), 32.09);
+  tl.from("#s3 .a5", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power2.out" }), 32.25);
+  tl.from("#s3 .a6", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 32.41);
+  tl.fromTo("#s3 .a7", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 32.57);
+  tl.fromTo("#s3 .edge0", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 32.73);
+  tl.fromTo("#s3 .a8", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 32.89);
+  tl.fromTo("#s3 .edge1", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.05);
+  tl.fromTo("#s3 .a9", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 33.21);
+  tl.fromTo("#s3 .edge2", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.37);
+  tl.fromTo("#s3 .a10", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 33.53);
+  tl.fromTo("#s3 .edge3", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.69);
+  tl.fromTo("#s3 .a11", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 33.85);
+  tl.fromTo("#s3 .edge4", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 34.01);
+  tl.from("#s3 .a12", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 34.17);
+  tl.to("#s3 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 31);
+  tl.from("#s4 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 47.45);
+  tl.from("#s4 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 47.61);
+  tl.from("#s4 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 47.77);
+  tl.fromTo("#s4 .l0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 47.93);
+  tl.fromTo("#s4 .l1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 48.09);
+  tl.fromTo("#s4 .l2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 48.25);
+  tl.fromTo("#s4 .l3", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 48.41);
+  tl.fromTo("#s4 .l4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 48.57);
+  tl.fromTo("#s4 .l5", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 48.73);
+  tl.from("#s4 .a3", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 48.89);
+  tl.to("#s4 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 47);
+  tl.from("#s5 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 62.45);
+  tl.from("#s5 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 62.61);
+  tl.from("#s5 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 62.77);
+  tl.fromTo("#s5 .l0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 62.93);
+  tl.fromTo("#s5 .l1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.09);
+  tl.fromTo("#s5 .l2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.25);
+  tl.fromTo("#s5 .l3", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.41);
+  tl.fromTo("#s5 .l4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.57);
+  tl.fromTo("#s5 .l5", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.73);
+  tl.fromTo("#s5 .l6", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 63.89);
+  tl.from("#s5 .a3", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 64.05);
+  tl.to("#s5 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 62);
+  tl.from("#s6 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 76.45);
+  tl.from("#s6 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 76.61);
+  tl.from("#s6 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 76.77);
+  tl.from("#s6 .a3", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 76.93);
+  tl.from("#s6 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 77.09);
+  tl.from("#s6 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 77.25);
+  tl.to("#s6 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 76);
+  tl.from("#s7 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 89.45);
+  tl.from("#s7 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 89.61);
+  tl.from("#s7 .a2", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 89.77);
+  tl.from("#s7 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power3.out" }), 89.93);
+  tl.from("#s7 .a4", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 90.09);
+  tl.from("#s7 .a5", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "back.out(1.15)" }), 90.25);
+  tl.from("#s7 .a6", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power2.out" }), 90.41);
+  tl.from("#s7 .a7", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 90.57);
+  tl.fromTo("#s7 .edge0", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 90.73);
+  tl.fromTo("#s7 .a8", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 90.89);
+  tl.fromTo("#s7 .edge1", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 91.05);
+  tl.fromTo("#s7 .a9", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 91.21);
+  tl.fromTo("#s7 .edge2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 91.37);
+  tl.fromTo("#s7 .a10", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 91.53);
+  tl.fromTo("#s7 .edge3", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 91.69);
+  tl.fromTo("#s7 .a11", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 91.85);
+  tl.fromTo("#s7 .edge4", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 92.01);
+  tl.fromTo("#s7 .edge5", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 92.17);
+  tl.from("#s7 .a12", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 92.33);
+  tl.to("#s7 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 4, ease: "sine.inOut" }, 89);
+  tl.from("#s8 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 106.45);
+  tl.from("#s8 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 106.61);
+  tl.from("#s8 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 106.77);
+  tl.from("#s8 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 106.93);
+  tl.from("#s8 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 107.09);
+  tl.from("#s8 .a5", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power2.out" }), 107.25);
+  tl.from("#s8 .a6", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 107.41);
+  tl.to("#s8 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 106);
+  tl.from("#s9 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 119.45);
+  tl.from("#s9 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 119.61);
+  tl.from("#s9 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 119.77);
+  tl.from("#s9 .a3", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 119.93);
+  tl.from("#s9 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 120.09);
+  tl.from("#s9 .a5", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 120.25);
+  tl.from("#s9 .a6", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power3.out" }), 120.41);
+  tl.to("#s9 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 119);
+  tl.to("#s9 .ghost", { x: -70, duration: 8, ease: "none" }, 119);
+  tl.to("#s0", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 7);
+  tl.fromTo("#s1", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 7);
+  tl.set("#s0", { display: "none" }, 7.52);
+  tl.to("#s1", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 21);
+  tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 21);
+  tl.set("#s1", { display: "none" }, 21.52);
+  tl.fromTo("#s3", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 31);
+  tl.set("#s2", { display: "none" }, 31.52);
+  tl.to("#s3", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 47);
+  tl.fromTo("#s4", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 47);
+  tl.set("#s3", { display: "none" }, 47.52);
+  tl.to("#s4", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 62);
+  tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 62);
+  tl.set("#s4", { display: "none" }, 62.52);
+  tl.fromTo("#s6", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 76);
+  tl.set("#s5", { display: "none" }, 76.52);
+  tl.to("#s6", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 89);
+  tl.fromTo("#s7", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 89);
+  tl.set("#s6", { display: "none" }, 89.52);
+  tl.to("#s7", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 106);
+  tl.fromTo("#s8", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 106);
+  tl.set("#s7", { display: "none" }, 106.52);
+  tl.fromTo("#s9", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 119);
+  tl.set("#s8", { display: "none" }, 119.52);
+  tl.fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+  tl.fromTo("#hud-progress", { scaleX: 0 }, { scaleX: 1, duration: 127, ease: "none" }, 0);
+  tl.to("#s9", { opacity: 0, duration: 0.4, ease: "power2.in" }, 126.55);
+  tl.to("#hud", { opacity: 0, duration: 0.4, ease: "power2.in" }, 126.55);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
