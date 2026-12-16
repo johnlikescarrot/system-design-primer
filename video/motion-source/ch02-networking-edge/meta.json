@@ -1,0 +1,9 @@
+{
+  "id": "ch02-networking-edge",
+  "name": "Edge, Networking & Application Layer",
+  "description": "DNS, Push & Pull CDNs, Load Balancers (L4/L7), vertical vs horizontal scaling, reverse proxies, microservices, and service discovery.",
+  "scenes": 7,
+  "durationSeconds": 106.038,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

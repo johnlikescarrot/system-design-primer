@@ -1,0 +1,63 @@
+1
+00:00:00,550 --> 00:00:08,117
+Chapter five gives you the numbers to memorize, then walks step by step through scaling an app from one box to
+
+2
+00:00:08,167 --> 00:00:09,849
+ten million users on AWS.
+
+3
+00:00:09,899 --> 00:00:16,244
+Memorize powers of two from one KB at two to the tenth to one TB at two to the fortieth.
+
+4
+00:00:16,294 --> 00:00:22,421
+At 2.5 million seconds per month, one billion monthly requests equals 400 per second.
+
+5
+00:00:22,471 --> 00:00:30,364
+Latency spans eight orders of magnitude: RAM is 100 nanoseconds, 1 MB sequential RAM is 250 microseconds, SSD is
+
+6
+00:00:30,414 --> 00:00:38,024
+four times slower, intra-datacenter round trip is half a millisecond, and transatlantic is 150 milliseconds.
+
+7
+00:00:38,074 --> 00:00:45,051
+Case one targets 10 million users, 400 writes and 40,000 reads per second, and 1 TB monthly.
+
+8
+00:00:45,101 --> 00:00:52,079
+Start at Stage zero: one EC2 box with web and MySQL, Elastic IP, Route 53, and locked ports.
+
+9
+00:00:52,129 --> 00:00:57,127
+At Users plus, move assets to S3 and MySQL to RDS in a private VPC.
+
+10
+00:00:57,177 --> 00:01:04,587
+At double plus, add ELB with SSL, split web and app servers, CloudFront CDN, and multi-AZ failover.
+
+11
+00:01:04,637 --> 00:01:12,582
+At triple plus, ease 100-to-1 reads with ElastiCache for hot queries and sessions, plus MySQL read replicas.
+
+12
+00:01:12,632 --> 00:01:18,578
+At quadruple plus, add autoscaling, DevOps automation, and six monitoring layers.
+
+13
+00:01:18,628 --> 00:01:26,673
+At quintuple plus, move cold data to Redshift, use DynamoDB where fit, shard or federate SQL writes, and offload
+
+14
+00:01:26,723 --> 00:01:29,925
+thumbnails to SQS with EC2 or Lambda workers.
+
+15
+00:01:29,975 --> 00:01:35,531
+Golden rule for every case study: never leap straight to the final diagram.
+
+16
+00:01:35,581 --> 00:01:41,659
+Benchmark, profile, fix the real bottleneck while weighing trade-offs, and repeat.

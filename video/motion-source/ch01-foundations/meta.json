@@ -1,0 +1,9 @@
+{
+  "id": "ch01-foundations",
+  "name": "Foundations & Interview Framework",
+  "description": "Study guide, 4-step interview method, performance vs scalability, latency vs throughput, CAP theorem, consistency, and availability.",
+  "scenes": 7,
+  "durationSeconds": 105.386,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

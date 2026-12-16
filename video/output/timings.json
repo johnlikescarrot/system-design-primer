@@ -1,0 +1,1832 @@
+[
+  {
+    "chapterSlug": "ch01-foundations",
+    "audioDuration": 103.98550724637681,
+    "audioOffset": 0.55,
+    "totalDuration": 105.3855072463768,
+    "scenes": [
+      {
+        "sceneId": "01-01",
+        "start": 0,
+        "duration": 11.461247915865078,
+        "captions": [
+          {
+            "sceneId": "01-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.193828658622811,
+            "text": "Welcome to The System Design Primer, the complete masterclass on designing large-scale distributed systems and"
+          },
+          {
+            "sceneId": "01-01",
+            "index": 1,
+            "start": 8.243828658622812,
+            "end": 11.411247915865077,
+            "text": "excelling in every technical design interview."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-02",
+        "start": 11.461247915865078,
+        "duration": 12.948890598948312,
+        "captions": [
+          {
+            "sceneId": "01-02",
+            "index": 0,
+            "start": 11.461247915865078,
+            "end": 14.849653894116889,
+            "text": "You do not need to memorize everything at once."
+          },
+          {
+            "sceneId": "01-02",
+            "index": 1,
+            "start": 14.89965389411689,
+            "end": 22.82382946070088,
+            "text": "Match your study timeline from short to long, start broad then go deep, and reinforce concepts with the three"
+          },
+          {
+            "sceneId": "01-02",
+            "index": 2,
+            "start": 22.87382946070088,
+            "end": 24.36013851481339,
+            "text": "Anki flashcard decks."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-03",
+        "start": 24.41013851481339,
+        "duration": 15.249454918558413,
+        "captions": [
+          {
+            "sceneId": "01-03",
+            "index": 0,
+            "start": 24.41013851481339,
+            "end": 30.28225692978753,
+            "text": "Treat every system design interview as an open-ended conversation that you lead."
+          },
+          {
+            "sceneId": "01-03",
+            "index": 1,
+            "start": 30.33225692978753,
+            "end": 38.27711679000262,
+            "text": "Follow four repeatable steps: scope requirements, sketch the high-level design, detail core components, then"
+          },
+          {
+            "sceneId": "01-03",
+            "index": 2,
+            "start": 38.32711679000262,
+            "end": 39.609593433371806,
+            "text": "scale iteratively."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-04",
+        "start": 39.6595934333718,
+        "duration": 14.394959599846096,
+        "captions": [
+          {
+            "sceneId": "01-04",
+            "index": 0,
+            "start": 39.6595934333718,
+            "end": 42.03400768176694,
+            "text": "First, separate core trade-offs."
+          },
+          {
+            "sceneId": "01-04",
+            "index": 1,
+            "start": 42.084007681766934,
+            "end": 49.45877631747703,
+            "text": "A performance issue slows one user down, while a scalability issue only surfaces under heavy load."
+          },
+          {
+            "sceneId": "01-04",
+            "index": 2,
+            "start": 49.50877631747703,
+            "end": 54.0045530332179,
+            "text": "Meanwhile, aim for maximal throughput at acceptable latency."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-05",
+        "start": 54.0545530332179,
+        "duration": 16.82698473771964,
+        "captions": [
+          {
+            "sceneId": "01-05",
+            "index": 0,
+            "start": 54.0545530332179,
+            "end": 61.046683209796605,
+            "text": "In distributed systems, networks inevitably partition, so you must support partition tolerance."
+          },
+          {
+            "sceneId": "01-05",
+            "index": 1,
+            "start": 61.0966832097966,
+            "end": 69.2748563634833,
+            "text": "The CAP theorem forces a choice between consistency, returning fresh data or an error, and availability, always"
+          },
+          {
+            "sceneId": "01-05",
+            "index": 2,
+            "start": 69.32485636348329,
+            "end": 70.83153777093753,
+            "text": "returning a response."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-06",
+        "start": 70.88153777093754,
+        "duration": 15.31518532769013,
+        "captions": [
+          {
+            "sceneId": "01-06",
+            "index": 0,
+            "start": 70.88153777093754,
+            "end": 78.77539558109457,
+            "text": "When data has multiple copies, choose how replicas synchronize: weak consistency for real-time audio and video,"
+          },
+          {
+            "sceneId": "01-06",
+            "index": 1,
+            "start": 78.82539558109457,
+            "end": 86.14672309862767,
+            "text": "eventual consistency for high availability like DNS, or strong consistency for transactional databases."
+          }
+        ]
+      },
+      {
+        "sceneId": "01-07",
+        "start": 86.19672309862767,
+        "duration": 19.188784147749132,
+        "captions": [
+          {
+            "sceneId": "01-07",
+            "index": 0,
+            "start": 86.19672309862767,
+            "end": 90.74998065798171,
+            "text": "Finally, high availability relies on failover and replication."
+          },
+          {
+            "sceneId": "01-07",
+            "index": 1,
+            "start": 90.7999806579817,
+            "end": 97.50637481767876,
+            "text": "Active-passive uses heartbeats and hot or cold standby, while active-active shares traffic."
+          },
+          {
+            "sceneId": "01-07",
+            "index": 2,
+            "start": 97.55637481767876,
+            "end": 104.48550724637681,
+            "text": "Remember the nines: components in sequence drop uptime, while parallel components multiply it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch02-networking-edge",
+    "audioDuration": 104.63768115942028,
+    "audioOffset": 0.55,
+    "totalDuration": 106.03768115942027,
+    "scenes": [
+      {
+        "sceneId": "02-01",
+        "start": 0,
+        "duration": 11.706951492707905,
+        "captions": [
+          {
+            "sceneId": "02-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.9451924493414,
+            "text": "Chapter two traces a request from browser to application tier: DNS, CDNs, load balancers, horizontal scaling,"
+          },
+          {
+            "sceneId": "02-01",
+            "index": 1,
+            "start": 8.9951924493414,
+            "end": 11.656951492707904,
+            "text": "reverse proxies, and microservices."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-02",
+        "start": 11.706951492707905,
+        "duration": 14.9199469665798,
+        "captions": [
+          {
+            "sceneId": "02-02",
+            "index": 0,
+            "start": 11.706951492707905,
+            "end": 19.15296349524075,
+            "text": "DNS translates human domain names into IP addresses through a cached hierarchy governed by time to live."
+          },
+          {
+            "sceneId": "02-02",
+            "index": 1,
+            "start": 19.202963495240752,
+            "end": 26.576898459287705,
+            "text": "Managed providers like Route 53 and Cloudflare route via weighted round robin, latency, or geolocation."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-03",
+        "start": 26.626898459287705,
+        "duration": 15.580121611118724,
+        "captions": [
+          {
+            "sceneId": "02-03",
+            "index": 0,
+            "start": 26.626898459287705,
+            "end": 34.00630830162673,
+            "text": "Content delivery networks place static and sometimes dynamic assets close to users, cutting latency and"
+          },
+          {
+            "sceneId": "02-03",
+            "index": 1,
+            "start": 34.05630830162673,
+            "end": 35.665302732440296,
+            "text": "offloading your origin."
+          },
+          {
+            "sceneId": "02-03",
+            "index": 2,
+            "start": 35.71530273244029,
+            "end": 42.15702007040643,
+            "text": "Push CDNs fit low-traffic stable files, while pull CDNs fit heavy traffic with TTL expiry."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-04",
+        "start": 42.20702007040643,
+        "duration": 16.96648836465048,
+        "captions": [
+          {
+            "sceneId": "02-04",
+            "index": 0,
+            "start": 42.20702007040643,
+            "end": 50.05521292981269,
+            "text": "Load balancers spread incoming traffic across healthy servers, terminate SSL, and eliminate single points of"
+          },
+          {
+            "sceneId": "02-04",
+            "index": 1,
+            "start": 50.10521292981269,
+            "end": 50.93278991419116,
+            "text": "failure."
+          },
+          {
+            "sceneId": "02-04",
+            "index": 2,
+            "start": 50.98278991419116,
+            "end": 59.12350843505691,
+            "text": "Layer four routes fast using IP addresses and ports, while layer seven inspects HTTP headers, URLs, and cookies."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-05",
+        "start": 59.17350843505691,
+        "duration": 15.316051753303164,
+        "captions": [
+          {
+            "sceneId": "02-05",
+            "index": 0,
+            "start": 59.17350843505691,
+            "end": 64.75126698627064,
+            "text": "Horizontal scaling adds commodity servers instead of buying one larger machine."
+          },
+          {
+            "sceneId": "02-05",
+            "index": 1,
+            "start": 64.80126698627063,
+            "end": 72.65862393797599,
+            "text": "It is cheaper and more resilient than vertical scaling, provided your servers stay stateless by moving sessions"
+          },
+          {
+            "sceneId": "02-05",
+            "index": 2,
+            "start": 72.70862393797599,
+            "end": 74.43956018836008,
+            "text": "into Redis or a database."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-06",
+        "start": 74.48956018836007,
+        "duration": 13.731632606409732,
+        "captions": [
+          {
+            "sceneId": "02-06",
+            "index": 0,
+            "start": 74.48956018836007,
+            "end": 79.20949572532346,
+            "text": "A reverse proxy hides internal services behind one public address."
+          },
+          {
+            "sceneId": "02-06",
+            "index": 1,
+            "start": 79.25949572532346,
+            "end": 87.3039317880492,
+            "text": "Unlike a load balancer for multiple servers, it adds security, compression, caching, and static serving even for"
+          },
+          {
+            "sceneId": "02-06",
+            "index": 2,
+            "start": 87.3539317880492,
+            "end": 88.17119279476981,
+            "text": "one."
+          }
+        ]
+      },
+      {
+        "sceneId": "02-07",
+        "start": 88.2211927947698,
+        "duration": 17.816488364650468,
+        "captions": [
+          {
+            "sceneId": "02-07",
+            "index": 0,
+            "start": 88.2211927947698,
+            "end": 94.04420799791805,
+            "text": "Separating the web tier from the application layer lets each scale independently."
+          },
+          {
+            "sceneId": "02-07",
+            "index": 1,
+            "start": 94.09420799791805,
+            "end": 102.01990765651443,
+            "text": "Microservices break systems into small deployable units like feed and search, while Consul, Etcd, or Zookeeper"
+          },
+          {
+            "sceneId": "02-07",
+            "index": 2,
+            "start": 102.06990765651443,
+            "end": 105.1376811594203,
+            "text": "handle service discovery and health checks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch03-databases",
+    "audioDuration": 106.30434782608695,
+    "audioOffset": 0.55,
+    "totalDuration": 107.70434782608694,
+    "scenes": [
+      {
+        "sceneId": "03-01",
+        "start": 0,
+        "duration": 11.706186080662926,
+        "captions": [
+          {
+            "sceneId": "03-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.353367833098243,
+            "text": "Chapter three covers persistence: ACID relational databases, six SQL scaling patterns, BASE semantics, four"
+          },
+          {
+            "sceneId": "03-01",
+            "index": 1,
+            "start": 8.403367833098244,
+            "end": 11.656186080662925,
+            "text": "NoSQL families, and choosing the right store."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-02",
+        "start": 11.706186080662926,
+        "duration": 15.323726857922066,
+        "captions": [
+          {
+            "sceneId": "03-02",
+            "index": 0,
+            "start": 11.706186080662926,
+            "end": 19.773209713324615,
+            "text": "Relational databases store structured tables with ACID transactions: atomicity, consistency, isolation, and"
+          },
+          {
+            "sceneId": "03-02",
+            "index": 1,
+            "start": 19.823209713324616,
+            "end": 20.683530120725926,
+            "text": "durability."
+          },
+          {
+            "sceneId": "03-02",
+            "index": 2,
+            "start": 20.733530120725927,
+            "end": 26.97991293858499,
+            "text": "Scale them with replication, federation, sharding, denormalization, and SQL tuning."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-03",
+        "start": 27.029912938584992,
+        "duration": 14.0414066187654,
+        "captions": [
+          {
+            "sceneId": "03-03",
+            "index": 0,
+            "start": 27.029912938584992,
+            "end": 33.63872432480364,
+            "text": "Master-slave replication writes to one master and reads from replicas, promoting on failure."
+          },
+          {
+            "sceneId": "03-03",
+            "index": 1,
+            "start": 33.68872432480364,
+            "end": 41.021319557350395,
+            "text": "Master-master accepts writes on both, adding conflict resolution, sync latency, or looser consistency."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-04",
+        "start": 41.07131955735039,
+        "duration": 13.272014475271405,
+        "captions": [
+          {
+            "sceneId": "03-04",
+            "index": 0,
+            "start": 41.07131955735039,
+            "end": 45.56361328150745,
+            "text": "Federation splits databases by function like users and products."
+          },
+          {
+            "sceneId": "03-04",
+            "index": 1,
+            "start": 45.61361328150745,
+            "end": 53.01581392270263,
+            "text": "Sharding splits one table across machines, shrinking indices for parallel writes, but adds hot shards and"
+          },
+          {
+            "sceneId": "03-04",
+            "index": 2,
+            "start": 53.065813922702624,
+            "end": 54.2933340326218,
+            "text": "cross-shard joins."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-05",
+        "start": 54.3433340326218,
+        "duration": 13.272014475271419,
+        "captions": [
+          {
+            "sceneId": "03-05",
+            "index": 0,
+            "start": 54.3433340326218,
+            "end": 58.71733885771227,
+            "text": "Denormalization duplicates data to avoid joins on heavy reads."
+          },
+          {
+            "sceneId": "03-05",
+            "index": 1,
+            "start": 58.76733885771227,
+            "end": 66.7090895094886,
+            "text": "Pair it with SQL tuning: profile the slow query log, tighten column types, add B-tree indices, and partition hot"
+          },
+          {
+            "sceneId": "03-05",
+            "index": 2,
+            "start": 66.7590895094886,
+            "end": 67.56534850789322,
+            "text": "tables."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-06",
+        "start": 67.61534850789322,
+        "duration": 13.464362511144898,
+        "captions": [
+          {
+            "sceneId": "03-06",
+            "index": 0,
+            "start": 67.61534850789322,
+            "end": 71.5168462013814,
+            "text": "NoSQL denormalizes data and joins in application code."
+          },
+          {
+            "sceneId": "03-06",
+            "index": 1,
+            "start": 71.5668462013814,
+            "end": 79.34666570514501,
+            "text": "Most follow BASE: basically available, soft state, and eventual consistency, trading strict consistency for"
+          },
+          {
+            "sceneId": "03-06",
+            "index": 2,
+            "start": 79.39666570514501,
+            "end": 81.02971101903813,
+            "text": "availability and scale."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-07",
+        "start": 81.07971101903811,
+        "duration": 11.925578224156922,
+        "captions": [
+          {
+            "sceneId": "03-07",
+            "index": 0,
+            "start": 81.07971101903811,
+            "end": 88.95629295245979,
+            "text": "Match four NoSQL models to your data: key-value acts like a hash table, document stores JSON, wide-column holds"
+          },
+          {
+            "sceneId": "03-07",
+            "index": 1,
+            "start": 89.00629295245979,
+            "end": 92.95528924319504,
+            "text": "sparse nested maps, and graphs model rich relationships."
+          }
+        ]
+      },
+      {
+        "sceneId": "03-08",
+        "start": 93.00528924319504,
+        "duration": 14.699058582891908,
+        "captions": [
+          {
+            "sceneId": "03-08",
+            "index": 0,
+            "start": 93.00528924319504,
+            "end": 97.31659498476874,
+            "text": "Pick SQL for structured schemas, complex joins, and ACID."
+          },
+          {
+            "sceneId": "03-08",
+            "index": 1,
+            "start": 97.36659498476874,
+            "end": 105.88617819628197,
+            "text": "Pick NoSQL for semi-structured data, rapid prototyping, or extreme scale like clickstreams, leaderboards, carts,"
+          },
+          {
+            "sceneId": "03-08",
+            "index": 2,
+            "start": 105.93617819628197,
+            "end": 106.80434782608697,
+            "text": "and lookups."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch04-cache-async-proto",
+    "audioDuration": 98.55072463768116,
+    "audioOffset": 0.55,
+    "totalDuration": 99.95072463768115,
+    "scenes": [
+      {
+        "sceneId": "04-01",
+        "start": 0,
+        "duration": 12.635803151913931,
+        "captions": [
+          {
+            "sceneId": "04-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.5819174451449,
+            "text": "Chapter four covers distributed glue: multi-tier caching, update strategies, async queues with back pressure,"
+          },
+          {
+            "sceneId": "04-01",
+            "index": 1,
+            "start": 8.6319174451449,
+            "end": 12.585803151913932,
+            "text": "network protocols, security, and three bonus patterns."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-02",
+        "start": 12.635803151913931,
+        "duration": 13.307240704500979,
+        "captions": [
+          {
+            "sceneId": "04-02",
+            "index": 0,
+            "start": 12.635803151913931,
+            "end": 19.277883737414424,
+            "text": "Cache across five tiers: browser, CDN, reverse proxy, Redis or Memcached, and database."
+          },
+          {
+            "sceneId": "04-02",
+            "index": 1,
+            "start": 19.327883737414425,
+            "end": 25.89304385641491,
+            "text": "Prefer object caching over query hashing, evict with LRU, and avoid local file caches."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-03",
+        "start": 25.94304385641491,
+        "duration": 11.635799843066067,
+        "captions": [
+          {
+            "sceneId": "04-03",
+            "index": 0,
+            "start": 25.94304385641491,
+            "end": 31.13633637829036,
+            "text": "Cache-aside lazy-loads on demand, taking three trips per miss with a TTL."
+          },
+          {
+            "sceneId": "04-03",
+            "index": 1,
+            "start": 31.18633637829036,
+            "end": 37.52884369948098,
+            "text": "Write-through updates cache and database together for fresh reads, trading slower writes."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-04",
+        "start": 37.57884369948098,
+        "duration": 11.314368908174743,
+        "captions": [
+          {
+            "sceneId": "04-04",
+            "index": 0,
+            "start": 37.57884369948098,
+            "end": 43.46888737627272,
+            "text": "Write-behind returns fast and flushes asynchronously, risking loss on a cache crash."
+          },
+          {
+            "sceneId": "04-04",
+            "index": 1,
+            "start": 43.518887376272716,
+            "end": 48.84321260765572,
+            "text": "Refresh-ahead reloads hot keys before expiry when predictions stay accurate."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-05",
+        "start": 48.89321260765572,
+        "duration": 11.957230777957399,
+        "captions": [
+          {
+            "sceneId": "04-05",
+            "index": 0,
+            "start": 48.89321260765572,
+            "end": 54.78469373956002,
+            "text": "Queues move heavy work off the request path via Redis, RabbitMQ, SQS, or Celery."
+          },
+          {
+            "sceneId": "04-05",
+            "index": 1,
+            "start": 54.83469373956002,
+            "end": 60.80044338561312,
+            "text": "Add back pressure: bound queue size and return HTTP 503 with exponential backoff."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-06",
+        "start": 60.85044338561312,
+        "duration": 12.792951208674864,
+        "captions": [
+          {
+            "sceneId": "04-06",
+            "index": 0,
+            "start": 60.85044338561312,
+            "end": 64.97052140391045,
+            "text": "HTTP defines verbs with clear safety and idempotency rules."
+          },
+          {
+            "sceneId": "04-06",
+            "index": 1,
+            "start": 65.02052140391045,
+            "end": 72.74524313293938,
+            "text": "Below it, TCP guarantees ordered delivery via handshakes and retries; UDP drops guarantees for low latency and"
+          },
+          {
+            "sceneId": "04-06",
+            "index": 2,
+            "start": 72.79524313293938,
+            "end": 73.59339459428799,
+            "text": "broadcast."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-07",
+        "start": 73.64339459428798,
+        "duration": 12.985809769609645,
+        "captions": [
+          {
+            "sceneId": "04-07",
+            "index": 0,
+            "start": 73.64339459428798,
+            "end": 81.31273706844483,
+            "text": "RPC invokes actions via Protobuf, Thrift, or Avro, great for fast internal services though tightly coupled."
+          },
+          {
+            "sceneId": "04-07",
+            "index": 1,
+            "start": 81.36273706844483,
+            "end": 86.57920436389763,
+            "text": "REST exposes stateless resources via URIs and HTTP verbs for public APIs."
+          }
+        ]
+      },
+      {
+        "sceneId": "04-08",
+        "start": 86.62920436389763,
+        "duration": 13.32152027378352,
+        "captions": [
+          {
+            "sceneId": "04-08",
+            "index": 0,
+            "start": 86.62920436389763,
+            "end": 94.39268694506322,
+            "text": "Encrypt in transit and at rest, sanitize inputs, use parameterized queries, and enforce least privilege."
+          },
+          {
+            "sceneId": "04-08",
+            "index": 1,
+            "start": 94.44268694506322,
+            "end": 99.05072463768116,
+            "text": "Also master consistent hashing, MapReduce, and scatter-gather."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch05-numbers-aws",
+    "audioDuration": 101.15942028985506,
+    "audioOffset": 0.55,
+    "totalDuration": 102.55942028985505,
+    "scenes": [
+      {
+        "sceneId": "05-01",
+        "start": 0,
+        "duration": 9.898703595939443,
+        "captions": [
+          {
+            "sceneId": "05-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.117462189283989,
+            "text": "Chapter five gives you the numbers to memorize, then walks step by step through scaling an app from one box to"
+          },
+          {
+            "sceneId": "05-01",
+            "index": 1,
+            "start": 8.16746218928399,
+            "end": 9.84870359593944,
+            "text": "ten million users on AWS."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-02",
+        "start": 9.898703595939443,
+        "duration": 12.572394491090973,
+        "captions": [
+          {
+            "sceneId": "05-02",
+            "index": 0,
+            "start": 9.898703595939443,
+            "end": 16.243910042274734,
+            "text": "Memorize powers of two from one KB at two to the tenth to one TB at two to the fortieth."
+          },
+          {
+            "sceneId": "05-02",
+            "index": 1,
+            "start": 16.293910042274735,
+            "end": 22.421098087030416,
+            "text": "At 2.5 million seconds per month, one billion monthly requests equals 400 per second."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-03",
+        "start": 22.471098087030416,
+        "duration": 15.602663932533407,
+        "captions": [
+          {
+            "sceneId": "05-03",
+            "index": 0,
+            "start": 22.471098087030416,
+            "end": 30.364272452683785,
+            "text": "Latency spans eight orders of magnitude: RAM is 100 nanoseconds, 1 MB sequential RAM is 250 microseconds, SSD is"
+          },
+          {
+            "sceneId": "05-03",
+            "index": 1,
+            "start": 30.414272452683786,
+            "end": 38.023762019563826,
+            "text": "four times slower, intra-datacenter round trip is half a millisecond, and transatlantic is 150 milliseconds."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-04",
+        "start": 38.07376201956382,
+        "duration": 14.055292302860686,
+        "captions": [
+          {
+            "sceneId": "05-04",
+            "index": 0,
+            "start": 38.07376201956382,
+            "end": 45.051408170994165,
+            "text": "Case one targets 10 million users, 400 writes and 40,000 reads per second, and 1 TB monthly."
+          },
+          {
+            "sceneId": "05-04",
+            "index": 1,
+            "start": 45.10140817099416,
+            "end": 52.07905432242451,
+            "text": "Start at Stage zero: one EC2 box with web and MySQL, Elastic IP, Route 53, and locked ports."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-05",
+        "start": 52.12905432242451,
+        "duration": 12.50792067318794,
+        "captions": [
+          {
+            "sceneId": "05-05",
+            "index": 0,
+            "start": 52.12905432242451,
+            "end": 57.12743194353049,
+            "text": "At Users plus, move assets to S3 and MySQL to RDS in a private VPC."
+          },
+          {
+            "sceneId": "05-05",
+            "index": 1,
+            "start": 57.177431943530486,
+            "end": 64.58697499561245,
+            "text": "At double plus, add ELB with SSL, split web and app servers, CloudFront CDN, and multi-AZ failover."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-06",
+        "start": 64.63697499561245,
+        "duration": 13.990818484957643,
+        "captions": [
+          {
+            "sceneId": "05-06",
+            "index": 0,
+            "start": 64.63697499561245,
+            "end": 72.58172841558824,
+            "text": "At triple plus, ease 100-to-1 reads with ElastiCache for hot queries and sessions, plus MySQL read replicas."
+          },
+          {
+            "sceneId": "05-06",
+            "index": 1,
+            "start": 72.63172841558824,
+            "end": 78.5777934805701,
+            "text": "At quadruple plus, add autoscaling, DevOps automation, and six monitoring layers."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-07",
+        "start": 78.62779348057009,
+        "duration": 11.3473919509334,
+        "captions": [
+          {
+            "sceneId": "05-07",
+            "index": 0,
+            "start": 78.62779348057009,
+            "end": 86.67274824811494,
+            "text": "At quintuple plus, move cold data to Redshift, use DynamoDB where fit, shard or federate SQL writes, and offload"
+          },
+          {
+            "sceneId": "05-07",
+            "index": 1,
+            "start": 86.72274824811494,
+            "end": 89.9251854315035,
+            "text": "thumbnails to SQS with EC2 or Lambda workers."
+          }
+        ]
+      },
+      {
+        "sceneId": "05-08",
+        "start": 89.97518543150349,
+        "duration": 12.584234858351564,
+        "captions": [
+          {
+            "sceneId": "05-08",
+            "index": 0,
+            "start": 89.97518543150349,
+            "end": 95.53071163772239,
+            "text": "Golden rule for every case study: never leap straight to the final diagram."
+          },
+          {
+            "sceneId": "05-08",
+            "index": 1,
+            "start": 95.58071163772239,
+            "end": 101.65942028985506,
+            "text": "Benchmark, profile, fix the real bottleneck while weighing trade-offs, and repeat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch06-pastebin-twitter",
+    "audioDuration": 87.82608695652173,
+    "audioOffset": 0.55,
+    "totalDuration": 89.22608695652173,
+    "scenes": [
+      {
+        "sceneId": "06-01",
+        "start": 0,
+        "duration": 8.365304601528557,
+        "captions": [
+          {
+            "sceneId": "06-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.315304601528556,
+            "text": "Chapter six applies our four steps to two classic prompts: Pastebin or Bitly, and Twitter timeline and search."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-02",
+        "start": 8.365304601528557,
+        "duration": 13.068214251736276,
+        "captions": [
+          {
+            "sceneId": "06-02",
+            "index": 0,
+            "start": 8.365304601528557,
+            "end": 16.408687291524316,
+            "text": "Pastebin saves text to a short expiring link, serves pastes, and tracks analytics; Bitly simply stores a URL."
+          },
+          {
+            "sceneId": "06-02",
+            "index": 1,
+            "start": 16.458687291524317,
+            "end": 21.383518853264828,
+            "text": "Ten million monthly writes at 1.27 KB need 450 GB over three years."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-03",
+        "start": 21.433518853264832,
+        "duration": 13.772872863349502,
+        "captions": [
+          {
+            "sceneId": "06-03",
+            "index": 0,
+            "start": 21.433518853264832,
+            "end": 28.91555870040909,
+            "text": "Build links by Base62 encoding an MD5 of IP plus timestamp, taking seven characters for 62 to the seventh"
+          },
+          {
+            "sceneId": "06-03",
+            "index": 1,
+            "start": 28.96555870040909,
+            "end": 29.919830680028323,
+            "text": "URL-safe keys."
+          },
+          {
+            "sceneId": "06-03",
+            "index": 2,
+            "start": 29.969830680028323,
+            "end": 35.15639171661434,
+            "text": "Check SQL for collisions, store text in S3, and count hits via MapReduce."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-04",
+        "start": 35.206391716614334,
+        "duration": 11.851076649858882,
+        "captions": [
+          {
+            "sceneId": "06-04",
+            "index": 0,
+            "start": 35.206391716614334,
+            "end": 40.41530697998922,
+            "text": "At scale, put a memory cache before SQL read replicas for viral spikes."
+          },
+          {
+            "sceneId": "06-04",
+            "index": 1,
+            "start": 40.465306979989215,
+            "end": 47.00746836647322,
+            "text": "S3 absorbs 12.7 GB monthly, while MapReduce writes monthly stats to Redshift or BigQuery."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-05",
+        "start": 47.057468366473216,
+        "duration": 14.15723210604763,
+        "captions": [
+          {
+            "sceneId": "06-05",
+            "index": 0,
+            "start": 47.057468366473216,
+            "end": 49.68161220872666,
+            "text": "Next, Twitter timeline and search."
+          },
+          {
+            "sceneId": "06-05",
+            "index": 1,
+            "start": 49.73161220872666,
+            "end": 58.25460276183328,
+            "text": "One hundred million users post 500 million tweets daily: 6,000 writes, 60,000 fanout writes, 100,000 timeline"
+          },
+          {
+            "sceneId": "06-05",
+            "index": 2,
+            "start": 58.30460276183328,
+            "end": 61.16470047252085,
+            "text": "reads, and 4,000 searches per second."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-06",
+        "start": 61.214700472520846,
+        "duration": 13.516633368217427,
+        "captions": [
+          {
+            "sceneId": "06-06",
+            "index": 0,
+            "start": 61.214700472520846,
+            "end": 68.4747164777813,
+            "text": "On each tweet, Fan Out writes a 17-byte entry into every follower's Redis home timeline and indexes it for"
+          },
+          {
+            "sceneId": "06-06",
+            "index": 1,
+            "start": 68.5247164777813,
+            "end": 69.3022654595089,
+            "text": "search."
+          },
+          {
+            "sceneId": "06-06",
+            "index": 2,
+            "start": 69.3522654595089,
+            "end": 74.68133384073829,
+            "text": "Reads pull that list in constant time, then multi-get tweet and user services."
+          }
+        ]
+      },
+      {
+        "sceneId": "06-07",
+        "start": 74.73133384073827,
+        "duration": 14.494753115783453,
+        "captions": [
+          {
+            "sceneId": "06-07",
+            "index": 0,
+            "start": 74.73133384073827,
+            "end": 80.70534718440864,
+            "text": "The bottleneck is celebrities: pushing to millions takes minutes and races replies."
+          },
+          {
+            "sceneId": "06-07",
+            "index": 1,
+            "start": 80.75534718440863,
+            "end": 88.32608695652173,
+            "text": "Use a hybrid: skip push fanout for huge accounts, merge them on read, and cache only 30-day active users."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch07-crawler-mint",
+    "audioDuration": 97.39130434782608,
+    "audioOffset": 0.55,
+    "totalDuration": 98.79130434782607,
+    "scenes": [
+      {
+        "sceneId": "07-01",
+        "start": 0,
+        "duration": 9.994005270092227,
+        "captions": [
+          {
+            "sceneId": "07-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.39459815546772,
+            "text": "Chapter seven contrasts two workloads: a petabyte-scale web crawler avoiding loops, and Mint, a write-heavy"
+          },
+          {
+            "sceneId": "07-01",
+            "index": 1,
+            "start": 8.444598155467721,
+            "end": 9.944005270092227,
+            "text": "financial aggregator."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-02",
+        "start": 9.994005270092227,
+        "duration": 16.920509442248573,
+        "captions": [
+          {
+            "sceneId": "07-02",
+            "index": 0,
+            "start": 9.994005270092227,
+            "end": 13.854207031956392,
+            "text": "Build a web crawler from scratch without Solr or Nutch."
+          },
+          {
+            "sceneId": "07-02",
+            "index": 1,
+            "start": 13.904207031956393,
+            "end": 21.816799710661602,
+            "text": "One billion links refreshed weekly equal four billion crawls per month, or two petabytes monthly and seventy-two"
+          },
+          {
+            "sceneId": "07-02",
+            "index": 2,
+            "start": 21.866799710661603,
+            "end": 26.864514712340796,
+            "text": "petabytes in three years, alongside forty thousand searches per second."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-03",
+        "start": 26.9145147123408,
+        "duration": 16.592592592592585,
+        "captions": [
+          {
+            "sceneId": "07-03",
+            "index": 0,
+            "start": 26.9145147123408,
+            "end": 34.12377397160006,
+            "text": "Store ranked links to crawl in a Redis sorted set and crawled links in NoSQL with page signatures."
+          },
+          {
+            "sceneId": "07-03",
+            "index": 1,
+            "start": 34.173773971600056,
+            "end": 42.271922119748204,
+            "text": "Lower priority on similar signatures to break cycles, dedup with MapReduce, compare via Jaccard or cosine, and"
+          },
+          {
+            "sceneId": "07-03",
+            "index": 2,
+            "start": 42.3219221197482,
+            "end": 43.45710730493339,
+            "text": "obey robots.txt."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-04",
+        "start": 43.507107304933385,
+        "duration": 12.06734006734007,
+        "captions": [
+          {
+            "sceneId": "07-04",
+            "index": 0,
+            "start": 43.507107304933385,
+            "end": 51.427510929658,
+            "text": "To scale, cache hot queries in RAM, shard and federate reverse index and document services, add a local DNS"
+          },
+          {
+            "sceneId": "07-04",
+            "index": 1,
+            "start": 51.477510929657996,
+            "end": 55.52444737227346,
+            "text": "cache, pool connections, and size bandwidth generously."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-05",
+        "start": 55.574447372273454,
+        "duration": 16.78934270238618,
+        "captions": [
+          {
+            "sceneId": "07-05",
+            "index": 0,
+            "start": 55.574447372273454,
+            "end": 63.27884717973148,
+            "text": "Mint.com connects thirty million financial accounts for ten million users and is ten-to-one write-heavy: five"
+          },
+          {
+            "sceneId": "07-05",
+            "index": 1,
+            "start": 63.328847179731476,
+            "end": 71.24667083510118,
+            "text": "billion transactions monthly equal two thousand writes and two hundred reads per second, totaling nine terabytes"
+          },
+          {
+            "sceneId": "07-05",
+            "index": 2,
+            "start": 71.29667083510118,
+            "end": 72.31379007465962,
+            "text": "in three years."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-06",
+        "start": 72.36379007465963,
+        "duration": 13.575757575757578,
+        "captions": [
+          {
+            "sceneId": "07-06",
+            "index": 0,
+            "start": 72.36379007465963,
+            "end": 75.0889449382123,
+            "text": "Queue slow bank syncs asynchronously."
+          },
+          {
+            "sceneId": "07-06",
+            "index": 1,
+            "start": 75.13894493821229,
+            "end": 81.38929652033183,
+            "text": "A 50,000-seller dictionary fits in 12 MB of RAM, backed by a heap of user overrides."
+          },
+          {
+            "sceneId": "07-06",
+            "index": 2,
+            "start": 81.43929652033182,
+            "end": 85.88954765041721,
+            "text": "Income-tier templates avoid 100 million default budget rows."
+          }
+        ]
+      },
+      {
+        "sceneId": "07-07",
+        "start": 85.93954765041721,
+        "duration": 12.85175669740886,
+        "captions": [
+          {
+            "sceneId": "07-07",
+            "index": 0,
+            "start": 85.93954765041721,
+            "end": 89.00111420159729,
+            "text": "At scale, serve summaries via cache-aside."
+          },
+          {
+            "sceneId": "07-07",
+            "index": 1,
+            "start": 89.05111420159729,
+            "end": 97.0022853332032,
+            "text": "Keep one hot month in SQL, archive older logs to S3 and Redshift, and shard or federate for 2,000 writes per"
+          },
+          {
+            "sceneId": "07-07",
+            "index": 2,
+            "start": 97.0522853332032,
+            "end": 97.89130434782608,
+            "text": "second."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch08-graph-cache-rank",
+    "audioDuration": 88.26086956521739,
+    "audioOffset": 0.55,
+    "totalDuration": 89.66086956521738,
+    "scenes": [
+      {
+        "sceneId": "08-01",
+        "start": 0,
+        "duration": 10.077796276916247,
+        "captions": [
+          {
+            "sceneId": "08-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.367649955938417,
+            "text": "Chapter eight finishes our eight solutions: social graph shortest path, a distributed query cache, and Amazon"
+          },
+          {
+            "sceneId": "08-01",
+            "index": 1,
+            "start": 8.417649955938417,
+            "end": 10.027796276916247,
+            "text": "sales rank by category."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-02",
+        "start": 10.077796276916247,
+        "duration": 12.489138362984809,
+        "captions": [
+          {
+            "sceneId": "08-02",
+            "index": 0,
+            "start": 10.077796276916247,
+            "end": 16.132038061071743,
+            "text": "Find the shortest path across 100 million users and 5 billion edges without a graph DB."
+          },
+          {
+            "sceneId": "08-02",
+            "index": 1,
+            "start": 16.182038061071744,
+            "end": 22.516934639901056,
+            "text": "Shard users on Person Servers via a Lookup Service, tracking visited IDs externally in BFS."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-03",
+        "start": 22.566934639901056,
+        "duration": 12.48913836298481,
+        "captions": [
+          {
+            "sceneId": "08-03",
+            "index": 0,
+            "start": 22.566934639901056,
+            "end": 25.09045406015247,
+            "text": "Avoid hopping machines per friend."
+          },
+          {
+            "sceneId": "08-03",
+            "index": 1,
+            "start": 25.14045406015247,
+            "end": 33.41654630214235,
+            "text": "Batch lookups per server, shard by geography, cache traversals, run bidirectional BFS, favor high-degree hubs,"
+          },
+          {
+            "sceneId": "08-03",
+            "index": 2,
+            "start": 33.46654630214235,
+            "end": 35.00607300288587,
+            "text": "and cap hops or time."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-04",
+        "start": 35.05607300288587,
+        "duration": 15.192972441569147,
+        "captions": [
+          {
+            "sceneId": "08-04",
+            "index": 0,
+            "start": 35.05607300288587,
+            "end": 40.599505643065555,
+            "text": "Next, cache search queries for 10 million users at 4,000 reads per second."
+          },
+          {
+            "sceneId": "08-04",
+            "index": 1,
+            "start": 40.64950564306555,
+            "end": 48.08261147249513,
+            "text": "Ten billion monthly queries at 270 bytes take 2.7 TB, so build an O of 1 LRU cache with a hash map,"
+          },
+          {
+            "sceneId": "08-04",
+            "index": 2,
+            "start": 48.13261147249513,
+            "end": 50.19904544445501,
+            "text": "doubly-linked list, and TTL."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-05",
+        "start": 50.249045444455014,
+        "duration": 12.746646370469037,
+        "captions": [
+          {
+            "sceneId": "08-05",
+            "index": 0,
+            "start": 50.249045444455014,
+            "end": 57.96096977060655,
+            "text": "Across many machines, compare three options: per-node caches suffer low hits; full copies waste RAM; sharding"
+          },
+          {
+            "sceneId": "08-05",
+            "index": 1,
+            "start": 58.01096977060655,
+            "end": 62.945691814924054,
+            "text": "with consistent hashing maximizes both hit rate and memory efficiency."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-06",
+        "start": 62.99569181492405,
+        "duration": 15.386103447182315,
+        "captions": [
+          {
+            "sceneId": "08-06",
+            "index": 0,
+            "start": 62.99569181492405,
+            "end": 70.78812318363349,
+            "text": "Eighth, Amazon sales rank: 10 million products, 1,000 categories, 400 writes and 40,000 reads per second,"
+          },
+          {
+            "sceneId": "08-06",
+            "index": 1,
+            "start": 70.83812318363348,
+            "end": 71.68440105434314,
+            "text": "hourly."
+          },
+          {
+            "sceneId": "08-06",
+            "index": 2,
+            "start": 71.73440105434314,
+            "end": 78.33179526210637,
+            "text": "A two-step MapReduce sums weekly sales, then moves quantity into the key for a free sort."
+          }
+        ]
+      },
+      {
+        "sceneId": "08-07",
+        "start": 78.38179526210637,
+        "duration": 11.279074303111017,
+        "captions": [
+          {
+            "sceneId": "08-07",
+            "index": 0,
+            "start": 78.38179526210637,
+            "end": 86.26074901310173,
+            "text": "Write raw logs to S3 instead of running your own DFS, save ranks in indexed SQL plus Redshift, and serve 40,000"
+          },
+          {
+            "sceneId": "08-07",
+            "index": 1,
+            "start": 86.31074901310173,
+            "end": 88.76086956521739,
+            "text": "reads per second from memory cache."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch09-ood-solutions",
+    "audioDuration": 106.01449275362319,
+    "audioOffset": 0.55,
+    "totalDuration": 107.41449275362318,
+    "scenes": [
+      {
+        "sceneId": "09-01",
+        "start": 0,
+        "duration": 13.03382744509373,
+        "captions": [
+          {
+            "sceneId": "09-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.546804437500175,
+            "text": "Chapter nine covers all six object-oriented design solutions from the repository: Hash Map, LRU Cache, Call"
+          },
+          {
+            "sceneId": "09-01",
+            "index": 1,
+            "start": 8.596804437500175,
+            "end": 12.983827445093729,
+            "text": "Center, Deck of Cards, Parking Lot, and Online Chat Server."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-02",
+        "start": 13.03382744509373,
+        "duration": 16.14400721957147,
+        "captions": [
+          {
+            "sceneId": "09-02",
+            "index": 0,
+            "start": 13.03382744509373,
+            "end": 19.500674396113407,
+            "text": "For a hash map, clarify integer keys and separate chaining, ignoring resizing initially."
+          },
+          {
+            "sceneId": "09-02",
+            "index": 1,
+            "start": 19.550674396113408,
+            "end": 27.498622926910283,
+            "text": "Hash modulo table size into a bucket array of lists holding Item objects, supporting set, get, and remove in"
+          },
+          {
+            "sceneId": "09-02",
+            "index": 2,
+            "start": 27.548622926910284,
+            "end": 29.1278346646652,
+            "text": "average constant time."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-03",
+        "start": 29.177834664665202,
+        "duration": 15.621124394646078,
+        "captions": [
+          {
+            "sceneId": "09-03",
+            "index": 0,
+            "start": 29.177834664665202,
+            "end": 35.882915483971615,
+            "text": "For an in-memory LRU cache, combine a dictionary mapping query keys to doubly-linked list nodes."
+          },
+          {
+            "sceneId": "09-03",
+            "index": 1,
+            "start": 35.93291548397161,
+            "end": 43.48238140569133,
+            "text": "Store the key inside each node alongside previous and next pointers so eviction removes the tail and its map"
+          },
+          {
+            "sceneId": "09-03",
+            "index": 2,
+            "start": 43.532381405691325,
+            "end": 44.74895905931128,
+            "text": "entry in O of one."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-04",
+        "start": 44.79895905931128,
+        "duration": 14.640719097910974,
+        "captions": [
+          {
+            "sceneId": "09-04",
+            "index": 0,
+            "start": 44.79895905931128,
+            "end": 52.60495467282449,
+            "text": "The Call Center defines Rank and CallState enums, an abstract Employee subclassed by Operator, Supervisor, and"
+          },
+          {
+            "sceneId": "09-04",
+            "index": 1,
+            "start": 52.65495467282449,
+            "end": 59.38967815722226,
+            "text": "Director, and a dispatcher that escalates upward or appends to a deque when every tier is busy."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-05",
+        "start": 59.439678157222254,
+        "duration": 17.059052163190906,
+        "captions": [
+          {
+            "sceneId": "09-05",
+            "index": 0,
+            "start": 59.439678157222254,
+            "end": 67.11036986901125,
+            "text": "Deck of Cards keeps Card, Hand, and Deck generic, then extends them into BlackJackCard and BlackJackHand."
+          },
+          {
+            "sceneId": "09-05",
+            "index": 1,
+            "start": 67.16036986901125,
+            "end": 75.1987135670759,
+            "text": "Face cards score ten, Aces evaluate flexibly across possible scores, and scoring picks the highest total at or"
+          },
+          {
+            "sceneId": "09-05",
+            "index": 2,
+            "start": 75.2487135670759,
+            "end": 76.44873032041316,
+            "text": "under twenty-one."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-06",
+        "start": 76.49873032041316,
+        "duration": 14.379277685448272,
+        "captions": [
+          {
+            "sceneId": "09-06",
+            "index": 0,
+            "start": 76.49873032041316,
+            "end": 84.76175023231295,
+            "text": "Parking Lot models levels, rows of ten spots, and an abstract Vehicle with Motorcycle, Car, and Bus subclasses."
+          },
+          {
+            "sceneId": "09-06",
+            "index": 1,
+            "start": 84.81175023231295,
+            "end": 90.82800800586143,
+            "text": "Each defines can fit in spot; buses need five consecutive large spots on one row."
+          }
+        ]
+      },
+      {
+        "sceneId": "09-07",
+        "start": 90.87800800586143,
+        "duration": 16.536484747761747,
+        "captions": [
+          {
+            "sceneId": "09-07",
+            "index": 0,
+            "start": 90.87800800586143,
+            "end": 99.00579626298841,
+            "text": "Finally, Online Chat separates UserService, User, AddRequest with RequestStatus, Message, and an abstract Chat"
+          },
+          {
+            "sceneId": "09-07",
+            "index": 1,
+            "start": 99.05579626298841,
+            "end": 102.12822450661871,
+            "text": "subclassed into PrivateChat and GroupChat."
+          },
+          {
+            "sceneId": "09-07",
+            "index": 2,
+            "start": 102.1782245066187,
+            "end": 106.51449275362317,
+            "text": "Note that Circular Array is also listed for extra practice."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapterSlug": "ch10-mastery-blueprint",
+    "audioDuration": 100.57971014492753,
+    "audioOffset": 0.55,
+    "totalDuration": 101.97971014492752,
+    "scenes": [
+      {
+        "sceneId": "10-01",
+        "start": 0,
+        "duration": 10.672861150070126,
+        "captions": [
+          {
+            "sceneId": "10-01",
+            "index": 0,
+            "start": 0.55,
+            "end": 8.480065724142873,
+            "text": "Finally, synthesize the whole repo: blueprints for all 23 extra interview questions, real-world systems, and"
+          },
+          {
+            "sceneId": "10-01",
+            "index": 1,
+            "start": 8.530065724142874,
+            "end": 10.622861150070126,
+            "text": "your interview-day checklist."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-02",
+        "start": 10.672861150070126,
+        "duration": 15.44385226741468,
+        "captions": [
+          {
+            "sceneId": "10-02",
+            "index": 0,
+            "start": 10.672861150070126,
+            "end": 18.671065852807352,
+            "text": "Storage and search: Dropbox chunks and dedups files with a watcher and metadata DB; Google Search uses inverted"
+          },
+          {
+            "sceneId": "10-02",
+            "index": 1,
+            "start": 18.721065852807353,
+            "end": 26.066713417484802,
+            "text": "indices and PageRank; Docs syncs via OT or CRDTs; Redis and Memcached pair RAM, LRU, and partitioning."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-03",
+        "start": 26.116713417484807,
+        "duration": 14.730060776063578,
+        "captions": [
+          {
+            "sceneId": "10-03",
+            "index": 0,
+            "start": 26.116713417484807,
+            "end": 33.53952473802438,
+            "text": "Social and messaging: Instagram serves S3 photos via CDN with sharded metadata; WhatsApp uses Erlang for"
+          },
+          {
+            "sceneId": "10-03",
+            "index": 1,
+            "start": 33.58952473802438,
+            "end": 40.79677419354839,
+            "text": "millions of sockets; News Feed uses hybrid fanout; Timeline denormalizes; Graph Search indexes edges."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-04",
+        "start": 40.846774193548384,
+        "duration": 15.833193080878914,
+        "captions": [
+          {
+            "sceneId": "10-04",
+            "index": 0,
+            "start": 40.846774193548384,
+            "end": 48.713370733987844,
+            "text": "Infrastructure and streaming: TinyURL uses Base62; Cloudflare pairs Anycast with edge cache; Trending Topics"
+          },
+          {
+            "sceneId": "10-04",
+            "index": 1,
+            "start": 48.76337073398784,
+            "end": 56.6299672744273,
+            "text": "runs sliding windows; Snowflake packs timestamp, node, and sequence in 64 bits; Top-K uses Count-Min Sketch."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-05",
+        "start": 56.6799672744273,
+        "duration": 15.05451145395044,
+        "captions": [
+          {
+            "sceneId": "10-05",
+            "index": 0,
+            "start": 56.6799672744273,
+            "end": 64.40459760275851,
+            "text": "Rounding out all 23: Recommendations use collaborative filtering; Rate Limiters use Redis token buckets; Stock"
+          },
+          {
+            "sceneId": "10-05",
+            "index": 1,
+            "start": 64.45459760275851,
+            "end": 71.68447872837774,
+            "text": "Exchanges pair an in-memory order book with a sequencer; plus multiplayer games and garbage collectors."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-06",
+        "start": 71.73447872837774,
+        "duration": 12.523796166432916,
+        "captions": [
+          {
+            "sceneId": "10-06",
+            "index": 0,
+            "start": 71.73447872837774,
+            "end": 77.42455197132615,
+            "text": "When studying the 17 foundational systems and 23 company stacks, skip trivia."
+          },
+          {
+            "sceneId": "10-06",
+            "index": 1,
+            "start": 77.47455197132615,
+            "end": 84.20827489481064,
+            "text": "Focus on shared patterns, what each component solves, where it breaks, and lessons learned."
+          }
+        ]
+      },
+      {
+        "sceneId": "10-07",
+        "start": 84.25827489481065,
+        "duration": 17.72143525011687,
+        "captions": [
+          {
+            "sceneId": "10-07",
+            "index": 0,
+            "start": 84.25827489481065,
+            "end": 92.7199899759507,
+            "text": "Remember our eight-point checklist: clarify scope, run math, sketch the simple path, design APIs and schema, add"
+          },
+          {
+            "sceneId": "10-07",
+            "index": 1,
+            "start": 92.7699899759507,
+            "end": 99.55976102329538,
+            "text": "cache and queues, scale iteratively, defend trade-offs, and cover security and monitoring."
+          },
+          {
+            "sceneId": "10-07",
+            "index": 2,
+            "start": 99.60976102329538,
+            "end": 101.07971014492753,
+            "text": "Thanks for watching."
+          }
+        ]
+      }
+    ]
+  }
+]

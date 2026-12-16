@@ -1,0 +1,75 @@
+1
+00:00:00,550 --> 00:00:08,945
+Chapter two traces a request from browser to application tier: DNS, CDNs, load balancers, horizontal scaling,
+
+2
+00:00:08,995 --> 00:00:11,657
+reverse proxies, and microservices.
+
+3
+00:00:11,707 --> 00:00:19,153
+DNS translates human domain names into IP addresses through a cached hierarchy governed by time to live.
+
+4
+00:00:19,203 --> 00:00:26,577
+Managed providers like Route 53 and Cloudflare route via weighted round robin, latency, or geolocation.
+
+5
+00:00:26,627 --> 00:00:34,006
+Content delivery networks place static and sometimes dynamic assets close to users, cutting latency and
+
+6
+00:00:34,056 --> 00:00:35,665
+offloading your origin.
+
+7
+00:00:35,715 --> 00:00:42,157
+Push CDNs fit low-traffic stable files, while pull CDNs fit heavy traffic with TTL expiry.
+
+8
+00:00:42,207 --> 00:00:50,055
+Load balancers spread incoming traffic across healthy servers, terminate SSL, and eliminate single points of
+
+9
+00:00:50,105 --> 00:00:50,933
+failure.
+
+10
+00:00:50,983 --> 00:00:59,124
+Layer four routes fast using IP addresses and ports, while layer seven inspects HTTP headers, URLs, and cookies.
+
+11
+00:00:59,174 --> 00:01:04,751
+Horizontal scaling adds commodity servers instead of buying one larger machine.
+
+12
+00:01:04,801 --> 00:01:12,659
+It is cheaper and more resilient than vertical scaling, provided your servers stay stateless by moving sessions
+
+13
+00:01:12,709 --> 00:01:14,440
+into Redis or a database.
+
+14
+00:01:14,490 --> 00:01:19,209
+A reverse proxy hides internal services behind one public address.
+
+15
+00:01:19,259 --> 00:01:27,304
+Unlike a load balancer for multiple servers, it adds security, compression, caching, and static serving even for
+
+16
+00:01:27,354 --> 00:01:28,171
+one.
+
+17
+00:01:28,221 --> 00:01:34,044
+Separating the web tier from the application layer lets each scale independently.
+
+18
+00:01:34,094 --> 00:01:42,020
+Microservices break systems into small deployable units like feed and search, while Consul, Etcd, or Zookeeper
+
+19
+00:01:42,070 --> 00:01:45,138
+handle service discovery and health checks.

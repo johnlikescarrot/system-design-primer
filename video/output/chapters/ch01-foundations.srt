@@ -1,0 +1,75 @@
+1
+00:00:00,550 --> 00:00:08,194
+Welcome to The System Design Primer, the complete masterclass on designing large-scale distributed systems and
+
+2
+00:00:08,244 --> 00:00:11,411
+excelling in every technical design interview.
+
+3
+00:00:11,461 --> 00:00:14,850
+You do not need to memorize everything at once.
+
+4
+00:00:14,900 --> 00:00:22,824
+Match your study timeline from short to long, start broad then go deep, and reinforce concepts with the three
+
+5
+00:00:22,874 --> 00:00:24,360
+Anki flashcard decks.
+
+6
+00:00:24,410 --> 00:00:30,282
+Treat every system design interview as an open-ended conversation that you lead.
+
+7
+00:00:30,332 --> 00:00:38,277
+Follow four repeatable steps: scope requirements, sketch the high-level design, detail core components, then
+
+8
+00:00:38,327 --> 00:00:39,610
+scale iteratively.
+
+9
+00:00:39,660 --> 00:00:42,034
+First, separate core trade-offs.
+
+10
+00:00:42,084 --> 00:00:49,459
+A performance issue slows one user down, while a scalability issue only surfaces under heavy load.
+
+11
+00:00:49,509 --> 00:00:54,005
+Meanwhile, aim for maximal throughput at acceptable latency.
+
+12
+00:00:54,055 --> 00:01:01,047
+In distributed systems, networks inevitably partition, so you must support partition tolerance.
+
+13
+00:01:01,097 --> 00:01:09,275
+The CAP theorem forces a choice between consistency, returning fresh data or an error, and availability, always
+
+14
+00:01:09,325 --> 00:01:10,832
+returning a response.
+
+15
+00:01:10,882 --> 00:01:18,775
+When data has multiple copies, choose how replicas synchronize: weak consistency for real-time audio and video,
+
+16
+00:01:18,825 --> 00:01:26,147
+eventual consistency for high availability like DNS, or strong consistency for transactional databases.
+
+17
+00:01:26,197 --> 00:01:30,750
+Finally, high availability relies on failover and replication.
+
+18
+00:01:30,800 --> 00:01:37,506
+Active-passive uses heartbeats and hot or cold standby, while active-active shares traffic.
+
+19
+00:01:37,556 --> 00:01:44,486
+Remember the nines: components in sequence drop uptime, while parallel components multiply it.

@@ -1,0 +1,75 @@
+1
+00:00:00,550 --> 00:00:08,395
+Chapter seven contrasts two workloads: a petabyte-scale web crawler avoiding loops, and Mint, a write-heavy
+
+2
+00:00:08,445 --> 00:00:09,944
+financial aggregator.
+
+3
+00:00:09,994 --> 00:00:13,854
+Build a web crawler from scratch without Solr or Nutch.
+
+4
+00:00:13,904 --> 00:00:21,817
+One billion links refreshed weekly equal four billion crawls per month, or two petabytes monthly and seventy-two
+
+5
+00:00:21,867 --> 00:00:26,865
+petabytes in three years, alongside forty thousand searches per second.
+
+6
+00:00:26,915 --> 00:00:34,124
+Store ranked links to crawl in a Redis sorted set and crawled links in NoSQL with page signatures.
+
+7
+00:00:34,174 --> 00:00:42,272
+Lower priority on similar signatures to break cycles, dedup with MapReduce, compare via Jaccard or cosine, and
+
+8
+00:00:42,322 --> 00:00:43,457
+obey robots.txt.
+
+9
+00:00:43,507 --> 00:00:51,428
+To scale, cache hot queries in RAM, shard and federate reverse index and document services, add a local DNS
+
+10
+00:00:51,478 --> 00:00:55,524
+cache, pool connections, and size bandwidth generously.
+
+11
+00:00:55,574 --> 00:01:03,279
+Mint.com connects thirty million financial accounts for ten million users and is ten-to-one write-heavy: five
+
+12
+00:01:03,329 --> 00:01:11,247
+billion transactions monthly equal two thousand writes and two hundred reads per second, totaling nine terabytes
+
+13
+00:01:11,297 --> 00:01:12,314
+in three years.
+
+14
+00:01:12,364 --> 00:01:15,089
+Queue slow bank syncs asynchronously.
+
+15
+00:01:15,139 --> 00:01:21,389
+A 50,000-seller dictionary fits in 12 MB of RAM, backed by a heap of user overrides.
+
+16
+00:01:21,439 --> 00:01:25,890
+Income-tier templates avoid 100 million default budget rows.
+
+17
+00:01:25,940 --> 00:01:29,001
+At scale, serve summaries via cache-aside.
+
+18
+00:01:29,051 --> 00:01:37,002
+Keep one hot month in SQL, archive older logs to S3 and Redshift, and shard or federate for 2,000 writes per
+
+19
+00:01:37,052 --> 00:01:37,891
+second.
