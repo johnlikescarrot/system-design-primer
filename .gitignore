@@ -64,6 +64,6 @@ scratch/
 template.ipynb
 # Tutorial production dependencies and generated media
 .venv/
-video/node_modules/
-video/output/
-video/.hyperframes-cache/
+reasoning-masterclass/node_modules/
+reasoning-masterclass/output/
+reasoning-masterclass/.hyperframes-cache/

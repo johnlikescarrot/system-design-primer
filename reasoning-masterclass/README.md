@@ -24,8 +24,8 @@ From the repository root:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -r video/requirements-render.txt
-cd video
+.venv/bin/pip install -r reasoning-masterclass/requirements-render.txt
+cd reasoning-masterclass
 npm ci --ignore-scripts
 npm run coverage
 npm run typecheck

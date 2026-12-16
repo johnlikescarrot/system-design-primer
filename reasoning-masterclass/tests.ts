@@ -80,7 +80,7 @@ test('WAV duration parser handles PCM and rejects other files',()=>{
   const b=Buffer.alloc(44+44100);b.write('RIFF',0);b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(22050,24);b.writeUInt32LE(44100,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(44100,40);assert.equal(wavDuration(b),1);assert.throws(()=>wavDuration(Buffer.from('not wave')));
 });
 test('provenance inventory contains all original source files and hashes',()=>{
-  const inv=JSON.parse(readFileSync(resolve(root,'video/source-inventory.json'),'utf8'));
+  const inv=JSON.parse(readFileSync(resolve(root,'reasoning-masterclass/source-inventory.json'),'utf8'));
   assert.equal(inv.base,'ae9bbd7b02d90b9866215de185217d33f39ab733');assert.equal(inv.files.length,139);
   for(const f of inv.files)assert.match(f.sha256,/^[0-9a-f]{64}$/);
 });
