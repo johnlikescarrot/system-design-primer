@@ -1,0 +1,37 @@
+{
+  "name": "system-design-primer-video-course",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A TypeScript/OpenDesign HyperFrames video course based on The System Design Primer.",
+  "scripts": {
+    "check": "tsc --noEmit && tsx src/check.ts",
+    "assets": "tsx src/assets.ts",
+    "audio": "tsx src/audio.ts",
+    "build": "tsx src/build.ts",
+    "render": "tsx src/render.ts",
+    "package": "tsx src/package.ts",
+    "validate": "tsx src/validate.ts",
+    "preview": "tsx src/preview.ts",
+    "test": "npm run check"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "@fontsource-variable/inter": "5.3.2",
+    "@hyperframes/core": "0.10.46",
+    "gsap": "3.12.5",
+    "hyperframes": "0.10.46",
+    "puppeteer-core": "23.11.1",
+    "vowel-lab-voices-float": "0.1.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0",
+    "@ffprobe-installer/linux-x64": "5.2.0",
+    "@sparticuz/chromium": "131.0.1",
+    "@types/node": "22.10.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "engines": { "node": ">=22.12.0" }
+}
