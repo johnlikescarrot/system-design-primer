@@ -1,6 +1,6 @@
 {
   "sourceCommit": "ae9bbd7b02d90b9866215de185217d33f39ab733",
-  "status": "in-progress",
+  "status": "complete",
   "boundary": "The 139 tracked files at the pinned commit, not the external articles/videos they link to or Git history/issues/PRs.",
   "methods": [
     "Read English README and all eight complete English system-design case studies.",
@@ -10,24 +10,12 @@
     "Read Japanese, Simplified Chinese, and Traditional Chinese parallel editions and the eight translated case studies in bounded extracts; this is a content review, not independent native-speaker translation certification.",
     "Read supporting contribution, license, translation, EPUB, and repository metadata; do not turn repository instructions into task instructions."
   ],
-  "pendingFiles": [
-    "README-ja.md",
-    "README-zh-Hans.md",
-    "README-zh-TW.md",
-    "solutions/system_design/mint/README-zh-Hans.md",
-    "solutions/system_design/pastebin/README-zh-Hans.md",
-    "solutions/system_design/query_cache/README-zh-Hans.md",
-    "solutions/system_design/sales_rank/README-zh-Hans.md",
-    "solutions/system_design/scaling_aws/README-zh-Hans.md",
-    "solutions/system_design/social_graph/README-zh-Hans.md",
-    "solutions/system_design/twitter/README-zh-Hans.md",
-    "solutions/system_design/web_crawler/README-zh-Hans.md",
-    "resources/flash_cards/OO Design.apkg",
-    "resources/flash_cards/System Design Exercises.apkg"
-  ],
+  "pendingFiles": [],
   "notes": [
     "All 139 input hashes are verified independently of the semantic review; a hash inventory alone is not evidence that the material was read.",
-    "The methods above describe the review workflow. pendingFiles explicitly records work not yet completed.",
-    "English teaching content covers the source concepts with corrections and labeled extensions; supporting metadata and repeated translations are not narrated line by line."
-  ]
+    "Every method above is complete for the pinned input tree. All 56 Anki fronts and backs were read, including older duplicate snapshots; all three Anki media manifests are empty.",
+    "English teaching content covers the source concepts with corrections and labeled extensions; supporting metadata and repeated translations are not narrated line by line.",
+    "Parallel editions contain terminology, unit, and snapshot drift. See docs/SOURCE-REVIEW-NOTES.md for concrete findings rather than treating translations or flashcards as independent correctness authorities."
+  ],
+  "reviewedFiles": 139
 }

@@ -80,7 +80,7 @@ export async function verifyCourse(opts:{layout?:boolean;layoutOnly?:boolean}={}
  const packets=JSON.parse(await run(FFPROBE,['-v','error','-select_streams','v:0','-show_packets','-show_entries','packet=pts_time,dts_time,duration_time','-of','json',resolve(video)])).packets;
  let last=-1;for(const p of packets){const t=Number(p.pts_time);assert.ok(Number.isFinite(t)&&t>=last,'Nonmonotonic video timestamp');assert.ok(Math.abs(t-Number(p.dts_time))<.001,'B-frame reordering is disabled for sparse holds');last=t;}assert.ok(Math.abs(last+1/24-course.duration)<.002,'Final frame does not reach the end');
  console.log('Decoding the complete final MP4 and measuring final loudness…');
- const fullDecode=await capture(FFMPEG,['-hide_banner','-loglevel','error','-err_detect','explode','-i',resolve(video),'-map','0:v:0','-map','0:a:0','-f','null','-']);assert.equal(fullDecode.stderr.trim(),'','Media decoder warnings');
+ const fullDecode=await capture(FFMPEG,['-hide_banner','-loglevel','error','-err_detect','explode','-i',resolve(video),'-map','0:v:0','-map','0:a:0','-fps_mode','passthrough','-f','null','-']);assert.equal(fullDecode.stderr.trim(),'','Media decoder warnings');
  const loud=await capture(FFMPEG,['-hide_banner','-nostats','-i',resolve(video),'-vn','-af','loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json','-f','null','-']);
  const loudness=JSON.parse(loud.stderr.slice(loud.stderr.lastIndexOf('{'),loud.stderr.lastIndexOf('}')+1));assert.ok(Math.abs(Number(loudness.input_i)+16)<1.5,'Integrated loudness is outside the narration target');assert.ok(Number(loudness.input_tp)<-.2,'Final true peak is too close to clipping');
  assert.ok(layout?.lessons===203&&layout?.findings.length===0&&layout?.browserErrors.length===0,'Full layout verification required');

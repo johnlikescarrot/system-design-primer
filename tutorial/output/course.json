@@ -1613,8 +1613,8 @@
       ],
       "extension": false,
       "start": 5044.041666666667,
-      "duration": 310.70833333333303,
-      "ready": false
+      "duration": 330.5,
+      "ready": true
     },
     {
       "id": "20",
@@ -1693,9 +1693,9 @@
         }
       ],
       "extension": false,
-      "start": 5354.75,
-      "duration": 256.5,
-      "ready": false
+      "start": 5374.541666666667,
+      "duration": 270.75,
+      "ready": true
     },
     {
       "id": "21",
@@ -1776,7 +1776,7 @@
         }
       ],
       "extension": false,
-      "start": 5611.25,
+      "start": 5645.291666666667,
       "duration": 254.5,
       "ready": false
     },
@@ -1868,7 +1868,7 @@
         }
       ],
       "extension": false,
-      "start": 5865.75,
+      "start": 5899.791666666667,
       "duration": 290.25,
       "ready": false
     },
@@ -1959,8 +1959,8 @@
         }
       ],
       "extension": false,
-      "start": 6156,
-      "duration": 292.66666666666697,
+      "start": 6190.041666666667,
+      "duration": 292.66666666666606,
       "ready": false
     },
     {
@@ -2040,8 +2040,8 @@
         }
       ],
       "extension": true,
-      "start": 6448.666666666667,
-      "duration": 242.08333333333303,
+      "start": 6482.708333333333,
+      "duration": 242.08333333333394,
       "ready": false
     },
     {
@@ -2122,8 +2122,8 @@
         }
       ],
       "extension": true,
-      "start": 6690.75,
-      "duration": 255.16666666666697,
+      "start": 6724.791666666667,
+      "duration": 255.16666666666606,
       "ready": false
     },
     {
@@ -2214,8 +2214,8 @@
         }
       ],
       "extension": true,
-      "start": 6945.916666666667,
-      "duration": 294.70833333333303,
+      "start": 6979.958333333333,
+      "duration": 294.70833333333394,
       "ready": false
     },
     {
@@ -2295,7 +2295,7 @@
         }
       ],
       "extension": true,
-      "start": 7240.625,
+      "start": 7274.666666666667,
       "duration": 251.875,
       "ready": false
     },
@@ -2375,8 +2375,8 @@
         }
       ],
       "extension": true,
-      "start": 7492.5,
-      "duration": 256.66666666666697,
+      "start": 7526.541666666667,
+      "duration": 256.66666666666606,
       "ready": false
     },
     {
@@ -2456,8 +2456,8 @@
         }
       ],
       "extension": true,
-      "start": 7749.166666666667,
-      "duration": 255.20833333333303,
+      "start": 7783.208333333333,
+      "duration": 255.20833333333394,
       "ready": false
     },
     {
@@ -2542,8 +2542,8 @@
         }
       ],
       "extension": false,
-      "start": 8004.375,
-      "duration": 254.91666666666606,
+      "start": 8038.416666666667,
+      "duration": 254.91666666666697,
       "ready": false
     },
     {
@@ -2627,7 +2627,7 @@
         }
       ],
       "extension": false,
-      "start": 8259.291666666666,
+      "start": 8293.333333333334,
       "duration": 255,
       "ready": false
     },
@@ -2709,8 +2709,8 @@
         }
       ],
       "extension": true,
-      "start": 8514.291666666666,
-      "duration": 260.6666666666679,
+      "start": 8548.333333333334,
+      "duration": 260.66666666666606,
       "ready": false
     },
     {
@@ -2785,7 +2785,7 @@
         }
       ],
       "extension": false,
-      "start": 8774.958333333334,
+      "start": 8809,
       "duration": 222.25,
       "ready": false
     }
@@ -11035,49 +11035,56 @@
       ],
       "extension": false,
       "start": 5183.625,
-      "duration": 44.333333333333336,
+      "duration": 50.458333333333336,
       "sentences": [
         {
           "text": "Deduplicate imported transactions with a provider-scoped stable identity and an appropriate uniqueness constraint.",
           "spoken": "Deduplicate imported transactions with a provider-scoped stable identity and an appropriate uniqueness constraint.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 7.1466666666666665,
+          "path": ".cache/speech/2285c146d4277128c2ee9f49.wav"
         },
         {
           "text": "Where a provider changes identity between pending and posted states, maintain a documented matching and reconciliation strategy.",
           "spoken": "Where a provider changes identity between pending and posted states, maintain a documented matching and reconciliation strategy.",
-          "start": 6.12,
-          "duration": 6.8
+          "start": 8.066666666666666,
+          "duration": 8.341333333333333,
+          "path": ".cache/speech/08bdbb03d3635670c597518b.wav"
         },
         {
           "text": "Store currency and exact amounts; binary floating-point arithmetic is not a good default for financial totals.",
           "spoken": "Store currency and exact amounts; binary floating-point arithmetic is not a good default for financial totals.",
-          "start": 13.04,
-          "duration": 6.4
+          "start": 16.528,
+          "duration": 7.253333333333333,
+          "path": ".cache/speech/507e0cdfb3413b2951f8de1f.wav"
         },
         {
           "text": "Preserve provenance and version changes so a correction updates spending rather than adding another purchase.",
           "spoken": "Preserve provenance and version changes so a correction updates spending rather than adding another purchase.",
-          "start": 19.56,
-          "duration": 6
+          "start": 23.901333333333334,
+          "duration": 6.314666666666667,
+          "path": ".cache/speech/04db413d2ae36883d2ca4521.wav"
         },
         {
           "text": "A raw encrypted import archive may aid replay and audit, subject to minimization and retention requirements.",
           "spoken": "A raw encrypted import archive may aid replay and audit, subject to minimization and retention requirements.",
-          "start": 25.68,
-          "duration": 6.4
+          "start": 30.336,
+          "duration": 7.296,
+          "path": ".cache/speech/62565a6f0af642bd3c1394dd.wav"
         },
         {
           "text": "Do not assume every ingestion record is an immutable new transaction.",
           "spoken": "Do not assume every ingestion record is an immutable new transaction.",
-          "start": 32.2,
-          "duration": 4.4
+          "start": 37.752,
+          "duration": 4.458666666666667,
+          "path": ".cache/speech/5afb3b0fc334ae0ec77a760b.wav"
         },
         {
           "text": "The source's fifty-byte estimate is a pedagogical lower bound that omits much real metadata and storage overhead.",
           "spoken": "The source's fifty-byte estimate is a pedagogical lower bound that omits much real metadata and storage overhead.",
-          "start": 36.72,
-          "duration": 6.8
+          "start": 42.330666666666666,
+          "duration": 7.317333333333333,
+          "path": ".cache/speech/4a4f8b687b09e70b75c3685d.wav"
         }
       ]
     },
@@ -11101,50 +11108,57 @@
         "solutions/system_design/mint/mint_snippets.py"
       ],
       "extension": false,
-      "start": 5227.958333333333,
-      "duration": 40.75,
+      "start": 5234.083333333333,
+      "duration": 44.416666666666664,
       "sentences": [
         {
           "text": "A merchant-to-category map is a simple initial classifier.",
           "spoken": "A merchant-to-category map is a simple initial classifier.",
           "start": 0.8,
-          "duration": 3.2
+          "duration": 3.6693333333333333,
+          "path": ".cache/speech/ccdbb72fee84136ef402a0b7.wav"
         },
         {
           "text": "Unknown merchants can use a fallback category or a separately reviewed learning process.",
           "spoken": "Unknown merchants can use a fallback category or a separately reviewed learning process.",
-          "start": 4.12,
-          "duration": 5.2
+          "start": 4.589333333333333,
+          "duration": 5.184,
+          "path": ".cache/speech/0f36b2167cb8b8f7c30c1a36.wav"
         },
         {
           "text": "Keep the inferred category, model or rule version, and user override as distinct fields.",
           "spoken": "Keep the inferred category, model or rule version, and user override as distinct fields.",
-          "start": 9.44,
-          "duration": 5.6
+          "start": 9.893333333333333,
+          "duration": 5.802666666666667,
+          "path": ".cache/speech/d1e4b6e780a7d15bddbaf128.wav"
         },
         {
           "text": "The effective category uses the explicit user choice when present.",
           "spoken": "The effective category uses the explicit user choice when present.",
-          "start": 15.16,
-          "duration": 4
+          "start": 15.816,
+          "duration": 4.053333333333334,
+          "path": ".cache/speech/dfd5b478370ce53ce388ab97.wav"
         },
         {
           "text": "This avoids a later import or global merchant-rule update silently replacing a user's decision.",
           "spoken": "This avoids a later import or global merchant-rule update silently replacing a user's decision.",
-          "start": 19.28,
-          "duration": 5.6
+          "start": 19.989333333333335,
+          "duration": 6.570666666666667,
+          "path": ".cache/speech/f5358b08456d227c90bed3a8.wav"
         },
         {
           "text": "Crowdsourced categories need privacy and abuse controls rather than blindly promoting the most common input.",
           "spoken": "Crowdsourced categories need privacy and abuse controls rather than blindly promoting the most common input.",
-          "start": 25,
-          "duration": 6
+          "start": 26.68,
+          "duration": 6.8053333333333335,
+          "path": ".cache/speech/9b1a283cedd77a867131adac.wav"
         },
         {
           "text": "The small merchant dictionary can be cached in memory, but category changes must trigger appropriate corrections to monthly aggregates and budget notifications.",
           "spoken": "The small merchant dictionary can be cached in memory, but category changes must trigger appropriate corrections to monthly aggregates and budget notifications.",
-          "start": 31.12,
-          "duration": 8.8
+          "start": 33.605333333333334,
+          "duration": 9.984,
+          "path": ".cache/speech/22d3c52b723072e80fea1867.wav"
         }
       ]
     },
@@ -11168,44 +11182,50 @@
         "solutions/system_design/mint/mint_snippets.py"
       ],
       "extension": false,
-      "start": 5268.708333333333,
-      "duration": 43.416666666666664,
+      "start": 5278.5,
+      "duration": 46.458333333333336,
       "sentences": [
         {
           "text": "Monthly spending can be computed with indexed SQL at smaller scale or derived through batch and stream processing as volume grows.",
           "spoken": "Monthly spending can be computed with indexed sequel at smaller scale or derived through batch and stream processing as volume grows.",
           "start": 0.8,
-          "duration": 8.4
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/271d160b756827c1676dc6d4.wav"
         },
         {
           "text": "Group by user, period, category, and currency, using an explicit time-zone policy.",
           "spoken": "Group by user, period, category, and currency, using an explicit time-zone policy.",
-          "start": 9.32,
-          "duration": 4.8
+          "start": 9.133333333333333,
+          "duration": 5.866666666666666,
+          "path": ".cache/speech/1d6813af45c6a16243355930.wav"
         },
         {
           "text": "Parse amounts as numeric values and handle refunds and corrections.",
           "spoken": "Parse amounts as numeric values and handle refunds and corrections.",
-          "start": 14.24,
-          "duration": 4
+          "start": 15.12,
+          "duration": 4.330666666666667,
+          "path": ".cache/speech/25e3f8c4a2d1722bac2234e5.wav"
         },
         {
           "text": "A materialized aggregate needs a rebuild and reconciliation path.",
           "spoken": "A materialized aggregate needs a rebuild and reconciliation path.",
-          "start": 18.36,
-          "duration": 3.6
+          "start": 19.570666666666668,
+          "duration": 4.266666666666667,
+          "path": ".cache/speech/05603fdbeed6dbef34cddde2.wav"
         },
         {
           "text": "Budget notifications should use a stable intent key, such as user, budget, period, and threshold event, so retries do not repeatedly send the same warning.",
           "spoken": "Budget notifications should use a stable intent key, such as user, budget, period, and threshold event, so retries do not repeatedly send the same warning.",
-          "start": 22.08,
-          "duration": 10
+          "start": 23.957333333333334,
+          "duration": 10.154666666666667,
+          "path": ".cache/speech/12c8463d9bd4041598e77805.wav"
         },
         {
           "text": "A category override may move spending between categories; define whether and when to retract or resend notifications rather than treating every recalculation as a new alert.",
           "spoken": "A category override may move spending between categories; define whether and when to retract or resend notifications rather than treating every recalculation as a new alert.",
-          "start": 32.2,
-          "duration": 10.4
+          "start": 34.232,
+          "duration": 11.413333333333334,
+          "path": ".cache/speech/680e5ef9d0e9c2cfdf4f68ea.wav"
         }
       ]
     },
@@ -11229,44 +11249,50 @@
         "solutions/system_design/mint/mint_snippets.py"
       ],
       "extension": false,
-      "start": 5312.125,
-      "duration": 42.625,
+      "start": 5324.958333333333,
+      "duration": 49.583333333333336,
       "sentences": [
         {
           "text": "A user reports that their monthly food spending doubled after a provider recovered from an outage.",
           "spoken": "A user reports that their monthly food spending doubled after a provider recovered from an outage.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 6.101333333333334,
+          "path": ".cache/speech/29fc95163a7c88efebf04fb8.wav"
         },
         {
           "text": "Investigate duplicate imports, changed transaction identities, pending-to-posted transitions, category changes, and replay behavior.",
           "spoken": "Investigate duplicate imports, changed transaction identities, pending-to-posted transitions, category changes, and replay behavior.",
-          "start": 7.32,
-          "duration": 5.2
+          "start": 7.021333333333334,
+          "duration": 8.938666666666666,
+          "path": ".cache/speech/028afbbde1ccecd4cf11c252.wav"
         },
         {
           "text": "Compare source records, normalized transactions, and aggregate versions using provenance rather than editing the displayed total by hand.",
           "spoken": "Compare source records, normalized transactions, and aggregate versions using provenance rather than editing the displayed total by hand.",
-          "start": 12.64,
-          "duration": 7.2
+          "start": 16.08,
+          "duration": 8.426666666666666,
+          "path": ".cache/speech/5d617e83f68bbb4f90a0502d.wav"
         },
         {
           "text": "Rebuild the affected projection after correcting the ingestion rule, and ensure the fix is idempotent.",
           "spoken": "Rebuild the affected projection after correcting the ingestion rule, and ensure the fix is idempotent.",
-          "start": 19.96,
-          "duration": 6
+          "start": 24.626666666666665,
+          "duration": 6.314666666666667,
+          "path": ".cache/speech/bb1aab294716d10d268fbd21.wav"
         },
         {
           "text": "Expose a clear last-updated time and an honest reconciliation state.",
           "spoken": "Expose a clear last-updated time and an honest reconciliation state.",
-          "start": 26.08,
-          "duration": 4
+          "start": 31.061333333333334,
+          "duration": 4.544,
+          "path": ".cache/speech/da3c0490f111d72c042d28ed.wav"
         },
         {
           "text": "Financial aggregation requires strong privacy and trustworthy explanations even when it does not move money; a fast dashboard is not enough if users cannot understand or correct its numbers.",
           "spoken": "Financial aggregation requires strong privacy and trustworthy explanations even when it does not move money; a fast dashboard is not enough if users cannot understand or correct its numbers.",
-          "start": 30.2,
-          "duration": 11.6
+          "start": 35.72533333333333,
+          "duration": 13.034666666666666,
+          "path": ".cache/speech/45e020230cbf3011f49acef9.wav"
         }
       ]
     },
@@ -11289,38 +11315,43 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5354.75,
-      "duration": 41.708333333333336,
+      "start": 5374.541666666667,
+      "duration": 42.416666666666664,
       "sentences": [
         {
           "text": "The social-network exercise asks for the shortest connection path in an unweighted graph that does not fit on one machine.",
           "spoken": "The social-network exercise asks for the shortest connection path in an unweighted graph that does not fit on one machine.",
           "start": 0.8,
-          "duration": 8
+          "duration": 7.552,
+          "path": ".cache/speech/f5198326af9f225e2e792bbe.wav"
         },
         {
           "text": "With one hundred million users and fifty friends each, there are five billion adjacency entries.",
           "spoken": "With one hundred million users and fifty friends each, there are five billion adjacency entries.",
-          "start": 8.92,
-          "duration": 6
+          "start": 8.472,
+          "duration": 5.589333333333333,
+          "path": ".cache/speech/d758d4614924dd9e0c467ba8.wav"
         },
         {
           "text": "If every friendship is undirected and stored at both endpoints, that corresponds to about two point five billion unique friendships, not five billion distinct undirected edges.",
           "spoken": "If every friendship is undirected and stored at both endpoints, that corresponds to about two point five billion unique friendships, not five billion distinct undirected edges.",
-          "start": 15.04,
-          "duration": 10.4
+          "start": 14.181333333333333,
+          "duration": 11.413333333333334,
+          "path": ".cache/speech/c60444fa090ea992b406d655.wav"
         },
         {
           "text": "Clarify whether relationships are directed, whether blocked or private relationships may appear, and whether the graph changes during a query.",
           "spoken": "Clarify whether relationships are directed, whether blocked or private relationships may appear, and whether the graph changes during a query.",
-          "start": 25.56,
-          "duration": 8
+          "start": 25.714666666666666,
+          "duration": 8.256,
+          "path": ".cache/speech/700e76a96112503b24e67ae2.wav"
         },
         {
           "text": "These semantics affect both storage and the meaning of a shortest path, so establish them before optimizing traversal.",
           "spoken": "These semantics affect both storage and the meaning of a shortest path, so establish them before optimizing traversal.",
-          "start": 33.68,
-          "duration": 7.2
+          "start": 34.090666666666664,
+          "duration": 7.488,
+          "path": ".cache/speech/3571fa362a773eb03001612d.wav"
         }
       ]
     },
@@ -11343,44 +11374,50 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5396.458333333333,
-      "duration": 42.625,
+      "start": 5416.958333333333,
+      "duration": 45.833333333333336,
       "sentences": [
         {
           "text": "For an unweighted graph, breadth-first search explores nodes by increasing hop count.",
           "spoken": "For an unweighted graph, breadth-first search explores nodes by increasing hop count.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.1626666666666665,
+          "path": ".cache/speech/cdaa75be0e15d6a5987fc0d4.wav"
         },
         {
           "text": "Mark a node visited when it is enqueued, record its predecessor, and reconstruct the path when the destination is found.",
           "spoken": "Mark a node visited when it is enqueued, record its predecessor, and reconstruct the path when the destination is found.",
-          "start": 5.72,
-          "duration": 8
+          "start": 6.082666666666666,
+          "duration": 7.168,
+          "path": ".cache/speech/a5ab54cf86e954d4ea372bb2.wav"
         },
         {
           "text": "Keep traversal state local to the query rather than mutating a shared node's visited flag, which breaks concurrent searches and repeated calls.",
           "spoken": "Keep traversal state local to the query rather than mutating a shared node's visited flag, which breaks concurrent searches and repeated calls.",
-          "start": 13.84,
-          "duration": 8.8
+          "start": 13.370666666666667,
+          "duration": 8.981333333333334,
+          "path": ".cache/speech/09b58aa739ad86b79e51d9a3.wav"
         },
         {
           "text": "Compare identifiers by value, not object identity.",
           "spoken": "Compare identifiers by value, not object identity.",
-          "start": 22.76,
-          "duration": 2.8
+          "start": 22.472,
+          "duration": 3.6266666666666665,
+          "path": ".cache/speech/ed93d138e3b2fd577a2c428d.wav"
         },
         {
           "text": "Handle source equals destination, missing users, disconnected components, and a query budget.",
           "spoken": "Handle source equals destination, missing users, disconnected components, and a query budget.",
-          "start": 25.68,
-          "duration": 4.8
+          "start": 26.218666666666667,
+          "duration": 6.08,
+          "path": ".cache/speech/a7a1d3ff80c24def6ae8225f.wav"
         },
         {
           "text": "In a distributed implementation, storage round trips can dominate the graph algorithm's computational cost, so the next optimization is usually batching rather than a more elaborate local queue.",
           "spoken": "In a distributed implementation, storage round trips can dominate the graph algorithm's computational cost, so the next optimization is usually batching rather than a more elaborate local queue.",
-          "start": 30.6,
-          "duration": 11.2
+          "start": 32.41866666666667,
+          "duration": 12.608,
+          "path": ".cache/speech/ac4298761f95786b61a97390.wav"
         }
       ]
     },
@@ -11403,44 +11440,50 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5439.083333333333,
-      "duration": 43.833333333333336,
+      "start": 5462.791666666667,
+      "duration": 47,
       "sentences": [
         {
           "text": "A lookup or partition-routing service maps a person identifier to the server that owns its adjacency list.",
           "spoken": "A lookup or partition-routing service maps a person identifier to the server that owns its adjacency list.",
           "start": 0.8,
-          "duration": 6.8
+          "duration": 6.8693333333333335,
+          "path": ".cache/speech/561b5f50f03c50d8068b7b44.wav"
         },
         {
           "text": "During each breadth-first level, group frontier nodes by owner and fetch batches rather than making one network call per neighbor.",
           "spoken": "During each breadth-first level, group frontier nodes by owner and fetch batches rather than making one network call per neighbor.",
-          "start": 7.72,
-          "duration": 8
+          "start": 7.789333333333333,
+          "duration": 7.658666666666667,
+          "path": ".cache/speech/d3d71aad11837e9410c2e896.wav"
         },
         {
           "text": "Cache routing metadata and hot adjacency lists with a defined freshness contract.",
           "spoken": "Cache routing metadata and hot adjacency lists with a defined freshness contract.",
-          "start": 15.84,
-          "duration": 4.8
+          "start": 15.568,
+          "duration": 5.205333333333333,
+          "path": ".cache/speech/58e82058b3478662b2989097.wav"
         },
         {
           "text": "Large-degree nodes need separate limits because their lists can dominate one request.",
           "spoken": "Large-degree nodes need separate limits because their lists can dominate one request.",
-          "start": 20.76,
-          "duration": 4.8
+          "start": 20.893333333333334,
+          "duration": 5.290666666666667,
+          "path": ".cache/speech/7cc29207f24a9e6e1dcc6f3b.wav"
         },
         {
           "text": "Geographic or community-aware placement may reduce cross-shard traffic, but it can also create imbalance and complex movement.",
           "spoken": "Geographic or community-aware placement may reduce cross-shard traffic, but it can also create imbalance and complex movement.",
-          "start": 25.68,
-          "duration": 6.8
+          "start": 26.304,
+          "duration": 8.149333333333333,
+          "path": ".cache/speech/af6325b09edb7625a7d00bee.wav"
         },
         {
           "text": "Use a bounded fanout and explicit deadlines; one unavailable shard should produce an honest unavailable or partial-search result, not an invented proof that no path exists.",
           "spoken": "Use a bounded fanout and explicit deadlines; one unavailable shard should produce an honest unavailable or partial-search result, not an invented proof that no path exists.",
-          "start": 32.6,
-          "duration": 10.4
+          "start": 34.57333333333333,
+          "duration": 11.626666666666667,
+          "path": ".cache/speech/286773bad6c16a9c9d0a3a9b.wav"
         }
       ]
     },
@@ -11463,44 +11506,50 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5482.916666666667,
-      "duration": 43,
+      "start": 5509.791666666667,
+      "duration": 46.833333333333336,
       "sentences": [
         {
           "text": "Bidirectional breadth-first search explores from both endpoints and can reduce the number of visited nodes when branching is large.",
           "spoken": "Bidirectional breadth-first search explores from both endpoints and can reduce the number of visited nodes when branching is large.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 8.106666666666667,
+          "path": ".cache/speech/ed44f31a9f2f34cb1cff28c8.wav"
         },
         {
           "text": "For directed graphs, the reverse search needs reverse edges.",
           "spoken": "For directed graphs, the reverse search needs reverse edges.",
-          "start": 8.52,
-          "duration": 3.6
+          "start": 9.026666666666667,
+          "duration": 3.584,
+          "path": ".cache/speech/ac49c123f1f13cae5fe78a14.wav"
         },
         {
           "text": "Maintain correct layer distances and termination conditions; stopping at an arbitrary intersection without respecting distance bounds can be wrong in some implementations.",
           "spoken": "Maintain correct layer distances and termination conditions; stopping at an arbitrary intersection without respecting distance bounds can be wrong in some implementations.",
-          "start": 12.24,
-          "duration": 8.8
+          "start": 12.730666666666666,
+          "duration": 11.2,
+          "path": ".cache/speech/a447b7f5eee0407bebcda99c.wav"
         },
         {
           "text": "Expanding the smaller frontier is often useful, while the source's suggestion to start with highly connected people is not a universal optimization: a hub can explode work.",
           "spoken": "Expanding the smaller frontier is often useful, while the source's suggestion to start with highly connected people is not a universal optimization: a hub can explode work.",
-          "start": 21.16,
-          "duration": 10.8
+          "start": 24.050666666666668,
+          "duration": 11.136,
+          "path": ".cache/speech/13f711f1b3145dccbc2cb0f1.wav"
         },
         {
           "text": "Keep predecessor structures for both directions and reconstruct a valid path through the meeting node.",
           "spoken": "Keep predecessor structures for both directions and reconstruct a valid path through the meeting node.",
-          "start": 32.08,
-          "duration": 6
+          "start": 35.306666666666665,
+          "duration": 5.9093333333333335,
+          "path": ".cache/speech/5d2c7e097f8aaa0cbb0de639.wav"
         },
         {
           "text": "Test against a simple single-machine breadth-first reference on small graphs.",
           "spoken": "Test against a simple single-machine breadth-first reference on small graphs.",
-          "start": 38.2,
-          "duration": 4
+          "start": 41.336,
+          "duration": 4.693333333333333,
+          "path": ".cache/speech/3735c6327bd1ba0fde5dce92.wav"
         }
       ]
     },
@@ -11523,44 +11572,50 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5525.916666666667,
-      "duration": 42.208333333333336,
+      "start": 5556.625,
+      "duration": 43.333333333333336,
       "sentences": [
         {
           "text": "The graph may be enormous even if the visible path is short.",
           "spoken": "The graph may be enormous even if the visible path is short.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 3.4346666666666668,
+          "path": ".cache/speech/67969ed6a0816f729c8c1516.wav"
         },
         {
           "text": "Bound the number of hops, expanded vertices, fetched adjacency bytes, and elapsed time.",
           "spoken": "Bound the number of hops, expanded vertices, fetched adjacency bytes, and elapsed time.",
-          "start": 5.72,
-          "duration": 5.2
+          "start": 4.354666666666667,
+          "duration": 5.1626666666666665,
+          "path": ".cache/speech/fcf8cb2599b9fe05c4ff397d.wav"
         },
         {
           "text": "Return a distinct budget-exhausted state when you cannot prove a path result within the limit.",
           "spoken": "Return a distinct budget-exhausted state when you cannot prove a path result within the limit.",
-          "start": 11.04,
-          "duration": 6
+          "start": 9.637333333333334,
+          "duration": 5.525333333333333,
+          "path": ".cache/speech/6d1bb5216d259896facfb474.wav"
         },
         {
           "text": "Caching whole paths is tempting, but relationship deletion, blocking, and privacy changes can invalidate them.",
           "spoken": "Caching whole paths is tempting, but relationship deletion, blocking, and privacy changes can invalidate them.",
-          "start": 17.16,
-          "duration": 6
+          "start": 15.282666666666668,
+          "duration": 7.402666666666667,
+          "path": ".cache/speech/25b6c6359afcc76a13da5390.wav"
         },
         {
           "text": "Apply the visibility contract at serving time or maintain a rigorous invalidation strategy.",
           "spoken": "Apply the visibility contract at serving time or maintain a rigorous invalidation strategy.",
-          "start": 23.28,
-          "duration": 5.2
+          "start": 22.805333333333333,
+          "duration": 5.696,
+          "path": ".cache/speech/f573f3d0d9d3c6851ef24aa7.wav"
         },
         {
           "text": "GraphQL can expose a graph-shaped API, but it does not by itself store the graph or compute shortest paths; this corrects the original example's conflation of an API language with graph-specific storage.",
           "spoken": "GraphQL can expose a graph-shaped A P I, but it does not by itself store the graph or compute shortest paths; this corrects the original example's conflation of an A P I language with graph-specific storage.",
-          "start": 28.6,
-          "duration": 12.8
+          "start": 28.621333333333332,
+          "duration": 13.909333333333333,
+          "path": ".cache/speech/c42c011d242293ae6c370bdf.wav"
         }
       ]
     },
@@ -11583,50 +11638,57 @@
         "solutions/system_design/social_graph/social_graph_snippets.py"
       ],
       "extension": false,
-      "start": 5568.125,
-      "duration": 43.125,
+      "start": 5599.958333333333,
+      "duration": 45.333333333333336,
       "sentences": [
         {
           "text": "One user has twenty million neighbors while the average is fifty.",
           "spoken": "One user has twenty million neighbors while the average is fifty.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 3.6906666666666665,
+          "path": ".cache/speech/4bb03cac51d9722b79e3b4df.wav"
         },
         {
           "text": "An average-based estimate misses the memory, network, and hot-partition impact.",
           "spoken": "An average-based estimate misses the memory, network, and hot-partition impact.",
-          "start": 5.32,
-          "duration": 4
+          "start": 4.610666666666667,
+          "duration": 4.949333333333334,
+          "path": ".cache/speech/a4d81cdc667439ad018065a1.wav"
         },
         {
           "text": "Store and paginate large adjacency lists appropriately, isolate their work, and consider degree-aware traversal heuristics that preserve the required correctness.",
           "spoken": "Store and paginate large adjacency lists appropriately, isolate their work, and consider degree-aware traversal heuristics that preserve the required correctness.",
-          "start": 9.44,
-          "duration": 8
+          "start": 9.68,
+          "duration": 10.410666666666666,
+          "path": ".cache/speech/15cdd5b77f1f0e64f7061bab.wav"
         },
         {
           "text": "If the product allows an approximate connection suggestion rather than an exact shortest path, say so explicitly and choose a different contract.",
           "spoken": "If the product allows an approximate connection suggestion rather than an exact shortest path, say so explicitly and choose a different contract.",
-          "start": 17.56,
-          "duration": 8.8
+          "start": 20.21066666666667,
+          "duration": 8.789333333333333,
+          "path": ".cache/speech/e610cc8e6e18bfa786e5b404.wav"
         },
         {
           "text": "Do not silently cap one list and still claim an exact answer.",
           "spoken": "Do not silently cap one list and still claim an exact answer.",
-          "start": 26.48,
-          "duration": 4.8
+          "start": 29.12,
+          "duration": 3.84,
+          "path": ".cache/speech/ba544b3595c3ea2519123c58.wav"
         },
         {
           "text": "Explain the interaction among query budgets, partial failures, rapidly changing edges, and private relationships.",
           "spoken": "Explain the interaction among query budgets, partial failures, rapidly changing edges, and private relationships.",
-          "start": 31.4,
-          "duration": 5.6
+          "start": 33.08,
+          "duration": 7.168,
+          "path": ".cache/speech/2ab0136b2417386a67518c30.wav"
         },
         {
           "text": "At scale, the graph's skew is often more important than its average degree.",
           "spoken": "At scale, the graph's skew is often more important than its average degree.",
-          "start": 37.12,
-          "duration": 5.2
+          "start": 40.368,
+          "duration": 4.1386666666666665,
+          "path": ".cache/speech/a981eb8e7b50bb7ea2b84545.wav"
         }
       ]
     },
@@ -11650,7 +11712,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5611.25,
+      "start": 5645.291666666667,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -11712,7 +11774,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5653.083333333333,
+      "start": 5687.125,
       "duration": 41.125,
       "sentences": [
         {
@@ -11779,7 +11841,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5694.208333333333,
+      "start": 5728.25,
       "duration": 43.416666666666664,
       "sentences": [
         {
@@ -11840,7 +11902,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5737.625,
+      "start": 5771.666666666667,
       "duration": 44.875,
       "sentences": [
         {
@@ -11913,7 +11975,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5782.5,
+      "start": 5816.541666666667,
       "duration": 40.625,
       "sentences": [
         {
@@ -11974,7 +12036,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5823.125,
+      "start": 5857.166666666667,
       "duration": 42.625,
       "sentences": [
         {
@@ -12034,7 +12096,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5865.75,
+      "start": 5899.791666666667,
       "duration": 40.625,
       "sentences": [
         {
@@ -12094,7 +12156,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5906.375,
+      "start": 5940.416666666667,
       "duration": 39.833333333333336,
       "sentences": [
         {
@@ -12154,7 +12216,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5946.208333333333,
+      "start": 5980.25,
       "duration": 41,
       "sentences": [
         {
@@ -12214,7 +12276,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5987.208333333333,
+      "start": 6021.25,
       "duration": 40.333333333333336,
       "sentences": [
         {
@@ -12280,7 +12342,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6027.541666666667,
+      "start": 6061.583333333333,
       "duration": 41.125,
       "sentences": [
         {
@@ -12346,7 +12408,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6068.666666666667,
+      "start": 6102.708333333333,
       "duration": 45,
       "sentences": [
         {
@@ -12406,7 +12468,7 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6113.666666666667,
+      "start": 6147.708333333333,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -12471,7 +12533,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6156,
+      "start": 6190.041666666667,
       "duration": 42.75,
       "sentences": [
         {
@@ -12536,7 +12598,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6198.75,
+      "start": 6232.791666666667,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -12595,7 +12657,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6240.583333333333,
+      "start": 6274.625,
       "duration": 43.25,
       "sentences": [
         {
@@ -12666,7 +12728,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6283.833333333333,
+      "start": 6317.875,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -12725,7 +12787,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6325.666666666667,
+      "start": 6359.708333333333,
       "duration": 39,
       "sentences": [
         {
@@ -12784,7 +12846,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6364.666666666667,
+      "start": 6398.708333333333,
       "duration": 40.208333333333336,
       "sentences": [
         {
@@ -12843,7 +12905,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6404.875,
+      "start": 6438.916666666667,
       "duration": 43.791666666666664,
       "sentences": [
         {
@@ -12921,7 +12983,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6448.666666666667,
+      "start": 6482.708333333333,
       "duration": 39,
       "sentences": [
         {
@@ -12981,7 +13043,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6487.666666666667,
+      "start": 6521.708333333333,
       "duration": 40.625,
       "sentences": [
         {
@@ -13041,7 +13103,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6528.291666666667,
+      "start": 6562.333333333333,
       "duration": 40.75,
       "sentences": [
         {
@@ -13107,7 +13169,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6569.041666666667,
+      "start": 6603.083333333333,
       "duration": 40.333333333333336,
       "sentences": [
         {
@@ -13173,7 +13235,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6609.375,
+      "start": 6643.416666666667,
       "duration": 40.75,
       "sentences": [
         {
@@ -13239,7 +13301,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6650.125,
+      "start": 6684.166666666667,
       "duration": 40.625,
       "sentences": [
         {
@@ -13299,7 +13361,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6690.75,
+      "start": 6724.791666666667,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -13359,7 +13421,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6732.166666666667,
+      "start": 6766.208333333333,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13425,7 +13487,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6776.125,
+      "start": 6810.166666666667,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -13491,7 +13553,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6817.666666666667,
+      "start": 6851.708333333333,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13558,7 +13620,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6861.625,
+      "start": 6895.666666666667,
       "duration": 40.75,
       "sentences": [
         {
@@ -13624,7 +13686,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6902.375,
+      "start": 6936.416666666667,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -13690,7 +13752,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 6945.916666666667,
+      "start": 6979.958333333333,
       "duration": 42.75,
       "sentences": [
         {
@@ -13756,7 +13818,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 6988.666666666667,
+      "start": 7022.708333333333,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -13816,7 +13878,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7030.5,
+      "start": 7064.541666666667,
       "duration": 43,
       "sentences": [
         {
@@ -13876,7 +13938,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7073.5,
+      "start": 7107.541666666667,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -13936,7 +13998,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7115.708333333333,
+      "start": 7149.75,
       "duration": 39.958333333333336,
       "sentences": [
         {
@@ -14002,7 +14064,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7155.666666666667,
+      "start": 7189.708333333333,
       "duration": 42.625,
       "sentences": [
         {
@@ -14062,7 +14124,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7198.291666666667,
+      "start": 7232.333333333333,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14128,7 +14190,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7240.625,
+      "start": 7274.666666666667,
       "duration": 40.041666666666664,
       "sentences": [
         {
@@ -14200,7 +14262,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7280.666666666667,
+      "start": 7314.708333333333,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -14266,7 +14328,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7322.625,
+      "start": 7356.666666666667,
       "duration": 42.041666666666664,
       "sentences": [
         {
@@ -14338,7 +14400,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7364.666666666667,
+      "start": 7398.708333333333,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14404,7 +14466,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7408.208333333333,
+      "start": 7442.25,
       "duration": 40.75,
       "sentences": [
         {
@@ -14470,7 +14532,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7448.958333333333,
+      "start": 7483,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14535,7 +14597,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7492.5,
+      "start": 7526.541666666667,
       "duration": 43.25,
       "sentences": [
         {
@@ -14606,7 +14668,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7535.75,
+      "start": 7569.791666666667,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14671,7 +14733,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7578.083333333333,
+      "start": 7612.125,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -14736,7 +14798,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7622.416666666667,
+      "start": 7656.458333333333,
       "duration": 41,
       "sentences": [
         {
@@ -14795,7 +14857,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7663.416666666667,
+      "start": 7697.458333333333,
       "duration": 42.75,
       "sentences": [
         {
@@ -14860,7 +14922,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7706.166666666667,
+      "start": 7740.208333333333,
       "duration": 43,
       "sentences": [
         {
@@ -14920,7 +14982,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7749.166666666667,
+      "start": 7783.208333333333,
       "duration": 41,
       "sentences": [
         {
@@ -14980,7 +15042,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7790.166666666667,
+      "start": 7824.208333333333,
       "duration": 39.666666666666664,
       "sentences": [
         {
@@ -15052,7 +15114,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7829.833333333333,
+      "start": 7863.875,
       "duration": 43.125,
       "sentences": [
         {
@@ -15118,7 +15180,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7872.958333333333,
+      "start": 7907,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15184,7 +15246,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7915.291666666667,
+      "start": 7949.333333333333,
       "duration": 43.125,
       "sentences": [
         {
@@ -15250,7 +15312,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7958.416666666667,
+      "start": 7992.458333333333,
       "duration": 45.958333333333336,
       "sentences": [
         {
@@ -15319,7 +15381,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8004.375,
+      "start": 8038.416666666667,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -15387,7 +15449,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8045.916666666667,
+      "start": 8079.958333333333,
       "duration": 43.416666666666664,
       "sentences": [
         {
@@ -15450,7 +15512,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8089.333333333333,
+      "start": 8123.375,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -15519,7 +15581,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8131.291666666667,
+      "start": 8165.333333333333,
       "duration": 42.625,
       "sentences": [
         {
@@ -15581,7 +15643,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8173.916666666667,
+      "start": 8207.958333333334,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -15643,7 +15705,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8215.333333333334,
+      "start": 8249.375,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -15712,7 +15774,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8259.291666666666,
+      "start": 8293.333333333334,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -15775,7 +15837,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8301.125,
+      "start": 8335.166666666666,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -15838,7 +15900,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8343.333333333334,
+      "start": 8377.375,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15907,7 +15969,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8385.666666666666,
+      "start": 8419.708333333334,
       "duration": 43,
       "sentences": [
         {
@@ -15971,7 +16033,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8428.666666666666,
+      "start": 8462.708333333334,
       "duration": 40.625,
       "sentences": [
         {
@@ -16034,7 +16096,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8469.291666666666,
+      "start": 8503.333333333334,
       "duration": 45,
       "sentences": [
         {
@@ -16112,7 +16174,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8514.291666666666,
+      "start": 8548.333333333334,
       "duration": 45.25,
       "sentences": [
         {
@@ -16185,7 +16247,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8559.541666666666,
+      "start": 8593.583333333334,
       "duration": 43,
       "sentences": [
         {
@@ -16245,7 +16307,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8602.541666666666,
+      "start": 8636.583333333334,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16305,7 +16367,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8644.375,
+      "start": 8678.416666666666,
       "duration": 43.125,
       "sentences": [
         {
@@ -16371,7 +16433,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8687.5,
+      "start": 8721.541666666666,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16431,7 +16493,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8729.708333333334,
+      "start": 8763.75,
       "duration": 45.25,
       "sentences": [
         {
@@ -16508,7 +16570,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8774.958333333334,
+      "start": 8809,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -16580,7 +16642,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8819.291666666666,
+      "start": 8853.333333333334,
       "duration": 43,
       "sentences": [
         {
@@ -16645,7 +16707,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8862.291666666666,
+      "start": 8896.333333333334,
       "duration": 44.708333333333336,
       "sentences": [
         {
@@ -16734,7 +16796,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8907,
+      "start": 8941.041666666666,
       "duration": 43.125,
       "sentences": [
         {
@@ -16805,7 +16867,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8950.125,
+      "start": 8984.166666666666,
       "duration": 47.083333333333336,
       "sentences": [
         {
@@ -16871,7 +16933,7 @@
       ]
     }
   ],
-  "duration": 8997.208333333334,
+  "duration": 9031.25,
   "ready": false,
   "narrationWords": 20328
 }

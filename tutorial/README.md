@@ -18,7 +18,7 @@ The full OpenDesign desktop/agent workspace is not required to reproduce the cou
 
 ## Scope
 
-All 139 original tracked files are inventoried and hashed. Semantic review progress is recorded separately in `content/source-review.json`; an inventory is not proof that every file has been read. Markdown, translated editions, Python implementations, notebooks, Anki notes, Graffle labels, and image dimensions are audited. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks. Potential mistakes in the original educational skeletons are discussed rather than silently reproduced.
+All **139 original tracked files** are inventoried, hashed, and content-reviewed. The completed semantic-review ledger is separate from the hash inventory in `content/source-review.json`; hashes alone are not evidence of reading. The review includes all three translated README editions and eight translated cases, all Python and notebook differences, all **56 Anki fronts and backs**, all **59 source images**, all **17 Graffle label sets**, and supporting metadata. [Reading notes and concrete corrections](docs/SOURCE-REVIEW-NOTES.md) document snapshot drift, unit errors, and incomplete skeletons. This is not independent native-speaker translation certification. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks.
 
 ## Licensing
 

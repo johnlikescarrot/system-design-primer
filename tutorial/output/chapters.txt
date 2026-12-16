@@ -19,17 +19,17 @@ PROVISIONAL · SOME TIMINGS STILL ESTIMATED
 01:13:13  Case study · Timeline, fanout, and search
 01:18:30  Case study · A responsible web crawler
 01:24:04  Case study · Financial aggregation
-01:29:14  Case study · The social graph
-01:33:31  Case study · A distributed query cache
-01:37:45  Case study · Sales rank and rolling top-k
-01:42:36  Case study · Scale from one user to millions
-01:47:28  Extension · Messaging and notifications
-01:51:30  Extension · File sync, photos, and video
-01:55:45  Extension · Payments, reservations, and exchanges
-02:00:40  Extension · Search, recommendations, and trends
-02:04:52  Extension · Collaborative documents
-02:09:09  Extension · Location, games, and memory reclamation
-02:13:24  Object design · Data structures that survive edge cases
-02:17:39  Object design · Model behavior and lifecycle
-02:21:54  Mock interview · A high-demand ticket sale
-02:26:14  A practice system that keeps improving
+01:29:34  Case study · The social graph
+01:34:05  Case study · A distributed query cache
+01:38:19  Case study · Sales rank and rolling top-k
+01:43:10  Case study · Scale from one user to millions
+01:48:02  Extension · Messaging and notifications
+01:52:04  Extension · File sync, photos, and video
+01:56:19  Extension · Payments, reservations, and exchanges
+02:01:14  Extension · Search, recommendations, and trends
+02:05:26  Extension · Collaborative documents
+02:09:43  Extension · Location, games, and memory reclamation
+02:13:58  Object design · Data structures that survive edge cases
+02:18:13  Object design · Model behavior and lifecycle
+02:22:28  Mock interview · A high-demand ticket sale
+02:26:49  A practice system that keeps improving
