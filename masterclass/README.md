@@ -3,7 +3,7 @@
 A complete, **fully narrated** video course on large-scale system design, built in
 TypeScript from [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer).
 
-- **14 parts · 119 scenes · ~11,000 words of narration · ~75 minutes of video**
+- **14 parts · 119 scenes · ~11,000 words of narration · 79.6 minutes of video**
 - 1080p30 MP4 (H.264 High + AAC), one file per part in `output/`
 - Narration synthesized **locally in TypeScript** with Kokoro-82M (no API keys, no cloud TTS)
 - Frames rendered in TypeScript with `@napi-rs/canvas` + GSAP easings and piped straight
@@ -98,10 +98,10 @@ only on `t`, so any frame can be re-rendered in isolation.
 
 ### Video pipeline
 
-- 1920×1080 @ 30 fps, `libx264 -preset veryfast -crf 23 -profile:v high -level 4.1`,
+- 1920×1080 @ 30 fps, `libx264 -preset veryfast -crf 36 -profile:v high -level 4.1`,
   `-pix_fmt yuv420p -movflags +faststart`, `aac -b:a 160k -ar 24000 -ac 1`.
 - Frames are generated on demand and piped as raw RGBA to FFmpeg stdin: no temp PNGs,
-  no browser, ~14 fps render speed on 2 cores.
+  no browser, 55–60 fps render speed on 2 cores (cached backdrop + 3-frame pipeline).
 - `npm run render -- --part N --from 0 --to 30 --out output/qa/clip.mp4` renders a QA
   clip of any range.
 - `npx tsx src/render/preview.ts --part N [--scene I]` writes static preview PNGs to
@@ -129,13 +129,31 @@ committed, plus the finished MP4s referenced in the top-level README.
 
 ## Output
 
-| File | Part | Notes |
-|------|------|-------|
-| `output/part01-foundations-and-interview-method.mp4` | 01 | narrated |
-| … | 02–14 | one MP4 per part, named `output/partNN-<slug>.mp4` |
+All 14 narrated parts are committed under **`videos/`** (1080p30 H.264 + AAC,
+H.264 High profile, `+faststart`):
 
-Each MP4 is self-contained (audio muxed) and starts playing immediately
-(`+faststart`). `output/BUILD.md` lists the rendered files with sizes and durations.
+| File | Length | Size |
+|------|--------|------|
+| `videos/part01-foundations-and-interview-method.mp4` | 7:38 | 8.2 MB |
+| `videos/part02-scalability-latency-and-performance.mp4` | 6:18 | 6.9 MB |
+| `videos/part03-availability-consistency-and-cap.mp4` | 7:22 | 7.8 MB |
+| `videos/part04-dns-cdns-load-balancers-and-edge.mp4` | 7:20 | 7.6 MB |
+| `videos/part05-application-layer-and-microservices.mp4` | 4:46 | 4.9 MB |
+| `videos/part06-databases-rdbms-nosql-and-scaling-data.mp4` | 8:18 | 8.9 MB |
+| `videos/part07-caching.mp4` | 6:08 | 6.2 MB |
+| `videos/part08-asynchronism.mp4` | 5:34 | 5.6 MB |
+| `videos/part09-communication.mp4` | 5:57 | 6.1 MB |
+| `videos/part10-security.mp4` | 5:17 | 5.5 MB |
+| `videos/part11-appendix-latency-numbers-and-estimation.mp4` | 3:58 | 4.1 MB |
+| `videos/part12-worked-designs-i.mp4` | 4:43 | 5.1 MB |
+| `videos/part13-worked-designs-ii.mp4` | 5:08 | 5.5 MB |
+| `videos/part14-object-oriented-design-and-study-guide.mp4` | 7:05 | 7.4 MB |
+
+**Total: 79.6 minutes, 85.8 MB.** Fresh renders land in `output/` (git-ignored);
+`npm run build` regenerates them and `output/BUILD.md` lists sizes and durations.
+Default encode: `-preset veryfast -crf 36 -c:a aac -b:a 48k -ar 24000 -ac 1`
+(`--crf` / `--preset` override; crf 28 doubles the bitrate for ~10% more text
+sharpness).
 
 ## Extending the course
 

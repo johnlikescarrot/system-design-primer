@@ -43,9 +43,22 @@ function probeDuration(file: string): number | null {
     ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', file],
     { encoding: 'utf8' },
   );
-  if (res.status !== 0) return null;
-  const d = Number(res.stdout.trim());
-  return Number.isFinite(d) ? d : null;
+  if (res.status === 0) {
+    const d = Number(res.stdout.trim());
+    if (Number.isFinite(d)) return d;
+  }
+  // ffprobe is not shipped by @ffmpeg-installer; fall back to parsing the
+  // `Duration: HH:MM:SS.ss` line that ffmpeg prints on stderr.
+  try {
+    const install = require('@ffmpeg-installer/ffmpeg') as { path: string };
+    const ff = existsSync(install.path) ? install.path : 'ffmpeg';
+    const out = spawnSync(ff, ['-i', file], { encoding: 'utf8' }).stderr ?? '';
+    const m = /Duration: (\d+):(\d+):(\d+(?:\.\d+)?)/.exec(out);
+    if (m) return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+  } catch {
+    /* ignore */
+  }
+  return null;
 }
 
 async function main(): Promise<void> {

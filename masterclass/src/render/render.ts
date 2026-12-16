@@ -3,7 +3,7 @@
  * per-part narration WAV (AAC) into an MP4. Frames are generated on demand —
  * no intermediate PNGs — so each part renders as a single streaming pass.
  *
- *   npx tsx src/render/render.ts [--part N] [--crf 28] [--preset veryfast]
+ *   npx tsx src/render/render.ts [--part N] [--crf 36] [--preset veryfast]
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -83,7 +83,7 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
   registerFonts();
   const log = opts.log ?? (() => {});
   const fps = opts.fps ?? FPS;
-  const crf = opts.crf ?? 28;
+  const crf = opts.crf ?? 36;
   const preset = opts.preset ?? 'veryfast';
   const threads = opts.threads ?? 2;
   const manifestPath = path.join(AUDIO_DIR, `part${String(part.part).padStart(2, '0')}.json`);
@@ -153,7 +153,7 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
     '-threads', String(threads),
   );
   if (hasAudio) {
-    args.push('-c:a', 'aac', '-b:a', '64k', '-ar', '24000', '-ac', '1');
+    args.push('-c:a', 'aac', '-b:a', '48k', '-ar', '24000', '-ac', '1');
   }
   args.push('-t', (to - from).toFixed(3), '-movflags', '+faststart', outFile);
 

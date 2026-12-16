@@ -8,6 +8,8 @@
 
 A captioned visual masterclass synthesizing the core scaling concepts, design interview method, and worked architectures is available as [`system-design-masterclass.mp4`](system-design-masterclass.mp4). The video is a concise, silent visual edition; see [`video/TRANSCRIPT.md`](video/TRANSCRIPT.md) for the complete on-screen text and [`video/README.md`](video/README.md) for rebuild and OpenDesign handoff notes.
 
+For a full-length, **narrated** course covering the whole Primer — 14 parts, 119 scenes, ~80 minutes of 1080p video with voiceover and captions — see [`masterclass/README.md`](masterclass/README.md) and the MP4s in [`masterclass/videos/`](masterclass/videos). It is built entirely in TypeScript (local Kokoro-82M narration, canvas + FFmpeg rendering) and ships with a written [transcript](masterclass/docs/transcript.md), [course outline](masterclass/docs/course-outline.md) and [study guide](masterclass/docs/study-guide.md).
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>
