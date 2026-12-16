@@ -1,0 +1,17 @@
+export const chapters = [
+  { title: 'SYSTEM DESIGN', subtitle: 'A practical masterclass for large-scale systems', tag: 'FRAME THE PROBLEM' },
+  { title: 'Start with the user', subtitle: 'Clarify actors, use cases, constraints, and what is out of scope.', tag: '01 · REQUIREMENTS' },
+  { title: 'Choose the quality goals', subtitle: 'Latency · availability · durability · consistency · cost', tag: '02 · TRADE-OFFS' },
+  { title: 'Estimate the workload', subtitle: 'Users → peak QPS → bandwidth → storage growth → fan-out', tag: '03 · CAPACITY' },
+  { title: 'Model the contract', subtitle: 'APIs, idempotency, pagination, entities, indexes, access patterns.', tag: '04 · DATA' },
+  { title: 'Draw the simplest design', subtitle: 'Client → edge → stateless service → cache / durable store', tag: '05 · ARCHITECTURE' },
+  { title: 'Scale in stages', subtitle: 'Replicas, CDN, read replicas, partitioning—guided by measured limits.', tag: '06 · SCALE' },
+  { title: 'Cache with a policy', subtitle: 'TTL, invalidation, stampedes, stale reads, and source of truth.', tag: '07 · CACHING' },
+  { title: 'Make consistency explicit', subtitle: 'State invariants, read-after-write needs, lag, conflicts, and partitions.', tag: '08 · DISTRIBUTED DATA' },
+  { title: 'Use queues responsibly', subtitle: 'At-least-once delivery, idempotency, retries, DLQs, backpressure.', tag: '09 · ASYNC' },
+  { title: 'Design for failure', subtitle: 'Timeouts, bounded retries, bulkheads, graceful degradation, recovery.', tag: '10 · RELIABILITY' },
+  { title: 'Operate and secure it', subtitle: 'SLOs, telemetry, threat boundaries, deploys, rollback, incident response.', tag: '11 · OPERATIONS' },
+  { title: 'Example: an activity feed', subtitle: 'Hybrid fan-out, durable events, cursor reads, cache and repair.', tag: '12 · CASE STUDY' },
+  { title: 'Tell the design story', subtitle: 'Requirement → option → trade-off → failure mode → mitigation.', tag: 'INTERVIEW METHOD' },
+  { title: 'The universal loop', subtitle: 'Clarify. Estimate. Sketch. Deep-dive. Scale. Validate. Summarize.', tag: 'TAKEAWAY' },
+];
