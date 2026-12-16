@@ -1,0 +1,34 @@
+{
+  "name": "system-design-masterclass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Source-audited, narrated system design course authored in TypeScript for OpenDesign HyperFrames",
+  "scripts": {
+    "audit": "python3 scripts/audit_sources.py",
+    "build": "tsx src/build.ts",
+    "narrate": "tsx src/narrate.ts",
+    "render": "tsx src/render.ts",
+    "verify": "tsx src/verify.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "preview": "tsx src/serve.ts"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0",
+    "@ffprobe-installer/linux-x64": "5.2.0",
+    "@fontsource/dm-sans": "5.2.8",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "@sparticuz/chromium": "138.0.2",
+    "gsap": "3.14.2",
+    "hyperframes": "0.8.1",
+    "kokoro-js": "1.2.1",
+    "kokoro-q8-shards": "1.0.0",
+    "puppeteer-core": "24.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "tsx": "4.22.3",
+    "typescript": "5.9.3"
+  }
+}

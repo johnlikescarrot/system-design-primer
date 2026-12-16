@@ -1,0 +1,43 @@
+# System Design: From First Principles to Production
+
+A narrated, chaptered masterclass derived from the **entire checked-in System Design Primer** at `ae9bbd7b02d90b9866215de185217d33f39ab733`, with original diagrams, TypeScript examples, source coverage, interview drills, and explicitly labeled extensions and corrections.
+
+## Production status
+
+In production. The final duration, MP4 download, validation results, and chapter list will be recorded here after the actual render. No claim of covering every possible system or guaranteeing interview success is made.
+
+## Stack
+
+- TypeScript: curriculum, composition generation, narration orchestration, capture, encoding, verification, preview.
+- **OpenDesign HyperFrames**: pinned to OpenDesign's `hyperframes@0.8.1`, its composition/timeline contract and adapted scaffold; upstream source and Apache-2.0 attribution are in `vendor/open-design/`.
+- Local Kokoro neural narration, following OpenDesign's documented local-TTS approach. No paid APIs or credentials required.
+- H.264 / AAC MP4, captions, chapters, transcript, source audit, study guide.
+- Python helpers only for decoding the upstream Anki/SQLite and OmniGraffle assets and local ONNX inference if needed.
+
+The full OpenDesign desktop/agent workspace is not required to reproduce the course. This uses its open video-authoring surface, not its hosted AI service.
+
+## Scope
+
+All 139 original tracked files are inventoried and hashed. Markdown, translated editions, Python implementations, notebooks, Anki notes, Graffle labels, and image dimensions are audited. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks. Potential mistakes in the original educational skeletons are discussed rather than silently reproduced.
+
+## Licensing
+
+Primer-derived educational content: Donne Martin and contributors, **CC BY 4.0**, with adaptations/corrections. OpenDesign-derived code: **Apache-2.0**. Original production code: MIT. See `docs/ATTRIBUTION.md` for details and dependency/model licenses.
+
+## Development
+
+```sh
+cd tutorial
+npm ci
+npm run audit
+npm run typecheck
+npm test
+npm run build
+npm run narrate
+npm run build
+npm run render
+npm run verify
+npm run preview -- --port 3000
+```
+
+Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request.

@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+output/*.mp4
+output/*.wav
+output/*.m4a
+output/*.aac
+output/*.jpg
+output/*.png
+output/frames/
+output/segments/
+output/audio/
+.hyperframes-cache/
+motion-source/
