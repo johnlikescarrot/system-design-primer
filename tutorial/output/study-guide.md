@@ -430,7 +430,7 @@ Watch from 02:08:24 (measured).
 
 ## 29 · Extension · Location, games, and memory reclamation
 
-Watch from 02:13:11 (estimated).
+Watch from 02:13:11 (measured).
 
 - **Nearby search starts with a spatial index** — Partition space using cells or a hierarchical index; Query neighboring cells, then filter exact distance; Cell boundaries and dense hotspots need care.
 - **Assignment is a reservation problem** — Discovery can be approximate and stale; Accepting an assignment needs atomic ownership; Expire offers and reject stale acceptance versions.
@@ -445,7 +445,7 @@ Watch from 02:13:11 (estimated).
 
 ## 30 · Object design · Data structures that survive edge cases
 
-Watch from 02:17:26 (estimated).
+Watch from 02:17:51 (measured).
 
 - **A hash map needs a collision policy** — Bucket by a stable hash; Chaining or probing resolves collisions; Expected O(1) assumes controlled load and hashing.
 - **Complete the LRU invariants** — Every map entry appears once in the list; Head is newest; tail is oldest; Size never exceeds nonnegative capacity.
@@ -460,7 +460,7 @@ Watch from 02:17:26 (estimated).
 
 ## 31 · Object design · Model behavior and lifecycle
 
-Watch from 02:21:41 (estimated).
+Watch from 02:22:36 (measured).
 
 - **Call center: route capability and state** — Call: queued → assigned → completed or escalated; Employee has capability and at most one active call; Completion releases ownership and dispatches queued work.
 - **Deck of cards: separate rank from game score** — A card has stable identity, suit, and rank; A hand’s score depends on game rules; Shuffle and dealing preserve uniqueness and count.
@@ -475,7 +475,7 @@ Watch from 02:21:41 (estimated).
 
 ## 32 · Mock interview · A high-demand ticket sale
 
-Watch from 02:25:56 (estimated).
+Watch from 02:27:18 (estimated).
 
 - **Minute 0–5: establish the contract** — Browse an event, hold a seat, pay, and confirm; Never sell one seat twice; Queueing is acceptable; a paid-but-unconfirmed state needs recovery.
 - **Minute 5–10: estimate and isolate the hot path** — Assume 100,000 browse RPS and 2,000 purchase attempts/s; Cache event pages separately from seat authority; One event may dominate the entire load.
@@ -490,7 +490,7 @@ Watch from 02:25:56 (estimated).
 
 ## 33 · A practice system that keeps improving
 
-Watch from 02:30:17 (estimated).
+Watch from 02:31:39 (estimated).
 
 - **Use breadth first, then deliberate depth** — Short timeline: method and core trade-offs; Medium timeline: eight cases and targeted deep dives; Long timeline: implementation, failure drills, and primary sources.
 - **Practice active recall, not passive familiarity** — Explain a mechanism without looking; Draw a design before comparing solutions; Use the 56 source flashcards and your own counterexamples.

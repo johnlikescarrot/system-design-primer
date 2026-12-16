@@ -15,6 +15,7 @@ export function frameSchedule(scenes:TimedScene[],duration:number):number[]{
  for(const s of scenes){for(let f=0;f<=27;f++)add(s.start+f/24);for(const q of s.sentences)add(s.start+q.start+.04);add(s.start+s.duration-1/24);}
  add(duration-1/24);return [...values].sort((a,b)=>a-b).map(f=>f/24);
 }
+export const RENDER_PROFILE='sparse-v6-medium';
 const follow=process.argv.includes('--follow'),only=process.argv.find(x=>x.startsWith('--chapter='))?.split('=')[1];
 export async function renderCourse(){
  process.chdir(ROOT);await mkdir('.cache/render',{recursive:true});
@@ -31,7 +32,7 @@ export async function renderCourse(){
    }
    const course=await buildCourse(),chapter=course.chapters.find(x=>x.id===c.id)!;
    if(!chapter.ready)throw new Error(`Chapter ${c.id} has stale narration metadata`);
-   const source=resolve('motion-source','chapter-'+c.id,'index.html'),html=await readFile(source,'utf8'),hash=createHash('sha256').update(html+'sparse-v6-medium').digest('hex');
+   const source=resolve('motion-source','chapter-'+c.id,'index.html'),html=await readFile(source,'utf8'),hash=createHash('sha256').update(html+RENDER_PROFILE).digest('hex');
    const segment=resolve('.cache/render',`chapter-${c.id}.mp4`),done=resolve('.cache/render',`chapter-${c.id}.json`);
    if(await exists(segment)&&await readFile(done,'utf8').then(JSON.parse).then(j=>j.hash===hash).catch(()=>false)){console.log(`Chapter ${c.id} render cached.`);continue;}
    const dir=resolve('.cache/render','frames-'+c.id);await mkdir(dir,{recursive:true});

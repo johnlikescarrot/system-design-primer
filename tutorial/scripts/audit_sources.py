@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit every file in the immutable input commit, including binary teaching assets.
 
-Never executes upstream notebooks or Python skeletons. Run from tutorial/.
+Never executes upstream notebooks or Python skeletons. Run from the course project directory.
 """
 from pathlib import Path
 import argparse, gzip, hashlib, io, json, plistlib, re, sqlite3, subprocess, tempfile, zipfile
@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = 'ae9bbd7b02d90b9866215de185217d33f39ab733'
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'tutorial/content/source-inventory.json'
+OUT = Path(__file__).resolve().parents[1] / 'content/source-inventory.json'
 CACHE = ROOT / '.cache/audit'
 
 def git(*args):

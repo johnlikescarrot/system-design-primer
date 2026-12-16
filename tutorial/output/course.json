@@ -2457,8 +2457,8 @@
       ],
       "extension": true,
       "start": 7991.666666666667,
-      "duration": 255.20833333333303,
-      "ready": false
+      "duration": 279.45833333333303,
+      "ready": true
     },
     {
       "id": "30",
@@ -2542,9 +2542,9 @@
         }
       ],
       "extension": false,
-      "start": 8246.875,
-      "duration": 254.91666666666606,
-      "ready": false
+      "start": 8271.125,
+      "duration": 285.33333333333394,
+      "ready": true
     },
     {
       "id": "31",
@@ -2627,9 +2627,9 @@
         }
       ],
       "extension": false,
-      "start": 8501.791666666666,
-      "duration": 255,
-      "ready": false
+      "start": 8556.458333333334,
+      "duration": 281.91666666666606,
+      "ready": true
     },
     {
       "id": "32",
@@ -2709,8 +2709,8 @@
         }
       ],
       "extension": true,
-      "start": 8756.791666666666,
-      "duration": 260.6666666666679,
+      "start": 8838.375,
+      "duration": 260.66666666666606,
       "ready": false
     },
     {
@@ -2785,7 +2785,7 @@
         }
       ],
       "extension": false,
-      "start": 9017.458333333334,
+      "start": 9099.041666666666,
       "duration": 222.25,
       "ready": false
     }
@@ -15325,43 +15325,49 @@
       ],
       "extension": true,
       "start": 7991.666666666667,
-      "duration": 41,
+      "duration": 44.666666666666664,
       "sentences": [
         {
           "text": "A nearby-driver or nearby-place service maps locations into spatial cells or another spatial index.",
           "spoken": "A nearby-driver or nearby-place service maps locations into spatial cells or another spatial index.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 6.933333333333334,
+          "path": ".cache/speech/7c7c715445baccbfd3a585dc.wav"
         },
         {
           "text": "Query the relevant cell and neighbors, then calculate exact distance for candidates; sharing a cell is not the same as meeting a radius constraint.",
           "spoken": "Query the relevant cell and neighbors, then calculate exact distance for candidates; sharing a cell is not the same as meeting a radius constraint.",
-          "start": 6.52,
-          "duration": 9.6
+          "start": 7.8533333333333335,
+          "duration": 9.322666666666667,
+          "path": ".cache/speech/ada29800ba55c31f2eaccc6a.wav"
         },
         {
           "text": "Choose resolution according to density, update rate, and query cost.",
           "spoken": "Choose resolution according to density, update rate, and query cost.",
-          "start": 16.24,
-          "duration": 4
+          "start": 17.296,
+          "duration": 4.224,
+          "path": ".cache/speech/7fcef1e5b5cd33d62d9fc015.wav"
         },
         {
           "text": "Dense city centers can be hot even when geographic area is evenly divided.",
           "spoken": "Dense city centers can be hot even when geographic area is evenly divided.",
-          "start": 20.36,
-          "duration": 5.2
+          "start": 21.64,
+          "duration": 5.056,
+          "path": ".cache/speech/01c2d988a611be7e61b2a725.wav"
         },
         {
           "text": "Mobile entities cross boundaries, so updates need versions and expiry to avoid stale duplicates.",
           "spoken": "Mobile entities cross boundaries, so updates need versions and expiry to avoid stale duplicates.",
-          "start": 25.68,
-          "duration": 5.6
+          "start": 26.816,
+          "duration": 6.144,
+          "path": ".cache/speech/2a0d419fe367308c4f9566a4.wav"
         },
         {
           "text": "Separate approximate discovery from an authoritative assignment decision, and define location privacy, retention, precision, and who is allowed to query whose position.",
           "spoken": "Separate approximate discovery from an authoritative assignment decision, and define location privacy, retention, precision, and who is allowed to query whose position.",
-          "start": 31.4,
-          "duration": 8.8
+          "start": 33.08,
+          "duration": 10.752,
+          "path": ".cache/speech/f5b7957cc461ae31d0d23af5.wav"
         }
       ]
     },
@@ -15384,56 +15390,64 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8032.666666666667,
-      "duration": 39.666666666666664,
+      "start": 8036.333333333333,
+      "duration": 44.208333333333336,
       "sentences": [
         {
           "text": "Finding nearby drivers or couriers can tolerate some stale location data.",
           "spoken": "Finding nearby drivers or couriers can tolerate some stale location data.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 4.842666666666666,
+          "path": ".cache/speech/2c2b4c11a6d9197dc262941c.wav"
         },
         {
           "text": "Assigning the same driver to two simultaneous jobs may not.",
           "spoken": "Assigning the same driver to two simultaneous jobs may not.",
-          "start": 5.32,
-          "duration": 4
+          "start": 5.762666666666667,
+          "duration": 3.8186666666666667,
+          "path": ".cache/speech/92be68922e728880e7da9be8.wav"
         },
         {
           "text": "Separate the candidate-search projection from an authoritative assignment state machine.",
           "spoken": "Separate the candidate-search projection from an authoritative assignment state machine.",
-          "start": 9.44,
-          "duration": 4
+          "start": 9.701333333333332,
+          "duration": 4.842666666666666,
+          "path": ".cache/speech/9e38b44130354da9870e4246.wav"
         },
         {
           "text": "An offer has an identity, version, recipient, and expiry.",
           "spoken": "An offer has an identity, version, recipient, and expiry.",
-          "start": 13.56,
-          "duration": 3.6
+          "start": 14.664,
+          "duration": 3.8613333333333335,
+          "path": ".cache/speech/3c8bb49aa22969f41b18ae18.wav"
         },
         {
           "text": "Acceptance conditionally transitions the eligible state, preventing competing accepts from both winning.",
           "spoken": "Acceptance conditionally transitions the eligible state, preventing competing accepts from both winning.",
-          "start": 17.28,
-          "duration": 4.8
+          "start": 18.645333333333333,
+          "duration": 6.336,
+          "path": ".cache/speech/e15d869faa0e8c5687ea81dd.wav"
         },
         {
           "text": "Timeouts, client disconnects, and late responses require explicit handling.",
           "spoken": "Timeouts, client disconnects, and late responses require explicit handling.",
-          "start": 22.2,
-          "duration": 3.6
+          "start": 25.101333333333333,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/855dd8a6f1d8f9da031aa94b.wav"
         },
         {
           "text": "If a lease expires, an old holder must not complete a conflicting assignment without revalidation.",
           "spoken": "If a lease expires, an old holder must not complete a conflicting assignment without revalidation.",
-          "start": 25.92,
-          "duration": 6
+          "start": 29.850666666666665,
+          "duration": 5.9093333333333335,
+          "path": ".cache/speech/503d100ca97ef4da15b1c522.wav"
         },
         {
           "text": "This is the same reasoning used for ticket holds and resource reservations, transferred into a location-based product.",
           "spoken": "This is the same reasoning used for ticket holds and resource reservations, transferred into a location-based product.",
-          "start": 32.04,
-          "duration": 6.8
+          "start": 35.88,
+          "duration": 7.488,
+          "path": ".cache/speech/0c784c1a1be0c3860af4c6ad.wav"
         }
       ]
     },
@@ -15456,50 +15470,57 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8072.333333333333,
-      "duration": 43.125,
+      "start": 8080.541666666667,
+      "duration": 50.583333333333336,
       "sentences": [
         {
           "text": "In many multiplayer games, clients send inputs and an authoritative server validates actions and advances game state.",
           "spoken": "In many multiplayer games, clients send inputs and an authoritative server validates actions and advances game state.",
           "start": 0.8,
-          "duration": 6.8
+          "duration": 7.530666666666667,
+          "path": ".cache/speech/aa7108d64d5e33b7130039ec.wav"
         },
         {
           "text": "Client prediction and reconciliation improve responsiveness without trusting a client to decide authoritative outcomes.",
           "spoken": "Client prediction and reconciliation improve responsiveness without trusting a client to decide authoritative outcomes.",
-          "start": 7.72,
-          "duration": 5.6
+          "start": 8.450666666666667,
+          "duration": 7.658666666666667,
+          "path": ".cache/speech/47fa31d2381e942a8472b7b1.wav"
         },
         {
           "text": "Snapshots or deltas distribute state, while interpolation smooths remote motion.",
           "spoken": "Snapshots or deltas distribute state, while interpolation smooths remote motion.",
-          "start": 13.44,
-          "duration": 4
+          "start": 16.229333333333333,
+          "duration": 5.12,
+          "path": ".cache/speech/b7262025f48a82b2aa87c5c7.wav"
         },
         {
           "text": "Tick rate, bandwidth, connection count, simulation cost, and acceptable latency determine the architecture.",
           "spoken": "Tick rate, bandwidth, connection count, simulation cost, and acceptable latency determine the architecture.",
-          "start": 17.56,
-          "duration": 5.2
+          "start": 21.469333333333335,
+          "duration": 6.634666666666667,
+          "path": ".cache/speech/870dd560cce0ea9e42b49c16.wav"
         },
         {
           "text": "Some state updates can tolerate loss because a newer snapshot supersedes them; critical actions may require reliable handling.",
           "spoken": "Some state updates can tolerate loss because a newer snapshot supersedes them; critical actions may require reliable handling.",
-          "start": 22.88,
-          "duration": 7.2
+          "start": 28.224,
+          "duration": 8.405333333333333,
+          "path": ".cache/speech/e45b5d4325e67df9cfebab8e.wav"
         },
         {
           "text": "Do not choose UDP solely because a game is real time.",
           "spoken": "Do not choose U D P solely because a game is real time.",
-          "start": 30.2,
-          "duration": 4.4
+          "start": 36.74933333333333,
+          "duration": 3.6906666666666665,
+          "path": ".cache/speech/73cf62ca4abc421a2d634e9d.wav"
         },
         {
           "text": "Choose delivery semantics per message class and include congestion control, security, and anti-cheat boundaries in the actual protocol design.",
           "spoken": "Choose delivery semantics per message class and include congestion control, security, and anti-cheat boundaries in the actual protocol design.",
-          "start": 34.72,
-          "duration": 7.6
+          "start": 40.56,
+          "duration": 9.194666666666667,
+          "path": ".cache/speech/330bb769f7edfade1451ad2e.wav"
         }
       ]
     },
@@ -15522,50 +15543,57 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8115.458333333333,
-      "duration": 42.333333333333336,
+      "start": 8131.125,
+      "duration": 41.458333333333336,
       "sentences": [
         {
           "text": "A turn-based card game is very different from a high-frequency action game.",
           "spoken": "A turn-based card game is very different from a high-frequency action game.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 4.288,
+          "path": ".cache/speech/bbe5f579bfc4ba96f1da586d.wav"
         },
         {
           "text": "Persist the game state or ordered actions, authorize whose turn it is, validate legal moves, and conditionally advance a version.",
           "spoken": "Persist the game state or ordered actions, authorize whose turn it is, validate legal moves, and conditionally advance a version.",
-          "start": 5.72,
-          "duration": 8
+          "start": 5.208,
+          "duration": 8,
+          "path": ".cache/speech/08e0198cbb3ba0992768bde5.wav"
         },
         {
           "text": "Clients reconnect by fetching the latest state and missing actions.",
           "spoken": "Clients reconnect by fetching the latest state and missing actions.",
-          "start": 13.84,
-          "duration": 4
+          "start": 13.328,
+          "duration": 3.776,
+          "path": ".cache/speech/8bc1c18e3c07aabd05df3465.wav"
         },
         {
           "text": "The server should control shuffling and hidden information; a client must not receive opponents' private cards merely because the interface hides them.",
           "spoken": "The server should control shuffling and hidden information; a client must not receive opponents' private cards merely because the interface hides them.",
-          "start": 17.96,
-          "duration": 8.8
+          "start": 17.224,
+          "duration": 8.981333333333334,
+          "path": ".cache/speech/919ae69ca953a1e823ef373c.wav"
         },
         {
           "text": "Use an appropriate randomness source and audit strategy for the product's risk.",
           "spoken": "Use an appropriate randomness source and audit strategy for the product's risk.",
-          "start": 26.88,
-          "duration": 4.8
+          "start": 26.325333333333333,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/5788d960938f249c7a21710a.wav"
         },
         {
           "text": "Stable request identities prevent a retry from playing a card twice.",
           "spoken": "Stable request identities prevent a retry from playing a card twice.",
-          "start": 31.8,
-          "duration": 4.4
+          "start": 31.074666666666666,
+          "duration": 4.352,
+          "path": ".cache/speech/055af307cd3b99d8f6500664.wav"
         },
         {
           "text": "A simple durable state machine may be better than a specialized real-time transport.",
           "spoken": "A simple durable state machine may be better than a specialized real-time transport.",
-          "start": 36.32,
-          "duration": 5.2
+          "start": 35.54666666666667,
+          "duration": 5.0986666666666665,
+          "path": ".cache/speech/5c37a0a2c7afa7db4e2fda7a.wav"
         }
       ]
     },
@@ -15588,50 +15616,57 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8157.791666666667,
-      "duration": 43.125,
+      "start": 8172.583333333333,
+      "duration": 48.791666666666664,
       "sentences": [
         {
           "text": "The repository includes garbage collection among additional interview prompts.",
           "spoken": "The repository includes garbage collection among additional interview prompts.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 4.757333333333333,
+          "path": ".cache/speech/4c657d09242bd94e9912088e.wav"
         },
         {
           "text": "Locally, tracing collection finds objects reachable from roots, while reference counting tracks ownership counts but needs additional handling for cycles.",
           "spoken": "Locally, tracing collection finds objects reachable from roots, while reference counting tracks ownership counts but needs additional handling for cycles.",
-          "start": 4.52,
-          "duration": 8
+          "start": 5.677333333333333,
+          "duration": 9.237333333333334,
+          "path": ".cache/speech/af860be31babd82fc1efe950.wav"
         },
         {
           "text": "Concurrent collectors must coordinate with mutations and may trade pause time, throughput, and memory overhead.",
           "spoken": "Concurrent collectors must coordinate with mutations and may trade pause time, throughput, and memory overhead.",
-          "start": 12.64,
-          "duration": 6
+          "start": 15.034666666666666,
+          "duration": 6.933333333333334,
+          "path": ".cache/speech/3db3bc607c67605016584671.wav"
         },
         {
           "text": "Distributed object reclamation is harder because an unreachable participant may still hold a live reference.",
           "spoken": "Distributed object reclamation is harder because an unreachable participant may still hold a live reference.",
-          "start": 18.76,
-          "duration": 6
+          "start": 22.088,
+          "duration": 7.296,
+          "path": ".cache/speech/40ac698cdfc3f0d282c27a59.wav"
         },
         {
           "text": "Leases, epochs, explicit ownership, and conservative retention can help under stated assumptions.",
           "spoken": "Leases, epochs, explicit ownership, and conservative retention can help under stated assumptions.",
-          "start": 24.88,
-          "duration": 4.8
+          "start": 29.504,
+          "duration": 6.1866666666666665,
+          "path": ".cache/speech/23b6c64963c5ee48a4ac9faf.wav"
         },
         {
           "text": "Do not delete an object merely because one replica has not recently heard from its owner.",
           "spoken": "Do not delete an object merely because one replica has not recently heard from its owner.",
-          "start": 29.8,
-          "duration": 6.4
+          "start": 35.81066666666667,
+          "duration": 5.141333333333334,
+          "path": ".cache/speech/23948fde92388e2e5c20608e.wav"
         },
         {
           "text": "The same safety issue appears in file-chunk garbage collection and removal of old collaboration metadata.",
           "spoken": "The same safety issue appears in file-chunk garbage collection and removal of old collaboration metadata.",
-          "start": 36.32,
-          "duration": 6
+          "start": 41.072,
+          "duration": 6.912,
+          "path": ".cache/speech/6bab7efe68520e8573fc8d8b.wav"
         }
       ]
     },
@@ -15654,50 +15689,57 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8200.916666666666,
-      "duration": 45.958333333333336,
+      "start": 8221.375,
+      "duration": 49.75,
       "sentences": [
         {
           "text": "Compare a nearby-driver system, an online card game, and distributed garbage collection.",
           "spoken": "Compare a nearby-driver system, an online card game, and distributed garbage collection.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.632,
+          "path": ".cache/speech/f92b4baf3ea05617920ce46a.wav"
         },
         {
           "text": "Their surface features differ, but each needs clear ownership, versioned state transitions, and a response to stale information.",
           "spoken": "Their surface features differ, but each needs clear ownership, versioned state transitions, and a response to stale information.",
-          "start": 5.72,
-          "duration": 7.2
+          "start": 6.552,
+          "duration": 7.808,
+          "path": ".cache/speech/b7a1c2584b3ec8a16d72fd7a.wav"
         },
         {
           "text": "Location discovery may be approximate while assignment is exclusive.",
           "spoken": "Location discovery may be approximate while assignment is exclusive.",
-          "start": 13.04,
-          "duration": 3.6
+          "start": 14.48,
+          "duration": 4.373333333333333,
+          "path": ".cache/speech/18c36eaaa2e97560bb3f2eba.wav"
         },
         {
           "text": "A game client may predict motion while the server validates outcomes.",
           "spoken": "A game client may predict motion while the server validates outcomes.",
-          "start": 16.76,
-          "duration": 4.4
+          "start": 18.973333333333333,
+          "duration": 4.1386666666666665,
+          "path": ".cache/speech/ba6d3506d9105a798ed31694.wav"
         },
         {
           "text": "A collector may suspect an object is unused while retaining it until safety is established.",
           "spoken": "A collector may suspect an object is unused while retaining it until safety is established.",
-          "start": 21.28,
-          "duration": 6
+          "start": 23.232,
+          "duration": 5.781333333333333,
+          "path": ".cache/speech/9ce1f42b1f1bd48e7e874486.wav"
         },
         {
           "text": "This is how you approach unfamiliar interview domains: identify what must never happen, isolate the authoritative decision, bound the cost, and define how the system repairs or rejects uncertain work.",
           "spoken": "This is how you approach unfamiliar interview domains: identify what must never happen, isolate the authoritative decision, bound the cost, and define how the system repairs or rejects uncertain work.",
-          "start": 27.4,
-          "duration": 12
+          "start": 29.133333333333333,
+          "duration": 13.354666666666667,
+          "path": ".cache/speech/6d3f55c39d7770d5fc90e781.wav"
         },
         {
           "text": "Specialized knowledge deepens the answer, but disciplined reasoning gives you a reliable starting point.",
           "spoken": "Specialized knowledge deepens the answer, but disciplined reasoning gives you a reliable starting point.",
-          "start": 39.52,
-          "duration": 5.6
+          "start": 42.608,
+          "duration": 6.336,
+          "path": ".cache/speech/68ac636bb51b0689c7af1468.wav"
         }
       ]
     },
@@ -15723,50 +15765,57 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8246.875,
-      "duration": 41.541666666666664,
+      "start": 8271.125,
+      "duration": 43.916666666666664,
       "sentences": [
         {
           "text": "The hash-map notebook assumes integer keys, in-memory storage, and chaining, and explicitly leaves load-factor management out of scope.",
           "spoken": "The hash-map notebook assumes integer keys, in-memory storage, and chaining, and explicitly leaves load-factor management out of scope.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 8.170666666666667,
+          "path": ".cache/speech/5c896ddf4d51b54238361f46.wav"
         },
         {
           "text": "Each bucket contains entries, so two keys with the same bucket remain distinct by equality.",
           "spoken": "Each bucket contains entries, so two keys with the same bucket remain distinct by equality.",
-          "start": 8.12,
-          "duration": 6
+          "start": 9.090666666666667,
+          "duration": 5.717333333333333,
+          "path": ".cache/speech/ba87536a4f123ba26ccbb57e.wav"
         },
         {
           "text": "Updating an existing key must replace its value rather than append a duplicate.",
           "spoken": "Updating an existing key must replace its value rather than append a duplicate.",
-          "start": 14.24,
-          "duration": 5.2
+          "start": 14.928,
+          "duration": 5.0986666666666665,
+          "path": ".cache/speech/c1e9439ece59e4574c6268c9.wav"
         },
         {
           "text": "Missing-key behavior should be part of the interface.",
           "spoken": "Missing-key behavior should be part of the interface.",
-          "start": 19.56,
-          "duration": 3.2
+          "start": 20.14666666666667,
+          "duration": 2.8586666666666667,
+          "path": ".cache/speech/50b1a25c048ab5124cb73ef1.wav"
         },
         {
           "text": "A production extension needs resizing, a load-factor policy, and protection against pathological collision patterns where relevant.",
           "spoken": "A production extension needs resizing, a load-factor policy, and protection against pathological collision patterns where relevant.",
-          "start": 22.88,
-          "duration": 6.4
+          "start": 23.125333333333334,
+          "duration": 8.341333333333333,
+          "path": ".cache/speech/02b47203ae680af74ef4a322.wav"
         },
         {
           "text": "Expected constant-time access is not a worst-case guarantee.",
           "spoken": "Expected constant-time access is not a worst-case guarantee.",
-          "start": 29.4,
-          "duration": 3.2
+          "start": 31.586666666666666,
+          "duration": 3.925333333333333,
+          "path": ".cache/speech/4730f11c750884f8409b3df0.wav"
         },
         {
           "text": "Test collisions deliberately with a tiny bucket count, then test removal at the beginning, middle, and end of a bucket.",
           "spoken": "Test collisions deliberately with a tiny bucket count, then test removal at the beginning, middle, and end of a bucket.",
-          "start": 32.72,
-          "duration": 8
+          "start": 35.632,
+          "duration": 7.466666666666667,
+          "path": ".cache/speech/863440c30db2389a821df426.wav"
         }
       ]
     },
@@ -15791,44 +15840,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8288.416666666666,
-      "duration": 43.416666666666664,
+      "start": 8315.041666666666,
+      "duration": 47,
       "sentences": [
         {
           "text": "The repository's LRU skeleton motivates a useful object-design exercise.",
           "spoken": "The repository's L R U skeleton motivates a useful object-design exercise.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 5.717333333333333,
+          "path": ".cache/speech/80b22758f0178dc33f90ab52.wav"
         },
         {
           "text": "Write the invariants first: every map entry points to exactly one linked-list node, head and tail links agree, the head is most recent, and the size never exceeds capacity.",
           "spoken": "Write the invariants first: every map entry points to exactly one linked-list node, head and tail links agree, the head is most recent, and the size never exceeds capacity.",
-          "start": 4.52,
-          "duration": 11.6
+          "start": 6.637333333333333,
+          "duration": 11.221333333333334,
+          "path": ".cache/speech/20c46745aed04fe5b54b992f.wav"
         },
         {
           "text": "A hit moves the node; an update does not increase size; eviction removes both list and map ownership.",
           "spoken": "A hit moves the node; an update does not increase size; eviction removes both list and map ownership.",
-          "start": 16.24,
-          "duration": 7.2
+          "start": 17.978666666666665,
+          "duration": 6.549333333333333,
+          "path": ".cache/speech/0e48f256f865e0191a8876f6.wav"
         },
         {
           "text": "Capacity zero should be a defined no-storage cache, not a null-tail crash.",
           "spoken": "Capacity zero should be a defined no-storage cache, not a null-tail crash.",
-          "start": 23.56,
-          "duration": 4.8
+          "start": 24.648,
+          "duration": 4.650666666666667,
+          "path": ".cache/speech/b904ff7ddcb89369f93102e1.wav"
         },
         {
           "text": "Our TypeScript implementation exposes key presence separately so a stored undefined value is not confused with absence.",
           "spoken": "Our TypeScript implementation exposes key presence separately so a stored undefined value is not confused with absence.",
-          "start": 28.48,
-          "duration": 6.8
+          "start": 29.418666666666667,
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/96a546d8992c78082777cd9f.wav"
         },
         {
           "text": "A simple reference model and randomized operation sequences can reveal pointer bugs more effectively than one happy-path example.",
           "spoken": "A simple reference model and randomized operation sequences can reveal pointer bugs more effectively than one happy-path example.",
-          "start": 35.4,
-          "duration": 7.2
+          "start": 37.752,
+          "duration": 8.426666666666666,
+          "path": ".cache/speech/9cd1d0157a776fd673444d0b.wav"
         }
       ]
     },
@@ -15854,50 +15909,57 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8331.833333333334,
-      "duration": 41.958333333333336,
+      "start": 8362.041666666666,
+      "duration": 47,
       "sentences": [
         {
           "text": "A token bucket stores capacity, refill rate, current tokens, and the last observation time.",
           "spoken": "A token bucket stores capacity, refill rate, current tokens, and the last observation time.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 6.058666666666666,
+          "path": ".cache/speech/fed5df380cc538b67202b432.wav"
         },
         {
           "text": "Before consuming, add elapsed time multiplied by the refill rate, capped at capacity.",
           "spoken": "Before consuming, add elapsed time multiplied by the refill rate, capped at capacity.",
-          "start": 6.52,
-          "duration": 5.2
+          "start": 6.978666666666666,
+          "duration": 5.333333333333333,
+          "path": ".cache/speech/e6fbe43cd94efea412c05ea2.wav"
         },
         {
           "text": "Accept only when enough tokens remain.",
           "spoken": "Accept only when enough tokens remain.",
-          "start": 11.84,
-          "duration": 2.4
+          "start": 12.432,
+          "duration": 2.24,
+          "path": ".cache/speech/8c45cf7db0a9c264577a6bc2.wav"
         },
         {
           "text": "Inject a monotonic clock so tests can advance time deterministically and production code does not depend on wall-clock jumps.",
           "spoken": "Inject a monotonic clock so tests can advance time deterministically and production code does not depend on wall-clock jumps.",
-          "start": 14.36,
-          "duration": 7.6
+          "start": 14.792,
+          "duration": 8.298666666666668,
+          "path": ".cache/speech/ee80428bfc95074e2e7002e6.wav"
         },
         {
           "text": "Validate negative rates, invalid costs, and time moving backward.",
           "spoken": "Validate negative rates, invalid costs, and time moving backward.",
-          "start": 22.08,
-          "duration": 3.6
+          "start": 23.21066666666667,
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/905f547e9ee5f75c7205f1aa.wav"
         },
         {
           "text": "This local object is not automatically a distributed limiter: multiple replicas need shared atomic state or explicitly allocated approximate budgets.",
           "spoken": "This local object is not automatically a distributed limiter: multiple replicas need shared atomic state or explicitly allocated approximate budgets.",
-          "start": 25.8,
-          "duration": 8
+          "start": 27.512,
+          "duration": 10.304,
+          "path": ".cache/speech/23f7ea9366fd2c7e73aa0a35.wav"
         },
         {
           "text": "Distinguish algorithm correctness within one owner from consistency across owners, just as we did for inventory and caches.",
           "spoken": "Distinguish algorithm correctness within one owner from consistency across owners, just as we did for inventory and caches.",
-          "start": 33.92,
-          "duration": 7.2
+          "start": 37.936,
+          "duration": 8.256,
+          "path": ".cache/speech/fad26dbd9022ff10f482e3a0.wav"
         }
       ]
     },
@@ -15923,44 +15985,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8373.791666666666,
-      "duration": 42.625,
+      "start": 8409.041666666666,
+      "duration": 49.875,
       "sentences": [
         {
           "text": "A base-sixty-two encoder is a good small implementation exercise.",
           "spoken": "A base-sixty-two encoder is a good small implementation exercise.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 4.394666666666667,
+          "path": ".cache/speech/f4b5f66723bec1475580064b.wav"
         },
         {
           "text": "Handle zero, reject negative input, and use integers large enough for the required range; JavaScript numbers stop representing every integer exactly beyond their safe limit, so bigint is appropriate for large identifiers.",
           "spoken": "Handle zero, reject negative input, and use integers large enough for the required range; JavaScript numbers stop representing every integer exactly beyond their safe limit, so bigint is appropriate for large identifiers.",
-          "start": 4.52,
-          "duration": 12.8
+          "start": 5.314666666666667,
+          "duration": 14.933333333333334,
+          "path": ".cache/speech/66490d951cf74b1b44d49e97.wav"
         },
         {
           "text": "Time-based distributed identifiers can combine a timestamp, worker identity, and local sequence, but require rules for clock regression, worker reuse, and sequence exhaustion.",
           "spoken": "Time-based distributed identifiers can combine a timestamp, worker identity, and local sequence, but require rules for clock regression, worker reuse, and sequence exhaustion.",
-          "start": 17.44,
-          "duration": 9.2
+          "start": 20.368,
+          "duration": 11.946666666666667,
+          "path": ".cache/speech/ae8a406d8fc696d2d1b7ef71.wav"
         },
         {
           "text": "Random identifiers need enough entropy and atomic collision handling.",
           "spoken": "Random identifiers need enough entropy and atomic collision handling.",
-          "start": 26.76,
-          "duration": 3.6
+          "start": 32.434666666666665,
+          "duration": 4.522666666666667,
+          "path": ".cache/speech/e249da00c19b17d3e632fc3b.wav"
         },
         {
           "text": "Never imply that a monotonic or encoded identifier is secret.",
           "spoken": "Never imply that a monotonic or encoded identifier is secret.",
-          "start": 30.48,
-          "duration": 4
+          "start": 37.077333333333335,
+          "duration": 4.1386666666666665,
+          "path": ".cache/speech/764a35051a39bff6b4d9b36f.wav"
         },
         {
           "text": "The implementation should expose the assumptions that the architecture relies on rather than burying them in bit operations.",
           "spoken": "The implementation should expose the assumptions that the architecture relies on rather than burying them in bit operations.",
-          "start": 34.6,
-          "duration": 7.2
+          "start": 41.336,
+          "duration": 7.722666666666667,
+          "path": ".cache/speech/c25a6c4b8c33ff1b52aecbbf.wav"
         }
       ]
     },
@@ -15985,44 +16053,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8416.416666666666,
-      "duration": 41.416666666666664,
+      "start": 8458.916666666666,
+      "duration": 46.875,
       "sentences": [
         {
           "text": "The social-graph code highlights a broader object-design principle: request-specific traversal state should not live permanently on shared nodes.",
           "spoken": "The social-graph code highlights a broader object-design principle: request-specific traversal state should not live permanently on shared nodes.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 9.130666666666666,
+          "path": ".cache/speech/07413d0b3c4e34af6b14035d.wav"
         },
         {
           "text": "Otherwise one query changes the result of another.",
           "spoken": "Otherwise one query changes the result of another.",
-          "start": 8.12,
-          "duration": 3.2
+          "start": 10.050666666666666,
+          "duration": 3.0933333333333333,
+          "path": ".cache/speech/8c05c03b2c0513241b31eda3.wav"
         },
         {
           "text": "Likewise, inject clocks into expiry logic and storage interfaces into business workflows so tests can control failure.",
           "spoken": "Likewise, inject clocks into expiry logic and storage interfaces into business workflows so tests can control failure.",
-          "start": 11.44,
-          "duration": 6.8
+          "start": 13.264,
+          "duration": 7.914666666666666,
+          "path": ".cache/speech/ab5c5b1ee69a2a51d9e3e38a.wav"
         },
         {
           "text": "Separate a pure decision, such as whether a hold may transition to confirmed, from the external effect that sends an email.",
           "spoken": "Separate a pure decision, such as whether a hold may transition to confirmed, from the external effect that sends an email.",
-          "start": 18.36,
-          "duration": 8.4
+          "start": 21.298666666666666,
+          "duration": 7.36,
+          "path": ".cache/speech/a1926242383e8a55b71c60e8.wav"
         },
         {
           "text": "Prefer small explicit interfaces over a deep inheritance tree when responsibilities vary independently.",
           "spoken": "Prefer small explicit interfaces over a deep inheritance tree when responsibilities vary independently.",
-          "start": 26.88,
-          "duration": 5.2
+          "start": 28.778666666666666,
+          "duration": 6.72,
+          "path": ".cache/speech/695761674c3725aefa6a3cfc.wav"
         },
         {
           "text": "Correct object design and distributed design share the same foundation: clear ownership of state, explicit invariants, and controlled boundaries for mutation.",
           "spoken": "Correct object design and distributed design share the same foundation: clear ownership of state, explicit invariants, and controlled boundaries for mutation.",
-          "start": 32.2,
-          "duration": 8.4
+          "start": 35.61866666666667,
+          "duration": 10.432,
+          "path": ".cache/speech/9cba8e5ea80363404dc37a5b.wav"
         }
       ]
     },
@@ -16047,50 +16121,57 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8457.833333333334,
-      "duration": 43.958333333333336,
+      "start": 8505.791666666666,
+      "duration": 50.666666666666664,
       "sentences": [
         {
           "text": "For data structures, test invariant preservation after every operation and compare against a simple slower reference.",
           "spoken": "For data structures, test invariant preservation after every operation and compare against a simple slower reference.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 7.701333333333333,
+          "path": ".cache/speech/9e108ffc3bfdb1d07d9126c4.wav"
         },
         {
           "text": "For workflows, test crashes before and after the acknowledgement boundary, duplicate events, reordered versions, and partial failure.",
           "spoken": "For workflows, test crashes before and after the acknowledgement boundary, duplicate events, reordered versions, and partial failure.",
-          "start": 7.32,
-          "duration": 6.8
+          "start": 8.621333333333334,
+          "duration": 7.8933333333333335,
+          "path": ".cache/speech/814f16716cf7ebf70bcac8a8.wav"
         },
         {
           "text": "For capacity arithmetic, test units and explicit examples from the lesson.",
           "spoken": "For capacity arithmetic, test units and explicit examples from the lesson.",
-          "start": 14.24,
-          "duration": 4.4
+          "start": 16.634666666666668,
+          "duration": 4.650666666666667,
+          "path": ".cache/speech/b66d5b5a08e32ac9a6fcc2e2.wav"
         },
         {
           "text": "Deterministic seeds make randomized tests reproducible.",
           "spoken": "Deterministic seeds make randomized tests reproducible.",
-          "start": 18.76,
-          "duration": 2.4
+          "start": 21.405333333333335,
+          "duration": 3.6906666666666665,
+          "path": ".cache/speech/36a8ccd4288fd40e120051ea.wav"
         },
         {
           "text": "A green unit test suite does not establish production performance, but it prevents teaching obviously broken examples.",
           "spoken": "A green unit test suite does not establish production performance, but it prevents teaching obviously broken examples.",
-          "start": 21.28,
-          "duration": 6.8
+          "start": 25.216,
+          "duration": 7.189333333333333,
+          "path": ".cache/speech/bcc435a7c03c2b7163a842fc.wav"
         },
         {
           "text": "The accompanying TypeScript tests cover the core reference algorithms and course structure; media verification separately checks the actual render, timing, captions, and audio.",
           "spoken": "The accompanying TypeScript tests cover the core reference algorithms and course structure; media verification separately checks the actual render, timing, captions, and audio.",
-          "start": 28.2,
-          "duration": 9.2
+          "start": 32.525333333333336,
+          "duration": 10.922666666666666,
+          "path": ".cache/speech/4d6c3e4c10ef377fa74a8a29.wav"
         },
         {
           "text": "Treat educational code as code that deserves validation, not decorative syntax on a slide.",
           "spoken": "Treat educational code as code that deserves validation, not decorative syntax on a slide.",
-          "start": 37.52,
-          "duration": 5.6
+          "start": 43.568,
+          "duration": 6.293333333333333,
+          "path": ".cache/speech/037b1d5a9a39c896fd419575.wav"
         }
       ]
     },
@@ -16116,44 +16197,50 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8501.791666666666,
-      "duration": 41.833333333333336,
+      "start": 8556.458333333334,
+      "duration": 47.708333333333336,
       "sentences": [
         {
           "text": "The call-center notebook defines operators, supervisors, and directors, escalating when no eligible employee can handle a call.",
           "spoken": "The call-center notebook defines operators, supervisors, and directors, escalating when no eligible employee can handle a call.",
           "start": 0.8,
-          "duration": 6.8
+          "duration": 8.426666666666666,
+          "path": ".cache/speech/8d5edac34c967ef92c6c5efa.wav"
         },
         {
           "text": "Model call state, required capability, assignment, and queue ownership explicitly.",
           "spoken": "Model call state, required capability, assignment, and queue ownership explicitly.",
-          "start": 7.72,
-          "duration": 4
+          "start": 9.346666666666666,
+          "duration": 5.077333333333334,
+          "path": ".cache/speech/2bee5d24936509fd26ddfb03.wav"
         },
         {
           "text": "Completion must release the employee and trigger a bounded dispatch policy; escalation must clear the old assignment before a new one is established.",
           "spoken": "Completion must release the employee and trigger a bounded dispatch policy; escalation must clear the old assignment before a new one is established.",
-          "start": 11.84,
-          "duration": 9.2
+          "start": 14.544,
+          "duration": 9.450666666666667,
+          "path": ".cache/speech/69966b6672a1b5c56879936c.wav"
         },
         {
           "text": "The source leaves several methods unfinished and contains constructor inconsistencies, so it is a design prompt rather than a ready-to-run library.",
           "spoken": "The source leaves several methods unfinished and contains constructor inconsistencies, so it is a design prompt rather than a ready-to-run library.",
-          "start": 21.16,
-          "duration": 8.4
+          "start": 24.11466666666667,
+          "duration": 9.450666666666667,
+          "path": ".cache/speech/51b9197689be085a01f707ea.wav"
         },
         {
           "text": "A capability field and dispatch strategy may be simpler than duplicating routing logic across many subclasses.",
           "spoken": "A capability field and dispatch strategy may be simpler than duplicating routing logic across many subclasses.",
-          "start": 29.68,
-          "duration": 6.4
+          "start": 33.68533333333333,
+          "duration": 7.104,
+          "path": ".cache/speech/6bbb16497778400a55be6ed9.wav"
         },
         {
           "text": "Test all-busy queues, repeated completion, escalation, and one employee being assigned twice.",
           "spoken": "Test all-busy queues, repeated completion, escalation, and one employee being assigned twice.",
-          "start": 36.2,
-          "duration": 4.8
+          "start": 40.909333333333336,
+          "duration": 5.994666666666666,
+          "path": ".cache/speech/72fb6213d3bfe3b77061dc20.wav"
         }
       ]
     },
@@ -16179,44 +16266,50 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8543.625,
-      "duration": 42.208333333333336,
+      "start": 8604.166666666666,
+      "duration": 42.333333333333336,
       "sentences": [
         {
           "text": "The deck notebook starts with a generic fifty-two-card deck and extends it for blackjack.",
           "spoken": "The deck notebook starts with a generic fifty-two-card deck and extends it for blackjack.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 5.077333333333334,
+          "path": ".cache/speech/ded4f69de6106170f61121b1.wav"
         },
         {
           "text": "Keep rank and suit as stable card properties while a scoring strategy interprets them for the game.",
           "spoken": "Keep rank and suit as stable card properties while a scoring strategy interprets them for the game.",
-          "start": 6.52,
-          "duration": 6.8
+          "start": 5.997333333333334,
+          "duration": 5.802666666666667,
+          "path": ".cache/speech/45e4d65873c0a767b7498564.wav"
         },
         {
           "text": "A blackjack ace can count as one or eleven; a hand algorithm must choose the highest nonbusting total when possible.",
           "spoken": "A blackjack ace can count as one or eleven; a hand algorithm must choose the highest nonbusting total when possible.",
-          "start": 13.44,
-          "duration": 8
+          "start": 11.92,
+          "duration": 7.808,
+          "path": ".cache/speech/ef399fe09b8040af85ad4790.wav"
         },
         {
           "text": "Dealing advances ownership without duplicating cards, and shuffling should be unbiased under the chosen random source.",
           "spoken": "Dealing advances ownership without duplicating cards, and shuffling should be unbiased under the chosen random source.",
-          "start": 21.56,
-          "duration": 6.4
+          "start": 19.848,
+          "duration": 6.976,
+          "path": ".cache/speech/0629f7d172cfd8945682cfb1.wav"
         },
         {
           "text": "Test empty decks, every card dealt once, multiple aces, and a bust.",
           "spoken": "Test empty decks, every card dealt once, multiple aces, and a bust.",
-          "start": 28.08,
-          "duration": 4.8
+          "start": 26.944,
+          "duration": 4.501333333333333,
+          "path": ".cache/speech/0c1930854307d9ed47c4a0c6.wav"
         },
         {
           "text": "The source's unfinished shuffle and possible-score methods are invitations to complete the design, not evidence that inheritance alone implements the rules.",
           "spoken": "The source's unfinished shuffle and possible-score methods are invitations to complete the design, not evidence that inheritance alone implements the rules.",
-          "start": 33,
-          "duration": 8.4
+          "start": 31.565333333333335,
+          "duration": 9.962666666666667,
+          "path": ".cache/speech/5f6de1030c5905ba10008eb1.wav"
         }
       ]
     },
@@ -16242,50 +16335,57 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8585.833333333334,
-      "duration": 42.333333333333336,
+      "start": 8646.5,
+      "duration": 52.583333333333336,
       "sentences": [
         {
           "text": "The parking-lot exercise distinguishes motorcycles, cars, and buses.",
           "spoken": "The parking-lot exercise distinguishes motorcycles, cars, and buses.",
           "start": 0.8,
-          "duration": 3.2
+          "duration": 4.608,
+          "path": ".cache/speech/d4f6a26101222b5409be262f.wav"
         },
         {
           "text": "A bus requiring five consecutive large spots is a multi-resource allocation problem, not five unrelated successful single-spot allocations.",
           "spoken": "A bus requiring five consecutive large spots is a multi-resource allocation problem, not five unrelated successful single-spot allocations.",
-          "start": 4.12,
-          "duration": 7.2
+          "start": 5.528,
+          "duration": 10.112,
+          "path": ".cache/speech/dde85e0f65ab8469ba8d74a3.wav"
         },
         {
           "text": "Search within a row, validate compatibility and availability, then reserve the full set atomically within the object model's concurrency boundary.",
           "spoken": "Search within a row, validate compatibility and availability, then reserve the full set atomically within the object model's concurrency boundary.",
-          "start": 11.44,
-          "duration": 8
+          "start": 15.76,
+          "duration": 9.066666666666666,
+          "path": ".cache/speech/acbe180bf2bb51105bf39443.wav"
         },
         {
           "text": "Releasing a vehicle must update every spot and the available count exactly once.",
           "spoken": "Releasing a vehicle must update every spot and the available count exactly once.",
-          "start": 19.56,
-          "duration": 5.2
+          "start": 24.946666666666665,
+          "duration": 5.013333333333334,
+          "path": ".cache/speech/4ebea44898a7dff91e36ba9f.wav"
         },
         {
           "text": "Prefer explicit interfaces and state over a large inheritance hierarchy with inconsistent field names.",
           "spoken": "Prefer explicit interfaces and state over a large inheritance hierarchy with inconsistent field names.",
-          "start": 24.88,
-          "duration": 5.6
+          "start": 30.08,
+          "duration": 6.997333333333334,
+          "path": ".cache/speech/69212f5db58646ce81bbfd95.wav"
         },
         {
           "text": "Test row boundaries, fragmentation, partial allocation failure, repeated release, and two simultaneous requests for overlapping sets.",
           "spoken": "Test row boundaries, fragmentation, partial allocation failure, repeated release, and two simultaneous requests for overlapping sets.",
-          "start": 30.6,
-          "duration": 6.4
+          "start": 37.19733333333333,
+          "duration": 9.216,
+          "path": ".cache/speech/ae3990d60e21cac3ee9c26fe.wav"
         },
         {
           "text": "These local invariants mirror distributed reservation problems at a smaller scale.",
           "spoken": "These local invariants mirror distributed reservation problems at a smaller scale.",
-          "start": 37.12,
-          "duration": 4.4
+          "start": 46.53333333333333,
+          "duration": 5.226666666666667,
+          "path": ".cache/speech/6410226eea40602fbc884467.wav"
         }
       ]
     },
@@ -16311,44 +16411,50 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8628.166666666666,
-      "duration": 43,
+      "start": 8699.083333333334,
+      "duration": 50.291666666666664,
       "sentences": [
         {
           "text": "The online-chat notebook models users, friend requests, private conversations, group conversations, and messages without scaling initially.",
           "spoken": "The online-chat notebook models users, friend requests, private conversations, group conversations, and messages without scaling initially.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 9.152,
+          "path": ".cache/speech/62fc470d440205bad6135eda.wav"
         },
         {
           "text": "Improve the design by making allowed transitions explicit: a request cannot be accepted twice or accepted after rejection unless a new request is created.",
           "spoken": "Improve the design by making allowed transitions explicit: a request cannot be accepted twice or accepted after rejection unless a new request is created.",
-          "start": 7.32,
-          "duration": 9.6
+          "start": 10.072,
+          "duration": 10.538666666666666,
+          "path": ".cache/speech/f7a59df1b3e35585f7ddff04.wav"
         },
         {
           "text": "Group membership controls sending and reading, and message identity and timestamp are distinct from content.",
           "spoken": "Group membership controls sending and reading, and message identity and timestamp are distinct from content.",
-          "start": 17.04,
-          "duration": 6
+          "start": 20.730666666666668,
+          "duration": 6.464,
+          "path": ".cache/speech/a3c324f678e34534632d6cdc.wav"
         },
         {
           "text": "Decide who owns conversation creation and user removal cleanup.",
           "spoken": "Decide who owns conversation creation and user removal cleanup.",
-          "start": 23.16,
-          "duration": 3.6
+          "start": 27.314666666666668,
+          "duration": 4.2026666666666666,
+          "path": ".cache/speech/9c537347054f32d99d85db78.wav"
         },
         {
           "text": "Avoid putting all business behavior into a giant user object simply because it references many entities.",
           "spoken": "Avoid putting all business behavior into a giant user object simply because it references many entities.",
-          "start": 26.88,
-          "duration": 6.4
+          "start": 31.637333333333334,
+          "duration": 6.613333333333333,
+          "path": ".cache/speech/a78239fcf27a59a845051c38.wav"
         },
         {
           "text": "Once the local contract is clear, the distributed extension adds persistence, ordering, retries, and device synchronization without changing the fundamental authorization rules.",
           "spoken": "Once the local contract is clear, the distributed extension adds persistence, ordering, retries, and device synchronization without changing the fundamental authorization rules.",
-          "start": 33.4,
-          "duration": 8.8
+          "start": 38.370666666666665,
+          "duration": 11.114666666666666,
+          "path": ".cache/speech/93abc3bfabaf18f7f6257ed4.wav"
         }
       ]
     },
@@ -16375,44 +16481,50 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8671.166666666666,
-      "duration": 40.625,
+      "start": 8749.375,
+      "duration": 44.083333333333336,
       "sentences": [
         {
           "text": "The Primer lists a circular array as an unfinished exercise.",
           "spoken": "The Primer lists a circular array as an unfinished exercise.",
           "start": 0.8,
-          "duration": 4
+          "duration": 3.8826666666666667,
+          "path": ".cache/speech/05572abc9a8b27d65945bbc4.wav"
         },
         {
           "text": "A useful implementation keeps a backing array and a logical start offset.",
           "spoken": "A useful implementation keeps a backing array and a logical start offset.",
-          "start": 4.92,
-          "duration": 4.8
+          "start": 4.802666666666667,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/f2291bd6e1f68ce12c9e76b2.wav"
         },
         {
           "text": "Map logical index i to the physical position given by offset plus i modulo length, normalizing negative rotations carefully.",
           "spoken": "Map logical index i to the physical position given by offset plus i modulo length, normalizing negative rotations carefully.",
-          "start": 9.84,
-          "duration": 7.6
+          "start": 9.552,
+          "duration": 9.066666666666666,
+          "path": ".cache/speech/2cb9ac7baf142bb33e4a3c03.wav"
         },
         {
           "text": "Define behavior for an empty array, out-of-range access, insertion, deletion, and iteration.",
           "spoken": "Define behavior for an empty array, out-of-range access, insertion, deletion, and iteration.",
-          "start": 17.56,
-          "duration": 4.8
+          "start": 18.738666666666667,
+          "duration": 6.229333333333333,
+          "path": ".cache/speech/bfd96303278b2151f575b23f.wav"
         },
         {
           "text": "If the abstraction is instead a bounded ring buffer, define head, tail, full-versus-empty state, and overwrite policy; that is a related but different contract.",
           "spoken": "If the abstraction is instead a bounded ring buffer, define head, tail, full-versus-empty state, and overwrite policy; that is a related but different contract.",
-          "start": 22.48,
-          "duration": 9.6
+          "start": 25.088,
+          "duration": 10.112,
+          "path": ".cache/speech/a45d12d50defd423b382d1fc.wav"
         },
         {
           "text": "The interview skill is to clarify the abstraction before coding an elegant modulo expression that solves the wrong problem.",
           "spoken": "The interview skill is to clarify the abstraction before coding an elegant modulo expression that solves the wrong problem.",
-          "start": 32.2,
-          "duration": 7.6
+          "start": 35.32,
+          "duration": 7.957333333333334,
+          "path": ".cache/speech/5cce1da78c7748f025204760.wav"
         }
       ]
     },
@@ -16438,62 +16550,71 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8711.791666666666,
-      "duration": 45,
+      "start": 8793.458333333334,
+      "duration": 44.916666666666664,
       "sentences": [
         {
           "text": "Take any of the six object-oriented exercises and introduce a realistic change.",
           "spoken": "Take any of the six object-oriented exercises and introduce a realistic change.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.333333333333333,
+          "path": ".cache/speech/e9038a9332692edd5fcba111.wav"
         },
         {
           "text": "A call center adds language skills.",
           "spoken": "A call center adds language skills.",
-          "start": 5.72,
-          "duration": 2.4
+          "start": 6.253333333333333,
+          "duration": 2.0693333333333332,
+          "path": ".cache/speech/95dcf4435522f62717a28c38.wav"
         },
         {
           "text": "A card game adds a new scoring rule.",
           "spoken": "A card game adds a new scoring rule.",
-          "start": 8.24,
-          "duration": 3.2
+          "start": 8.442666666666666,
+          "duration": 2.176,
+          "path": ".cache/speech/a38380e02ff71963aa5fe686.wav"
         },
         {
           "text": "A parking lot adds charging requirements.",
           "spoken": "A parking lot adds charging requirements.",
-          "start": 11.56,
-          "duration": 2.4
+          "start": 10.738666666666667,
+          "duration": 2.496,
+          "path": ".cache/speech/dc8547fba575df75a66bf682.wav"
         },
         {
           "text": "A chat service adds temporary membership.",
           "spoken": "A chat service adds temporary membership.",
-          "start": 14.08,
-          "duration": 2.4
+          "start": 13.354666666666667,
+          "duration": 2.432,
+          "path": ".cache/speech/c7269958a13a9fadc275f40c.wav"
         },
         {
           "text": "Identify which responsibility varies and isolate it behind an explicit policy or interface.",
           "spoken": "Identify which responsibility varies and isolate it behind an explicit policy or interface.",
-          "start": 16.6,
-          "duration": 5.2
+          "start": 15.906666666666666,
+          "duration": 6.08,
+          "path": ".cache/speech/899e10f2ddb0415cc4fe38a8.wav"
         },
         {
           "text": "Explain the invariants that remain unchanged and the tests that prove old behavior still works.",
           "spoken": "Explain the invariants that remain unchanged and the tests that prove old behavior still works.",
-          "start": 21.92,
-          "duration": 6
+          "start": 22.106666666666666,
+          "duration": 5.717333333333333,
+          "path": ".cache/speech/39f978042937fb4f4bd99f04.wav"
         },
         {
           "text": "Avoid both extremes: one enormous conditional method and a speculative framework with dozens of classes.",
           "spoken": "Avoid both extremes: one enormous conditional method and a speculative framework with dozens of classes.",
-          "start": 28.04,
-          "duration": 6
+          "start": 27.944,
+          "duration": 6.954666666666666,
+          "path": ".cache/speech/abfe707503f8ae507521c1ca.wav"
         },
         {
           "text": "The purpose of object design is to make behavior understandable and safe to change, not to maximize the number of patterns named in the answer.",
           "spoken": "The purpose of object design is to make behavior understandable and safe to change, not to maximize the number of patterns named in the answer.",
-          "start": 34.16,
-          "duration": 10
+          "start": 35.01866666666667,
+          "duration": 9.088,
+          "path": ".cache/speech/cde0c2dc2a54ece720154464.wav"
         }
       ]
     },
@@ -16516,7 +16637,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8756.791666666666,
+      "start": 8838.375,
       "duration": 45.25,
       "sentences": [
         {
@@ -16589,7 +16710,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8802.041666666666,
+      "start": 8883.625,
       "duration": 43,
       "sentences": [
         {
@@ -16649,7 +16770,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8845.041666666666,
+      "start": 8926.625,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16709,7 +16830,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8886.875,
+      "start": 8968.458333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -16775,7 +16896,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8930,
+      "start": 9011.583333333334,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16835,7 +16956,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8972.208333333334,
+      "start": 9053.791666666666,
       "duration": 45.25,
       "sentences": [
         {
@@ -16912,7 +17033,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9017.458333333334,
+      "start": 9099.041666666666,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -16984,7 +17105,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9061.791666666666,
+      "start": 9143.375,
       "duration": 43,
       "sentences": [
         {
@@ -17049,7 +17170,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9104.791666666666,
+      "start": 9186.375,
       "duration": 44.708333333333336,
       "sentences": [
         {
@@ -17138,7 +17259,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9149.5,
+      "start": 9231.083333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -17209,7 +17330,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9192.625,
+      "start": 9274.208333333334,
       "duration": 47.083333333333336,
       "sentences": [
         {
@@ -17275,7 +17396,7 @@
       ]
     }
   ],
-  "duration": 9239.708333333334,
+  "duration": 9321.291666666666,
   "ready": false,
   "narrationWords": 20328
 }

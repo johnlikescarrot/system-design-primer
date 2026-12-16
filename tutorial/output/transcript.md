@@ -1054,169 +1054,169 @@ A nearby-driver or nearby-place service maps locations into spatial cells or ano
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:13:52 · 29-02 · Assignment is a reservation problem
+## 02:13:56 · 29-02 · Assignment is a reservation problem
 
 Finding nearby drivers or couriers can tolerate some stale location data. Assigning the same driver to two simultaneous jobs may not. Separate the candidate-search projection from an authoritative assignment state machine. An offer has an identity, version, recipient, and expiry. Acceptance conditionally transitions the eligible state, preventing competing accepts from both winning. Timeouts, client disconnects, and late responses require explicit handling. If a lease expires, an old holder must not complete a conflicting assignment without revalidation. This is the same reasoning used for ticket holds and resource reservations, transferred into a location-based product.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:14:32 · 29-03 · Real-time games distinguish inputs from state
+## 02:14:40 · 29-03 · Real-time games distinguish inputs from state
 
 In many multiplayer games, clients send inputs and an authoritative server validates actions and advances game state. Client prediction and reconciliation improve responsiveness without trusting a client to decide authoritative outcomes. Snapshots or deltas distribute state, while interpolation smooths remote motion. Tick rate, bandwidth, connection count, simulation cost, and acceptable latency determine the architecture. Some state updates can tolerate loss because a newer snapshot supersedes them; critical actions may require reliable handling. Do not choose UDP solely because a game is real time. Choose delivery semantics per message class and include congestion control, security, and anti-cheat boundaries in the actual protocol design.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:15:15 · 29-04 · An asynchronous card game needs less machinery
+## 02:15:31 · 29-04 · An asynchronous card game needs less machinery
 
 A turn-based card game is very different from a high-frequency action game. Persist the game state or ordered actions, authorize whose turn it is, validate legal moves, and conditionally advance a version. Clients reconnect by fetching the latest state and missing actions. The server should control shuffling and hidden information; a client must not receive opponents' private cards merely because the interface hides them. Use an appropriate randomness source and audit strategy for the product's risk. Stable request identities prevent a retry from playing a card twice. A simple durable state machine may be better than a specialized real-time transport.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:15:57 · 29-05 · Garbage collection is a reachability problem
+## 02:16:12 · 29-05 · Garbage collection is a reachability problem
 
 The repository includes garbage collection among additional interview prompts. Locally, tracing collection finds objects reachable from roots, while reference counting tracks ownership counts but needs additional handling for cycles. Concurrent collectors must coordinate with mutations and may trade pause time, throughput, and memory overhead. Distributed object reclamation is harder because an unreachable participant may still hold a live reference. Leases, epochs, explicit ownership, and conservative retention can help under stated assumptions. Do not delete an object merely because one replica has not recently heard from its owner. The same safety issue appears in file-chunk garbage collection and removal of old collaboration metadata.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:16:40 · 29-06 · Drill: apply the same framework to an unfamiliar domain
+## 02:17:01 · 29-06 · Drill: apply the same framework to an unfamiliar domain
 
 Compare a nearby-driver system, an online card game, and distributed garbage collection. Their surface features differ, but each needs clear ownership, versioned state transitions, and a response to stale information. Location discovery may be approximate while assignment is exclusive. A game client may predict motion while the server validates outcomes. A collector may suspect an object is unused while retaining it until safety is established. This is how you approach unfamiliar interview domains: identify what must never happen, isolate the authoritative decision, bound the cost, and define how the system repairs or rejects uncertain work. Specialized knowledge deepens the answer, but disciplined reasoning gives you a reliable starting point.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:17:26 · 30-01 · A hash map needs a collision policy
+## 02:17:51 · 30-01 · A hash map needs a collision policy
 
 The hash-map notebook assumes integer keys, in-memory storage, and chaining, and explicitly leaves load-factor management out of scope. Each bucket contains entries, so two keys with the same bucket remain distinct by equality. Updating an existing key must replace its value rather than append a duplicate. Missing-key behavior should be part of the interface. A production extension needs resizing, a load-factor policy, and protection against pathological collision patterns where relevant. Expected constant-time access is not a worst-case guarantee. Test collisions deliberately with a tiny bucket count, then test removal at the beginning, middle, and end of a bucket.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:18:08 · 30-02 · Complete the LRU invariants
+## 02:18:35 · 30-02 · Complete the LRU invariants
 
 The repository's LRU skeleton motivates a useful object-design exercise. Write the invariants first: every map entry points to exactly one linked-list node, head and tail links agree, the head is most recent, and the size never exceeds capacity. A hit moves the node; an update does not increase size; eviction removes both list and map ownership. Capacity zero should be a defined no-storage cache, not a null-tail crash. Our TypeScript implementation exposes key presence separately so a stored undefined value is not confused with absence. A simple reference model and randomized operation sequences can reveal pointer bugs more effectively than one happy-path example.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:18:51 · 30-03 · A local token bucket is a small state machine
+## 02:19:22 · 30-03 · A local token bucket is a small state machine
 
 A token bucket stores capacity, refill rate, current tokens, and the last observation time. Before consuming, add elapsed time multiplied by the refill rate, capped at capacity. Accept only when enough tokens remain. Inject a monotonic clock so tests can advance time deterministically and production code does not depend on wall-clock jumps. Validate negative rates, invalid costs, and time moving backward. This local object is not automatically a distributed limiter: multiple replicas need shared atomic state or explicitly allocated approximate budgets. Distinguish algorithm correctness within one owner from consistency across owners, just as we did for inventory and caches.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:19:33 · 30-04 · Identifiers encode assumptions
+## 02:20:09 · 30-04 · Identifiers encode assumptions
 
 A base-sixty-two encoder is a good small implementation exercise. Handle zero, reject negative input, and use integers large enough for the required range; JavaScript numbers stop representing every integer exactly beyond their safe limit, so bigint is appropriate for large identifiers. Time-based distributed identifiers can combine a timestamp, worker identity, and local sequence, but require rules for clock regression, worker reuse, and sequence exhaustion. Random identifiers need enough entropy and atomic collision handling. Never imply that a monotonic or encoded identifier is secret. The implementation should expose the assumptions that the architecture relies on rather than burying them in bit operations.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:20:16 · 30-05 · Keep algorithm state local to the request
+## 02:20:58 · 30-05 · Keep algorithm state local to the request
 
 The social-graph code highlights a broader object-design principle: request-specific traversal state should not live permanently on shared nodes. Otherwise one query changes the result of another. Likewise, inject clocks into expiry logic and storage interfaces into business workflows so tests can control failure. Separate a pure decision, such as whether a hold may transition to confirmed, from the external effect that sends an email. Prefer small explicit interfaces over a deep inheritance tree when responsibilities vary independently. Correct object design and distributed design share the same foundation: clear ownership of state, explicit invariants, and controlled boundaries for mutation.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:20:57 · 30-06 · Test properties and failure boundaries
+## 02:21:45 · 30-06 · Test properties and failure boundaries
 
 For data structures, test invariant preservation after every operation and compare against a simple slower reference. For workflows, test crashes before and after the acknowledgement boundary, duplicate events, reordered versions, and partial failure. For capacity arithmetic, test units and explicit examples from the lesson. Deterministic seeds make randomized tests reproducible. A green unit test suite does not establish production performance, but it prevents teaching obviously broken examples. The accompanying TypeScript tests cover the core reference algorithms and course structure; media verification separately checks the actual render, timing, captions, and audio. Treat educational code as code that deserves validation, not decorative syntax on a slide.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:21:41 · 31-01 · Call center: route capability and state
+## 02:22:36 · 31-01 · Call center: route capability and state
 
 The call-center notebook defines operators, supervisors, and directors, escalating when no eligible employee can handle a call. Model call state, required capability, assignment, and queue ownership explicitly. Completion must release the employee and trigger a bounded dispatch policy; escalation must clear the old assignment before a new one is established. The source leaves several methods unfinished and contains constructor inconsistencies, so it is a design prompt rather than a ready-to-run library. A capability field and dispatch strategy may be simpler than duplicating routing logic across many subclasses. Test all-busy queues, repeated completion, escalation, and one employee being assigned twice.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:22:23 · 31-02 · Deck of cards: separate rank from game score
+## 02:23:24 · 31-02 · Deck of cards: separate rank from game score
 
 The deck notebook starts with a generic fifty-two-card deck and extends it for blackjack. Keep rank and suit as stable card properties while a scoring strategy interprets them for the game. A blackjack ace can count as one or eleven; a hand algorithm must choose the highest nonbusting total when possible. Dealing advances ownership without duplicating cards, and shuffling should be unbiased under the chosen random source. Test empty decks, every card dealt once, multiple aces, and a bust. The source's unfinished shuffle and possible-score methods are invitations to complete the design, not evidence that inheritance alone implements the rules.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:23:05 · 31-03 · Parking lot: allocate a compatible contiguous set
+## 02:24:06 · 31-03 · Parking lot: allocate a compatible contiguous set
 
 The parking-lot exercise distinguishes motorcycles, cars, and buses. A bus requiring five consecutive large spots is a multi-resource allocation problem, not five unrelated successful single-spot allocations. Search within a row, validate compatibility and availability, then reserve the full set atomically within the object model's concurrency boundary. Releasing a vehicle must update every spot and the available count exactly once. Prefer explicit interfaces and state over a large inheritance hierarchy with inconsistent field names. Test row boundaries, fragmentation, partial allocation failure, repeated release, and two simultaneous requests for overlapping sets. These local invariants mirror distributed reservation problems at a smaller scale.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:23:48 · 31-04 · Online chat: enforce membership and request transitions
+## 02:24:59 · 31-04 · Online chat: enforce membership and request transitions
 
 The online-chat notebook models users, friend requests, private conversations, group conversations, and messages without scaling initially. Improve the design by making allowed transitions explicit: a request cannot be accepted twice or accepted after rejection unless a new request is created. Group membership controls sending and reading, and message identity and timestamp are distinct from content. Decide who owns conversation creation and user removal cleanup. Avoid putting all business behavior into a giant user object simply because it references many entities. Once the local contract is clear, the distributed extension adds persistence, ordering, retries, and device synchronization without changing the fundamental authorization rules.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:24:31 · 31-05 · Circular array: define the abstraction first
+## 02:25:49 · 31-05 · Circular array: define the abstraction first
 
 The Primer lists a circular array as an unfinished exercise. A useful implementation keeps a backing array and a logical start offset. Map logical index i to the physical position given by offset plus i modulo length, normalizing negative rotations carefully. Define behavior for an empty array, out-of-range access, insertion, deletion, and iteration. If the abstraction is instead a bounded ring buffer, define head, tail, full-versus-empty state, and overwrite policy; that is a related but different contract. The interview skill is to clarify the abstraction before coding an elegant modulo expression that solves the wrong problem.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:25:11 · 31-06 · Drill: design around a change request
+## 02:26:33 · 31-06 · Drill: design around a change request
 
 Take any of the six object-oriented exercises and introduce a realistic change. A call center adds language skills. A card game adds a new scoring rule. A parking lot adds charging requirements. A chat service adds temporary membership. Identify which responsibility varies and isolate it behind an explicit policy or interface. Explain the invariants that remain unchanged and the tests that prove old behavior still works. Avoid both extremes: one enormous conditional method and a speculative framework with dozens of classes. The purpose of object design is to make behavior understandable and safe to change, not to maximize the number of patterns named in the answer.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:25:56 · 32-01 · Minute 0–5: establish the contract
+## 02:27:18 · 32-01 · Minute 0–5: establish the contract
 
 Let us run a compact mock interview. The prompt is to design a high-demand ticket sale. I would first clarify assigned seats versus general admission, fairness, geographic scope, payment integration, and expected bursts. We will support browsing, a short seat hold, payment, and confirmation. Our central invariant is that a seat is confirmed to at most one order for an event. We can place users in a waiting room and show pending states. Search recommendations and resale are out of scope. A payment success after a hold expires needs an explicit reconciliation or refund policy, so I will not hide that case behind a generic error response.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:26:42 · 32-02 · Minute 5–10: estimate and isolate the hot path
+## 02:28:03 · 32-02 · Minute 5–10: estimate and isolate the hot path
 
 For this mock, assume one hundred thousand event-page reads per second at peak and two thousand purchase attempts per second. These are stated workload assumptions, not vendor benchmarks. Cache static event details and media at the edge. Seat availability can be a slightly delayed display projection, but final allocation must consult authoritative state. One extremely popular event may dominate traffic, so hashing only event identifier might leave the allocation path on one hot owner. I would estimate the number of seats, transaction cost, hold churn, payment latency, and provider limits before deciding whether to partition by event, section, or another ownership boundary.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:27:25 · 32-03 · Minute 10–20: draw the baseline and APIs
+## 02:28:46 · 32-03 · Minute 10–20: draw the baseline and APIs
 
 The baseline has an edge and waiting room, a browse API and cache, an inventory-and-order owner backed by a transactional database, and an asynchronous payment workflow. The hold API takes event, seat set, and an idempotency identity. It authorizes the user and conditionally reserves the requested seats in one appropriate transaction. Checkout references the hold and creates a durable payment intent. A status API exposes pending, confirmed, expired, and recovery states. I would draw the authoritative write path in a different color from cached discovery so it is impossible to mistake the seat map for the source of truth.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:28:06 · 32-04 · Minute 20–30: prove the critical transition
+## 02:29:28 · 32-04 · Minute 20–30: prove the critical transition
 
 The deep dive is the transition from held inventory to a confirmed order. I would specify a state machine and conditional transaction that validates the hold owner and version and prevents a conflicting confirmation. Payment is external, so it cannot be assumed atomic with our database. Persist intent and process callbacks idempotently. A late callback after expiry follows a documented recovery path. Use an outbox to publish committed order events to fulfillment and notification services. I would test concurrent checkout, duplicate requests, process crashes, delayed callbacks, and database failover rather than claiming that a distributed lock makes the whole purchase exactly once.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:28:50 · 32-05 · Minute 30–40: overload and failure decisions
+## 02:30:11 · 32-05 · Minute 30–40: overload and failure decisions
 
 For overload, keep browsing mostly at the edge and admit purchase work at a rate the allocation database and provider can sustain. A waiting room can improve fairness and prevent a thundering herd, but its admission tokens need expiry and replay protection. Bound queues and in-flight transactions. During a payment-provider outage, retain pending intents or stop new checkout according to policy rather than exhausting all workers with retries. During inventory-owner failure, fail over with fencing and the required durability. Serve stale event descriptions if permitted, but never bypass the authoritative seat decision just to keep the purchase endpoint returning success.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:29:32 · 32-06 · Minute 40–45: summarize the argument
+## 02:30:53 · 32-06 · Minute 40–45: summarize the argument
 
 I would finish by summarizing the guarantees and costs. Cached browsing scales separately from authoritative allocation. A transactional ownership boundary prevents double confirmation. Durable idempotency and a payment state machine handle retries and uncertain provider outcomes. Admission control trades immediate access for a sustainable and fairer purchase path. The main risks are a hot event owner, payment reconciliation, hold-expiry races, and failover correctness. My next steps would be load testing the allocation transaction with realistic contention, testing recovery during a live hold, and auditing reconciliation. That is a coherent design argument: requirements, mechanisms, trade-offs, and evidence still needed, not just a final diagram full of recognizable brands.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:30:17 · 33-01 · Use breadth first, then deliberate depth
+## 02:31:39 · 33-01 · Use breadth first, then deliberate depth
 
 Adapt the study plan to your time and target role. With a short timeline, learn the four-step method, capacity arithmetic, consistency, storage, caching, queues, and one complete case. With more time, work all eight Primer cases and revisit weak mechanisms. With a longer runway, implement small components, inspect real query plans, run load tests, and study failure reports and primary papers. Senior candidates should practice ownership boundaries, migrations, reliability, cost, and organizational constraints as well as throughput. The source explicitly says you do not need to know everything to prepare for an interview. Use that advice to prioritize understanding rather than chasing an impossible checklist.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:31:01 · 33-02 · Practice active recall, not passive familiarity
+## 02:32:23 · 33-02 · Practice active recall, not passive familiarity
 
 The three original Anki decks contain forty-two concept notes, eight system-design exercises, and six object-design exercises. They are useful prompts for active recall, but memorizing a flashcard answer is not the same as reasoning under changed constraints. Explain why a cache can serve stale data, write a tiny counterexample to an unsafe algorithm, and redraw a design from memory. Add your own cards for decisions you repeatedly miss. After each practice session, record one incorrect assumption, one trade-off you could not explain, and one failure mode you overlooked. Review those items on a spaced schedule rather than repeatedly rereading the easiest chapter.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:31:44 · 33-03 · Score the reasoning, not the box count
+## 02:33:06 · 33-03 · Score the reasoning, not the box count
 
 Use a rubric after every mock. Did you clarify the product and define the main invariant? Were estimates connected to actual decisions? Did you trace one read and one write completely, including APIs, data layout, and ownership? Did you justify consistency and freshness per workflow? Did you identify the dominant bottleneck and handle overload, retries, and partial failure? Did you cover security, recovery, observability, and an evolution path? Finally, was the explanation structured and responsive to feedback? Score each area and choose one targeted drill for the next session. A detailed rubric produces more improvement than judging whether your diagram resembles a famous company's architecture.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:32:29 · 33-04 · Learn from real architectures carefully
+## 02:33:51 · 33-04 · Learn from real architectures carefully
 
 The Primer links to company architectures, engineering blogs, and systems such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and distributed tracing. Use these as paths to deeper study. Ask which workload and organizational constraint motivated each choice, what changed over time, and what failed. Historic architecture articles are snapshots, not current authoritative specifications. The Dynamo paper and the DynamoDB service are related historically but are not interchangeable descriptions. Verify current vendor behavior and prices before production use. The transferable lesson is the relationship between constraints and mechanisms, not the exact set of technologies a company happened to use in one published year.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:33:12 · 33-05 · The reusable design checklist
+## 02:34:34 · 33-05 · The reusable design checklist
 
 You now have a method that transfers across feeds, crawlers, finance, graphs, caches, rankings, media, chat, collaboration, and transactional workflows. Start with the contract. Estimate the workload with units and uncertainty. Draw the simplest viable read and write paths. Deep-dive the core invariant and access pattern. Add scale where measured limits demand it. Walk through failure, retries, recovery, security, observability, cost, and migration. Then summarize what the system guarantees, what it deliberately approximates, and what must be validated next. This course adapts the System Design Primer by Donne Martin and contributors under Creative Commons Attribution four point zero, with original explanations and corrections. Keep testing your assumptions: everything is a trade-off.
 

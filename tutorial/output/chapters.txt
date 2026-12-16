@@ -29,7 +29,7 @@ PROVISIONAL · SOME TIMINGS STILL ESTIMATED
 02:03:38  Extension · Search, recommendations, and trends
 02:08:24  Extension · Collaborative documents
 02:13:11  Extension · Location, games, and memory reclamation
-02:17:26  Object design · Data structures that survive edge cases
-02:21:41  Object design · Model behavior and lifecycle
-02:25:56  Mock interview · A high-demand ticket sale
-02:30:17  A practice system that keeps improving
+02:17:51  Object design · Data structures that survive edge cases
+02:22:36  Object design · Model behavior and lifecycle
+02:27:18  Mock interview · A high-demand ticket sale
+02:31:39  A practice system that keeps improving
