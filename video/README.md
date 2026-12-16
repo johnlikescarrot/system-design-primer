@@ -16,7 +16,56 @@ The coverage report inventories the entire checked-in source repository at the b
 - Offline eSpeak NG provides clearly synthetic English narration. Replace WAV files with human/studio narration and rerun for a polished voice edition. No external voice service, identity imitation or API credentials are required.
 - Generated media and dependencies are excluded from Git. Reproducible sources, scripts, tests, coverage and attribution are tracked.
 
-Build instructions, measured runtime and artifact validation are added with the completed render.
+## Rebuild locally
+
+Requirements: Node 22 or newer, npm, Python 3 with venv, a supported `imageio-ffmpeg` platform, and DejaVu Sans installed. Other font availability can change text metrics. The lockfile pins JavaScript dependencies. First-time dependency downloads require internet; rendering and narration then work offline.
+
+From the repository root:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r video/requirements-render.txt
+cd video
+npm ci --ignore-scripts
+npm run coverage
+npm run typecheck
+npm test
+npm run build
+npm run lint:composition
+npm run validate
+```
+
+Set `FFMPEG=/absolute/path/to/ffmpeg` to use an existing FFmpeg build with libx264 and AAC. Set `PYTHON` if the helper Python is elsewhere. `LIMIT=1 npm run build` makes a one-lesson smoke test **and replaces the master output with that preview**; rerun the full build before publishing. The full validator intentionally rejects a preview.
+
+Builds are resumable: scene fingerprints include narration, visuals, and a renderer version. Unchanged complete scene clips are reused. Delete a scene's `output/NNN/fingerprint` to force its regeneration. Do not edit generated files as your long-term source of truth.
+
+### Outputs
+
+- `output/system-design-masterclass.mp4`: 720p H.264 video, AAC narration, English soft subtitles, 23 embedded chapters and fast-start metadata.
+- `output/captions.en.srt` and `.vtt`: approximate English captions.
+- `output/chapters.txt`: timestamps for player/video-description navigation.
+- `output/transcript.md`: complete narration with scene timestamps and source paths.
+- `output/manifest.json`: measured scene timing, fingerprints and file size.
+- `output/validation.json`, `output/hyperframes-lint.json`, `output/SHA256SUMS`: media validation results.
+- `.hyperframes-cache/masterclass/`: portable HyperFrames composition with local assets and GSAP runtime.
+
+See [COVERAGE.md](COVERAGE.md), [DESIGN.md](DESIGN.md), and [VALIDATION.md](VALIDATION.md) for boundaries, visual choices and the completed render's measured results.
+
+## OpenDesign handoff
+
+The source format follows OpenDesign's actual HyperFrames scaffold at the pinned revision in the notices. After building, the generated composition folder includes `index.html`, `meta.json`, `hyperframes.json`, local GSAP, and all referenced assets. Copy that folder into an OpenDesign project's `.hyperframes-cache/masterclass` slot, then use that installation's `od media generate --surface video --model hyperframes-html --composition-dir .hyperframes-cache/masterclass` flow with its project and output options. Consult the installed version's help because daemon command contracts can change.
+
+`npm run lint:composition` invokes the real HyperFrames CLI. It validates attributes, references and timeline structure; it does **not** prove a complete native daemon render. No desktop/daemon, paid model, cloud login or voice API was used for the offline MP4. The offline master and editable composition share scene assets and timing, with minor transition/audio-container differences documented in DESIGN.md.
+
+## Studio-voice edition
+
+For a higher-production-value release, replace the synthetic narration with a human-recorded or licensed studio voice. Preserve each scene's text identity, replace `speech.ts` with the desired synthesis/recording importer, increment `RENDER_VERSION`, and rebuild; timing will be recalculated from each PCM WAV. Run forced alignment for publication-grade captions. The provided eSpeak edition is complete but clearly synthetic, not a claim of premium voice production.
+
+## Tests and validation
+
+`npm test` checks all lessons and references, all 228 scene SVG states, eight architecture diagrams, LRU edge cases, rate limiting, base62 precision, exact event-window aggregation, and the crawler deduplication correction. `npm run validate` decodes the entire MP4, checks its chapter count, extracts subtitle cues, validates local composition assets and invokes native HyperFrames lint. It writes a checksum and publication caveats.
+
+Large generated media is intentionally not committed. GitHub release assets, when published, provide the MP4 and lightweight companions independently of the source PR.
 
 ## Attribution
 

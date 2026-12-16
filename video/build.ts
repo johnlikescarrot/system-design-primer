@@ -67,7 +67,7 @@ async function main() {
     console.log(`[${i+1}/${selected.length}] ${clock(total,'.')} ${l.title}`);
   }
   const chapters=manifest.filter((m,i)=>i===0||m.chapter!==manifest[i-1].chapter);
-  let meta=';FFMETADATA1\ntitle=System Design - A Reasoning-First Masterclass\nartist=System Design Primer adaptation\ncomment=CC BY 4.0 adaptation of Donne Martin; offline synthetic narration; TypeScript and OpenDesign-compatible HyperFrames source.\n';
+  let meta=';FFMETADATA1\ntitle=System Design - A Reasoning-First Masterclass\nartist=System Design Primer adaptation\ncomment=Adapted from Donne Martin, System Design Primer, https://github.com/johnlikescarrot/system-design-primer at ae9bbd7b02d90b9866215de185217d33f39ab733. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Rewritten narration, original diagrams, corrections and extensions. Offline synthetic narration. OpenDesign HyperFrames scaffold: https://github.com/nexu-io/open-design (Apache-2.0); offline FFmpeg export, not daemon capture.\n';
   chapters.forEach((m,i)=>meta+=`\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=${Math.round(m.start*1000)}\nEND=${Math.round((chapters[i+1]?.start??total)*1000)}\ntitle=${m.chapter}\n`);
   writeFileSync(join(OUT,'chapters.ffmeta'),meta);
   writeFileSync(join(OUT,'chapters.txt'),chapters.map(m=>`${clock(m.start,'.').slice(0,8)} ${m.chapter}`).join('\n')+'\n');
@@ -113,5 +113,5 @@ function makeComposition(total:number) {
   writeFileSync(join(comp,'meta.json'),JSON.stringify({id:'masterclass',name:'System Design Masterclass'},null,2));
   writeFileSync(join(comp,'hyperframes.json'),JSON.stringify({$schema:'https://hyperframes.heygen.com/schema/hyperframes.json',paths:{blocks:'compositions',components:'compositions/components',assets:'assets'}},null,2));
 }
-// Keep module imports side-effect free for unit tests.
+// Only the CLI entrypoint launches rendering; pure helpers live in separate modules.
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) main().catch(e=>{console.error(e);process.exitCode=1});
