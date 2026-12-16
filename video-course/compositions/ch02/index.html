@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ch02 — System Design Primer</title>
+    <script src="gsap.min.js"></script>
+    <style>
+:root {
+  --bg: #0b0d14; --surface: #141a28; --surface2: #1a2233;
+  --line: #27324a; --fg: #e9edf7; --muted: #97a3bd; --dim: #66738f;
+  --warm: #ffb76b; --cool: #7da4ff; --good: #5eead4; --bad: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- fonts ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400;
+  src: url("fonts/inter-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600;
+  src: url("fonts/inter-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700;
+  src: url("fonts/inter-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800;
+  src: url("fonts/inter-800.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+  src: url("fonts/jbm-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+  src: url("fonts/jbm-700.woff2") format("woff2"); font-display: block; }
+
+/* ---------- scenes ---------- */
+.scene {
+  position: absolute; inset: 0; width: 1920px; height: 1080px;
+  overflow: hidden; background: var(--bg);
+  padding: 104px 140px 150px;
+  display: flex; flex-direction: column;
+}
+.scene .eyebrow {
+  font-size: 25px; font-weight: 700; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--warm); margin-bottom: 26px;
+}
+.scene h2 {
+  font-size: 66px; line-height: 1.08; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 46px;
+}
+.scene h2 .thin { color: var(--muted); font-weight: 600; }
+.scene .lead { font-size: 32px; line-height: 1.5; color: var(--muted); max-width: 1360px; }
+.scene .note {
+  margin-top: auto; font-size: 25px; color: var(--muted);
+  border-left: 4px solid var(--warm); padding-left: 22px; font-weight: 600;
+}
+
+/* ---------- decor ---------- */
+.decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.glow {
+  position: absolute; width: 1100px; height: 1100px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,164,255,0.13) 0%, rgba(125,164,255,0) 62%);
+  top: -380px; right: -320px;
+}
+.glow.warm { background: radial-gradient(circle, rgba(255,183,107,0.11) 0%, rgba(255,183,107,0) 62%);
+  left: -340px; top: auto; bottom: -420px; right: auto; }
+.grid-lines {
+  position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(rgba(125,164,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,164,255,0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+.ghost {
+  position: absolute; right: -30px; bottom: 96px;
+  font-size: 300px; font-weight: 800; letter-spacing: -0.04em;
+  color: rgba(233,237,247,0.035); white-space: nowrap; line-height: 1;
+}
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; z-index: 90;
+  display: flex; align-items: center; padding: 0 60px; pointer-events: none; }
+#hud .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--dim); }
+#hud .chapter { margin-left: auto; font-size: 21px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+#hud .chapter b { color: var(--warm); font-weight: 800; }
+#hud-track { position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: rgba(39,50,74,0.6); }
+#hud-progress { position: absolute; inset: 0; transform-origin: left center;
+  background: linear-gradient(90deg, var(--warm), var(--cool)); }
+
+/* ---------- title scene ---------- */
+.title-wrap { margin: auto 0; max-width: 1560px; }
+.title-wrap h1 {
+  font-size: 108px; line-height: 1.03; font-weight: 800; letter-spacing: -0.03em;
+  margin: 18px 0 34px;
+}
+.title-wrap h1 em { font-style: normal; color: var(--warm); }
+.title-wrap .lead { font-size: 36px; }
+.chips { display: flex; gap: 18px; margin-top: 46px; flex-wrap: wrap; }
+.chip {
+  font-size: 25px; font-weight: 700; color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--surface);
+  padding: 14px 28px; border-radius: 999px;
+}
+.chip.hot { color: var(--warm); border-color: rgba(255,183,107,0.45); background: var(--warmSoft); }
+.chip.cold { color: var(--cool); border-color: rgba(125,164,255,0.45); background: var(--coolSoft); }
+
+/* ---------- bullets ---------- */
+.bullets { display: flex; flex-direction: column; gap: 30px; max-width: 1560px; }
+.bullet { display: flex; gap: 30px; align-items: flex-start; }
+.bullet .num {
+  flex: none; width: 62px; height: 62px; border-radius: 16px;
+  background: var(--surface2); border: 1.5px solid var(--line);
+  color: var(--warm); font-weight: 800; font-size: 27px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.bullet .txt { font-size: 34px; line-height: 1.35; font-weight: 600; padding-top: 8px; }
+.bullet .txt .sub { display: block; font-size: 25px; font-weight: 400;
+  color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+/* ---------- cards ---------- */
+.cards { display: grid; gap: 30px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.c4 { grid-template-columns: 1fr 1fr; }
+.card {
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 38px 40px; position: relative; overflow: hidden;
+}
+.card .tag {
+  position: absolute; top: 30px; right: 32px; font-size: 20px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 16px;
+  border-radius: 999px; background: var(--surface2); color: var(--muted);
+}
+.card h3 { font-size: 35px; font-weight: 800; letter-spacing: -0.01em;
+  margin-bottom: 18px; padding-right: 150px; }
+.card p { font-size: 26px; line-height: 1.48; color: var(--muted); font-weight: 400; }
+.card .tag.warm { background: var(--warmSoft); color: var(--warm); }
+.card .tag.cool { background: var(--coolSoft); color: var(--cool); }
+.card .tag.good { background: var(--goodSoft); color: var(--good); }
+.card .tag.bad { background: var(--badSoft); color: var(--bad); }
+.card.hot { border-color: rgba(255,183,107,0.5); }
+.card.cold { border-color: rgba(125,164,255,0.5); }
+
+/* ---------- split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.panel { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 40px 44px; }
+.panel.hot { border-color: rgba(255,183,107,0.5); }
+.panel.cold { border-color: rgba(125,164,255,0.5); }
+.panel h3 { font-size: 37px; font-weight: 800; margin-bottom: 26px; }
+.panel.hot h3 { color: var(--warm); }
+.panel.cold h3 { color: var(--cool); }
+.panel ul { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.panel li { font-size: 27px; line-height: 1.4; color: var(--muted);
+  padding-left: 34px; position: relative; font-weight: 500; }
+.panel li::before { content: ""; position: absolute; left: 0; top: 13px;
+  width: 14px; height: 14px; border-radius: 4px; background: var(--line); }
+.panel.hot li::before { background: var(--warm); }
+.panel.cold li::before { background: var(--cool); }
+.panel li b { color: var(--fg); font-weight: 700; }
+
+/* ---------- diagram ---------- */
+/* fixed box matching the SVG viewBox 1640x640 so user units == CSS pixels */
+.diagram { position: relative; flex: none; width: 1640px; height: 640px; margin-top: 6px; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dnode {
+  position: absolute; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 18px; padding: 18px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.dnode .l { font-size: 27px; font-weight: 800; line-height: 1.15; }
+.dnode .s { font-size: 20px; color: var(--muted); margin-top: 7px; font-weight: 500; }
+.dnode.client { border-color: rgba(125,164,255,0.65); background: rgba(125,164,255,0.08); }
+.dnode.lb { border-color: rgba(255,183,107,0.7); background: rgba(255,183,107,0.09); }
+.dnode.cache { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.07); }
+.dnode.queue { border-style: dashed; border-color: rgba(94,234,212,0.6); background: rgba(94,234,212,0.06); }
+.dnode.db { border-color: rgba(125,164,255,0.5); background: var(--surface2); }
+.dnode.hl { border-color: rgba(94,234,212,0.7); background: rgba(94,234,212,0.08); }
+.dnode.service { border-color: var(--line); }
+.dedge { fill: none; stroke-width: 3.5; }
+.dedge.solid { stroke: #97a3bd; }
+.dedge.dashed { stroke: #97a3bd; stroke-dasharray: 12 10; }
+.dedge.warm { stroke: #ffb76b; }
+.dedge.cool { stroke: #7da4ff; }
+.dedge.muted { stroke: #66738f; }
+.dlabel { font-family: Inter, sans-serif; font-size: 22px; font-weight: 700; fill: #97a3bd; }
+
+/* ---------- code ---------- */
+.code-win { background: #0d1119; border: 1.5px solid var(--line);
+  border-radius: 20px; overflow: hidden; max-width: 1500px; }
+.code-bar { display: flex; align-items: center; gap: 14px; padding: 20px 28px;
+  background: var(--surface); border-bottom: 1.5px solid var(--line); }
+.code-bar i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+.code-bar i:nth-child(1) { background: #f87171; }
+.code-bar i:nth-child(2) { background: #fbbf24; }
+.code-bar i:nth-child(3) { background: #34d399; }
+.code-bar .fn { margin-left: 16px; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--muted); }
+.code-body { padding: 30px 36px; font-family: 'JetBrains Mono', monospace; font-size: 27px;
+  line-height: 1.62; white-space: pre; }
+.code-body .ln { display: block; }
+.kw { color: #c792ea; } .str { color: #c3e88d; } .num { color: #f78c6c; }
+.com { color: #546e7a; font-style: italic; } .fn { color: #82aaff; }
+.op { color: #89ddff; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; gap: 32px; }
+.stats.s3 { grid-template-columns: 1fr 1fr 1fr; }
+.stats.s4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.stat { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 44px 38px; text-align: center; }
+.stat .v { font-size: 74px; font-weight: 800; letter-spacing: -0.03em; color: var(--warm);
+  font-family: Inter, sans-serif; line-height: 1.05; }
+.stat.cool .v { color: var(--cool); }
+.stat.good .v { color: var(--good); }
+.stat .l { font-size: 26px; font-weight: 700; margin-top: 18px; }
+.stat .s { font-size: 22px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+
+/* ---------- steps ---------- */
+.steps { display: flex; gap: 26px; align-items: stretch; }
+.step { flex: 1; background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 36px 32px; position: relative; }
+.step .n { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700;
+  color: var(--warm); letter-spacing: 0.18em; }
+.step h3 { font-size: 33px; font-weight: 800; margin: 16px 0 14px; line-height: 1.15; }
+.step p { font-size: 24px; line-height: 1.45; color: var(--muted); }
+.step.hot { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.06); }
+.arrow { align-self: center; color: var(--dim); font-size: 44px; font-weight: 800; }
+
+/* ---------- bars ---------- */
+.bars { display: flex; flex-direction: column; gap: 26px; max-width: 1620px; }
+.bar-row { display: grid; grid-template-columns: 470px 1fr 250px; gap: 28px; align-items: center; }
+.bar-row .bl { font-size: 27px; font-weight: 600; text-align: right; color: var(--fg); }
+.bar-track { height: 40px; background: var(--surface2); border-radius: 12px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 12px;
+  background: linear-gradient(90deg, var(--cool), var(--warm)); }
+.bar-fill.muted { background: var(--dim); }
+.bar-fill.warm { background: var(--warm); }
+.bar-fill.cool { background: var(--cool); }
+.bar-row .bv { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700; color: var(--muted); }
+
+/* ---------- quote ---------- */
+.quote-wrap { margin: auto 0; max-width: 1560px; }
+.quote-mark { font-size: 150px; line-height: 0.6; color: var(--warm); font-weight: 800; }
+.quote-text { font-size: 74px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 26px; }
+.quote-by { margin-top: 40px; font-size: 28px; color: var(--muted); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- outro ---------- */
+.outro-wrap { margin: auto 0; max-width: 1500px; }
+.outro-wrap h2 { font-size: 78px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 44px; }
+.recap { display: flex; flex-direction: column; gap: 24px; margin-bottom: 52px; }
+.recap .r { display: flex; gap: 24px; align-items: center; font-size: 32px; font-weight: 600; }
+.recap .r i { flex: none; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--goodSoft); color: var(--good); font-style: normal;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; }
+.next-chip { display: inline-flex; align-items: center; gap: 20px;
+  background: var(--surface); border: 1.5px solid rgba(255,183,107,0.5);
+  border-radius: 18px; padding: 26px 38px; font-size: 30px; font-weight: 700; }
+.next-chip .k { color: var(--warm); font-size: 23px; letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 800; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="95">
+<div id="s0" class="scene" data-layout-allow-occlusion style="z-index:1">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        <div class="ghost" data-layout-ignore>SYSTEM DESIGN</div>
+      </div>
+      
+      <div class="title-wrap">
+        <div class="eyebrow a0">Chapter 02 · Fundamentals</div>
+        <h1 class="a1">Performance, availability,<br>and <em>consistency</em>.</h1>
+        <div class="lead a2">The three questions behind every design decision — and the theorem that forces you to choose.</div>
+        <div class="chips">
+        <span class="chip hot a3">CAP theorem</span>
+        <span class="chip cold a4">Consistency patterns</span>
+        <span class="chip a5">Availability math</span>
+      </div>
+      </div>
+    </div>
+<div id="s1" class="scene" data-layout-allow-occlusion style="z-index:2">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Foundations</div>
+      <h2 class="a1">Performance is not scalability</h2>
+      <div class="split">
+        <div class="panel hot a2">
+          <h3>Performance</h3>
+          <ul><li>How fast a system completes <b>one</b> transaction</li><li>Measured by response time and latency</li><li>Can degrade as the system is <b>loaded</b></li><li>Optimize the hot path: queries, cache, code</li></ul>
+        </div>
+        <div class="panel cold a3">
+          <h3>Scalability</h3>
+          <ul><li>How well a system <b>handles growing</b> work</li><li>Add resources to keep performance steady</li><li>Vertical scaling: bigger machine (scale-up)</li><li>Horizontal scaling: more machines (scale-out)</li></ul>
+        </div>
+      </div>
+      <div class="note a4">A fast system can be unscalable, and a scalable system can feel slow. Measure both.</div>
+    </div>
+<div id="s2" class="scene" data-layout-allow-occlusion style="z-index:3">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Two different meters</div>
+      <h2 class="a1">Latency vs throughput</h2>
+      <div class="stats s3">
+        <div class="stat a2">
+            <div class="v">500 µs</div>
+            <div class="l">Latency</div><div class="s">Round trip within the same datacenter — time for ONE request</div>
+          </div>
+        <div class="stat a3">
+            <div class="v">2,000/s</div>
+            <div class="l">Throughput</div><div class="s">Round trips per second a datacenter can sustain</div>
+          </div>
+        <div class="stat cool a4">
+            <div class="v">6–7/s</div>
+            <div class="l">Worldwide</div><div class="s">Round trips per second across the globe — geography wins</div>
+          </div>
+      </div>
+      <div class="note a5">Optimize latency for feel, throughput for capacity — they are different levers.</div>
+    </div>
+<div id="s3" class="scene" data-layout-allow-occlusion style="z-index:4">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">The theorem</div>
+      <h2 class="a1">CAP theorem: you can only pick two</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 1640 640" preserveAspectRatio="none">
+          <defs>
+            <marker id="arw-warm" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#ffb76b" />
+            </marker>
+            <marker id="arw-cool" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#7da4ff" />
+            </marker>
+            <marker id="arw-muted" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#97a3bd" />
+            </marker>
+          </defs>
+          <path class="dedge solid warm edge0" d="M 730.8108108108108 156 L 409.18918918918916 394" marker-end="url(#arw-warm)" />
+        <text class="dlabel a5" data-layout-allow-occlusion x="570" y="259" text-anchor="middle">pick 2</text>
+        <path class="dedge solid muted edge1" d="M 909.1891891891892 156 L 1230.8108108108108 394" marker-end="url(#arw-muted)" />
+        
+        <path class="dedge solid muted edge2" d="M 506 460 L 1134 460" marker-end="url(#arw-muted)" />
+        
+        </svg>
+        <div class="dnode service a2" style="left:640px; top:30px; width:360px; height:120px;">
+            <div class="l">Consistency</div><div class="s">Every read sees the latest write</div>
+          </div>
+        <div class="dnode service a3" style="left:140px; top:400px; width:360px; height:120px;">
+            <div class="l">Availability</div><div class="s">Every request gets a response</div>
+          </div>
+        <div class="dnode hl a4" style="left:1140px; top:400px; width:360px; height:120px;">
+            <div class="l">Partition tolerance</div><div class="s">Survives network failures</div>
+          </div>
+      </div>
+      <div class="note a6">Networks aren't reliable — you must support partitions, so the real trade-off is C versus A.</div>
+    </div>
+<div id="s4" class="scene" data-layout-allow-occlusion style="z-index:5">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">CP vs AP</div>
+      <h2 class="a1">What you give up, and why</h2>
+      <div class="split">
+        <div class="panel hot a2">
+          <h3>CP — consistency first</h3>
+          <ul><li>A partitioned node may <b>time out</b> instead of answering</li><li>Right when reads and writes must be <b>atomic</b></li><li>Banking, ledgers, locking services</li><li>Say no to some requests to stay correct</li></ul>
+        </div>
+        <div class="panel cold a3">
+          <h3>AP — availability first</h3>
+          <ul><li>Answers with the <b>most readily available</b> version</li><li>May not be the latest — writes propagate later</li><li>Right for <b>eventual consistency</b> use cases</li><li>Carts, DNS, feeds — stay up, reconcile later</li></ul>
+        </div>
+      </div>
+      <div class="note a4">Neither is 'better' — the business requirement decides.</div>
+    </div>
+<div id="s5" class="scene" data-layout-allow-occlusion style="z-index:6">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Consistency patterns</div>
+      <h2 class="a1">Three ways to synchronize copies</h2>
+      <div class="cards c3">
+        <div class="card  a2">
+            <span class="tag bad">Best effort</span>
+            <h3>Weak</h3>
+            <p>After a write, reads may or may not see it — best effort. Great for VoIP, video chat, realtime games.</p>
+          </div>
+        <div class="card hot a3">
+            <span class="tag warm">Async</span>
+            <h3>Eventual</h3>
+            <p>After a write, reads will eventually see it — typically milliseconds. DNS, email, highly available systems.</p>
+          </div>
+        <div class="card  a4">
+            <span class="tag good">Sync</span>
+            <h3>Strong</h3>
+            <p>After a write, reads will see it — synchronous replication. File systems, RDBMS, transactions.</p>
+          </div>
+      </div>
+      <div class="note a5">Same data, three promises — choose the weakest one your use case can live with.</div>
+    </div>
+<div id="s6" class="scene" data-layout-allow-occlusion style="z-index:7">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Availability in numbers</div>
+      <h2 class="a1">What the nines actually cost you</h2>
+      <div class="stats s3">
+        <div class="stat a2">
+            <div class="v">8h 45m</div>
+            <div class="l">99.9% per year</div><div class="s">Three nays — 1m 26s of downtime per day</div>
+          </div>
+        <div class="stat a3">
+            <div class="v">52m 35s</div>
+            <div class="l">99.99% per year</div><div class="s">Four nines — 8.6s of downtime per day</div>
+          </div>
+        <div class="stat cool a4">
+            <div class="v">99.9999%</div>
+            <div class="l">Two 99.9% in parallel</div><div class="s">Components in parallel multiply availability</div>
+          </div>
+      </div>
+      <div class="note a5">In sequence availability multiplies down (99.9 × 99.9 = 99.8) — in parallel it multiplies up.</div>
+    </div>
+<div id="s7" class="scene" data-layout-allow-occlusion style="z-index:8">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        <div class="ghost" data-layout-ignore>KEEP BUILDING</div>
+      </div>
+      
+      <div class="outro-wrap">
+        <div class="eyebrow a0">Chapter 02 recap</div>
+        <h2 class="a1">Chapter 02 recap</h2>
+        <div class="recap">
+          <div class="r a2"><i>&#10003;</i><span>Performance ≠ scalability — measure both</span></div>
+          <div class="r a3"><i>&#10003;</i><span>CAP: partitions are inevitable, trade C for A</span></div>
+          <div class="r a4"><i>&#10003;</i><span>Weak / eventual / strong — pick the weakest that works</span></div>
+          <div class="r a5"><i>&#10003;</i><span>Nines are expensive: design components in parallel</span></div>
+        </div>
+        <div class="next-chip a6"><span class="k">Next</span><span>Chapter 03 · Scaling & Load Balancing</span></div>
+      </div>
+    </div>
+      <div id="hud">
+        <div class="brand">System Design Primer</div>
+        <div class="chapter"><b>CH 02</b> &nbsp;·&nbsp; Core Concepts</div>
+        <div id="hud-track"><div id="hud-progress"></div></div>
+      </div>
+    </div>
+    <script>
+  var tl = gsap.timeline({ paused: true });
+  tl.from("#s0 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 0.3);
+  tl.from("#s0 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 0.46);
+  tl.from("#s0 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 0.62);
+  tl.to("#s0 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+  tl.to("#s0 .ghost", { x: -70, duration: 7, ease: "none" }, 0);
+  tl.from("#s1 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 7.45);
+  tl.from("#s1 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 7.61);
+  tl.from("#s1 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 7.77);
+  tl.from("#s1 .a3", Object.assign({ x: 80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 7.93);
+  tl.from("#s1 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 8.09);
+  tl.to("#s1 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 7);
+  tl.from("#s2 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 19.45);
+  tl.from("#s2 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 19.61);
+  tl.from("#s2 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 19.77);
+  tl.from("#s2 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power3.out" }), 19.93);
+  tl.from("#s2 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 20.09);
+  tl.from("#s2 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 20.25);
+  tl.to("#s2 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 19);
+  tl.from("#s3 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 32.45);
+  tl.from("#s3 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 32.61);
+  tl.from("#s3 .a2", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power3.out" }), 32.77);
+  tl.from("#s3 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 32.93);
+  tl.from("#s3 .a4", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "back.out(1.15)" }), 33.09);
+  tl.fromTo("#s3 .a5", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 33.25);
+  tl.fromTo("#s3 .edge0", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.41);
+  tl.fromTo("#s3 .edge1", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.57);
+  tl.fromTo("#s3 .edge2", { strokeDasharray: "4000 4000", strokeDashoffset: 4000 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 33.73);
+  tl.from("#s3 .a6", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 33.89);
+  tl.to("#s3 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 32);
+  tl.from("#s4 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 46.45);
+  tl.from("#s4 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 46.61);
+  tl.from("#s4 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 46.77);
+  tl.from("#s4 .a3", Object.assign({ x: 80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 46.93);
+  tl.from("#s4 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 47.09);
+  tl.to("#s4 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 46);
+  tl.from("#s5 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 59.45);
+  tl.from("#s5 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 59.61);
+  tl.from("#s5 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 59.77);
+  tl.from("#s5 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power2.out" }), 59.93);
+  tl.from("#s5 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 60.09);
+  tl.from("#s5 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 60.25);
+  tl.to("#s5 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 59);
+  tl.from("#s6 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 72.45);
+  tl.from("#s6 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 72.61);
+  tl.from("#s6 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 72.77);
+  tl.from("#s6 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 72.93);
+  tl.from("#s6 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 73.09);
+  tl.from("#s6 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 73.25);
+  tl.to("#s6 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 72);
+  tl.from("#s7 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 87.45);
+  tl.from("#s7 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 87.61);
+  tl.from("#s7 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 87.77);
+  tl.from("#s7 .a3", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 87.93);
+  tl.from("#s7 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 88.09);
+  tl.from("#s7 .a5", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 88.25);
+  tl.from("#s7 .a6", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "power2.out" }), 88.41);
+  tl.to("#s7 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 87);
+  tl.to("#s7 .ghost", { x: -70, duration: 8, ease: "none" }, 87);
+  tl.to("#s0", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 7);
+  tl.fromTo("#s1", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 7);
+  tl.set("#s0", { display: "none" }, 7.52);
+  tl.to("#s1", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 19);
+  tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 19);
+  tl.set("#s1", { display: "none" }, 19.52);
+  tl.fromTo("#s3", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 32);
+  tl.set("#s2", { display: "none" }, 32.52);
+  tl.to("#s3", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 46);
+  tl.fromTo("#s4", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 46);
+  tl.set("#s3", { display: "none" }, 46.52);
+  tl.to("#s4", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 59);
+  tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 59);
+  tl.set("#s4", { display: "none" }, 59.52);
+  tl.fromTo("#s6", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 72);
+  tl.set("#s5", { display: "none" }, 72.52);
+  tl.to("#s6", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 87);
+  tl.fromTo("#s7", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 87);
+  tl.set("#s6", { display: "none" }, 87.52);
+  tl.fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+  tl.fromTo("#hud-progress", { scaleX: 0 }, { scaleX: 1, duration: 95, ease: "none" }, 0);
+  tl.to("#s7", { opacity: 0, duration: 0.4, ease: "power2.in" }, 94.55);
+  tl.to("#hud", { opacity: 0, duration: 0.4, ease: "power2.in" }, 94.55);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
