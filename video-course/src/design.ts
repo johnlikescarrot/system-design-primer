@@ -13,8 +13,8 @@ export const css = (assetPrefix: string) => `
 @font-face{font-family:Plex;src:url('${assetPrefix}/ibm-plex-mono.woff2') format('woff2');font-weight:400;font-display:block}
 :root{--ground:${palette.ground};--panel:${palette.panel};--rule:${palette.rule};--ink:${palette.ink};--muted:${palette.muted};--amber:${palette.amber};--cyan:${palette.cyan};--violet:${palette.violet}}
 *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--ground);color:var(--ink)}
-.scene{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ground);font-family:Inter,Arial,sans-serif}
-.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(101,225,227,.035) 1px,transparent 1px),linear-gradient(rgba(101,225,227,.035) 1px,transparent 1px);background-size:96px 96px;opacity:.6;mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 76%,transparent 100%)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ground);font-family:Inter,Arial,sans-serif}
+#root:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(101,225,227,.035) 1px,transparent 1px),linear-gradient(rgba(101,225,227,.035) 1px,transparent 1px);background-size:96px 96px;opacity:.6;mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 76%,transparent 100%)}
 .decor{position:absolute;inset:0;pointer-events:none}.orbit{position:absolute;right:-160px;top:-190px;width:760px;height:760px;border:1px solid rgba(101,225,227,.12);border-radius:50%}.orbit:before,.orbit:after{content:'';position:absolute;border:1px solid rgba(101,225,227,.08);border-radius:50%;inset:75px}.orbit:after{inset:150px}.cross{position:absolute;right:120px;top:95px;color:var(--cyan);font:400 42px Plex;opacity:.65}.corner{position:absolute;left:112px;bottom:142px;width:46px;height:46px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);opacity:.75}
 .content{width:100%;height:100%;padding:72px 116px 170px;display:flex;flex-direction:column;gap:0;position:relative;z-index:2}
 .top{display:flex;align-items:center;justify-content:space-between;font:400 22px Plex;letter-spacing:.13em;color:var(--muted);height:32px}.brand{color:var(--amber)}.top-right{display:flex;align-items:center;gap:15px}.status{width:10px;height:10px;background:var(--cyan);border-radius:50%;box-shadow:0 0 0 5px rgba(101,225,227,.12)}
@@ -43,9 +43,9 @@ export function sceneHtml(scene: Scene, module: Module, index: number, total: nu
   const layout = scene.layout ?? 'cards';
   const titleClass = scene.title.length > 44 ? 'long' : '';
   const source = scene.sources[0]?.replace('README.md#', 'PRIMER / ').replace('solutions/system_design/', 'CASE / ').replace('solutions/object_oriented_design/', 'OBJECT / ').replace('/README.md', '');
-  const inner = `<div id="scene-${scene.id}" class="scene ${layout}-layout" data-composition-id="${scene.id}" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+  const inner = `<div id="root" class="scene" data-composition-id="${scene.id}" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="decor" aria-hidden="true"><div class="orbit"></div><div class="cross">+</div><div class="corner"></div></div>
-    <div id="content-${scene.id}" class="content clip" data-start="0" data-duration="4" data-track-index="0">
+    <div id="content-${scene.id}" class="content clip ${layout}-layout" data-start="0" data-duration="4" data-track-index="0">
       <header class="top"><div class="brand">FIELD / ${module.id} &nbsp;·&nbsp; ${esc(module.label)}</div><div class="top-right"><span class="status"></span> SYSTEM DESIGN / PRIMER</div></header>
       <div class="head"><div class="eyebrow">${esc(scene.eyebrow ?? `${module.title.toUpperCase()} / ${String(index + 1).padStart(2, '0')}`)}</div><h1 class="title ${titleClass} ${layout === 'title' ? 'hero' : layout === 'closing' ? 'closing' : ''}">${title(scene.title)}</h1></div>
       <div class="body">${body(scene)}${scene.note ? `<div class="note">${esc(scene.note)}</div>` : ''}${scene.quiz ? `<div class="note quiz">QUESTION / ${esc(scene.quiz)}</div>` : ''}</div>
@@ -54,7 +54,7 @@ export function sceneHtml(scene: Scene, module: Module, index: number, total: nu
     <div class="progress"><span style="--progress:${Math.round(((index + 1) / total) * 100)}%"></span></div>
     <style>${css(assetPrefix)}</style>
     <script src="${assetPrefix}/gsap.min.js"></script>
-    <script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});const scope='#scene-${scene.id} ';tl.from(scope+'.head',{y:22,opacity:0,duration:.48,ease:'power2.out'},0);tl.from(scope+'.body',{y:18,opacity:0,duration:.55,ease:'power2.out'},.12);const targets=[...document.querySelectorAll([scope+'.card',scope+'.flow-node',scope+'.compare-panel',scope+'.metric-point',scope+'.check-row'].join(','))];if(targets.length)tl.from(targets,{y:14,opacity:0,duration:.42,stagger:.07,ease:'power2.out'},.2);const note=document.querySelector(scope+'.note');if(note)tl.from(note,{opacity:0,y:10,duration:.35,ease:'power2.out'},.46);window.__timelines['${scene.id}']=tl;tl.seek(1.2);</script>
+    <script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});const scope='#root[data-composition-id="${scene.id}"] ';tl.from(scope+'.head',{y:22,opacity:0,duration:.48,ease:'power2.out'},0);tl.from(scope+'.body',{y:18,opacity:0,duration:.55,ease:'power2.out'},.12);const targets=[...document.querySelectorAll([scope+'.card',scope+'.flow-node',scope+'.compare-panel',scope+'.metric-point',scope+'.check-row'].join(','))];if(targets.length)tl.from(targets,{y:14,opacity:0,duration:.42,stagger:.07,ease:'power2.out'},.2);const note=document.querySelector(scope+'.note');if(note)tl.from(note,{opacity:0,y:10,duration:.35,ease:'power2.out'},.46);window.__timelines['${scene.id}']=tl;tl.seek(1.2);</script>
   </div>`;
   if (template) return `<template id="${scene.id}-template">${inner}</template>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"><title>${esc(scene.title.replace(/\n/g, ' '))}</title></head><body>${inner}</body></html>`;
