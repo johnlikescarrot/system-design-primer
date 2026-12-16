@@ -1,19 +1,33 @@
 {
   "name": "system-design-primer-video",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
-  "description": "TypeScript sources and render pipelines for the System Design Primer tutorial videos",
+  "description": "Comprehensive TypeScript tutorial video pipeline for The System Design Primer using OpenDesign's HyperFrames + GSAP motion engine.",
+  "license": "CC-BY-4.0",
   "scripts": {
-    "render": "tsx src/render.ts",
-    "build": "tsx src/build.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:scripts": "tsx src/build.ts --check-scripts",
+    "compile": "tsx src/build.ts --compile",
+    "lint:compositions": "tsx src/build.ts --lint",
+    "render": "tsx src/build.ts --render",
+    "assemble": "tsx src/build.ts --assemble",
+    "snapshots": "tsx src/build.ts --snapshots",
+    "build": "tsx src/build.ts --compile --render --assemble"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/newsreader": "^5.2.5",
+    "@sparticuz/chromium": "158.0.1",
+    "gsap": "3.14.2",
+    "hyperframes": "0.10.46"
   },
   "devDependencies": {
-    "@types/node": "^22.15.30",
-    "@ffmpeg-installer/linux-x64": "^4.1.0",
-    "sharp": "^0.35.6",
-    "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
   }
 }

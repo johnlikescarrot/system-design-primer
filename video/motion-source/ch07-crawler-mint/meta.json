@@ -1,0 +1,9 @@
+{
+  "id": "ch07-crawler-mint",
+  "name": "Case Studies: Web Crawler & Mint.com",
+  "description": "Complete 4-step designs for a petabyte-scale Web Crawler and Mint.com personal finance aggregator.",
+  "scenes": 7,
+  "durationSeconds": 98.791,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

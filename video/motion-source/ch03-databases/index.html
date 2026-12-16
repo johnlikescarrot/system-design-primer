@@ -1,0 +1,2079 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="od-motion-output" content="video" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Databases: SQL, Scaling &amp; NoSQL — The System Design Primer</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 500; font-display: block; src: url('./fonts/newsreader-latin-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 600; font-display: block; src: url('./fonts/newsreader-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 700; font-display: block; src: url('./fonts/newsreader-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 300; font-display: block; src: url('./fonts/ibm-plex-sans-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: block; src: url('./fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: block; src: url('./fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: block; src: url('./fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: block; src: url('./fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: block; src: url('./fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: block; src: url('./fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+:root {
+  --bg: #0B111B;
+  --surface: #111A28;
+  --surface-elev: #172334;
+  --border: #26364D;
+  --border-strong: #384E6E;
+  --fg: #F0EBD8;
+  --fg-2: #C6C3B6;
+  --fg-muted: #8D97A8;
+  --accent: #E8A435;
+  --accent-bright: #F4BE62;
+  --accent-tint: rgba(232, 164, 53, 0.13);
+  --sage: #63B38E;
+  --sage-tint: rgba(99, 179, 142, 0.13);
+  --terracotta: #D96B52;
+  --terracotta-tint: rgba(217, 107, 82, 0.13);
+  --slate: #6B9BD2;
+  --slate-tint: rgba(107, 155, 210, 0.13);
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', 'DejaVu Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'DejaVu Sans Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Persistent architectural drafting backdrop */
+.bg-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 980px 640px at 82% 18%, rgba(232, 164, 53, 0.085), transparent 68%),
+    radial-gradient(ellipse 840px 620px at 14% 86%, rgba(107, 155, 210, 0.075), transparent 66%),
+    linear-gradient(180deg, #0D1420 0%, #0B111B 55%, #090E17 100%);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(141, 151, 168, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(141, 151, 168, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-frame-rule {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(38, 54, 77, 0.85);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scene layer */
+.scene-clip {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ghost-type {
+  position: absolute;
+  right: 52px;
+  bottom: 72px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 290px;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: rgba(240, 235, 216, 0.032);
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+/* Top bar */
+.topbar {
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.topbar-ch {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.topbar-sep {
+  color: var(--border-strong);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 240px;
+  height: 4px;
+  background: rgba(38, 54, 77, 0.9);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transform-origin: left center;
+}
+
+/* Content area (Layout Before Animation) */
+.scene-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 28px 76px 14px 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* Scene header */
+.scene-head {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow-line {
+  width: 34px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.h1-scene {
+  font-family: var(--font-display);
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.scene-sub {
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.32;
+  color: var(--fg-2);
+  max-width: 1460px;
+}
+
+.head-rule {
+  margin-top: 6px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(232, 164, 53, 0.55) 0%, rgba(38, 54, 77, 0.9) 28%, rgba(38, 54, 77, 0.2) 100%);
+  transform-origin: left center;
+}
+
+/* Caption footer */
+.caption-zone {
+  height: 88px;
+  flex-shrink: 0;
+  padding: 0 110px 14px 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+.caption-box {
+  position: relative;
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caption-line {
+  position: absolute;
+  max-width: 1580px;
+  padding: 10px 26px;
+  border-radius: 10px;
+  background: rgba(11, 17, 27, 0.88);
+  border: 1px solid rgba(38, 54, 77, 0.78);
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--fg);
+  text-align: center;
+  opacity: 0;
+}
+
+/* HERO */
+.hero-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.48fr 0.72fr;
+  gap: 64px;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-bright);
+  display: block;
+  font-size: 98px;
+  margin-top: 8px;
+}
+
+.hero-rule {
+  width: 180px;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.hero-sub {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.38;
+  color: var(--fg-2);
+  max-width: 960px;
+}
+
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.hero-footer {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--fg-muted);
+}
+
+.hero-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-stat {
+  padding: 20px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-stat-val {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-meta {
+  text-align: right;
+}
+
+.hero-stat-lbl {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.hero-stat-det {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+
+/* CHAPTER */
+.chapter-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.chapter-num-big {
+  font-family: var(--font-display);
+  font-size: 320px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  opacity: 0.16;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: 82px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  margin-top: 14px;
+}
+
+.chapter-sub {
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.38;
+  color: var(--fg-2);
+  margin-top: 18px;
+  max-width: 920px;
+}
+
+.chapter-outline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.chapter-outline-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 20px;
+  color: var(--fg);
+}
+
+.chapter-outline-idx {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 600;
+  width: 30px;
+  flex-shrink: 0;
+}
+
+/* SPLIT */
+.split-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 32px;
+  align-items: stretch;
+}
+.ratio-40-60 { grid-template-columns: 40fr 60fr; }
+.ratio-42-58 { grid-template-columns: 42fr 58fr; }
+.ratio-44-56 { grid-template-columns: 44fr 56fr; }
+.ratio-45-55 { grid-template-columns: 45fr 55fr; }
+.ratio-46-54 { grid-template-columns: 46fr 54fr; }
+.ratio-48-52 { grid-template-columns: 48fr 52fr; }
+.ratio-50-50 { grid-template-columns: 50fr 50fr; }
+.ratio-52-48 { grid-template-columns: 52fr 48fr; }
+.ratio-54-46 { grid-template-columns: 54fr 46fr; }
+.ratio-55-45 { grid-template-columns: 55fr 45fr; }
+.ratio-60-40 { grid-template-columns: 60fr 40fr; }
+
+.col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  justify-content: center;
+}
+
+.diagram-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.diagram-panel svg {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
+.diagram-caption {
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(38, 54, 77, 0.7);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* DIAGRAM FOCUS */
+.diagram-focus-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bottom-strip {
+  flex-shrink: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+}
+
+.strip-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.strip-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+}
+
+.strip-value {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--fg);
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-lbl {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.stat-det {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* BULLETS */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 20px;
+  line-height: 1.34;
+  color: var(--fg-2);
+}
+
+.bullet-item.compact {
+  font-size: 18px;
+  line-height: 1.3;
+  gap: 10px;
+}
+
+.bullet-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-top: 10px;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+
+.bullet-item.compact .bullet-mark {
+  margin-top: 8px;
+  width: 7px;
+  height: 7px;
+}
+
+.bullet-lead {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elev);
+  color: var(--fg-2);
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* CALLOUT */
+.callout {
+  background: var(--surface-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.callout-text {
+  font-size: 18px;
+  line-height: 1.32;
+  color: var(--fg);
+}
+
+.callout-formula {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent-bright);
+  background: var(--bg);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* COMPARE */
+.compare-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+}
+.compare-2 { grid-template-columns: 1fr 1fr; }
+.compare-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.compare-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.compare-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.compare-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.compare-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--fg);
+  margin-top: 4px;
+}
+
+.compare-sub {
+  font-size: 17px;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+
+.compare-diagram {
+  height: 220px;
+  flex-shrink: 0;
+  background: rgba(11, 17, 27, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.compare-diagram svg {
+  width: 100%;
+  height: 100%;
+}
+
+.compare-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(38, 54, 77, 0.7);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+/* TABLES */
+.matrix-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+.matrix-with-side { grid-template-columns: 1.38fr 0.62fr; }
+.matrix-full { grid-template-columns: 1fr; }
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-table.compact {
+  font-size: 16px;
+}
+
+table.data-table th {
+  background: var(--surface-elev);
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+table.data-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(38, 54, 77, 0.65);
+  color: var(--fg-2);
+  vertical-align: top;
+  line-height: 1.3;
+}
+
+table.data-table.compact th { padding: 10px 14px; font-size: 13px; }
+table.data-table.compact td { padding: 8px 14px; }
+
+table.data-table tr:last-child td { border-bottom: none; }
+table.data-table tr:nth-child(even) td { background: rgba(11, 17, 27, 0.28); }
+table.data-table td:first-child { color: var(--fg); font-weight: 600; }
+table.data-table td.hl-col { color: var(--accent-bright); font-family: var(--font-mono); font-weight: 500; }
+table.data-table td code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--fg);
+  background: rgba(11, 17, 27, 0.7);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* CODE */
+.code-card {
+  background: #080D15;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.code-bar {
+  background: var(--surface-elev);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+
+.code-bar-title {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.code-pre {
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.42;
+  color: var(--fg-2);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.code-pre.compact {
+  font-size: 14.5px;
+  line-height: 1.35;
+  padding: 11px 16px;
+}
+
+.tok-kw { color: #E8A435; font-weight: 500; }
+.tok-str { color: #63B38E; }
+.tok-com { color: #6B778C; font-style: italic; }
+.tok-num { color: #D96B52; }
+.tok-fn { color: #7EB1E8; }
+
+/* TIMELINE */
+.timeline-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.timeline-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.timeline-num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeline-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--fg);
+}
+
+.timeline-sub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.timeline-rule {
+  height: 1px;
+  background: var(--border);
+}
+
+.timeline-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--fg-2);
+}
+
+.timeline-bullets li {
+  display: flex;
+  gap: 9px;
+}
+
+.timeline-bullets li::before {
+  content: '›';
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* ATLAS */
+.atlas-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 16px;
+  align-content: stretch;
+}
+.atlas-2 { grid-template-columns: repeat(2, 1fr); }
+.atlas-3 { grid-template-columns: repeat(3, 1fr); }
+.atlas-4 { grid-template-columns: repeat(4, 1fr); }
+
+.atlas-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.atlas-card.dense {
+  padding: 14px 16px;
+  gap: 6px;
+}
+
+.atlas-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atlas-idx {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.atlas-cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  color: var(--fg-muted);
+}
+
+.atlas-title {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--fg);
+}
+
+.atlas-card.dense .atlas-title {
+  font-size: 23px;
+}
+
+.atlas-summary {
+  font-size: 17px;
+  line-height: 1.32;
+  color: var(--fg-2);
+}
+
+.atlas-card.dense .atlas-summary {
+  font-size: 15.5px;
+  line-height: 1.28;
+}
+
+.atlas-tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.atlas-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(11, 17, 27, 0.65);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.side-heading {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="107.704"
+      data-width="1920"
+      data-height="1080"
+      data-fps="24"
+    >
+      <div id="bg-stage-ch03-databases" class="clip bg-stage" data-start="0" data-duration="107.704" data-track-index="0"></div>
+      <div id="bg-grid-ch03-databases" class="clip bg-grid" data-start="0" data-duration="107.704" data-track-index="1"></div>
+      <div id="bg-rule-ch03-databases" class="clip bg-frame-rule" data-start="0" data-duration="107.704" data-track-index="2"></div>
+<section
+        id="scene-03-01"
+        class="clip scene-clip"
+        data-start="0.000"
+        data-duration="11.706"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">Intro</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:20.5%"></div></div>
+            <span>15 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          <div class="ghost-type">DATA</div>
+        <div class="chapter-wrap">
+          <div>
+            <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter Three · Persistence &amp; Storage</div>
+            <h1 class="chapter-title an-title">Databases: SQL, Scaling &amp; NoSQL</h1>
+            <div class="hero-rule an-line" style="margin-top:20px"></div>
+            <p class="chapter-sub an-sub">Every scalable architecture eventually bottlenecks at storage. Master every lever to scale reads, writes, and schema flexibility.</p>
+            <div class="chapter-outline">
+              <div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">01</span>
+                  <span>RDBMS &amp; ACID transactional guarantees</span>
+                </div><div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">02</span>
+                  <span>Replication: Master-Slave vs Master-Master</span>
+                </div><div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">03</span>
+                  <span>Federation (functional) &amp; Sharding (horizontal)</span>
+                </div><div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">04</span>
+                  <span>Denormalization &amp; practical SQL tuning</span>
+                </div><div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">05</span>
+                  <span>NoSQL &amp; BASE guarantees</span>
+                </div><div class="chapter-outline-item an-bullet">
+                  <span class="chapter-outline-idx">06</span>
+                  <span>The four NoSQL models &amp; SQL vs NoSQL decision matrix</span>
+                </div>
+            </div>
+          </div>
+          <div class="chapter-num-big an-title">03</div>
+        </div>
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-01-0" class="caption-line">Chapter three covers persistence: ACID relational databases, six SQL scaling patterns, BASE semantics, four</div><div id="cap-03-01-1" class="caption-line">NoSQL families, and choosing the right store.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-02"
+        class="clip scene-clip"
+        data-start="11.706"
+        data-duration="15.324"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">RDBMS &amp; ACID</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:21.9%"></div></div>
+            <span>16 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          <div class="ghost-type">ACID</div>
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Relational Databases</div>
+    <h1 class="h1-scene an-title">RDBMS &amp; ACID Transactions</h1>
+    <p class="scene-sub an-sub">Strong transactional guarantees — paired with six classic patterns to scale past a single SQL server.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        
+        <div class="timeline-grid">
+          <div class="timeline-step an-card" style="border-color:#E8A435">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#F4BE62">A</span>
+                
+              </div>
+              <div class="timeline-title">Atomicity</div>
+              <div class="timeline-sub">All or nothing</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>Every statement in a transaction succeeds together, or all roll back.</span></li><li><span>Prevents half-completed transfers.</span></li></ul>
+            </div><div class="timeline-step an-card" style="border-color:#6B9BD2">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#6B9BD2">C</span>
+                
+              </div>
+              <div class="timeline-title">Consistency</div>
+              <div class="timeline-sub">Valid state → valid state</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>Enforces constraints, types, foreign keys, and invariants.</span></li><li><span>Never leaves corrupted schema state.</span></li></ul>
+            </div><div class="timeline-step an-card" style="border-color:#63B38E">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#63B38E">I</span>
+                
+              </div>
+              <div class="timeline-title">Isolation</div>
+              <div class="timeline-sub">Concurrent ≡ serial</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>Concurrent transactions yield the same result as serial execution.</span></li><li><span>Prevents dirty reads &amp; races.</span></li></ul>
+            </div><div class="timeline-step an-card" style="border-color:#D96B52">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#D96B52">D</span>
+                
+              </div>
+              <div class="timeline-title">Durability</div>
+              <div class="timeline-sub">Committed stays committed</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>Once committed, data survives power loss or crashes.</span></li><li><span>Backed by write-ahead logs on disk.</span></li></ul>
+            </div>
+        </div>
+        <div class="callout an-callout" style="border-color:#E8A435;background:rgba(232, 164, 53, 0.09)">
+    <div>
+      <div class="callout-label" style="color:#F4BE62">6 Techniques to Scale an RDBMS</div>
+      <div class="callout-text">1. Master-Slave Replication · 2. Master-Master Replication · 3. Federation · 4. Sharding · 5. Denormalization · 6. SQL Tuning</div>
+    </div>
+    
+  </div>
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-02-0" class="caption-line">Relational databases store structured tables with ACID transactions: atomicity, consistency, isolation, and</div><div id="cap-03-02-1" class="caption-line">durability.</div><div id="cap-03-02-2" class="caption-line">Scale them with replication, federation, sharding, denormalization, and SQL tuning.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-03"
+        class="clip scene-clip"
+        data-start="27.030"
+        data-duration="14.041"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">Replication</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:23.3%"></div></div>
+            <span>17 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Scaling SQL (1 &amp; 2 of 6)</div>
+    <h1 class="h1-scene an-title">Master-Slave vs Master-Master Replication</h1>
+    <p class="scene-sub an-sub">Duplicate data across servers to boost read throughput and survive hardware loss.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        <div class="compare-grid compare-2">
+          <div class="compare-col an-card" style="border-color:#6B9BD2">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#6B9BD2">Single Writer · Many Readers</div>
+                  <div class="compare-title">Master-Slave Replication</div>
+                  
+                </div>
+                <div class="compare-diagram"><svg viewBox="0 0 500 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-03-03-18-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6A82A3"/></marker><marker id="arr-03-03-18-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#E8A435"/></marker><marker id="arr-03-03-18-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#63B38E"/></marker><marker id="arr-03-03-18-terracotta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#D96B52"/></marker><marker id="arr-03-03-18-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6B9BD2"/></marker></defs><g class="dg-edge dg-edge">
+        <path d="M180.0,95.0 L292.5,45.0" fill="none" stroke="#6A82A3" stroke-width="2"  marker-end="url(#arr-03-03-18-neutral)" />
+        <rect x="197.8" y="51.0" width="76.8" height="18" rx="4" fill="#0B111B" stroke="#6A82A3" stroke-opacity="0.35" stroke-width="1"/>
+               <text x="236.3" y="64.0" text-anchor="middle" fill="#C6C3B6" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500">replicate</text>
+      </g><g class="dg-edge dg-edge">
+        <path d="M180.0,95.0 L292.5,105.0" fill="none" stroke="#6A82A3" stroke-width="2"  marker-end="url(#arr-03-03-18-neutral)" />
+        
+      </g><g class="dg-edge dg-edge">
+        <path d="M180.0,95.0 L292.5,160.0" fill="none" stroke="#6A82A3" stroke-width="2"  marker-end="url(#arr-03-03-18-neutral)" />
+        
+      </g><g class="dg-node ">
+        <rect x="40.0" y="63.0" width="140" height="64" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(61.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="80.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Master</text>
+        <text x="80.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">R / W</text>
+        
+      </g><g class="dg-node ">
+        <rect x="292.5" y="19.0" width="145" height="52" rx="10" fill="#102022" stroke="#63B38E" stroke-width="1.8"/>
+        <g transform="translate(313.5, 45.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#63B38E" stroke-width="1.1"/></g>
+        <text x="332.5" y="40.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Slave 1</text>
+        <text x="332.5" y="61.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Read only</text>
+        
+      </g><g class="dg-node ">
+        <rect x="292.5" y="79.0" width="145" height="52" rx="10" fill="#102022" stroke="#63B38E" stroke-width="1.8"/>
+        <g transform="translate(313.5, 105.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#63B38E" stroke-width="1.1"/></g>
+        <text x="332.5" y="100.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Slave 2</text>
+        <text x="332.5" y="121.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Read only</text>
+        
+      </g><g class="dg-node ">
+        <rect x="292.5" y="137.0" width="145" height="46" rx="10" fill="#102022" stroke="#63B38E" stroke-width="1.8"/>
+        <g transform="translate(313.5, 160.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#63B38E" stroke-width="1.1"/></g>
+        <text x="332.5" y="155.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Slave 3</text>
+        <text x="332.5" y="176.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Tree replica</text>
+        
+      </g></svg></div>
+                
+                <ul class="bullet-list"><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Read-only survival:</span> If master fails, reads continue until a slave is promoted or replaced.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Tree fan-out:</span> Slaves can replicate further to downstream slaves.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#D96B52"></span>
+      <div><span class="bullet-lead">Con:</span> Requires extra logic to safely promote a slave to master.</div>
+    </li></ul>
+                
+                
+              </div><div class="compare-col an-card" style="border-color:#E8A435">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#F4BE62">Dual Writers · High Write HA</div>
+                  <div class="compare-title">Master-Master Replication</div>
+                  
+                </div>
+                <div class="compare-diagram"><svg viewBox="0 0 500 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-03-03-19-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6A82A3"/></marker><marker id="arr-03-03-19-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#E8A435"/></marker><marker id="arr-03-03-19-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#63B38E"/></marker><marker id="arr-03-03-19-terracotta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#D96B52"/></marker><marker id="arr-03-03-19-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6B9BD2"/></marker></defs><g class="dg-edge dg-edge">
+        <path d="M195.0,95.0 L305.0,95.0" fill="none" stroke="#D96B52" stroke-width="2"  marker-end="url(#arr-03-03-19-terracotta)" marker-start="url(#arr-03-03-19-terracotta)"/>
+        <rect x="182.8" y="76.0" width="134.4" height="18" rx="4" fill="#0B111B" stroke="#D96B52" stroke-opacity="0.35" stroke-width="1"/>
+               <text x="250.0" y="89.0" text-anchor="middle" fill="#D96B52" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500">sync / coordinate</text>
+      </g><g class="dg-node ">
+        <rect x="45.0" y="60.0" width="150" height="70" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(66.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="85.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Master A</text>
+        <text x="85.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">R / W</text>
+        
+      </g><g class="dg-node ">
+        <rect x="305.0" y="60.0" width="150" height="70" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(326.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="345.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Master B</text>
+        <text x="345.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">R / W</text>
+        
+      </g></svg></div>
+                
+                <ul class="bullet-list"><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Full survival:</span> If one master fails, both reads AND writes keep running.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Routing needed:</span> LB or app logic must decide which master receives each write.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#D96B52"></span>
+      <div><span class="bullet-lead">Con:</span> Loosely consistent (violates ACID) or slow sync writes; conflict resolution grows harder.</div>
+    </li></ul>
+                
+                
+              </div>
+        </div>
+        <div class="callout an-callout" style="border-color:#D96B52;background:rgba(217, 107, 82, 0.09)">
+    <div>
+      <div class="callout-label" style="color:#D96B52">Shared Replication Downsides</div>
+      <div class="callout-text">Data loss if master dies pre-sync · Heavy writes bog down read replicas · More slaves = more lag · Some replicas replay writes single-threaded.</div>
+    </div>
+    
+  </div>
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-03-0" class="caption-line">Master-slave replication writes to one master and reads from replicas, promoting on failure.</div><div id="cap-03-03-1" class="caption-line">Master-master accepts writes on both, adding conflict resolution, sync latency, or looser consistency.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-04"
+        class="clip scene-clip"
+        data-start="41.071"
+        data-duration="13.272"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">Fed &amp; Shard</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:24.7%"></div></div>
+            <span>18 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Scaling SQL (3 &amp; 4 of 6)</div>
+    <h1 class="h1-scene an-title">Federation &amp; Sharding</h1>
+    <p class="scene-sub an-sub">When one write master can no longer keep up, partition data across independent databases.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        <div class="compare-grid compare-2">
+          <div class="compare-col an-card" style="border-color:#63B38E">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#63B38E">Functional Partitioning</div>
+                  <div class="compare-title">Federation</div>
+                  
+                </div>
+                <div class="compare-diagram"><svg viewBox="0 0 500 185" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-03-04-21-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6A82A3"/></marker><marker id="arr-03-04-21-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#E8A435"/></marker><marker id="arr-03-04-21-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#63B38E"/></marker><marker id="arr-03-04-21-terracotta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#D96B52"/></marker><marker id="arr-03-04-21-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6B9BD2"/></marker></defs><g class="dg-node ">
+        <rect x="23.0" y="62.0" width="138" height="66" rx="10" fill="#102022" stroke="#63B38E" stroke-width="1.8"/>
+        <g transform="translate(44.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#63B38E" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#63B38E" stroke-width="1.1"/></g>
+        <text x="63.0" y="100.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Forums DB</text>
+        
+        
+      </g><g class="dg-node ">
+        <rect x="181.0" y="62.0" width="138" height="66" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(202.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="221.0" y="100.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Users DB</text>
+        
+        
+      </g><g class="dg-node ">
+        <rect x="337.0" y="62.0" width="142" height="66" rx="10" fill="#111E30" stroke="#6B9BD2" stroke-width="1.8"/>
+        <g transform="translate(358.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#6B9BD2" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#6B9BD2" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#6B9BD2" stroke-width="1.1"/></g>
+        <text x="377.0" y="100.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Products DB</text>
+        
+        
+      </g></svg></div>
+                
+                <ul class="bullet-list"><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#63B38E"></span>
+      <div><span class="bullet-lead">Benefits:</span> Less R/W traffic per DB, less replication lag, better RAM cache locality, parallel writes.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#D96B52"></span>
+      <div><span class="bullet-lead">Limit:</span> Ineffective if one single table or function is already massive.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Joins &amp; routing:</span> App must route queries; cross-DB joins need slow server links.</div>
+    </li></ul>
+                
+                
+              </div><div class="compare-col an-card" style="border-color:#E8A435">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#F4BE62">Horizontal Partitioning</div>
+                  <div class="compare-title">Sharding</div>
+                  
+                </div>
+                <div class="compare-diagram"><svg viewBox="0 0 500 185" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-03-04-22-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6A82A3"/></marker><marker id="arr-03-04-22-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#E8A435"/></marker><marker id="arr-03-04-22-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#63B38E"/></marker><marker id="arr-03-04-22-terracotta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#D96B52"/></marker><marker id="arr-03-04-22-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6B9BD2"/></marker></defs><g class="dg-node ">
+        <rect x="24.0" y="62.0" width="136" height="66" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(45.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="64.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Users A–I</text>
+        <text x="64.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Shard 1</text>
+        
+      </g><g class="dg-node ">
+        <rect x="182.0" y="62.0" width="136" height="66" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(203.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="222.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Users J–R</text>
+        <text x="222.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Shard 2</text>
+        
+      </g><g class="dg-node ">
+        <rect x="340.0" y="62.0" width="136" height="66" rx="10" fill="#1D1E22" stroke="#E8A435" stroke-width="1.8"/>
+        <g transform="translate(361.0, 95.0)"><ellipse cx="0" cy="-5" rx="7" ry="2.8" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,-5 L-7,5 A7,2.8 0 0,0 7,5 L7,-5" fill="none" stroke="#F4BE62" stroke-width="1.5"/><path d="M-7,0 A7,2.6 0 0,0 7,0" fill="none" stroke="#F4BE62" stroke-width="1.1"/></g>
+        <text x="380.0" y="90.0" text-anchor="start" fill="#F0EBD8" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Users S–Z</text>
+        <text x="380.0" y="111.0" text-anchor="start" fill="#8D97A8" font-family="IBM Plex Mono, monospace" font-size="11.5">Shard 3</text>
+        
+      </g></svg></div>
+                
+                <ul class="bullet-list"><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Keys:</span> Shard by last-name initial, geography, or user_id hash. Smaller B-tree indices!</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#63B38E"></span>
+      <div><span class="bullet-lead">Fault isolation:</span> One shard down leaves others up (still replicate each shard!).</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#D96B52"></span>
+      <div><span class="bullet-lead">Hot spots &amp; rebalance:</span> Power users skew shards; consistent hashing minimizes moved data.</div>
+    </li></ul>
+                
+                
+              </div>
+        </div>
+        <div class="callout an-callout" style="border-color:#6B9BD2;background:rgba(107, 155, 210, 0.09)">
+    <div>
+      <div class="callout-label" style="color:#6B9BD2">Shared Cost</div>
+      <div class="callout-text">Both federation and sharding add hardware, routing logic in application code, and make distributed JOINs and transactions complex.</div>
+    </div>
+    
+  </div>
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-04-0" class="caption-line">Federation splits databases by function like users and products.</div><div id="cap-03-04-1" class="caption-line">Sharding splits one table across machines, shrinking indices for parallel writes, but adds hot shards and</div><div id="cap-03-04-2" class="caption-line">cross-shard joins.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-05"
+        class="clip scene-clip"
+        data-start="54.343"
+        data-duration="13.272"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">SQL Tuning</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:26%"></div></div>
+            <span>19 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Scaling SQL (5 &amp; 6 of 6)</div>
+    <h1 class="h1-scene an-title">Denormalization &amp; SQL Tuning</h1>
+    <p class="scene-sub an-sub">Squeeze 10× more performance out of SQL before introducing distributed sharding complexity.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        <div class="compare-grid compare-2">
+          <div class="compare-col an-card" style="border-color:#E8A435">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#F4BE62">Trade Write Cost for Read Speed</div>
+                  <div class="compare-title">Denormalization</div>
+                  
+                </div>
+                
+                
+                <ul class="bullet-list"><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Why:</span> Reads often outnumber writes 100:1 or 1000:1; joins hit disk heavily.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Materialized views:</span> PostgreSQL and Oracle can manage redundant pre-joined copies automatically.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Distributed fit:</span> Avoids costly joins across federated or sharded databases.</div>
+    </li><li class="bullet-item an-bullet">
+      <span class="bullet-mark" style="background:#D96B52"></span>
+      <div><span class="bullet-lead">Con — duplicated data:</span> Sync constraints add complexity; heavy write workloads may get slower.</div>
+    </li></ul>
+                
+                <div class="compare-footer">Benchmark with ab · Profile with slow query log</div>
+              </div><div class="compare-col an-card" style="border-color:#63B38E">
+                <div class="compare-head">
+                  <div class="compare-eyebrow" style="color:#63B38E">Tighten Schema &amp; Indices</div>
+                  <div class="compare-title">SQL Tuning Checklist</div>
+                  
+                </div>
+                
+                
+                <ul class="bullet-list"><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">CHAR vs VARCHAR:</span> CHAR gives fast random access for fixed-length; VARCHAR(255) uses 1 length byte.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Exact types:</span> TEXT for blogs (pointer on disk); INT up to 2³² (4B); DECIMAL for currency (no float error).</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">No large BLOBs:</span> Store files in S3 / object storage and save only the path.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">NOT NULL:</span> Set where applicable to speed up index/search scans.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">B-tree indices:</span> Index SELECT/GROUP/ORDER/JOIN (O(log n)); slower writes; disable during bulk loads.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">Partition &amp; cache:</span> Split hot columns/rows; beware MySQL query cache lock contention.</div>
+    </li></ul>
+                
+                
+              </div>
+        </div>
+        
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-05-0" class="caption-line">Denormalization duplicates data to avoid joins on heavy reads.</div><div id="cap-03-05-1" class="caption-line">Pair it with SQL tuning: profile the slow query log, tighten column types, add B-tree indices, and partition hot</div><div id="cap-03-05-2" class="caption-line">tables.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-06"
+        class="clip scene-clip"
+        data-start="67.615"
+        data-duration="13.464"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">NoSQL &amp; BASE</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:27.4%"></div></div>
+            <span>20 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          <div class="ghost-type">BASE</div>
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Non-Relational Storage</div>
+    <h1 class="h1-scene an-title">NoSQL &amp; BASE Properties</h1>
+    <p class="scene-sub an-sub">Compared to ACID under the CAP theorem, BASE trades immediate consistency for massive availability and throughput.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        
+        <div class="timeline-grid">
+          <div class="timeline-step an-card" style="border-color:#63B38E">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#63B38E">BA</span>
+                
+              </div>
+              <div class="timeline-title">Basically Available</div>
+              <div class="timeline-sub">Always responsive</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>System guarantees availability on requests.</span></li><li><span>Matches AP side of CAP theorem.</span></li><li><span>Continues serving even during node failures or partitions.</span></li></ul>
+            </div><div class="timeline-step an-card" style="border-color:#E8A435">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#F4BE62">S</span>
+                
+              </div>
+              <div class="timeline-title">Soft State</div>
+              <div class="timeline-sub">State can evolve</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>System state may change over time even without new input.</span></li><li><span>Driven by background replication and eventual convergence.</span></li></ul>
+            </div><div class="timeline-step an-card" style="border-color:#6B9BD2">
+              <div class="timeline-num-row">
+                <span class="timeline-num" style="color:#6B9BD2">E</span>
+                
+              </div>
+              <div class="timeline-title">Eventual Consistency</div>
+              <div class="timeline-sub">Converges over time</div>
+              <div class="timeline-rule"></div>
+              <ul class="timeline-bullets"><li><span>Becomes consistent once updates stop arriving.</span></li><li><span>Joins happen in application code; data is denormalized.</span></li></ul>
+            </div>
+        </div>
+        <div class="callout an-callout" style="border-color:#E8A435;background:rgba(232, 164, 53, 0.09)">
+    <div>
+      <div class="callout-label" style="color:#F4BE62">Four NoSQL Abstractions</div>
+      <div class="callout-text">Key-Value Store (hash table) · Document Store (JSON/XML) · Wide-Column Store (nested map) · Graph Database (nodes &amp; arcs)</div>
+    </div>
+    
+  </div>
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-06-0" class="caption-line">NoSQL denormalizes data and joins in application code.</div><div id="cap-03-06-1" class="caption-line">Most follow BASE: basically available, soft state, and eventual consistency, trading strict consistency for</div><div id="cap-03-06-2" class="caption-line">availability and scale.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-07"
+        class="clip scene-clip"
+        data-start="81.080"
+        data-duration="11.926"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">4 NoSQL Models</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:28.8%"></div></div>
+            <span>21 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · NoSQL Taxonomy</div>
+    <h1 class="h1-scene an-title">The Four NoSQL Data Models</h1>
+    <p class="scene-sub an-sub">Know the abstraction, ordering behavior, and signature production systems for each family.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        <div class="atlas-grid atlas-2">
+          <div class="atlas-card an-card" style="border-color:#E8A435">
+              <div class="atlas-top">
+                <span class="atlas-idx" style="color:#F4BE62">MODEL 01 · O(1) HASH TABLE</span>
+                <span class="atlas-cat">Redis · Memcached</span>
+              </div>
+              <div class="atlas-title">Key-Value Store</div>
+              <div class="atlas-summary">O(1) reads and writes backed by RAM or SSD. Can keep keys in lexicographic order for range scans and attach value metadata. Foundation for caches and higher-level stores; shifts extra logic to app code.</div>
+              <div class="atlas-tags"><span class="atlas-tag">Abstraction: hash table</span><span class="atlas-tag">Simple / fast-changing data</span><span class="atlas-tag">In-memory cache</span></div>
+            </div><div class="atlas-card an-card" style="border-color:#6B9BD2">
+              <div class="atlas-top">
+                <span class="atlas-idx" style="color:#6B9BD2">MODEL 02 · KV + DOCUMENTS</span>
+                <span class="atlas-cat">MongoDB · CouchDB · DynamoDB</span>
+              </div>
+              <div class="atlas-title">Document Store</div>
+              <div class="atlas-summary">Stores self-contained JSON, XML, or binary documents in collections or tags. Documents in the same collection can have completely different fields. Supports querying internal fields; some offer SQL-like APIs.</div>
+              <div class="atlas-tags"><span class="atlas-tag">Flexible schema</span><span class="atlas-tag">DynamoDB: KV + Doc</span><span class="atlas-tag">Occasionally changing data</span></div>
+            </div><div class="atlas-card an-card" style="border-color:#63B38E">
+              <div class="atlas-top">
+                <span class="atlas-idx" style="color:#63B38E">MODEL 03 · NESTED MAP</span>
+                <span class="atlas-cat">Bigtable · HBase · Cassandra</span>
+              </div>
+              <div class="atlas-title">Wide-Column Store</div>
+              <div class="atlas-summary">ColumnFamily&lt;RowKey, Columns&lt;ColKey, Value, Timestamp&gt;&gt;. Group columns into families; fetch columns independently by row key with timestamps for versioning &amp; conflict resolution. Lexicographic range queries.</div>
+              <div class="atlas-tags"><span class="atlas-tag">High availability</span><span class="atlas-tag">Massive TB/PB datasets</span><span class="atlas-tag">Google Bigtable origin</span></div>
+            </div><div class="atlas-card an-card" style="border-color:#D96B52">
+              <div class="atlas-top">
+                <span class="atlas-idx" style="color:#D96B52">MODEL 04 · NODES &amp; ARCS</span>
+                <span class="atlas-cat">Neo4j · FlockDB</span>
+              </div>
+              <div class="atlas-title">Graph Database</div>
+              <div class="atlas-summary">Each node is a record and each arc is a relationship. Excels at deeply connected many-to-many data like social networks. Newer ecosystem with fewer tools; often queried via REST APIs.</div>
+              <div class="atlas-tags"><span class="atlas-tag">Complex relationships</span><span class="atlas-tag">Social networks</span><span class="atlas-tag">Many-to-many traversal</span></div>
+            </div>
+        </div>
+        
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-07-0" class="caption-line">Match four NoSQL models to your data: key-value acts like a hash table, document stores JSON, wide-column holds</div><div id="cap-03-07-1" class="caption-line">sparse nested maps, and graphs model rich relationships.</div></div>
+        </footer>
+      </section>
+<section
+        id="scene-03-08"
+        class="clip scene-clip"
+        data-start="93.005"
+        data-duration="14.699"
+        data-track-index="3"
+      >
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-dot"></span>
+            <span class="topbar-ch">CH 03 / 10</span>
+            <span class="topbar-sep">·</span>
+            <span>Databases</span>
+            <span class="topbar-sep">·</span>
+            <span style="color:#C6C3B6">SQL vs NoSQL</span>
+          </div>
+          <div class="topbar-right">
+            <span>THE SYSTEM DESIGN PRIMER</span>
+            <div class="progress-track"><div class="progress-fill" style="width:30.1%"></div></div>
+            <span>22 / 73</span>
+          </div>
+        </header>
+        <main class="scene-content">
+          
+        <div class="scene-head">
+    <div class="eyebrow an-eyebrow"><span class="eyebrow-line an-line"></span>Chapter 03 · Decision Framework</div>
+    <h1 class="h1-scene an-title">SQL vs NoSQL: When to Choose Which</h1>
+    <p class="scene-sub an-sub">Most production architectures are polyglot — pairing SQL for core relational records with NoSQL for high-volume workloads.</p>
+    <div class="head-rule an-line"></div>
+  </div>
+        <div class="matrix-body matrix-with-side">
+          <div class="col-stack" style="justify-content:flex-start">
+            <div class="table-wrap an-card">
+    <table class="data-table">
+      <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+      <thead><tr><th>Dimension</th><th>SQL (RDBMS)</th><th>NoSQL</th></tr></thead>
+      <tbody><tr><td>Data shape</td><td>Structured, relational data</td><td>Semi-structured or non-relational</td></tr><tr><td>Schema</td><td>Strict, predefined schema</td><td>Dynamic or flexible schema</td></tr><tr><td>Joins</td><td>Native complex JOINs</td><td>No complex joins (done in app code)</td></tr><tr><td>Transactions</td><td>Full ACID guarantees</td><td>BASE / eventual consistency (typical)</td></tr><tr><td>Scale &amp; IOPS</td><td>Clear patterns up to TB (sharding)</td><td>Built for many TB / PB &amp; very high IOPS</td></tr><tr><td>Ecosystem</td><td>Mature devs, tooling, index lookups</td><td>Specialized engines per access pattern</td></tr></tbody>
+    </table>
+  </div>
+            
+          </div>
+          <div class="col-stack" style="justify-content:flex-start">
+              <div class="side-heading">5 Ideal NoSQL Workloads</div>
+              
+              <ul class="bullet-list"><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">1. Clickstreams &amp; logs:</span> Rapid, append-heavy ingest at high throughput.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#63B38E"></span>
+      <div><span class="bullet-lead">2. Leaderboards:</span> Fast scoring and ranked updates.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#6B9BD2"></span>
+      <div><span class="bullet-lead">3. Shopping carts:</span> Temporary, flexible session-like state.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#E8A435"></span>
+      <div><span class="bullet-lead">4. Hot tables:</span> Frequently accessed data needing low-latency IOPS.</div>
+    </li><li class="bullet-item compact an-bullet">
+      <span class="bullet-mark" style="background:#63B38E"></span>
+      <div><span class="bullet-lead">5. Metadata &amp; lookups:</span> Simple key-to-blob or lookup records.</div>
+    </li></ul>
+              
+              
+            </div>
+        </div>
+        
+        </main>
+        <footer class="caption-zone">
+          <div class="caption-box"><div id="cap-03-08-0" class="caption-line">Pick SQL for structured schemas, complex joins, and ACID.</div><div id="cap-03-08-1" class="caption-line">Pick NoSQL for semi-structured data, rapid prototyping, or extreme scale like clickstreams, leaderboards, carts,</div><div id="cap-03-08-2" class="caption-line">and lookups.</div></div>
+        </footer>
+      </section>
+
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // OpenDesign single-clock contract: pin master timeline duration === data-duration (107.704s)
+      tl.to({}, { duration: 107.704, ease: "none" }, 0);
+      {
+        const s = document.querySelector("#scene-03-01");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: -18, opacity: 0, duration: 0.36, ease: "power2.out" }, 0.080);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "power3.out" }, 0.120);
+          if (ti.length) tl.from(ti, { y: 20, opacity: 0, duration: 0.52, ease: "circ.out" }, 0.160);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 0.280);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 0.340);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 0.460);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "power3.out" }, 0.380);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 0.440);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 0.630);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 4.200 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-01-0", { opacity: 1 }, 0.550);
+          tl.set("#cap-03-01-0", { opacity: 0 }, 8.353);
+          tl.set("#cap-03-01-1", { opacity: 1 }, 8.403);
+          tl.set("#cap-03-01-1", { opacity: 0 }, 11.546);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 11.466);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-02");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: -24, opacity: 0, duration: 0.36, ease: "power2.out" }, 11.746);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "quart.out" }, 11.786);
+          if (ti.length) tl.from(ti, { y: 28, opacity: 0, duration: 0.52, ease: "expo.out" }, 11.826);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 11.946);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 12.006);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 12.126);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "power3.out" }, 12.046);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 12.106);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 12.296);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 15.906 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-02-0", { opacity: 1 }, 11.706);
+          tl.set("#cap-03-02-0", { opacity: 0 }, 19.773);
+          tl.set("#cap-03-02-1", { opacity: 1 }, 19.823);
+          tl.set("#cap-03-02-1", { opacity: 0 }, 20.684);
+          tl.set("#cap-03-02-2", { opacity: 1 }, 20.734);
+          tl.set("#cap-03-02-2", { opacity: 0 }, 26.870);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 26.790);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-03");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: 24, opacity: 0, duration: 0.36, ease: "power2.out" }, 27.070);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "power2.out" }, 27.110);
+          if (ti.length) tl.from(ti, { y: 22, opacity: 0, duration: 0.52, ease: "quart.out" }, 27.150);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 27.270);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 27.330);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 27.450);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "circ.out" }, 27.370);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 27.430);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 27.620);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 31.230 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-03-0", { opacity: 1 }, 27.030);
+          tl.set("#cap-03-03-0", { opacity: 0 }, 33.639);
+          tl.set("#cap-03-03-1", { opacity: 1 }, 33.689);
+          tl.set("#cap-03-03-1", { opacity: 0 }, 40.911);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 40.831);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-04");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: 0, opacity: 0, duration: 0.36, ease: "power2.out" }, 41.111);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "expo.out" }, 41.151);
+          if (ti.length) tl.from(ti, { y: 34, opacity: 0, duration: 0.52, ease: "power4.out" }, 41.191);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 41.311);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 41.371);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 41.491);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "back.out(1.15)" }, 41.411);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 41.471);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 41.661);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 45.271 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-04-0", { opacity: 1 }, 41.071);
+          tl.set("#cap-03-04-0", { opacity: 0 }, 45.564);
+          tl.set("#cap-03-04-1", { opacity: 1 }, 45.614);
+          tl.set("#cap-03-04-1", { opacity: 0 }, 53.016);
+          tl.set("#cap-03-04-2", { opacity: 1 }, 53.066);
+          tl.set("#cap-03-04-2", { opacity: 0 }, 54.183);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 54.103);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-05");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: -18, opacity: 0, duration: 0.36, ease: "power2.out" }, 54.383);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "power3.out" }, 54.423);
+          if (ti.length) tl.from(ti, { y: 20, opacity: 0, duration: 0.52, ease: "circ.out" }, 54.463);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 54.583);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 54.643);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 54.763);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "power3.out" }, 54.683);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 54.743);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 54.933);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 58.543 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-05-0", { opacity: 1 }, 54.343);
+          tl.set("#cap-03-05-0", { opacity: 0 }, 58.717);
+          tl.set("#cap-03-05-1", { opacity: 1 }, 58.767);
+          tl.set("#cap-03-05-1", { opacity: 0 }, 66.709);
+          tl.set("#cap-03-05-2", { opacity: 1 }, 66.759);
+          tl.set("#cap-03-05-2", { opacity: 0 }, 67.455);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 67.375);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-06");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: -24, opacity: 0, duration: 0.36, ease: "power2.out" }, 67.655);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "quart.out" }, 67.695);
+          if (ti.length) tl.from(ti, { y: 28, opacity: 0, duration: 0.52, ease: "expo.out" }, 67.735);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 67.855);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 67.915);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 68.035);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "power3.out" }, 67.955);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 68.015);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 68.205);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 71.815 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-06-0", { opacity: 1 }, 67.615);
+          tl.set("#cap-03-06-0", { opacity: 0 }, 71.517);
+          tl.set("#cap-03-06-1", { opacity: 1 }, 71.567);
+          tl.set("#cap-03-06-1", { opacity: 0 }, 79.347);
+          tl.set("#cap-03-06-2", { opacity: 1 }, 79.397);
+          tl.set("#cap-03-06-2", { opacity: 0 }, 80.920);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 80.840);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-07");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: 24, opacity: 0, duration: 0.36, ease: "power2.out" }, 81.120);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "power2.out" }, 81.160);
+          if (ti.length) tl.from(ti, { y: 22, opacity: 0, duration: 0.52, ease: "quart.out" }, 81.200);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 81.320);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 81.380);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 81.500);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "circ.out" }, 81.420);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 81.480);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 81.670);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 85.280 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-07-0", { opacity: 1 }, 81.080);
+          tl.set("#cap-03-07-0", { opacity: 0 }, 88.956);
+          tl.set("#cap-03-07-1", { opacity: 1 }, 89.006);
+          tl.set("#cap-03-07-1", { opacity: 0 }, 92.845);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 92.765);
+        }
+      }
+      {
+        const s = document.querySelector("#scene-03-08");
+        if (s) {
+          const ey = s.querySelectorAll(".an-eyebrow");
+          const ti = s.querySelectorAll(".an-title");
+          const su = s.querySelectorAll(".an-sub");
+          const li = s.querySelectorAll(".an-line");
+          const ca = s.querySelectorAll(".an-card");
+          const bu = s.querySelectorAll(".an-bullet");
+          const dg = s.querySelectorAll(".an-diagram");
+          const co = s.querySelectorAll(".an-callout");
+          const bars = s.querySelectorAll(".dg-bar-fill");
+          if (ey.length) tl.from(ey, { x: 0, opacity: 0, duration: 0.36, ease: "power2.out" }, 93.045);
+          if (li.length) tl.from(li, { scaleX: 0, duration: 0.48, ease: "expo.out" }, 93.085);
+          if (ti.length) tl.from(ti, { y: 34, opacity: 0, duration: 0.52, ease: "power4.out" }, 93.125);
+          if (su.length) tl.from(su, { y: 18, opacity: 0, duration: 0.40, stagger: 0.06, ease: "power2.out" }, 93.245);
+          if (dg.length) tl.from(dg, { scale: 0.97, opacity: 0, duration: 0.50, ease: "power3.out" }, 93.305);
+          if (bars.length) tl.from(bars, { scaleX: 0, duration: 0.55, stagger: 0.035, ease: "expo.out" }, 93.425);
+          if (ca.length) tl.from(ca, { y: 20, opacity: 0, duration: 0.42, stagger: { amount: 0.32, from: "start" }, ease: "back.out(1.15)" }, 93.345);
+          if (bu.length) tl.from(bu, { x: -16, opacity: 0, duration: 0.36, stagger: { amount: 0.36, from: "start" }, ease: "power2.out" }, 93.405);
+          if (co.length) tl.from(co, { y: 14, opacity: 0, duration: 0.36, ease: "power2.out" }, 93.595);
+          for (let stp = 1; stp <= 2; stp++) {
+            const grp = s.querySelectorAll(".dg-step-" + stp);
+            if (grp.length) tl.from(grp, { opacity: 0, y: 10, duration: 0.42, ease: "power2.out" }, 97.205 + (stp - 1) * 3.000);
+          }
+          tl.set("#cap-03-08-0", { opacity: 1 }, 93.005);
+          tl.set("#cap-03-08-0", { opacity: 0 }, 97.317);
+          tl.set("#cap-03-08-1", { opacity: 1 }, 97.367);
+          tl.set("#cap-03-08-1", { opacity: 0 }, 105.886);
+          tl.set("#cap-03-08-2", { opacity: 1 }, 105.936);
+          tl.set("#cap-03-08-2", { opacity: 0 }, 106.804);
+          tl.to(s, { opacity: 0, duration: 0.20, ease: "power2.in" }, 107.464);
+        }
+      }
+      window.__timelines["main"] = tl;
+      // OpenDesign @open-design/contracts single-clock invariant check
+      if (Math.abs(tl.timeScale() - 1) > 1e-6 || tl.repeat() !== 0 || tl.delay() !== 0) {
+        console.error("[od-contract] Invalid timeline speed/repeat/delay");
+      }
+    </script>
+  </body>
+</html>

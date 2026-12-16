@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "sourceCommit": "ae9bbd7b02d90b9866215de185217d33f39ab733",
+  "sourceFilesVerified": 139,
+  "workingTreeMatchingFiles": 139,
+  "chapters": 33,
+  "lessons": 203,
+  "narrationWords": 20328,
+  "durationSeconds": 9344.208333333334,
+  "video": {
+    "path": "output/system-design-masterclass.mp4",
+    "bytes": 243451055,
+    "megabytes": 243.451055,
+    "sha256": "84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad",
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "entranceMotionFps": 24,
+    "variableFrameRate": true,
+    "frames": 7052
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": "24000",
+    "channels": 1,
+    "sentenceFiles": 1368,
+    "speechSeconds": 8875.477333333334,
+    "sourcePeak": 0.999969482421875,
+    "sourceRmsRange": [
+      0.06903835311132729,
+      0.08165077227014964
+    ],
+    "finalIntegratedLufs": -17.08,
+    "finalTruePeakDb": -1.7
+  },
+  "captions": {
+    "cues": 2514,
+    "embedded": "mov_text",
+    "sidecars": [
+      "captions.srt",
+      "captions.vtt"
+    ],
+    "alignment": "Sentence durations measured from generated PCM; phrase splits proportional within a sentence, not word-level alignment."
+  },
+  "checks": [
+    "All 139 pinned input Git blobs match their inventoried SHA-256 hashes",
+    "33 chapter boundaries match measured audio",
+    "203 layouts fit the canvas",
+    "33 deterministic seek round-trips match pixel-for-pixel",
+    "Every narration file contains finite non-silent PCM",
+    "H.264/AAC/embedded captions present",
+    "All 33 encoded composition hashes match final sources",
+    "Video packet count matches the capture schedule",
+    "Audio/video/container durations agree within 90 ms",
+    "Full final MP4 decoded without error",
+    "Final narration loudness and true peak measured"
+  ],
+  "limits": [
+    "Educational reference, not a guarantee of interview success or production correctness",
+    "Architectural diagrams are intentionally simplified logical models",
+    "No music; narration is synthetic Kokoro speech",
+    "Not an independent translation-quality certification of the parallel editions"
+  ]
+}

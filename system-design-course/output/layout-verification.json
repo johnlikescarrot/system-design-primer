@@ -1,0 +1,8 @@
+{
+  "resolution": "1920 × 1080",
+  "lessons": 203,
+  "browserErrors": [],
+  "deterministicChapterChecks": 33,
+  "findings": [],
+  "knownLintWarnings": "HyperFrames Studio recommends splitting nested lesson sections into subcompositions; direct deterministic capture supports them."
+}

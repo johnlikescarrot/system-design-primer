@@ -1,0 +1,9 @@
+{
+  "id": "ch08-graph-cache-rank",
+  "name": "Social Graph, Query Cache & Sales Rank",
+  "description": "Complete 4-step designs for distributed social network shortest path, search query LRU cache, and Amazon sales rank by category.",
+  "scenes": 7,
+  "durationSeconds": 89.661,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

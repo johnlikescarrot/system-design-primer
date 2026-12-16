@@ -1,0 +1,46 @@
+name: Publish verified system design course
+
+on:
+  push:
+    paths:
+      - 'system-design-course/output/publish-request.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-system-design-course-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, pinned
+        with:
+          persist-credentials: false
+      - name: Fetch and checksum the staged artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 system-design-course/scripts/publish_release.py
+      - name: Upload the verified film and companion files
+        if: env.PUBLISH_COURSE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload system-design-masterclass-v1-8bc64717 \
+            "$RUNNER_TEMP/system-design-masterclass.mp4" \
+            system-design-course/output/captions.srt system-design-course/output/captions.vtt \
+            system-design-course/output/chapters.json system-design-course/output/chapters.txt \
+            system-design-course/output/transcript.md system-design-course/output/study-guide.md \
+            system-design-course/output/verification.json system-design-course/output/SHA256SUMS \
+            system-design-course/output/source-coverage.json system-design-course/output/render-report.json \
+            system-design-course/output/layout-verification.json system-design-course/output/visual-review.json \
+            system-design-course/output/browser-verification.json \
+            system-design-course/docs/SOURCE-REVIEW-NOTES.md system-design-course/docs/ATTRIBUTION.md \
+            system-design-course/LICENSE-CODE.txt --clobber
+          gh release edit system-design-masterclass-v1-8bc64717 \
+            --target "$GITHUB_SHA" --draft=false --latest=false \
+            --notes-file system-design-course/output/RELEASE-NOTES.md

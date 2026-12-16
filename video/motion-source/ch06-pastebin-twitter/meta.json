@@ -1,0 +1,9 @@
+{
+  "id": "ch06-pastebin-twitter",
+  "name": "Case Studies: Pastebin & Twitter",
+  "description": "Complete 4-step designs for Pastebin.com / Bit.ly (MD5+Base62, schema, MapReduce) and Twitter timeline & search (fanout, Redis lists, celebrity hybrid, Lucene).",
+  "scenes": 7,
+  "durationSeconds": 89.226,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

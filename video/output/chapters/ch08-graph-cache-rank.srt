@@ -1,0 +1,67 @@
+1
+00:00:00,550 --> 00:00:08,368
+Chapter eight finishes our eight solutions: social graph shortest path, a distributed query cache, and Amazon
+
+2
+00:00:08,418 --> 00:00:10,028
+sales rank by category.
+
+3
+00:00:10,078 --> 00:00:16,132
+Find the shortest path across 100 million users and 5 billion edges without a graph DB.
+
+4
+00:00:16,182 --> 00:00:22,517
+Shard users on Person Servers via a Lookup Service, tracking visited IDs externally in BFS.
+
+5
+00:00:22,567 --> 00:00:25,090
+Avoid hopping machines per friend.
+
+6
+00:00:25,140 --> 00:00:33,417
+Batch lookups per server, shard by geography, cache traversals, run bidirectional BFS, favor high-degree hubs,
+
+7
+00:00:33,467 --> 00:00:35,006
+and cap hops or time.
+
+8
+00:00:35,056 --> 00:00:40,600
+Next, cache search queries for 10 million users at 4,000 reads per second.
+
+9
+00:00:40,650 --> 00:00:48,083
+Ten billion monthly queries at 270 bytes take 2.7 TB, so build an O of 1 LRU cache with a hash map,
+
+10
+00:00:48,133 --> 00:00:50,199
+doubly-linked list, and TTL.
+
+11
+00:00:50,249 --> 00:00:57,961
+Across many machines, compare three options: per-node caches suffer low hits; full copies waste RAM; sharding
+
+12
+00:00:58,011 --> 00:01:02,946
+with consistent hashing maximizes both hit rate and memory efficiency.
+
+13
+00:01:02,996 --> 00:01:10,788
+Eighth, Amazon sales rank: 10 million products, 1,000 categories, 400 writes and 40,000 reads per second,
+
+14
+00:01:10,838 --> 00:01:11,684
+hourly.
+
+15
+00:01:11,734 --> 00:01:18,332
+A two-step MapReduce sums weekly sales, then moves quantity into the key for a free sort.
+
+16
+00:01:18,382 --> 00:01:26,261
+Write raw logs to S3 instead of running your own DFS, save ranks in indexed SQL plus Redshift, and serve 40,000
+
+17
+00:01:26,311 --> 00:01:28,761
+reads per second from memory cache.

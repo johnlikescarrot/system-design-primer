@@ -60,6 +60,7 @@ target/
 # Repo scratch directory
 scratch/
 
+
 # Generated HyperFrames assets and offline raster frames
 .hyperframes-cache/
 
@@ -72,8 +73,8 @@ video/output/frame-*.png
 video/output/frames.txt
 video/video/
 
-# IPython Notebook templates
-template.ipynb
+
+
 
 # Local video production cache (generated models, frames and audio)
 .arena/
@@ -88,3 +89,28 @@ video/readalong/renders/
 # Local render intermediates
 video/renders/
 video/readalong/renders/
+
+
+
+# Video tutorial build artifacts (TypeScript / OpenDesign HyperFrames)
+node_modules/
+video/node_modules/
+video/.cache/
+video/.tmp/
+video/renders/
+video/motion-source/*/gsap.min.js
+video/motion-source/*/fonts/
+video/motion-source/*/*.mp3
+video/motion-source/*/*.wav
+
+
+
+# Tutorial video: ignore its build dir but ship the finished film + manifest.
+# (The generic `dist/` rule above excludes the directory, so it must be re-included first.)
+!tutorial-video/dist/
+tutorial-video/dist/*
+!tutorial-video/dist/tutorial.mp4
+!tutorial-video/dist/manifest.json
+
+# IPython Notebook templates
+template.ipynb
