@@ -1,0 +1,308 @@
+1
+00:00:00,450 --> 00:00:07,265
+Object-oriented interviews focus on entities, responsibilities, state, and
+interfaces.
+
+2
+00:00:07,565 --> 00:00:11,802
+Start by clarifying the scope and listing the objects that own important
+state.
+
+3
+00:00:12,102 --> 00:00:15,748
+Define how those objects interact and which transitions are legal.
+
+4
+00:00:16,048 --> 00:00:21,377
+Prefer composition when a relationship is a capability rather than an is-a
+relationship.
+
+5
+00:00:21,677 --> 00:00:30,059
+Keep invariants close to the object that owns the state, and separate
+interfaces from implementation so alternatives can be tested.
+
+6
+00:00:30,359 --> 00:00:36,513
+The primer labels this section under development, but it includes six
+notebooks and Python scaffolds.
+
+7
+00:00:36,813 --> 00:00:42,896
+They are intentionally incomplete in places, so treat them as exercises rather
+than production code.
+
+8
+00:00:43,196 --> 00:00:47,991
+For each problem, explain your assumptions, sketch the classes, walk through a
+
+9
+00:00:47,991 --> 00:00:53,216
+workflow, and identify where concurrency or invalid input could violate an
+invariant.
+
+10
+00:00:54,416 --> 00:01:01,045
+The hash map exercise assumes integer keys, chaining for collisions, and data
+that fits in memory.
+
+11
+00:01:01,345 --> 00:01:05,745
+A simple hash function such as key modulo table size selects a bucket.
+
+12
+00:01:06,045 --> 00:01:09,853
+Each bucket holds a list of items with matching hash values.
+
+13
+00:01:10,153 --> 00:01:12,858
+Lookups scan that bucket and compare keys.
+
+14
+00:01:13,158 --> 00:01:20,252
+Average operations are constant time when distribution is good, but worst-case
+behavior degrades if many keys collide.
+
+15
+00:01:20,552 --> 00:01:27,054
+Define how set replaces an existing key, how get reports a miss, and how
+delete removes an entry.
+
+16
+00:01:27,354 --> 00:01:35,399
+The exercise ignores load factors for simplicity, but a real design should
+resize and rehash when the table becomes too full.
+
+17
+00:01:35,699 --> 00:01:40,227
+Explain why a poor hash function can undermine the average complexity claim.
+
+18
+00:01:41,427 --> 00:01:45,293
+The LRU exercise caches web query results.
+
+19
+00:01:45,593 --> 00:01:50,481
+A hash map maps keys to nodes, and a doubly linked list tracks recency.
+
+20
+00:01:50,781 --> 00:01:55,390
+A hit moves the node to the head; insertion at capacity removes the tail.
+
+21
+00:01:55,690 --> 00:02:02,076
+The list must support efficient removal from arbitrary positions, which is why
+a doubly linked list is useful.
+
+22
+00:02:02,376 --> 00:02:08,157
+The repository scaffold leaves some operations incomplete, so practice writing
+them yourself.
+
+23
+00:02:08,457 --> 00:02:14,053
+Handle an empty list, a single node, a full cache, and updating an existing
+key.
+
+24
+00:02:14,353 --> 00:02:21,331
+Explain why both get and set are expected constant time, and how you would
+protect shared state if multiple threads access it.
+
+25
+00:02:21,631 --> 00:02:28,922
+The same pattern appears in the distributed query cache exercise, where
+routing and hot keys become additional concerns.
+
+26
+00:02:30,122 --> 00:02:35,532
+The call center exercise models operators, supervisors, and directors.
+
+27
+00:02:35,832 --> 00:02:42,218
+Calls start with operators and escalate when no operator is available or when
+an operator cannot handle them.
+
+28
+00:02:42,518 --> 00:02:48,636
+Directors are assumed able to handle all calls; if nobody is available, the
+call is queued.
+
+29
+00:02:48,936 --> 00:02:56,587
+The repository uses an employee abstraction, a rank enum, and call states such
+as ready, in progress, and complete.
+
+30
+00:02:56,887 --> 00:03:02,158
+The call center dispatches calls and should be notified when a call completes
+or escalates.
+
+31
+00:03:02,458 --> 00:03:06,766
+The scaffold leaves some notification and redispatch methods incomplete.
+
+32
+00:03:07,066 --> 00:03:12,348
+In an interview, explain how to avoid assigning two calls to the same
+employee, how
+
+33
+00:03:12,348 --> 00:03:17,503
+queued calls are selected, and how state changes remain atomic under
+concurrency.
+
+34
+00:03:18,703 --> 00:03:24,485
+The deck exercise starts with a generic fifty-two-card deck and extends it for
+blackjack.
+
+35
+00:03:24,785 --> 00:03:28,233
+A card has a value, suit, and availability.
+
+36
+00:03:28,533 --> 00:03:32,051
+A deck tracks dealt cards and supports shuffling and dealing.
+
+37
+00:03:32,351 --> 00:03:35,207
+A hand stores cards and computes a score.
+
+38
+00:03:35,507 --> 00:03:39,943
+The generic abstraction should not hard-code blackjack rules: a blackjack
+
+39
+00:03:39,943 --> 00:03:44,563
+hand can specialize scoring, including aces that may count as one or eleven.
+
+40
+00:03:44,863 --> 00:03:51,898
+The repository scaffold leaves shuffling and possible ace scoring incomplete,
+so those are useful practice points.
+
+41
+00:03:52,198 --> 00:03:58,944
+Discuss how to represent face cards, whether a deck can be reset, and how to
+prevent dealing the same card twice.
+
+42
+00:03:59,244 --> 00:04:04,340
+The lesson is to separate reusable domain objects from game-specific behavior.
+
+43
+00:04:05,540 --> 00:04:10,405
+The parking lot exercise supports motorcycles, cars, and buses.
+
+44
+00:04:10,705 --> 00:04:15,268
+A motorcycle can use motorcycle, compact, or large spots.
+
+45
+00:04:15,568 --> 00:04:18,226
+A car can use compact or large spots.
+
+46
+00:04:18,526 --> 00:04:21,649
+A bus needs five consecutive large spots.
+
+47
+00:04:21,949 --> 00:04:30,204
+The repository models vehicle size, spot size, parking spots, levels, and a
+parking lot that coordinates allocation.
+
+48
+00:04:30,504 --> 00:04:35,113
+The key is to express the rules clearly and avoid invalid assignments.
+
+49
+00:04:35,413 --> 00:04:42,252
+Track available spots efficiently, and define what happens when a vehicle
+leaves or when no suitable spot exists.
+
+50
+00:04:42,552 --> 00:04:45,686
+Concurrency matters if two vehicles arrive at once.
+
+51
+00:04:45,986 --> 00:04:53,428
+Explain how to allocate and release spots atomically, and how to find
+consecutive spaces without scanning more than necessary.
+
+52
+00:04:54,628 --> 00:05:01,826
+The online chat exercise focuses on text conversations, users, friend
+requests, and group behavior.
+
+53
+00:05:02,126 --> 00:05:09,406
+The repository separates user services from conversations and messages, and
+leaves many methods as scaffolds.
+
+54
+00:05:09,706 --> 00:05:18,077
+Clarify whether users can approve or reject friend requests, remove friends,
+and add or remove participants from a conversation.
+
+55
+00:05:18,377 --> 00:05:24,298
+Define who can send messages, how history is fetched, and what happens when a
+user leaves.
+
+56
+00:05:24,598 --> 00:05:31,374
+The exercise is object-oriented rather than a distributed chat architecture,
+but the boundary is useful: first
+
+57
+00:05:31,374 --> 00:05:38,274
+model the domain and state transitions, then discuss persistence and real-time
+delivery if the interviewer asks.
+
+58
+00:05:38,574 --> 00:05:44,646
+Do not silently add media, presence, or encryption to the scope without
+stating that they are extensions.
+
+59
+00:05:45,846 --> 00:05:51,640
+The primer also lists a circular array as a contribution opportunity, without
+a supplied solution.
+
+60
+00:05:51,940 --> 00:05:53,995
+It is still a useful exercise.
+
+61
+00:05:54,295 --> 00:06:02,886
+A fixed-capacity buffer stores values in an array, tracks a head index and
+size, and wraps indexes with modulo arithmetic.
+
+62
+00:06:03,186 --> 00:06:07,946
+Define whether enqueue overwrites the oldest item when full or rejects the new
+item.
+
+63
+00:06:08,246 --> 00:06:10,591
+Define how dequeue behaves when empty.
+
+64
+00:06:10,891 --> 00:06:15,663
+Test wraparound, full capacity, and repeated insertion and removal.
+
+65
+00:06:15,963 --> 00:06:21,664
+The same idea appears in bounded queues and ring buffers used for metrics or
+streaming systems.
+
+66
+00:06:21,964 --> 00:06:27,372
+This is a good example of distinguishing repository content from an added
+exercise:
+
+67
+00:06:27,372 --> 00:06:32,912
+the prompt is listed, but the implementation and policy choices are yours to
+explain.
