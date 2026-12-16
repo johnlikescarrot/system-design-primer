@@ -1,153 +1,46 @@
-import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { spawn } from 'node:child_process';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
 
-type Scene = {
-  index: number; section: string; title: string; bullets: string[]; takeaway: string;
-  presenterNote: string; flow?: string[]; start: number; duration: number;
-};
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const repo = resolve(root, '..');
-const story = JSON.parse(await readFile(resolve(root, 'storyboard.json'), 'utf8')) as Scene[];
-const width = 1280, height = 720;
-const frameDir = resolve(root, 'renders/frames');
-const output = resolve(root, 'system-design-masterclass.mp4');
-const bundledFfmpeg = resolve(repo, 'node_modules/@ffmpeg-installer/linux-x64/ffmpeg');
-const bundledFfprobe = resolve(repo, 'node_modules/@ffprobe-installer/linux-x64/ffprobe');
-const ffmpeg = existsSync(bundledFfmpeg) ? bundledFfmpeg : 'ffmpeg';
-const ffprobe = existsSync(bundledFfprobe) ? bundledFfprobe : 'ffprobe';
-await rm(frameDir, { recursive: true, force: true });
-await mkdir(frameDir, { recursive: true });
-
-const accents = ['#6ee7c8', '#80a9ff', '#ffc777'];
-const hex = (v: string) => ({ r: parseInt(v.slice(1, 3), 16), g: parseInt(v.slice(3, 5), 16), b: parseInt(v.slice(5, 7), 16) });
-function rounded(ctx: any, x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string) {
-  ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
-}
-function lines(ctx: any, text: string, maxWidth: number): string[] {
-  const result: string[] = [];
-  let current = '';
-  for (const word of text.split(/\s+/)) {
-    const next = current ? `${current} ${word}` : word;
-    if (current && ctx.measureText(next).width > maxWidth) { result.push(current); current = word; }
-    else current = next;
-  }
-  if (current) result.push(current);
-  return result;
-}
-function drawText(ctx: any, text: string, x: number, y: number, maxWidth: number, lineHeight: number, color: string, font: string, maxLines = 99): number {
-  ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'top';
-  const wrapped = lines(ctx, text, maxWidth).slice(0, maxLines);
-  if (wrapped.length && lines(ctx, text, maxWidth).length > maxLines) wrapped[maxLines - 1] = wrapped[maxLines - 1].replace(/[ ,.;:!?-]*$/, '…');
-  wrapped.forEach((line, i) => ctx.fillText(line, x, y + i * lineHeight, maxWidth));
-  return wrapped.length * lineHeight;
-}
-
-function render(scene: Scene) {
-  const canvas = createCanvas(width, height); const ctx = canvas.getContext('2d');
-  const accent = accents[(scene.index - 1) % accents.length]; const a = hex(accent);
-  const bg = ctx.createLinearGradient(0, 0, width, height); bg.addColorStop(0, '#08111e'); bg.addColorStop(.58, '#0a1423'); bg.addColorStop(1, '#101c2d');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
-  const glow = ctx.createRadialGradient(1040, 310, 20, 1040, 310, 480); glow.addColorStop(0, `rgba(${a.r},${a.g},${a.b},.10)`); glow.addColorStop(1, 'rgba(20,35,55,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
-
-  ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(61, 46, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.shadowColor = accent; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(61, 46, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-  ctx.font = '700 12px Arial'; ctx.fillStyle = '#d9e3f2'; ctx.textBaseline = 'middle'; ctx.fillText('SYSTEM DESIGN / FIELD GUIDE', 77, 46);
-  ctx.font = '700 11px Arial'; ctx.fillStyle = accent; ctx.textAlign = 'right'; ctx.fillText(scene.section.toUpperCase(), 1222, 46); ctx.textAlign = 'left';
-
-  const left = 56, rightStart = 840, rightWidth = 384;
-  ctx.font = '800 13px Arial'; ctx.fillStyle = accent; ctx.fillText(`${String(scene.index).padStart(2, '0')}  —  ${scene.section.toUpperCase()}`, left, 103);
-  const titleY = 132;
-  const titleHeight = drawText(ctx, scene.title, left, titleY, 730, 47, '#f4f7fb', '700 39px Arial', 2);
-  let y = titleY + titleHeight + 13;
-  const maxBody = scene.bullets.length >= 5 ? 18 : 19;
-  const bodyLine = maxBody + 7;
-  for (const bullet of scene.bullets) {
-    ctx.fillStyle = accent; ctx.beginPath(); ctx.roundRect(left + 1, y + 7, 7, 7, 2); ctx.fill();
-    const h = drawText(ctx, bullet, left + 20, y, 690, bodyLine, '#c6d1df', `400 ${maxBody}px Arial`, 2);
-    y += Math.max(bodyLine, h) + (scene.bullets.length >= 5 ? 5 : 8);
-  }
-  const ruleY = Math.min(Math.max(y + 4, 510), 566);
-  rounded(ctx, left, ruleY, 730, 66, 8, 'rgba(16,29,47,.92)', '#34435a');
-  ctx.fillStyle = accent; ctx.fillRect(left, ruleY + 1, 3, 64);
-  ctx.font = '800 9px Arial'; ctx.fillStyle = accent; ctx.textBaseline = 'top'; ctx.fillText('DESIGN RULE', left + 16, ruleY + 13);
-  drawText(ctx, scene.takeaway, left + 112, ruleY + 11, 596, 20, '#f2f5fa', '600 15px Arial', 2);
-
-  const cardY = 184, cardH = 350;
-  rounded(ctx, rightStart, cardY, rightWidth, cardH, 14, 'rgba(17,29,48,.96)', '#2a3b53');
-  ctx.fillStyle = accent; ctx.fillRect(rightStart + 24, cardY, rightWidth - 48, 2);
-  ctx.font = '800 10px Arial'; ctx.fillStyle = '#8798af'; ctx.textBaseline = 'top'; ctx.fillText(scene.flow?.length ? 'SYSTEM PATH' : 'DESIGN LENS', rightStart + 23, cardY + 20);
-  if (scene.flow?.length) {
-    const count = scene.flow.length, stepH = Math.min(50, count > 4 ? 41 : 49), gap = count > 4 ? 9 : 14;
-    const total = count * stepH + (count - 1) * gap; let fy = cardY + (cardH - total) / 2 - 3;
-    for (let i = 0; i < count; i++) {
-      rounded(ctx, rightStart + 27, fy, rightWidth - 54, stepH, 8, '#142238', '#34435a');
-      ctx.font = '800 10px Arial'; ctx.fillStyle = accent; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1).padStart(2, '0'), rightStart + 42, fy + stepH / 2);
-      ctx.font = '600 15px Arial'; ctx.fillStyle = '#e5ebf5'; ctx.fillText(scene.flow[i], rightStart + 77, fy + stepH / 2, rightWidth - 125);
-      fy += stepH;
-      if (i < count - 1) { ctx.font = '600 15px Arial'; ctx.fillStyle = accent; ctx.textAlign = 'center'; ctx.fillText('↓', rightStart + rightWidth / 2, fy + gap / 2); ctx.textAlign = 'left'; fy += gap; }
-    }
-  } else {
-    const labels = [['Workload', '#6ee7c8'], ['Data & state', '#80a9ff'], ['Failure & recovery', '#ffc777']];
-    let ly = cardY + 92;
-    for (const [label, color] of labels) {
-      rounded(ctx, rightStart + 24, ly, rightWidth - 48, 55, 9, '#111f33', '#293950');
-      const cc = hex(color); ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(rightStart + 46, ly + 27, 4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.font = '600 17px Arial'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#d7e0eb'; ctx.fillText(label, rightStart + 63, ly + 27);
-      ly += 68;
-    }
-  }
-  ctx.font = '400 11px Arial'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#8292a8'; ctx.fillText(scene.flow?.length ? 'Follow the data, not the boxes' : 'Make the trade-off explicit', rightStart + 23, cardY + cardH - 17);
-
-  ctx.strokeStyle = 'rgba(91,111,139,.23)'; ctx.beginPath(); ctx.moveTo(56, 646); ctx.lineTo(1224, 646); ctx.stroke();
-  ctx.font = '700 9px Arial'; ctx.fillStyle = '#74839a'; ctx.textBaseline = 'middle'; ctx.fillText('THE SYSTEM DESIGN PRIMER  ·  VISUAL MASTERCLASS', 56, 666);
-  ctx.textAlign = 'right'; ctx.fillText(`${String(scene.index).padStart(2, '0')} / ${String(story.length).padStart(2, '0')}`, 1224, 666); ctx.textAlign = 'left';
-  ctx.fillStyle = '#1c2b3d'; ctx.fillRect(0, 717, width, 3); ctx.fillStyle = accent; ctx.fillRect(0, 717, width * scene.index / story.length, 3);
-  return canvas.toBuffer('image/png');
-}
-
-const paths: string[] = [];
-for (const scene of story) {
-  const path = resolve(frameDir, `scene-${String(scene.index).padStart(3, '0')}.png`);
-  await writeFile(path, render(scene)); paths.push(path);
-}
-
-// Generate short, deterministic dissolve frames between the designed cards.
-// This keeps rendering independent of browser availability and old FFmpeg filter sets.
-const fadeFrameCount = 8;
-const fadeSeconds = fadeFrameCount / 24;
-const concatLines: string[] = ['ffconcat version 1.0'];
-for (let i = 0; i < story.length; i++) {
-  concatLines.push(`file '${paths[i]}'`);
-  concatLines.push(`duration ${(story[i].duration - (i < story.length - 1 ? fadeSeconds : 0)).toFixed(6)}`);
-  if (i < story.length - 1) {
-    const from = await loadImage(paths[i]); const to = await loadImage(paths[i + 1]);
-    for (let f = 0; f < fadeFrameCount; f++) {
-      const blend = createCanvas(width, height); const bctx = blend.getContext('2d');
-      bctx.drawImage(from, 0, 0, width, height); bctx.globalAlpha = (f + 1) / (fadeFrameCount + 1); bctx.drawImage(to, 0, 0, width, height); bctx.globalAlpha = 1;
-      const transitionPath = resolve(frameDir, `transition-${String(i + 1).padStart(3, '0')}-${String(f + 1).padStart(2, '0')}.png`);
-      await writeFile(transitionPath, blend.toBuffer('image/png'));
-      concatLines.push(`file '${transitionPath}'`); concatLines.push(`duration ${(1 / 24).toFixed(6)}`);
-    }
-  }
-}
-// The concat demuxer uses the following packet to anchor the final image's duration.
-concatLines.push(`file '${paths[paths.length - 1]}'`);
-const manifest = resolve(root, 'renders/slides.ffconcat');
-await writeFile(manifest, `${concatLines.join('\n')}\n`);
-const total = story.reduce((sum, s) => sum + s.duration, 0);
-const args: string[] = ['-hide_banner', '-y', '-f', 'concat', '-safe', '0', '-i', manifest, '-vsync', 'vfr', '-r', '24', '-vf', 'tpad=stop_mode=clone:stop_duration=0.333333', '-t', String(total), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', output];
-console.log(`Encoding ${story.length} designed scenes + ${fadeFrameCount * (story.length - 1)} dissolve frames · ${total}s · 24 fps`);
-const proc = spawn(ffmpeg, args, { stdio: ['ignore', 'ignore', 'pipe'] });
-let stderr = ''; proc.stderr.setEncoding('utf8'); proc.stderr.on('data', (chunk) => { stderr += chunk; if (stderr.length > 8000) stderr = stderr.slice(-8000); });
-const code: number = await new Promise((resolveCode, reject) => { proc.on('error', reject); proc.on('close', resolveCode); });
-if (code !== 0) throw new Error(`FFmpeg exited ${code}:\n${stderr}`);
-const probe = spawn(ffprobe, ['-v', 'error', '-show_entries', 'format=duration,size', '-of', 'json', output], { stdio: ['ignore', 'pipe', 'pipe'] });
-let probeOut = '', probeErr = ''; probe.stdout.setEncoding('utf8'); probe.stderr.setEncoding('utf8'); probe.stdout.on('data', (x) => probeOut += x); probe.stderr.on('data', (x) => probeErr += x);
-const probeCode: number = await new Promise((resolveCode, reject) => { probe.on('error', reject); probe.on('close', resolveCode); });
-if (probeCode !== 0) throw new Error(`ffprobe failed: ${probeErr}`);
-console.log(`Rendered ${output}\n${probeOut.trim()}`);
+type Scene = { section:string; title:string; body:string[]; takeaway:string };
+const scenes: Scene[] = [
+{section:'SYSTEM DESIGN • FIELD GUIDE',title:'Designing systems that grow',body:['A practical framework for architecture and system design interviews','From requirements to bottlenecks, resilience, and trade-offs'],takeaway:'Start with the problem—not a favorite technology.'},
+{section:'01 • THE MENTAL MODEL',title:'What are we designing?',body:['A system transforms inputs into outcomes under constraints.','Scale changes the operating point; it does not change the user’s goal.','A useful design is the simplest one that meets measured requirements.'],takeaway:'Architecture is a set of explicit trade-offs.'},
+{section:'01 • THE MENTAL MODEL',title:'Four dimensions to keep in view',body:['Performance: latency and throughput','Scalability: handling growth by adding capacity','Availability: ability to serve requests','Consistency: what readers observe after writes'],takeaway:'Do not optimize one dimension while silently breaking another.'},
+{section:'02 • INTERVIEW PLAYBOOK',title:'Lead with clarification',body:['Who are the users, and what are their top journeys?','Which operations are in scope—and which are not?','What are the SLOs, geography, privacy, and compliance needs?','Ask about traffic, data size, read/write mix, and growth.'],takeaway:'State assumptions, invite correction, then proceed.'},
+{section:'02 • INTERVIEW PLAYBOOK',title:'Turn vague prompts into a contract',body:['Functional: capabilities and important edge cases','Non-functional: p95/p99 latency, availability, durability','Capacity: peak requests, bytes, retention, fanout','Prioritize a small set of critical use cases'],takeaway:'A crisp scope prevents an unbounded architecture.'},
+{section:'02 • INTERVIEW PLAYBOOK',title:'Estimate before choosing components',body:['Peak RPS = daily operations × peak factor ÷ 86,400','Storage = events/day × bytes/event × retention × replicas','Bandwidth = requests/sec × payload size','Example: 10M writes/day ≈ 116 writes/sec average; peak could be 10×.'],takeaway:'Show assumptions and ranges; precision is not the point.'},
+{section:'02 • INTERVIEW PLAYBOOK',title:'Build the high-level path',body:['Client → DNS/CDN → load balancer → stateless service','Service → cache / database / object store','Slow or retryable work → durable queue → workers','Annotate protocols, ownership, and trust boundaries'],takeaway:'Draw the request path before naming brands.'},
+{section:'02 • INTERVIEW PLAYBOOK',title:'Design the core data model',body:['Define entities, identifiers, access patterns, and lifecycle','Choose relational transactions where invariants matter','Choose key-value/document/wide-column/graph for fit—not fashion','Plan indexes, partition key, hot-key risk, and migrations'],takeaway:'Work backward from queries and correctness.'},
+{section:'03 • SCALING',title:'Scale reads without hiding complexity',body:['Cache hot, repeatable reads near callers','Use CDN for cacheable static or public content','Replicate reads; track lag and stale-read tolerance','Invalidate or refresh deliberately; guard against stampedes'],takeaway:'Every cache adds freshness and failure semantics.'},
+{section:'03 • SCALING',title:'Scale writes and data growth',body:['Partition by a key with even distribution and locality','Shard only when simpler database scaling is insufficient','Use queues to absorb bursts and decouple noncritical work','Bound queues; apply backpressure rather than overload dependencies'],takeaway:'A queue moves work in time; it does not remove work.'},
+{section:'03 • SCALING',title:'Replication, partitioning, and CAP',body:['Replication improves read capacity and failover; adds lag','Sharding distributes data; adds routing and cross-shard costs','During a network partition, consistency and availability can conflict','CAP describes partition-time choices, not a universal database label'],takeaway:'Choose semantics per operation and failure scenario.'},
+{section:'03 • SCALING',title:'Consistency is a product decision',body:['Strong: reads reflect committed writes under stated guarantees','Eventual: replicas converge if updates stop','Weak: recent writes may be absent or lost','Use stronger guarantees for balances; relaxed ones may fit likes/feed counts'],takeaway:'Specify what the user can observe—not just “ACID” or “eventual.”'},
+{section:'04 • RELIABILITY',title:'Design for partial failure',body:['Set timeouts; retry only safe/idempotent operations','Use exponential backoff with jitter and retry budgets','Circuit breakers limit cascading failure','Bulkheads isolate pools; load shedding preserves critical paths'],takeaway:'A timeout is an unknown result, not proof of failure.'},
+{section:'04 • RELIABILITY',title:'Availability and recovery',body:['Remove single points of failure; health-check before failover','Active-passive is simpler; active-active needs conflict strategy','Replicate across failure domains and test restoration','Define RPO (data loss window) and RTO (recovery time)'],takeaway:'A backup that has never been restored is only a hope.'},
+{section:'04 • RELIABILITY',title:'Measure the system in production',body:['Golden signals: latency, traffic, errors, saturation','Use traces across service boundaries; attach useful context','Alert on user-facing SLO burn, not every noisy metric','Capacity-test realistic bursts, skew, failures, and recovery'],takeaway:'Observability closes the loop between design and reality.'},
+{section:'05 • NETWORK & EDGE',title:'Communication choices',body:['HTTP/REST: interoperable resource APIs','RPC: typed service-to-service calls; mind coupling and deadlines','TCP: ordered reliable byte stream; UDP: lower overhead, no delivery guarantee','DNS and CDN reduce lookup/edge distance, with TTL and invalidation caveats'],takeaway:'Choose a protocol to satisfy interaction and failure needs.'},
+{section:'05 • NETWORK & EDGE',title:'The service boundary',body:['Reverse proxies route, terminate TLS, and enforce edge policy','Load balancers distribute requests; L4 uses transport, L7 understands HTTP','Stateless application instances scale horizontally','Service discovery and timeouts keep changing endpoints usable'],takeaway:'Keep mutable session state out of interchangeable workers when possible.'},
+{section:'06 • SECURITY',title:'Security is part of the design',body:['Authenticate identity; authorize every sensitive action','Encrypt in transit and at rest; manage and rotate secrets','Validate inputs; rate-limit abuse; use least privilege','Threat-model data flows, tenant isolation, audit, retention, and deletion'],takeaway:'Security controls belong on the diagram and in the failure plan.'},
+{section:'07 • CASE STUDY: URL SHORTENER',title:'Requirements and first cut',body:['Create short links; redirect reliably; optional expiry and analytics','Reads dominate writes; redirects need low latency','API → ID allocator → durable mapping store → redirect cache','Generate collision-safe IDs; discuss abuse, custom aliases, and deletion'],takeaway:'A simple use case exposes key, storage, and cache decisions.'},
+{section:'07 • CASE STUDY: SOCIAL FEED',title:'Fanout is a workload trade-off',body:['Push-on-write: precompute feeds; fast reads, costly celebrity writes','Pull-on-read: fetch followed authors; cheap writes, expensive reads','Hybridize by follower count and freshness requirements','Rank separately; paginate with stable cursors; tolerate eventual updates'],takeaway:'Model skew and fanout explicitly; averages conceal hot users.'},
+{section:'07 • CASE STUDY: SEARCH / CRAWLER',title:'Distributed work needs coordination',body:['Crawler: frontier queue, politeness per host, deduplication, retries','Search: ingest → parse → index → shard → query and rank','Use idempotent processing and checkpoints for replay','Control freshness, robots policy, storage growth, and partial index failure'],takeaway:'At-least-once delivery plus idempotency is often practical.'},
+{section:'08 • DATA & CACHING',title:'Relational and NoSQL are not teams',body:['Relational: rich queries, constraints, joins, mature transactions','Key-value: direct lookup; document: aggregate-shaped records','Wide-column: high-volume partitioned access; graph: relationship traversal','Evaluate operational maturity, consistency, query shape, and scale'],takeaway:'Polyglot persistence can help—but every datastore costs to operate.'},
+{section:'08 • DATA & CACHING',title:'Cache patterns and their traps',body:['Cache-aside: app loads on miss; easy, but stale/invalidation risks','Write-through: update cache with store; simpler freshness, more write latency','Write-behind: fast writes, but durability/reordering risk','Use TTL, versioning, request coalescing, and explicit cold-cache plans'],takeaway:'Define cache loss, stale behavior, and stampede protection.'},
+{section:'09 • WORKING THE INTERVIEW',title:'A dependable 45-minute rhythm',body:['0–5 min: clarify scope, users, constraints','5–10 min: estimate scale; list API and data model','10–25 min: architecture and critical flows','25–38 min: deep dive bottleneck, consistency, and failure','38–45 min: trade-offs, monitoring, recap, next steps'],takeaway:'Narrate decisions; invite interviewer direction.'},
+{section:'09 • WORKING THE INTERVIEW',title:'Deep dives that demonstrate judgment',body:['API: endpoints, pagination, idempotency, error behavior','Storage: schema, indexes, partitioning, consistency','Hot path: latency budget, cacheability, fanout','Failure: dependency outage, retry storm, replica lag, recovery'],takeaway:'Choose the riskiest component and reason through it.'},
+{section:'09 • WORKING THE INTERVIEW',title:'Common failure modes in answers',body:['Starting with “use Kafka/Kubernetes” before requirements','Claiming infinite scale without capacity math or bottlenecks','Ignoring hot keys, retries, data loss, security, and operations','Over-designing for hypothetical scale; no explicit trade-offs'],takeaway:'Show a viable baseline, then evolve it under evidence.'},
+{section:'10 • QUICK REFERENCE',title:'Capacity and latency intuition',body:['Averages hide peak and skew; estimate both','p99 matters when a request fans out to many dependencies','Network round trips can dominate local computation','Batching improves throughput but may increase tail latency'],takeaway:'Use budgets at each hop; measure instead of relying on folklore.'},
+{section:'10 • QUICK REFERENCE',title:'A reusable architecture checklist',body:['Requirements • APIs • data model • workload estimates','Request flow • storage • cache • async jobs • partitioning','Consistency • availability • retries • recovery • observability','Security • abuse • cost • migration • operational ownership'],takeaway:'If a box has no owner or failure story, it is not designed yet.'},
+{section:'10 • QUICK REFERENCE',title:'How to practice for broad coverage',body:['Work one example each: URL shortener, feed, chat, search, payments','For each: baseline → scale bottleneck → failure mode → trade-off','Practice APIs and object modeling alongside distributed systems','Review reference solutions critically; explain alternatives aloud'],takeaway:'Patterns transfer; memorized diagrams do not.'},
+{section:'CLOSING',title:'Design for the users—and the failures',body:['Clarify the contract. Estimate the load. Draw the path.','Find the bottleneck. Choose semantics. Plan for failure.','Measure the result and revisit assumptions as the system grows.'],takeaway:'There is no universal architecture—only justified choices.'}
+];
+const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function svg(s:Scene,i:number){ const bullets=s.body.map((b,j)=>`<circle cx="108" cy="${293+j*70}" r="5" fill="#51e1bd"/><text x="130" y="${300+j*70}" class="body">${esc(b)}</text>`).join(''); return `<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a1020"/><stop offset="1" stop-color="#142744"/></linearGradient></defs><style>.tag{font:700 18px Arial;letter-spacing:3px;fill:#51e1bd}.title{font:700 48px Arial;fill:#f5f7fb}.body{font:400 23px Arial;fill:#d4dce9}.take{font:700 24px Arial;fill:#51e1bd}.small{font:16px Arial;fill:#8795ac}</style><rect width="1280" height="720" fill="url(#bg)"/><rect x="70" y="60" width="8" height="600" rx="4" fill="#51e1bd"/><text x="105" y="110" class="tag">${esc(s.section)}</text><text x="105" y="205" class="title">${esc(s.title)}</text>${bullets}<rect x="100" y="575" width="1080" height="2" fill="#2b3b55"/><text x="105" y="625" class="take">${esc(s.takeaway)}</text><text x="105" y="680" class="small">SYSTEM DESIGN FIELD GUIDE  •  ${String(i+1).padStart(2,'0')} / ${scenes.length}</text><text x="1130" y="680" class="small">DESIGN → SCALE → OPERATE</text></svg>` }
+const out=resolve('output'); await mkdir(out,{recursive:true});
+for(let i=0;i<scenes.length;i++) await sharp(Buffer.from(svg(scenes[i]!,i))).png().toFile(`${out}/frame-${String(i).padStart(3,'0')}.png`);
+const ff=spawnSync(resolve('../.venv-video/bin/python'),['-c','import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'],{encoding:'utf8'}); if(ff.status!==0) throw new Error(ff.stderr); const ffmpeg=ff.stdout.trim();
+const list=scenes.map((_,i)=>`file '${resolve(`${out}/frame-${String(i).padStart(3,'0')}.png`)}'\nduration 9`).join('\n')+`\nfile '${resolve(`${out}/frame-${String(scenes.length-1).padStart(3,'0')}.png`)}'\n`; await writeFile(`${out}/frames.txt`,list);
+const result=spawnSync(ffmpeg,['-y','-f','concat','-safe','0','-i',`${out}/frames.txt`,'-vf','fps=24,format=yuv420p','-c:v','libx264','-preset','medium','-crf','22','-movflags','+faststart',`${out}/system-design-field-guide.mp4`],{stdio:'inherit'}); if(result.status!==0) throw new Error(`ffmpeg exited ${result.status}`);
+console.log(`Rendered ${scenes.length} scenes to video/output/system-design-field-guide.mp4`);

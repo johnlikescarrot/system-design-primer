@@ -5,9 +5,9 @@
   "type": "module",
   "description": "TypeScript and HyperFrames source for the System Design Primer visual masterclass.",
   "scripts": {
-    "build:video": "tsx video/src/build.ts",
-    "check:video": "npm run typecheck:video && hyperframes lint video",
-    "render:video": "npm run build:video && tsx video/src/render.ts",
+    "build:video": "tsx video/readalong/src/build.ts",
+    "check:video": "npm run typecheck:video && hyperframes lint video/readalong",
+    "render:video": "npm run build:video && tsx video/readalong/src/render.ts",
     "typecheck:video": "tsc --project tsconfig.json"
   },
   "devDependencies": {

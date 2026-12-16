@@ -1,0 +1,3570 @@
+1
+00:00:00,400 --> 00:00:06,511
+Welcome to System Design: A Reasoning First
+Masterclass. This course adapts the System Design
+
+2
+00:00:06,511 --> 00:00:12,621
+Primer into a practical method for discussing
+large scale systems. Our target is not
+
+3
+00:00:12,621 --> 00:00:18,732
+a memorized collection of boxes. It is
+the ability to defend decisions when requirements
+
+4
+00:00:18,732 --> 00:00:24,843
+change. We will cover the primer's core
+concepts, all eight worked system designs, and
+
+5
+00:00:24,843 --> 00:00:30,953
+all six object oriented exercises. We will
+also add operational and correctness topics that
+
+6
+00:00:30,953 --> 00:00:37,064
+the historical primer leaves brief or unfinished.
+No finite course can cover every possible
+
+7
+00:00:37,064 --> 00:00:43,175
+system or guarantee every interview outcome. What
+transfers is a habit: state the requirement,
+
+8
+00:00:43,175 --> 00:00:49,285
+identify the invariant, choose the simplest design,
+and explain what evidence would make you
+
+9
+00:00:49,285 --> 00:00:54,960
+change it. Pause at each exercise and
+work before listening to the answer.
+
+10
+00:00:56,600 --> 00:01:03,012
+The primer suggests four steps: requirements, high
+level design, core components, and scaling. A
+
+11
+00:01:03,012 --> 00:01:09,425
+forty five minute interview needs time management,
+so the timings on screen are a
+
+12
+00:01:09,425 --> 00:01:15,837
+suggested adaptation, not a universal rule. Ask
+which two user journeys matter most. Identify
+
+13
+00:01:15,837 --> 00:01:22,249
+the strongest correctness promise and the hardest
+scale dimension. Sketch a complete but minimal
+
+14
+00:01:22,249 --> 00:01:28,662
+solution. Ask the interviewer which bottleneck to
+explore, while making your own recommendation. Narrate
+
+15
+00:01:28,662 --> 00:01:35,074
+a request through every storage boundary. Reserve
+time for failure scenarios and summarize the
+
+16
+00:01:35,074 --> 00:01:41,487
+trade offs you made. If the interviewer
+changes the requirement, update the design rather
+
+17
+00:01:41,487 --> 00:01:47,899
+than defending your first answer. A good
+interview feels like collaborative engineering with visible
+
+18
+00:01:47,899 --> 00:01:48,357
+reasoning.
+
+
+19
+00:01:50,000 --> 00:01:56,097
+Suppose the prompt is design a social
+network. That could mean a feed, a
+
+20
+00:01:56,097 --> 00:02:02,194
+friend graph, a chat service, or all
+three. Narrow it. A functional requirement might
+
+21
+00:02:02,194 --> 00:02:08,291
+be publishing a post and reading a
+home feed. A hard invariant might be
+
+22
+00:02:08,291 --> 00:02:14,388
+that a blocked user's posts never appear
+after access is revoked. A service objective
+
+23
+00:02:14,388 --> 00:02:20,484
+might be ninety nine percent of successful
+feed reads under three hundred milliseconds in
+
+24
+00:02:20,484 --> 00:02:26,581
+a specified region and load range. Durability
+means acknowledged posts survive the failure model
+
+25
+00:02:26,581 --> 00:02:32,678
+you name; availability is a different property.
+Ask about retention, geography, tenancy, and abuse.
+
+26
+00:02:32,678 --> 00:02:38,775
+Write assumptions when answers are unavailable, but
+mark them as assumptions. Avoid promising strong
+
+27
+00:02:38,775 --> 00:02:43,566
+consistency, low latency, and unlimited geographic
+availability without explaining the cost.
+
+28
+00:02:45,200 --> 00:02:51,386
+Let us make one estimate completely explicit.
+Ten million daily active users each read
+
+29
+00:02:51,386 --> 00:02:57,571
+twenty times, giving two hundred million reads
+per day. Divide by eighty six thousand
+
+30
+00:02:57,571 --> 00:03:03,757
+four hundred seconds for about two thousand
+three hundred fifteen reads per second. A
+
+31
+00:03:03,757 --> 00:03:09,943
+five times peak factor gives about eleven
+thousand five hundred seventy five. If there
+
+32
+00:03:09,943 --> 00:03:16,128
+are two million writes per day at
+one kilobyte each, that is roughly two
+
+33
+00:03:16,128 --> 00:03:22,314
+decimal gigabytes of logical data per day.
+Three replicas give six gigabytes before indexes,
+
+34
+00:03:22,314 --> 00:03:28,500
+logs, compression, and backups. These are illustrative
+assumptions, not measured capacity. User counts alone
+
+35
+00:03:28,500 --> 00:03:34,685
+do not choose a database. Read amplification,
+hot keys, record size, and access patterns
+
+36
+00:03:34,685 --> 00:03:36,895
+often matter more
+than averages.
+
+37
+00:03:38,600 --> 00:03:44,856
+A fast service for one user can
+still collapse under load. Latency measures elapsed
+
+38
+00:03:44,856 --> 00:03:51,111
+time per operation, while throughput measures operations
+completed per unit time. Little's law relates
+
+39
+00:03:51,111 --> 00:03:57,367
+average in flight work, arrival rate, and
+average time in a stable system. Ten
+
+40
+00:03:57,367 --> 00:04:03,623
+thousand requests per second at two tenths
+of a second means about two thousand
+
+41
+00:04:03,623 --> 00:04:09,878
+requests in flight. This does not mean
+two thousand threads are required; asynchronous runtimes
+
+42
+00:04:09,878 --> 00:04:16,134
+can multiplex waiting work. Near saturation, queueing
+delay can grow rapidly. Watch the ninety
+
+43
+00:04:16,134 --> 00:04:22,390
+fifth and ninety ninth percentiles, not just
+the average. Fan out also magnifies tails:
+
+44
+00:04:22,390 --> 00:04:28,645
+a request waiting for many downstream responses
+inherits the slowest required dependency. Bound concurrency,
+
+45
+00:04:28,645 --> 00:04:31,773
+set deadlines, and measure
+the entire path.
+
+46
+00:04:33,400 --> 00:04:39,918
+The primer's latency table is useful for
+orders of magnitude, but old benchmark numbers
+
+47
+00:04:39,918 --> 00:04:46,436
+are not contemporary service guarantees. Measure on
+your hardware, storage configuration, and network. Separate
+
+48
+00:04:46,436 --> 00:04:52,954
+capacity from throughput. A disk may have
+enough space but insufficient random input output
+
+49
+00:04:52,954 --> 00:04:59,472
+operations. A cache may fit raw values
+but run out of memory after keys,
+
+50
+00:04:59,472 --> 00:05:05,990
+pointers, allocator fragmentation, and replicas. Network estimates
+must include internal replication and response fan
+
+51
+00:05:05,990 --> 00:05:12,508
+out, not just client ingress. Vertical scaling
+is simple but bounded. Horizontal scaling helps
+
+52
+00:05:12,508 --> 00:05:19,027
+only when the work can actually be
+partitioned. A serial lock, single writer, or
+
+53
+00:05:19,027 --> 00:05:25,545
+hot partition can remain the bottleneck after
+adding a hundred workers. State the measurement
+
+54
+00:05:25,545 --> 00:05:27,873
+that justifies each
+new component.
+
+55
+00:05:29,600 --> 00:05:35,647
+The primer introduces CAP with a choose
+two summary. A more precise interpretation matters
+
+56
+00:05:35,647 --> 00:05:41,694
+in interviews. During a network partition, a
+distributed read write service cannot guarantee both
+
+57
+00:05:41,694 --> 00:05:47,741
+linearizability and the formal availability property for
+all requests. Formal availability is not the
+
+58
+00:05:47,741 --> 00:05:53,788
+same as an uptime percentage; returning an
+error does not satisfy it. A balance
+
+59
+00:05:53,788 --> 00:05:59,835
+transfer may reject or wait rather than
+risk conflicting debits. A public feed may
+
+60
+00:05:59,835 --> 00:06:05,882
+continue serving an older snapshot. Partition tolerance
+is not a feature you can discard
+
+61
+00:06:05,882 --> 00:06:11,929
+when networks can fail. Outside partitions, latency
+and coordination trade offs still exist. Describe
+
+62
+00:06:11,929 --> 00:06:17,976
+the operation and failure model before labeling
+an entire product C P or A
+
+63
+00:06:17,976 --> 00:06:22,296
+P. A single product commonly
+contains both kinds of behavior.
+
+64
+00:06:24,000 --> 00:06:30,510
+Weak, eventual, and strong consistency are the
+primer's starting categories. Eventual consistency does not
+
+65
+00:06:30,510 --> 00:06:37,019
+tell us how stale a read may
+be, nor does it automatically solve conflicting
+
+66
+00:06:37,019 --> 00:06:43,529
+updates. Define a convergence rule and an
+operational freshness target. Session guarantees can improve
+
+67
+00:06:43,529 --> 00:06:50,039
+experience without making every read globally linearizable.
+After a user creates a post, route
+
+68
+00:06:50,039 --> 00:06:56,549
+their next read to a sufficiently current
+replica or use a version token. Causal
+
+69
+00:06:56,549 --> 00:07:03,058
+ordering prevents showing a reply before the
+post it answers when that guarantee is
+
+70
+00:07:03,058 --> 00:07:09,568
+required. Strong consistency has different meanings across
+products, so ask whether the interviewer means
+
+71
+00:07:09,568 --> 00:07:16,078
+linearizable single key operations, serializable transactions, or
+something else. Isolation between transactions and visibility
+
+72
+00:07:16,078 --> 00:07:19,333
+across replicas are related
+but distinct dimensions.
+
+73
+00:07:21,000 --> 00:07:27,682
+Availability patterns include active passive failover, active
+active serving, and replication. Each needs health
+
+74
+00:07:27,682 --> 00:07:34,363
+detection and a safe decision about who
+may write. A network split can make
+
+75
+00:07:34,363 --> 00:07:41,045
+a healthy primary look dead, so automatic
+promotion without fencing can create two writers.
+
+76
+00:07:41,045 --> 00:07:47,726
+Replication copies deletions and corruption as efficiently
+as good writes; it does not replace
+
+77
+00:07:47,726 --> 00:07:54,408
+backup. Define recovery point and recovery time
+objectives. If five minutes of data loss
+
+78
+00:07:54,408 --> 00:08:01,089
+is unacceptable, asynchronous replication alone may not
+meet the requirement. A backup is only
+
+79
+00:08:01,089 --> 00:08:07,771
+useful if restoration works within the recovery
+window. Test failover, restore into an isolated
+
+80
+00:08:07,771 --> 00:08:14,453
+environment, verify data, and document how traffic
+returns. Replication across availability zones and regions
+
+81
+00:08:14,453 --> 00:08:16,839
+addresses different correlated
+failure risks.
+
+82
+00:08:18,600 --> 00:08:25,264
+Three nines means a downtime allowance of
+roughly forty three point two minutes in
+
+83
+00:08:25,264 --> 00:08:31,927
+a thirty day month if availability is
+measured by elapsed time. Real service level
+
+84
+00:08:31,927 --> 00:08:38,591
+indicators may instead count successful valid requests.
+For independent dependencies required in series, multiply
+
+85
+00:08:38,591 --> 00:08:45,254
+availability probabilities. For independent redundant components where
+either can succeed, multiply failure probabilities and
+
+86
+00:08:45,254 --> 00:08:51,918
+subtract from one. These formulas are reasoning
+tools, not proofs of production reliability. Two
+
+87
+00:08:51,918 --> 00:08:58,582
+regions can share a faulty release, expired
+certificate, global identity dependency, or control plane.
+
+88
+00:08:58,582 --> 00:09:05,245
+Failover may also take time and itself
+fail. Define the denominator and excluded traffic
+
+89
+00:09:05,245 --> 00:09:11,909
+for the availability metric. Use the error
+budget to decide when reliability work should
+
+90
+00:09:11,909 --> 00:09:14,289
+take priority over
+new features.
+
+91
+00:09:16,000 --> 00:09:22,358
+A request begins before the load balancer.
+The client asks a resolver to resolve
+
+92
+00:09:22,358 --> 00:09:28,717
+a name, often using cached answers. Authoritative
+servers publish records such as A for
+
+93
+00:09:28,717 --> 00:09:35,075
+IPv4, A A A A for IPv6,
+and CNAME for aliases. DNS can distribute
+
+94
+00:09:35,075 --> 00:09:41,433
+traffic by geography, weights, or health, but
+cached answers delay changes and resolvers do
+
+95
+00:09:41,433 --> 00:09:47,792
+not always represent a user's exact location.
+A shorter time to live allows faster
+
+96
+00:09:47,792 --> 00:09:54,150
+changes at the cost of more queries
+and dependence on resolver behavior. DNS failover
+
+97
+00:09:54,150 --> 00:10:00,508
+is not instantaneous session migration. Plan for
+stale addresses and connection reuse. Protect registrar
+
+98
+00:10:00,508 --> 00:10:06,867
+and DNS administration access, and monitor certificate
+and domain expiration. A highly redundant application
+
+99
+00:10:06,867 --> 00:10:10,500
+still fails if its
+name cannot be resolved.
+
+100
+00:10:12,200 --> 00:10:18,867
+A content delivery network serves reusable content
+near users and reduces origin load. A
+
+101
+00:10:18,867 --> 00:10:25,535
+pull CDN fetches content when an edge
+misses. A push workflow publishes assets ahead
+
+102
+00:10:25,535 --> 00:10:32,202
+of demand, useful when publication is controlled
+and predictable. Use content hashed asset names
+
+103
+00:10:32,202 --> 00:10:38,869
+so immutable versions can live a long
+time without ambiguous invalidation. Dynamic responses may
+
+104
+00:10:38,869 --> 00:10:45,536
+also be cached, but authorization, cookies, locale,
+and query parameters influence the cache key.
+
+105
+00:10:45,536 --> 00:10:52,204
+Never let one tenant's private response be
+reused for another tenant because a key
+
+106
+00:10:52,204 --> 00:10:58,871
+omits identity. Protect the origin so attackers
+cannot simply bypass the edge. Consider cold
+
+107
+00:10:58,871 --> 00:11:05,538
+starts, cache invalidation delays, large downloads, range
+requests, and geographic policy. Edge caching improves
+
+108
+00:11:05,538 --> 00:11:09,348
+latency only for requests
+it can safely reuse.
+
+109
+00:11:11,000 --> 00:11:18,049
+A layer four balancer routes transport connections
+without understanding application paths. A layer seven
+
+110
+00:11:18,049 --> 00:11:25,098
+balancer can route HTTP requests using paths,
+headers, and other application information. A reverse
+
+111
+00:11:25,098 --> 00:11:32,146
+proxy terminates incoming connections and forwards requests;
+the same product can also balance load,
+
+112
+00:11:32,146 --> 00:11:39,195
+terminate encryption, compress responses, and enforce limits.
+These roles overlap rather than form mutually
+
+113
+00:11:39,195 --> 00:11:46,244
+exclusive categories. Health checks should distinguish readiness
+to serve from basic process liveness. During
+
+114
+00:11:46,244 --> 00:11:53,293
+deployment, remove an instance from routing and
+drain ongoing requests before terminating it. Sticky
+
+115
+00:11:53,293 --> 00:12:00,342
+sessions simplify local state but make balancing
+and failover harder. Prefer externalized session state
+
+116
+00:12:00,342 --> 00:12:07,391
+where appropriate. Retries at the proxy, client,
+and service layers can multiply traffic during
+
+117
+00:12:07,391 --> 00:12:11,922
+an outage, so budget retries
+across the whole request.
+
+118
+00:12:13,600 --> 00:12:20,559
+Horizontal application scaling works best when any
+healthy instance can handle a request. Keep
+
+119
+00:12:20,559 --> 00:12:27,518
+durable state outside a disposable process, but
+remember that externalizing it simply moves the
+
+120
+00:12:27,518 --> 00:12:34,477
+scaling problem to storage. A monolith with
+clear modules is often the simplest first
+
+121
+00:12:34,477 --> 00:12:41,436
+architecture. Microservices can enable independent deployment, ownership,
+and scaling, but they also add partial
+
+122
+00:12:41,436 --> 00:12:48,395
+failure, version compatibility, observability, and operational overhead.
+Service discovery maps a logical service name
+
+123
+00:12:48,395 --> 00:12:55,354
+to currently usable instances through a registry,
+DNS, or platform routing. Clients need stale
+
+124
+00:12:55,354 --> 00:13:02,313
+endpoint handling, connection limits, and timeouts. Do
+not replace local calls with network calls
+
+125
+00:13:02,313 --> 00:13:09,273
+just because an interview is called system
+design. Start with boundaries that reflect business
+
+126
+00:13:09,273 --> 00:13:13,249
+capabilities and justify extra
+distribution with specific constraints.
+
+127
+00:13:15,000 --> 00:13:22,348
+The primer compares HTTP, TCP, UDP, RPC,
+and REST, but these are different layers.
+
+128
+00:13:22,348 --> 00:13:29,696
+TCP provides a reliable ordered byte stream;
+it does not preserve your application message
+
+129
+00:13:29,696 --> 00:13:37,043
+boundaries. UDP preserves datagrams but does not
+itself guarantee delivery, ordering, or congestion control.
+
+130
+00:13:37,043 --> 00:13:44,391
+Applications using it must provide whatever reliability
+they need. HTTP three uses QUIC over
+
+131
+00:13:44,391 --> 00:13:51,739
+UDP, so UDP does not imply an
+unreliable user experience. RPC describes calling remote
+
+132
+00:13:51,739 --> 00:13:59,087
+operations, often with schemas and generated clients.
+REST emphasizes resource representations, stateless interactions, and
+
+133
+00:13:59,087 --> 00:14:06,434
+a uniform interface over HTTP. Choose by
+interoperability, streaming, schema evolution, and operational needs.
+
+134
+00:14:06,434 --> 00:14:13,782
+A crawler fetching normal websites cannot become
+faster by arbitrarily replacing HTTP with raw
+
+135
+00:14:13,782 --> 00:14:19,030
+UDP; it must use the
+protocols the remote server supports.
+
+136
+00:14:20,800 --> 00:14:27,382
+Draw at least one concrete API rather
+than saying there will be an API
+
+137
+00:14:27,382 --> 00:14:33,965
+layer. A create operation needs request fields,
+authentication, an idempotency strategy, and the meaning
+
+138
+00:14:33,965 --> 00:14:40,547
+of success. A list operation needs sorting,
+page size, and a continuation token. Offset
+
+139
+00:14:40,547 --> 00:14:47,130
+pagination can skip or repeat records in
+a changing feed and becomes costly at
+
+140
+00:14:47,130 --> 00:14:53,712
+large offsets. A cursor based on a
+stable ordering key is often preferable. Specify
+
+141
+00:14:53,712 --> 00:15:00,295
+whether deletion is immediate, asynchronous, or eventually
+removed from search indexes. Return structured errors
+
+142
+00:15:00,295 --> 00:15:06,877
+without leaking internal details. Rate limit expensive
+requests and constrain payload sizes. Versioning may
+
+143
+00:15:06,877 --> 00:15:13,460
+be in paths, headers, or schemas; the
+important property is compatibility across old clients
+
+144
+00:15:13,460 --> 00:15:18,632
+and rolling deployments. Design error semantics
+as deliberately as success semantics.
+
+145
+00:15:20,400 --> 00:15:26,252
+Imagine a payment request times out after
+the database commits. A blind retry can
+
+146
+00:15:26,252 --> 00:15:32,103
+charge twice. Idempotency means repeating the same
+logical operation has the same intended effect,
+
+147
+00:15:32,103 --> 00:15:37,955
+not that the network delivers only once.
+Store a stable operation key with the
+
+148
+00:15:37,955 --> 00:15:43,807
+authenticated scope and a fingerprint of the
+request. Claim the key and commit the
+
+149
+00:15:43,807 --> 00:15:49,659
+business change atomically where possible, and return
+the stored result on a duplicate. A
+
+150
+00:15:49,659 --> 00:15:55,510
+key reused with a different payload should
+not silently succeed. If the side effect
+
+151
+00:15:55,510 --> 00:16:01,362
+is in another system, propagate a compatible
+idempotency key or use a recovery protocol.
+
+152
+00:16:01,362 --> 00:16:07,214
+A process local map is insufficient across
+instances or restarts. Define how long deduplication
+
+153
+00:16:07,214 --> 00:16:12,229
+records live and what happens when
+a retry arrives after that window.
+
+154
+00:16:14,000 --> 00:16:20,333
+Storage selection begins with access patterns. For
+a feed, we might fetch posts by
+
+155
+00:16:20,333 --> 00:16:26,667
+author ordered by creation time, and resolve
+a batch of post identifiers. For a
+
+156
+00:16:26,667 --> 00:16:33,000
+wallet, we might require an append only
+ledger and an atomic balance invariant. Write
+
+157
+00:16:33,000 --> 00:16:39,334
+those operations before selecting a database. A
+relational database offers constraints, joins, and transactions
+
+158
+00:16:39,334 --> 00:16:45,667
+that often make the first design simpler.
+A specialized store may fit a particular
+
+159
+00:16:45,667 --> 00:16:52,001
+workload better, but it moves responsibilities elsewhere.
+Separate metadata from large immutable blobs when
+
+160
+00:16:52,001 --> 00:16:58,334
+their access and lifecycle differ. Document partition
+keys, ordering keys, uniqueness scope, deletion policy,
+
+161
+00:16:58,334 --> 00:17:04,668
+and schema migration strategy. An index that
+serves one query may be expensive on
+
+162
+00:17:04,668 --> 00:17:10,097
+every write, so discuss both the
+read benefit and the maintenance cost.
+
+163
+00:17:11,800 --> 00:17:18,421
+Before sharding a relational database, inspect query
+plans, row counts, scans, lock contention, and
+
+164
+00:17:18,421 --> 00:17:25,042
+connection pooling. Composite indexes depend on column
+order and the predicates your database can
+
+165
+00:17:25,042 --> 00:17:31,663
+exploit. An index on user identifier and
+creation time can support a user's recent
+
+166
+00:17:31,663 --> 00:17:38,284
+transactions better than two unrelated indexes in
+many workloads. Read replicas help only reads
+
+167
+00:17:38,284 --> 00:17:44,905
+that tolerate their lag; they do not
+increase a primary's write capacity. Denormalization avoids
+
+168
+00:17:44,905 --> 00:17:51,526
+joins by duplicating data, but updates now
+need propagation and repair. Federation separates databases
+
+169
+00:17:51,526 --> 00:17:58,147
+by function, such as users versus billing.
+Sharding splits one dataset by a key.
+
+170
+00:17:58,147 --> 00:18:04,768
+These are different operations. The primer's older
+SQL tuning tips are starting points, not
+
+171
+00:18:04,768 --> 00:18:09,024
+rules that nulls or particular
+types are always slow.
+
+172
+00:18:10,800 --> 00:18:17,944
+NoSQL is not one consistency model. Modern
+products in several nonrelational families support transactions
+
+173
+00:18:17,944 --> 00:18:25,088
+and strong reads under particular configurations. Conversely,
+a relational replica can serve stale data.
+
+174
+00:18:25,088 --> 00:18:32,232
+Check guarantees rather than inheriting the primer's
+historical generalizations. Key value stores fit direct
+
+175
+00:18:32,232 --> 00:18:39,376
+lookups, counters, and caches. Document stores fit
+aggregate shaped data whose fields evolve together.
+
+176
+00:18:39,376 --> 00:18:46,519
+Wide column systems often organize partition keys
+and clustered columns for predictable range scans
+
+177
+00:18:46,519 --> 00:18:53,663
+and high ingest. Graph databases specialize in
+traversals and relationships, though a graph workload
+
+178
+00:18:53,663 --> 00:19:00,807
+can also use adjacency lists in other
+stores. Some wide column products do not
+
+179
+00:19:00,807 --> 00:19:07,951
+globally order all keys, so avoid treating
+every implementation like Bigtable. Query shape, operational
+
+180
+00:19:07,951 --> 00:19:12,544
+maturity, transaction scope, and total
+cost decide the fit.
+
+181
+00:19:14,200 --> 00:19:20,974
+A hash partition distributes distinct keys but
+does not fix one exceptionally hot key.
+
+182
+00:19:20,974 --> 00:19:27,747
+A range partition preserves locality and can
+make range scans efficient, but increasing timestamps
+
+183
+00:19:27,747 --> 00:19:34,521
+can funnel all new writes to the
+last range. A directory allows controlled placement
+
+184
+00:19:34,521 --> 00:19:41,295
+at the cost of managing lookup metadata.
+Once data is sharded, cross shard joins,
+
+185
+00:19:41,295 --> 00:19:48,069
+transactions, global uniqueness, and secondary indexes become
+harder. Explain migration: copy a range, capture
+
+186
+00:19:48,069 --> 00:19:54,842
+concurrent changes, verify the copy, change routing,
+then retire the old placement safely. Versioned
+
+187
+00:19:54,842 --> 00:20:01,616
+routing helps clients detect stale ownership. Consistent
+hashing can reduce how many keys move
+
+188
+00:20:01,616 --> 00:20:08,390
+when membership changes, and virtual nodes help
+distribution, but it is not automatic load
+
+189
+00:20:08,390 --> 00:20:14,680
+balancing for unequal key popularity. Monitor per
+partition metrics, not just cluster averages.
+
+190
+00:20:16,400 --> 00:20:22,791
+Leader follower replication serializes writes through an
+authority, then copies a log to followers.
+
+191
+00:20:22,791 --> 00:20:29,183
+Synchronous acknowledgment can reduce data loss at
+the cost of latency and availability; asynchronous
+
+192
+00:20:29,183 --> 00:20:35,574
+acknowledgment can lose accepted writes after failover.
+Multi writer systems allow writes in more
+
+193
+00:20:35,574 --> 00:20:41,966
+places, but must resolve concurrent changes without
+violating business invariants. Last writer wins is
+
+194
+00:20:41,966 --> 00:20:48,357
+a policy, not a universal correctness solution,
+especially with clock skew. A read quorum
+
+195
+00:20:48,357 --> 00:20:54,748
+plus a write quorum larger than the
+replica count creates an overlap in a
+
+196
+00:20:54,748 --> 00:21:01,140
+fixed replica set. That fact alone does
+not prove linearizability: sloppy quorums, concurrent writes,
+
+197
+00:21:01,140 --> 00:21:07,531
+version choice, membership changes, and incomplete writes
+complicate the story. Describe the actual protocol
+
+198
+00:21:07,531 --> 00:21:13,466
+and recovery rules rather than using a
+formula as a substitute for correctness.
+
+199
+00:21:15,200 --> 00:21:21,903
+A transaction groups changes atomically, but its
+isolation level determines what concurrent transactions can
+
+200
+00:21:21,903 --> 00:21:28,606
+observe. Read committed does not prevent every
+anomaly; even snapshot isolation can allow write
+
+201
+00:21:28,606 --> 00:21:35,309
+skew. If two reservations must not exceed
+one unit of inventory, enforce that rule
+
+202
+00:21:35,309 --> 00:21:42,011
+with a conditional write, lock, constraint, or
+suitable serializable transaction. Distributed workflows add more
+
+203
+00:21:42,011 --> 00:21:48,714
+complexity. The transactional outbox stores an event
+alongside the business change in one local
+
+204
+00:21:48,714 --> 00:21:55,417
+transaction, then publishes it asynchronously. Delivery may
+repeat, so consumers remain idempotent. A saga
+
+205
+00:21:55,417 --> 00:22:02,120
+coordinates multiple local commits with compensations. Compensation
+is not a magical rollback of the
+
+206
+00:22:02,120 --> 00:22:08,823
+outside world: a sent email cannot be
+unsent, and a refund is another financial
+
+207
+00:22:08,823 --> 00:22:14,089
+operation. Design recovery states that an
+operator can inspect and repair.
+
+208
+00:22:15,800 --> 00:22:22,349
+The primer separates cache location from cache
+granularity. A browser cache reduces network traffic.
+
+209
+00:22:22,349 --> 00:22:28,898
+A CDN or reverse proxy can avoid
+origin work. A database buffer pool reduces
+
+210
+00:22:28,898 --> 00:22:35,447
+storage reads without changing application behavior. An
+application cache avoids repeated queries or computation.
+
+211
+00:22:35,447 --> 00:22:41,996
+Query result caching is convenient but a
+single update may invalidate many overlapping results.
+
+212
+00:22:41,996 --> 00:22:48,545
+Object caching gives more explicit identity and
+often easier invalidation, though assembling a response
+
+213
+00:22:48,545 --> 00:22:55,094
+may require several objects. Estimate the hot
+set rather than trying to cache the
+
+214
+00:22:55,094 --> 00:23:01,643
+entire database. Expected backend read rate is
+roughly total reads times one minus hit
+
+215
+00:23:01,643 --> 00:23:08,192
+ratio only when each miss causes one
+backend operation; fan out, retries, and refresh
+
+216
+00:23:08,192 --> 00:23:14,273
+traffic change that. Include cache memory overhead
+and tenant boundaries in the design.
+
+217
+00:23:16,000 --> 00:23:21,808
+With cache aside, the application checks the
+cache, reads the database on a miss,
+
+218
+00:23:21,808 --> 00:23:27,615
+and fills the cache. A common write
+path updates the database and invalidates the
+
+219
+00:23:27,615 --> 00:23:33,423
+cache. But a concurrent reader can fetch
+an old database value, then repopulate the
+
+220
+00:23:33,423 --> 00:23:39,231
+cache after invalidation. Versions, carefully ordered updates,
+or a change stream can help depending
+
+221
+00:23:39,231 --> 00:23:45,038
+on the required guarantee. A time to
+live limits how long an entry remains
+
+222
+00:23:45,038 --> 00:23:50,846
+after insertion; it does not prove a
+hard staleness bound if old values can
+
+223
+00:23:50,846 --> 00:23:56,654
+be repeatedly refilled. Write through centralizes the
+write path through a component that updates
+
+224
+00:23:56,654 --> 00:24:02,461
+durable storage and cache. It still needs
+failure semantics because most external caches and
+
+225
+00:24:02,461 --> 00:24:08,269
+databases do not share one atomic transaction.
+Avoid absolute claims that write through can
+
+226
+00:24:08,269 --> 00:24:09,928
+never serve
+stale data.
+
+227
+00:24:11,600 --> 00:24:17,801
+Write behind acknowledges an update before it
+is written to the final store. That
+
+228
+00:24:17,801 --> 00:24:24,002
+improves apparent write latency but can lose
+data when the buffer fails unless another
+
+229
+00:24:24,002 --> 00:24:30,203
+durable log protects it. Specify ordering, batching,
+retry, and shutdown behavior. Refresh ahead renews
+
+230
+00:24:30,203 --> 00:24:36,404
+likely hot entries before expiration, reducing visible
+misses but potentially wasting backend work on
+
+231
+00:24:36,404 --> 00:24:42,605
+cold entries. A cache stampede occurs when
+many requests recompute the same expired value
+
+232
+00:24:42,605 --> 00:24:48,806
+at once. Coalesce concurrent fills for the
+same key, add expiration jitter, and consider
+
+233
+00:24:48,806 --> 00:24:55,007
+stale while revalidate only when stale responses
+are acceptable. Negative caching can protect repeated
+
+234
+00:24:55,007 --> 00:25:01,209
+missing keys, but its lifetime must not
+hide newly created data for too long.
+
+235
+00:25:01,209 --> 00:25:06,967
+Cache outage handling needs a bounded fallback
+so the database is not overwhelmed.
+
+236
+00:25:08,600 --> 00:25:14,224
+Least recently used eviction removes the item
+not accessed for the longest time. It
+
+237
+00:25:14,224 --> 00:25:19,848
+is not the same as expiration, which
+makes an item invalid after a time.
+
+238
+00:25:19,848 --> 00:25:25,472
+LRU can be defeated by scans and
+may not be the best policy for
+
+239
+00:25:25,472 --> 00:25:31,096
+every workload. One hot key can saturate
+a cache shard even when the cluster
+
+240
+00:25:31,096 --> 00:25:36,720
+has free memory. Small local caches or
+replicated immutable snapshots can help, but now
+
+241
+00:25:36,720 --> 00:25:42,344
+consistency and memory duplication must be considered.
+On a full cache outage, sending every
+
+242
+00:25:42,344 --> 00:25:47,968
+request to storage is often a recipe
+for a larger outage. Shed load, serve
+
+243
+00:25:47,968 --> 00:25:53,592
+safe stale data, or degrade functionality according
+to the product contract. A user deletion
+
+244
+00:25:53,592 --> 00:25:59,216
+must propagate through all derived caches and
+indexes; waiting for random eviction is not
+
+245
+00:25:59,216 --> 00:26:00,421
+a deletion
+policy.
+
+246
+00:26:02,200 --> 00:26:08,179
+A queue lets the request path accept
+work without waiting for every slow task.
+
+247
+00:26:08,179 --> 00:26:14,158
+The response should mean something concrete: perhaps
+the job is durably accepted, not that
+
+248
+00:26:14,158 --> 00:26:20,137
+it has completed. A worker obtains a
+message under a lease or visibility timeout,
+
+249
+00:26:20,137 --> 00:26:26,117
+processes it, and acknowledges it. If it
+crashes after the side effect but before
+
+250
+00:26:26,117 --> 00:26:32,096
+acknowledgment, the message can be delivered again.
+Therefore durable queues usually still require idempotent
+
+251
+00:26:32,096 --> 00:26:38,075
+processing. Exactly once claims are always scoped
+to a particular system boundary or transaction
+
+252
+00:26:38,075 --> 00:26:44,054
+protocol. Poison messages need limited retries and
+a dead letter path, but a dead
+
+253
+00:26:44,054 --> 00:26:50,033
+letter queue is not a solution unless
+someone owns diagnosis and safe replay. Monitor
+
+254
+00:26:50,033 --> 00:26:56,012
+the oldest message age, processing latency, arrival
+rate, and failure rate as well as
+
+255
+00:26:56,012 --> 00:26:56,867
+total
+depth.
+
+256
+00:26:58,600 --> 00:27:05,078
+Suppose a queue holds sixty thousand jobs.
+Workers can process two thousand per second
+
+257
+00:27:05,078 --> 00:27:11,555
+while new jobs arrive at fifteen hundred
+per second. The spare capacity is five
+
+258
+00:27:11,555 --> 00:27:18,033
+hundred per second, so draining the existing
+backlog takes roughly one hundred twenty seconds,
+
+259
+00:27:18,033 --> 00:27:24,511
+not thirty. This assumes steady rates and
+no additional failures. If arrival rate exceeds
+
+260
+00:27:24,511 --> 00:27:30,988
+sustainable completion rate, adding a queue does
+not solve the capacity deficit. It merely
+
+261
+00:27:30,988 --> 00:27:37,466
+delays visible failure. Apply backpressure through bounded
+queues, reduced producer rates, concurrency limits, or
+
+262
+00:27:37,466 --> 00:27:43,944
+explicit rejection. Prioritize important work and discard
+obsolete work when the product allows it.
+
+263
+00:27:43,944 --> 00:27:50,421
+Retries need exponential backoff, jitter, a maximum
+attempt count, and a shared budget. Otherwise
+
+264
+00:27:50,421 --> 00:27:55,511
+each failed request creates more work
+precisely when capacity is weakest.
+
+265
+00:27:57,200 --> 00:28:03,642
+A task queue distributes work; a durable
+event log records facts that multiple consumers
+
+266
+00:28:03,642 --> 00:28:10,084
+may independently replay. Partitioning typically preserves order
+only inside one partition. Use a stable
+
+267
+00:28:10,084 --> 00:28:16,526
+aggregate key when related changes require order.
+Event time is when the fact occurred;
+
+268
+00:28:16,526 --> 00:28:22,967
+processing time is when your system handled
+it. Late arrivals and clock skew complicate
+
+269
+00:28:22,967 --> 00:28:29,409
+time windows. Define allowed lateness, correction behavior,
+and what clients see while aggregates are
+
+270
+00:28:29,409 --> 00:28:35,851
+incomplete. Batch MapReduce, featured in several primer
+examples, groups records by key and reduces
+
+271
+00:28:35,851 --> 00:28:42,293
+them into aggregates. It remains a useful
+mental model even when implemented with contemporary
+
+272
+00:28:42,293 --> 00:28:48,735
+batch or streaming frameworks. Retain enough source
+history to rebuild materialized views, and version
+
+273
+00:28:48,735 --> 00:28:55,177
+consumer logic so a replay does not
+silently apply new code to incompatible historical
+
+274
+00:28:55,177 --> 00:28:55,637
+data.
+
+
+275
+00:28:57,400 --> 00:29:03,449
+These operational topics extend the primer. Every
+network boundary can fail slowly, not just
+
+276
+00:29:03,449 --> 00:29:09,498
+return an error. Set an end to
+end deadline and allocate portions to downstream
+
+277
+00:29:09,498 --> 00:29:15,547
+calls; a chain of independent thirty second
+timeouts can outlive the user's request. A
+
+278
+00:29:15,547 --> 00:29:21,596
+circuit breaker stops calls to a failing
+dependency for a period and later probes
+
+279
+00:29:21,596 --> 00:29:27,645
+recovery. A bulkhead limits how much one
+failing dependency or tenant can consume from
+
+280
+00:29:27,645 --> 00:29:33,694
+shared pools. Neither replaces capacity planning. Hedged
+requests can reduce tail latency by sending
+
+281
+00:29:33,694 --> 00:29:39,743
+a duplicate after a delay, but they
+increase load and must be restricted to
+
+282
+00:29:39,743 --> 00:29:45,791
+operations safe to execute twice. Fallbacks must
+preserve the business contract. Returning an old
+
+283
+00:29:45,791 --> 00:29:50,544
+feed may be acceptable; returning a
+fabricated account balance is not.
+
+284
+00:29:52,200 --> 00:29:58,901
+Instrument the behavior users care about, not
+merely machine uptime. A search endpoint returning
+
+285
+00:29:58,901 --> 00:30:05,603
+HTTP success with empty results due to
+an indexing outage may still be functionally
+
+286
+00:30:05,603 --> 00:30:12,304
+unavailable. Track correctness and freshness when they
+matter. Metrics show trends and trigger alerts;
+
+287
+00:30:12,304 --> 00:30:19,006
+traces show where an individual request spent
+time across dependencies; structured logs provide contextual
+
+288
+00:30:19,006 --> 00:30:25,707
+events. Propagate correlation identifiers without exposing secrets.
+Avoid unbounded metric labels such as arbitrary
+
+289
+00:30:25,707 --> 00:30:32,409
+user identifiers because cardinality can overwhelm the
+monitoring system. Alerts should point to an
+
+290
+00:30:32,409 --> 00:30:39,110
+actionable symptom and a runbook. Test that
+telemetry survives overload and does not become
+
+291
+00:30:39,110 --> 00:30:45,811
+a source of excessive cost. An interview
+answer should name two or three concrete
+
+292
+00:30:45,811 --> 00:30:50,120
+signals that reveal its proposed
+bottleneck and failure modes.
+
+293
+00:30:51,800 --> 00:30:58,240
+Many outages are introduced by changes rather
+than random hardware failures. A canary exposes
+
+294
+00:30:58,240 --> 00:31:04,680
+a small fraction of traffic to a
+release and compares meaningful outcome metrics before
+
+295
+00:31:04,680 --> 00:31:11,120
+expansion. Schema changes should allow old and
+new application versions to overlap during rolling
+
+296
+00:31:11,120 --> 00:31:17,560
+deployment. Expand the schema first, migrate data
+with resumable progress, switch readers and writers
+
+297
+00:31:17,560 --> 00:31:24,001
+safely, and remove old fields only after
+compatibility is no longer needed. Backfills consume
+
+298
+00:31:24,001 --> 00:31:30,441
+the same storage and network resources as
+production, so rate limit them and monitor
+
+299
+00:31:30,441 --> 00:31:36,881
+impact. Rollback may be impossible after an
+irreversible data transformation; design roll forward recovery
+
+300
+00:31:36,881 --> 00:31:43,321
+too. Keep serving data planes independent of
+unnecessary control plane availability. Practice backup restoration
+
+301
+00:31:43,321 --> 00:31:49,761
+and regional failover rather than treating a
+document as evidence that recovery will work.
+
+302
+00:31:51,400 --> 00:31:58,019
+Security is brief in the primer, so
+we expand it into a checklist attached
+
+303
+00:31:58,019 --> 00:32:04,637
+to the data flow. Authentication answers who
+is calling. Authorization answers whether that principal
+
+304
+00:32:04,637 --> 00:32:11,256
+may act on this object now. Never
+trust a user identifier supplied in a
+
+305
+00:32:11,256 --> 00:32:17,874
+request body as proof of ownership. Use
+parameterized database operations, input validation, output encoding,
+
+306
+00:32:17,874 --> 00:32:24,493
+and resource limits. Encrypt traffic and stored
+sensitive data, while remembering that access to
+
+307
+00:32:24,493 --> 00:32:31,111
+decryption keys determines practical confidentiality. Use short
+lived scoped credentials where possible, rotate secrets,
+
+308
+00:32:31,111 --> 00:32:37,730
+and keep them out of logs. Separate
+administrative paths and audit privileged changes. A
+
+309
+00:32:37,730 --> 00:32:44,349
+cache or search index must not bypass
+permissions enforced by the main database. Include
+
+310
+00:32:44,349 --> 00:32:50,967
+abuse controls, account recovery, and data retention
+in the design rather than attaching a
+
+311
+00:32:50,967 --> 00:32:52,385
+generic security
+box.
+
+312
+00:32:54,000 --> 00:33:01,034
+A multi tenant service shares resources across
+customers, so one tenant's traffic or key
+
+313
+00:33:01,034 --> 00:33:08,067
+space must not leak into another's. Namespace
+cache keys, enforce authorization at storage boundaries,
+
+314
+00:33:08,067 --> 00:33:15,101
+and define per tenant quotas and fair
+scheduling. Privacy obligations may require regional placement,
+
+315
+00:33:15,101 --> 00:33:22,134
+purpose limits, and deletion workflows. Immutable backups
+complicate deletion; document retention and restoration procedures
+
+316
+00:33:22,134 --> 00:33:29,168
+that prevent deleted data from silently reappearing.
+Cost is not just the price of
+
+317
+00:33:29,168 --> 00:33:36,202
+a virtual machine. Include storage replicas, indexes,
+backups, network egress, cross region transfers, observability,
+
+318
+00:33:36,202 --> 00:33:43,235
+and engineering operations. A microservice or specialized
+database that saves a little compute may
+
+319
+00:33:43,235 --> 00:33:50,269
+add substantial on call cost. In interviews,
+state the dominant cost driver and one
+
+320
+00:33:50,269 --> 00:33:55,795
+deliberate trade off instead of promising
+unlimited redundancy with no budget.
+
+321
+00:33:57,400 --> 00:34:03,819
+The primer combines Pastebin and short URL
+design. They share identifier lookup, but a
+
+322
+00:34:03,819 --> 00:34:10,238
+paste stores content while a URL shortener
+stores a redirect target. Scope which one
+
+323
+00:34:10,238 --> 00:34:16,657
+you are building. For Pastebin, create returns
+a code only after content and metadata
+
+324
+00:34:16,657 --> 00:34:23,076
+can be recovered according to the durability
+promise. Store large text bodies in object
+
+325
+00:34:23,076 --> 00:34:29,495
+storage and metadata such as owner, object
+key, creation time, and expiration in a
+
+326
+00:34:29,495 --> 00:34:35,914
+database. Public reads may be cached aggressively;
+private pastes require authorization and careful cache
+
+327
+00:34:35,914 --> 00:34:42,333
+policy. A short code must not be
+treated as a sufficient secret for sensitive
+
+328
+00:34:42,333 --> 00:34:48,752
+content. Rate limit creation, cap sizes, scan
+for abuse when appropriate, and define whether
+
+329
+00:34:48,752 --> 00:34:53,337
+expiration stops reads immediately or
+only schedules eventual physical deletion.
+
+330
+00:34:55,000 --> 00:35:01,414
+Seven base sixty two characters provide about
+three point five trillion possible codes. That
+
+331
+00:35:01,414 --> 00:35:07,828
+does not make random collisions impossible, especially
+over hundreds of millions of allocations. A
+
+332
+00:35:07,828 --> 00:35:14,242
+check followed by a separate insert races
+with concurrent writers. Use a unique constraint
+
+333
+00:35:14,242 --> 00:35:20,656
+or conditional insert and retry collisions, or
+allocate globally unique identifiers and encode them.
+
+334
+00:35:20,656 --> 00:35:27,071
+Sequential identifiers reveal volume and may need
+an obfuscation strategy, but obfuscation is not
+
+335
+00:35:27,071 --> 00:35:33,485
+authorization. The primer demonstrates M D five;
+it is historical and should not be
+
+336
+00:35:33,485 --> 00:35:39,899
+used as a security mechanism. Object storage
+and metadata do not usually share a
+
+337
+00:35:39,899 --> 00:35:46,313
+transaction. Upload to a staged object key,
+commit metadata, and reconcile abandoned objects. Decide
+
+338
+00:35:46,313 --> 00:35:52,727
+what happens if the response is lost
+after creation so client retries do not
+
+339
+00:35:52,727 --> 00:35:54,101
+create unlimited
+duplicates.
+
+340
+00:35:55,800 --> 00:36:02,181
+A read first resolves metadata and enforces
+access and expiration policy before returning content.
+
+341
+00:36:02,181 --> 00:36:08,562
+Background cleanup alone cannot enforce immediate expiration
+because jobs may be late. Cap cache
+
+342
+00:36:08,562 --> 00:36:14,943
+lifetimes by the remaining paste lifetime and
+prevent a CDN from serving an expired
+
+343
+00:36:14,943 --> 00:36:21,325
+private object. A viral paste can become
+a hot key; edge caching and request
+
+344
+00:36:21,325 --> 00:36:27,706
+coalescing protect the origin. Store access events
+asynchronously if analytics do not need to
+
+345
+00:36:27,706 --> 00:36:34,087
+be real time. Batch aggregation by period
+and short code is the primer's MapReduce
+
+346
+00:36:34,087 --> 00:36:40,468
+example. Be explicit that caching changes where
+hits are observed: origin logs alone miss
+
+347
+00:36:40,468 --> 00:36:46,849
+edge served requests. For cleanup, use an
+expiration index and bounded batches rather than
+
+348
+00:36:46,849 --> 00:36:53,230
+repeatedly scanning the full table. Monitor read
+latency, creation failures, cache misses, and orphaned
+
+349
+00:36:53,230 --> 00:36:54,142
+object
+growth.
+
+350
+00:36:55,800 --> 00:37:02,117
+For a Twitter style system, scope publishing,
+home timelines, user timelines, and keyword search.
+
+351
+00:37:02,117 --> 00:37:08,433
+The durable post store owns content. The
+follow graph determines distribution. A home timeline
+
+352
+00:37:08,433 --> 00:37:14,750
+is a derived view, often a bounded
+list of post identifiers rather than full
+
+353
+00:37:14,750 --> 00:37:21,066
+copies of every post. A publish request
+validates the author, stores the post, and
+
+354
+00:37:21,066 --> 00:37:27,383
+emits an event reliably, for example through
+an outbox. Workers distribute references to follower
+
+355
+00:37:27,383 --> 00:37:33,699
+timelines. Media should not be pushed as
+large payloads through every timeline entry; use
+
+356
+00:37:33,699 --> 00:37:40,016
+object storage and a content delivery network.
+Define deletion and privacy changes early because
+
+357
+00:37:40,016 --> 00:37:46,332
+a post copied into many derived views
+is difficult to retract. A successful publish
+
+358
+00:37:46,332 --> 00:37:52,649
+can mean durable acceptance while timeline and
+search visibility follow an explicit freshness objective.
+
+359
+00:37:54,400 --> 00:38:00,523
+Fan out on write pushes a post
+identifier into each follower's inbox when the
+
+360
+00:38:00,523 --> 00:38:06,646
+post is published. Reads are fast, but
+an author with ten million followers creates
+
+361
+00:38:06,646 --> 00:38:12,769
+ten million derived updates. Fan out on
+read stores author streams and merges followed
+
+362
+00:38:12,769 --> 00:38:18,892
+authors when a user reads, reducing publish
+work but increasing read cost. A hybrid
+
+363
+00:38:18,892 --> 00:38:25,015
+can precompute ordinary authors and merge high
+fan out authors at read time. The
+
+364
+00:38:25,015 --> 00:38:31,139
+threshold should depend on follower counts, posting
+rate, active reader fraction, and freshness goals
+
+365
+00:38:31,139 --> 00:38:37,262
+rather than a magic universal number. Inactive
+users need not always receive fully materialized
+
+366
+00:38:37,262 --> 00:38:43,385
+inboxes. Bound timeline length, deduplicate entries, and
+preserve a stable cursor. If ranking replaces
+
+367
+00:38:43,385 --> 00:38:49,508
+chronological order, pagination and consistency become a
+product decision, not merely a database query.
+
+368
+00:38:51,200 --> 00:38:58,069
+A feed read obtains candidate post identifiers,
+batch fetches post and author information, applies
+
+369
+00:38:58,069 --> 00:39:04,937
+policy, ranks or orders the result, and
+returns a cursor. Batch hydration avoids one
+
+370
+00:39:04,937 --> 00:39:11,806
+network call per item, but response size
+and parallelism still need bounds. Keyword search
+
+371
+00:39:11,806 --> 00:39:18,674
+uses an inverted index mapping terms to
+matching documents. Query parsing, shard searches, result
+
+372
+00:39:18,674 --> 00:39:25,543
+merging, and ranking are distinct stages. Search
+index updates can lag publication, so name
+
+373
+00:39:25,543 --> 00:39:32,411
+the freshness contract. Deletions and visibility changes
+cannot depend only on asynchronous index cleanup
+
+374
+00:39:32,411 --> 00:39:39,280
+when privacy requires immediate revocation; enforce a
+current authorization or tombstone check on returned
+
+375
+00:39:39,280 --> 00:39:46,148
+candidates. Monitor fan out lag, empty feeds,
+hydration failures, search freshness, and the latency
+
+376
+00:39:46,148 --> 00:39:53,017
+contribution of the slowest required shard. A
+complete answer explains both the happy path
+
+377
+00:39:53,017 --> 00:39:54,488
+and revocation
+path.
+
+378
+00:39:56,200 --> 00:40:03,002
+A web crawler discovers and refreshes pages
+for search. It needs a durable frontier,
+
+379
+00:40:03,002 --> 00:40:09,804
+fetchers, content storage, parsers, deduplication, and indexing.
+A single global priority queue can overload
+
+380
+00:40:09,804 --> 00:40:16,606
+one host, so schedule with per host
+politeness and global concurrency limits. Honor robots
+
+381
+00:40:16,606 --> 00:40:23,408
+rules and site policies. Use timeouts, bounded
+redirects, maximum content sizes, and limits on
+
+382
+00:40:23,408 --> 00:40:30,210
+decompression expansion. Fetching arbitrary user supplied addresses
+also creates server side request forgery risk:
+
+383
+00:40:30,210 --> 00:40:37,012
+block private network destinations and validate redirects
+and resolved addresses. The primer assumes a
+
+384
+00:40:37,012 --> 00:40:43,814
+billion pages with weekly refresh. That corresponds
+to roughly sixteen hundred fifty fetches per
+
+385
+00:40:43,814 --> 00:40:50,616
+second before retries, with hundreds of gigabytes
+of payload per refresh hour depending on
+
+386
+00:40:50,616 --> 00:40:57,419
+page size. Bandwidth and remote host limits
+often matter more than raw worker count.
+
+387
+00:40:59,200 --> 00:41:06,118
+The historical crawler example has an important
+teaching bug: its MapReduce reducer emits only
+
+388
+00:41:06,118 --> 00:41:13,037
+URLs whose count is one. That removes
+all copies of a repeated URL, instead
+
+389
+00:41:13,037 --> 00:41:19,955
+of keeping one representative. Correct deduplication emits
+each grouped URL once regardless of its
+
+390
+00:41:19,955 --> 00:41:26,874
+count. URL normalization must respect semantics; deleting
+arbitrary query parameters can merge distinct pages.
+
+391
+00:41:26,874 --> 00:41:33,792
+Use atomic claims or leases to avoid
+concurrent workers fetching the same frontier item
+
+392
+00:41:33,792 --> 00:41:40,711
+unnecessarily. Content hashes detect identical bodies; near
+duplicate pages require similarity techniques such as
+
+393
+00:41:40,711 --> 00:41:47,629
+shingles with Jaccard based methods or other
+fingerprints. A visited set prevents simple cycles,
+
+394
+00:41:47,629 --> 00:41:54,548
+but infinite calendars and generated query spaces
+need crawl budgets and trap detection. Robots
+
+395
+00:41:54,548 --> 00:42:01,466
+rules are not a substitute for controlling
+graph expansion or protecting your own fetch
+
+396
+00:42:01,466 --> 00:42:01,961
+infrastructure.
+
+
+397
+00:42:03,600 --> 00:42:10,242
+Freshness is not one global schedule. A
+news home page and an archival document
+
+398
+00:42:10,242 --> 00:42:16,884
+deserve different refresh rates. Estimate change frequency
+and importance, then allocate a finite crawl
+
+399
+00:42:16,884 --> 00:42:23,526
+budget subject to per host limits. Conditional
+requests can avoid retransmitting unchanged content when
+
+400
+00:42:23,526 --> 00:42:30,168
+supported. The search path parses a query,
+consults an inverted index, ranks candidate documents,
+
+401
+00:42:30,168 --> 00:42:36,810
+and retrieves titles and snippets from a
+document service. It should not wait for
+
+402
+00:42:36,810 --> 00:42:43,452
+live crawling. Track both page fetch age
+and index publication age because an up
+
+403
+00:42:43,452 --> 00:42:50,094
+to date fetch can still be missing
+from an unhealthy index pipeline. Retaining source
+
+404
+00:42:50,094 --> 00:42:56,736
+snapshots enables reindexing after parser changes. Correctness
+and safety include content handling, deletion requests,
+
+405
+00:42:56,736 --> 00:43:01,481
+malicious pages, and prevention of
+accidental access to internal services.
+
+406
+00:43:03,200 --> 00:43:09,910
+The Mint style example aggregates financial transactions
+and recommends budgets. Its historical schema stores
+
+407
+00:43:09,910 --> 00:43:16,621
+an account password hash, but a one
+way hash cannot be used later to
+
+408
+00:43:16,621 --> 00:43:23,331
+authenticate to a bank. Prefer delegated consent
+and connector tokens; when a recoverable secret
+
+409
+00:43:23,331 --> 00:43:30,041
+is unavoidable, protect it with encryption, scoped
+access, rotation, and an audited key management
+
+410
+00:43:30,041 --> 00:43:36,751
+process. Do not teach password collection as
+the modern default. Account linking should enqueue
+
+411
+00:43:36,751 --> 00:43:43,462
+import work rather than hold an interactive
+request open through a slow external provider.
+
+412
+00:43:43,462 --> 00:43:50,172
+Show progress, partial failure, and the last
+successful sync time. Rate limits and downtime
+
+413
+00:43:50,172 --> 00:43:56,882
+belong to the external institution, so retries
+need backoff and per provider limits. Separate
+
+414
+00:43:56,882 --> 00:44:03,592
+personal identity, access tokens, raw imports, normalized
+transactions, and derived budgets according to sensitivity
+
+415
+00:44:03,592 --> 00:44:04,551
+and
+lifecycle.
+
+416
+00:44:06,200 --> 00:44:13,111
+An import may be replayed because of
+retries or overlapping sync windows. Use stable
+
+417
+00:44:13,111 --> 00:44:20,023
+provider transaction identifiers scoped to the account
+where available, and define a reconciliation strategy
+
+418
+00:44:20,023 --> 00:44:26,934
+when identifiers change. Financial amounts require exact
+representation with currency; binary floating point is
+
+419
+00:44:26,934 --> 00:44:33,846
+unsuitable for exact accounting. Pending transactions may
+later settle with different amounts or identifiers,
+
+420
+00:44:33,846 --> 00:44:40,757
+so blindly appending every observation overcounts spending.
+Model status changes and corrections. Categorization can
+
+421
+00:44:40,757 --> 00:44:47,668
+begin with a seller dictionary, as in
+the primer, but user overrides should take
+
+422
+00:44:47,668 --> 00:44:54,580
+precedence over global guesses. Keep provenance and
+categorizer versions so changed rules can be
+
+423
+00:44:54,580 --> 00:45:01,491
+explained and reprocessed. A transaction import, budget
+aggregate update, and notification event need a
+
+424
+00:45:01,491 --> 00:45:08,403
+recovery plan if one step fails. Never
+let a duplicate import send duplicate budget
+
+425
+00:45:08,403 --> 00:45:08,896
+alerts.
+
+
+426
+00:45:10,600 --> 00:45:17,126
+The primer suggests generic budget templates plus
+per user overrides, reducing the number of
+
+427
+00:45:17,126 --> 00:45:23,653
+individually stored budget records. That is a
+useful storage optimization when product behavior permits
+
+428
+00:45:23,653 --> 00:45:30,179
+it. Monthly spending can be computed by
+SQL aggregation, batch MapReduce, or incremental stream
+
+429
+00:45:30,179 --> 00:45:36,706
+processing. The logical grouping key includes user,
+period, category, and currency or a documented
+
+430
+00:45:36,706 --> 00:45:43,232
+conversion basis. A late transaction correction must
+update the relevant old period rather than
+
+431
+00:45:43,232 --> 00:45:49,758
+only today's bucket. Retain enough source history
+to rebuild totals and compare them with
+
+432
+00:45:49,758 --> 00:45:56,285
+the incremental view. Notification semantics require care:
+does a user receive one alert per
+
+433
+00:45:56,285 --> 00:46:02,811
+month at eighty percent, another at one
+hundred percent, or every time the threshold
+
+434
+00:46:02,811 --> 00:46:09,338
+is crossed after corrections? Define the policy
+and deduplication keys. Freshness and trustworthiness matter
+
+435
+00:46:09,338 --> 00:46:12,135
+more than making
+every aggregation synchronous.
+
+436
+00:46:13,800 --> 00:46:19,832
+The social graph exercise asks for the
+shortest connection path between people. On an
+
+437
+00:46:19,832 --> 00:46:25,864
+unweighted in memory graph, breadth first search
+finds a shortest path in vertices plus
+
+438
+00:46:25,864 --> 00:46:31,896
+edges time. At scale, the graph spans
+person servers, and fetching every neighbor may
+
+439
+00:46:31,896 --> 00:46:37,927
+require network calls. Store adjacency lists by
+person identifier and use a routing or
+
+440
+00:46:37,927 --> 00:46:43,959
+lookup service to locate the shard. Batch
+requests by shard and cache stable placement
+
+441
+00:46:43,959 --> 00:46:49,991
+metadata. Graph partitioning can improve locality but
+must contend with high degree nodes and
+
+442
+00:46:49,991 --> 00:46:56,023
+changing communities. The shortest path may reveal
+private relationships, so apply authorization to traversal
+
+443
+00:46:56,023 --> 00:47:02,055
+as well as the final response. Set
+depth, node visit, and time budgets. A
+
+444
+00:47:02,055 --> 00:47:08,087
+theoretically correct unbounded search is not a
+safe public API over a billion edge
+
+445
+00:47:08,087 --> 00:47:08,517
+graph.
+
+
+446
+00:47:10,200 --> 00:47:16,526
+Bidirectional breadth first search can reduce the
+explored space by growing from both source
+
+447
+00:47:16,526 --> 00:47:22,852
+and destination, often choosing the smaller frontier
+to expand. For a directed graph, the
+
+448
+00:47:22,852 --> 00:47:29,179
+backward search needs reverse edges. Preserve complete
+frontier levels and a sound stopping condition
+
+449
+00:47:29,179 --> 00:47:35,505
+rather than returning the first arbitrary asynchronous
+intersection. Keep visited state per request, not
+
+450
+00:47:35,505 --> 00:47:41,831
+as a global mutable flag on shared
+person objects. Predecessor maps reconstruct the path
+
+451
+00:47:41,831 --> 00:47:48,157
+without storing every full partial path. Concurrent
+edge changes raise consistency questions: is the
+
+452
+00:47:48,157 --> 00:47:54,483
+result a best effort path, or must
+it correspond to a single graph snapshot?
+
+453
+00:47:54,483 --> 00:48:00,809
+A snapshot can be much more expensive.
+State the contract. Monitor visited node counts,
+
+454
+00:48:00,809 --> 00:48:06,684
+shard fan out, deadline misses, and how
+frequently searches hit their depth budget.
+
+455
+00:48:08,400 --> 00:48:14,900
+The query cache example fronts an inverted
+index and document service. Before choosing LRU,
+
+456
+00:48:14,900 --> 00:48:21,400
+define when two queries are equivalent. Case
+folding or whitespace normalization may be safe
+
+457
+00:48:21,400 --> 00:48:27,900
+for some languages but not all semantics.
+Include filters, sort order, locale, index generation,
+
+458
+00:48:27,900 --> 00:48:34,400
+and authorization scope where required. A cache
+that mixes permission contexts can leak private
+
+459
+00:48:34,400 --> 00:48:40,900
+results. On a hit, return the result
+and update recency. On a miss, coalesce
+
+460
+00:48:40,900 --> 00:48:47,400
+identical concurrent work before asking the search
+backend, then fill with a documented lifetime.
+
+461
+00:48:47,400 --> 00:48:53,901
+A distributed cache needs routing and a
+hot key strategy. Versioning keys by index
+
+462
+00:48:53,901 --> 00:49:00,401
+generation can simplify invalidation after a rebuild
+at the cost of a cold cache.
+
+463
+00:49:00,401 --> 00:49:06,901
+Monitor useful hit ratio, backend load avoided,
+stale results, and latency under cache failure.
+
+464
+00:49:08,600 --> 00:49:14,066
+A classic LRU combines a hash map
+with a doubly linked list. The map
+
+465
+00:49:14,066 --> 00:49:19,532
+gives expected constant time lookup of the
+exact node. The list supports constant time
+
+466
+00:49:19,532 --> 00:49:24,998
+removal and insertion when node pointers are
+already known. The head is most recent
+
+467
+00:49:24,998 --> 00:49:30,464
+and the tail least recent. A successful
+get moves the node to the head.
+
+468
+00:49:30,464 --> 00:49:35,930
+An update changes the value and also
+moves the node. A new insertion may
+
+469
+00:49:35,930 --> 00:49:41,397
+first evict the tail and remove the
+same key from the map. Store the
+
+470
+00:49:41,397 --> 00:49:46,863
+key on the node so eviction can
+update both structures. The primer's LRU exercise
+
+471
+00:49:46,863 --> 00:49:52,329
+has unfinished methods, so treat it as
+a sketch, not a tested library. Our
+
+472
+00:49:52,329 --> 00:49:57,795
+companion TypeScript example uses Map insertion order
+for clarity and tests equivalent behavior; the
+
+473
+00:49:57,795 --> 00:50:00,918
+linked list version is
+the interview deep dive.
+
+474
+00:50:02,600 --> 00:50:08,782
+The primer computes popular products by category
+over the past week. Clarify whether a
+
+475
+00:50:08,782 --> 00:50:14,965
+sale means an order placed, paid, shipped,
+or completed, and how cancellations and returns
+
+476
+00:50:14,965 --> 00:50:21,147
+affect counts. Map each sale into category
+and product keys, aggregate quantities over the
+
+477
+00:50:21,147 --> 00:50:27,330
+window, then compute the ranking. If only
+the top hundred are needed, distributed top
+
+478
+00:50:27,330 --> 00:50:33,512
+K may avoid sorting every product globally,
+but the aggregation and tie policy must
+
+479
+00:50:33,512 --> 00:50:39,695
+remain correct. Publish a complete version of
+the result atomically, for example by switching
+
+480
+00:50:39,695 --> 00:50:45,877
+a version pointer after validation. This prevents
+clients from observing a half rebuilt table.
+
+481
+00:50:45,877 --> 00:50:52,060
+A product can belong to multiple categories;
+specify whether events contribute to all categories
+
+482
+00:50:52,060 --> 00:50:58,242
+or a historical assignment. The read path
+should use the materialized ranking rather than
+
+483
+00:50:58,242 --> 00:51:01,333
+recompute a week of
+sales per request.
+
+484
+00:51:03,000 --> 00:51:09,819
+A streaming design can update counts quickly,
+but a sliding week also needs old
+
+485
+00:51:09,819 --> 00:51:16,639
+sales to age out. Time buckets make
+expiration manageable, trading temporal precision against update
+
+486
+00:51:16,639 --> 00:51:23,458
+and storage cost. Late arrivals may alter
+an already published period, so define whether
+
+487
+00:51:23,458 --> 00:51:30,278
+rankings are provisional and how corrections appear.
+Duplicate events require deduplication or transactional processing
+
+488
+00:51:30,278 --> 00:51:37,097
+within the chosen boundary. An approximate heavy
+hitter algorithm can save memory, but only
+
+489
+00:51:37,097 --> 00:51:43,917
+if the product accepts approximation and you
+can explain its error characteristics. Ties need
+
+490
+00:51:43,917 --> 00:51:50,736
+a deterministic secondary key for stable pagination.
+Recompute periodically from retained events to detect
+
+491
+00:51:50,736 --> 00:51:57,555
+drift in incremental counts. Observe ingest lag,
+window completeness, ranking age, correction rate, and
+
+492
+00:51:57,555 --> 00:52:04,375
+the difference between batch and streaming totals.
+The correct architecture follows the freshness requirement,
+
+493
+00:52:04,375 --> 00:52:05,349
+not
+fashion.
+
+494
+00:52:07,000 --> 00:52:13,746
+The AWS example illustrates evolutionary scaling rather
+than a single correct cloud diagram. Begin
+
+495
+00:52:13,746 --> 00:52:20,492
+with a simple application and durable managed
+database. Separate static assets into object storage
+
+496
+00:52:20,492 --> 00:52:27,238
+and a CDN. Add multiple stateless application
+instances behind a load balancer when traffic
+
+497
+00:52:27,238 --> 00:52:33,984
+or availability justifies it. Introduce read replicas
+for eligible reads, caching for expensive repeated
+
+498
+00:52:33,984 --> 00:52:40,730
+work, and queues for slow background tasks.
+Only shard data when evidence shows the
+
+499
+00:52:40,730 --> 00:52:47,476
+simpler options cannot meet the workload. At
+every stage, name the bottleneck and the
+
+500
+00:52:47,476 --> 00:52:54,222
+operational capability you must add. A cloud
+service does not remove design responsibility: you
+
+501
+00:52:54,222 --> 00:53:00,968
+still choose keys, consistency, access policies, limits,
+and recovery objectives. The exact instance sizes
+
+502
+00:53:00,968 --> 00:53:06,750
+and product names in the historical
+example are not contemporary capacity guarantees.
+
+503
+00:53:08,400 --> 00:53:15,022
+Multiple availability zones can reduce exposure to
+a single facility failure, but shared regional
+
+504
+00:53:15,022 --> 00:53:21,644
+control planes and application bugs remain. Multi
+region systems add distance, replication lag, conflict
+
+505
+00:53:21,644 --> 00:53:28,265
+resolution, data residency concerns, and transfer cost.
+An active passive disaster recovery region is
+
+506
+00:53:28,265 --> 00:53:34,887
+simpler than active active writes, but must
+have enough capacity and current data when
+
+507
+00:53:34,887 --> 00:53:41,509
+promoted. Failback is another migration and needs
+explicit planning. Ensure global identity, DNS, secrets,
+
+508
+00:53:41,509 --> 00:53:48,131
+and deployment infrastructure do not invalidate the
+assumed independence of regions. Test with realistic
+
+509
+00:53:48,131 --> 00:53:54,752
+degraded dependencies, not merely by turning off
+one application instance. An interview answer should
+
+510
+00:53:54,752 --> 00:54:01,374
+state what failures the design tolerates and
+what failures it does not. More regions
+
+511
+00:54:01,374 --> 00:54:07,523
+are useful only when their complexity buys
+a requirement the product actually has.
+
+512
+00:54:09,200 --> 00:54:16,002
+The primer also contains six low level
+object oriented exercises. Their goal differs from
+
+513
+00:54:16,002 --> 00:54:22,804
+distributed architecture: show clear responsibilities, extensibility, and
+data structure reasoning in code. Begin with
+
+514
+00:54:22,804 --> 00:54:29,606
+the operations users need, then identify the
+objects that own state and enforce invariants.
+
+515
+00:54:29,606 --> 00:54:36,408
+A list of nouns and inheritance arrows
+is not enough. Separate policies, such as
+
+516
+00:54:36,408 --> 00:54:43,210
+pricing or dispatch priority, from mechanisms, such
+as storing reservations. Use interfaces for external
+
+517
+00:54:43,210 --> 00:54:50,011
+collaborators so tests can provide deterministic substitutes.
+The original Python examples and notebooks contain
+
+518
+00:54:50,011 --> 00:54:56,813
+unfinished methods and some defects, so we
+will discuss their intended design rather than
+
+519
+00:54:56,813 --> 00:55:03,615
+call them complete implementations. Add concurrency only
+when the prompt requires it, but explain
+
+520
+00:55:03,615 --> 00:55:10,417
+where concurrent callers would need atomicity. Ask
+whether runnable code or a design sketch
+
+521
+00:55:10,417 --> 00:55:11,389
+is
+expected.
+
+522
+00:55:13,000 --> 00:55:19,030
+For a deck, define card identity, suit
+and rank, a collection of available cards,
+
+523
+00:55:19,030 --> 00:55:25,059
+shuffle, and deal. A generic card should
+not contain every game's scoring rules. A
+
+524
+00:55:25,059 --> 00:55:31,089
+blackjack hand evaluates aces as one or
+eleven while choosing the best non busting
+
+525
+00:55:31,089 --> 00:55:37,119
+total, or the lowest bust total when
+necessary. Shuffle only the permitted cards and
+
+526
+00:55:37,119 --> 00:55:43,148
+use a uniform algorithm such as Fisher
+Yates with a proper random source for
+
+527
+00:55:43,148 --> 00:55:49,178
+the use case. Inject the random source
+so tests can reproduce order; security sensitive
+
+528
+00:55:49,178 --> 00:55:55,208
+games may need stronger randomness and auditability
+than a toy simulation. Test an empty
+
+529
+00:55:55,208 --> 00:56:01,237
+deck, dealing the final card, repeated shuffles,
+multiple aces, blackjack, and busts. Invariants include
+
+530
+00:56:01,237 --> 00:56:05,114
+no duplicate deal and remaining
+count never below zero.
+
+531
+00:56:06,800 --> 00:56:13,215
+The parking lot sketch contains vehicles, levels,
+and parking spots. A motorcycle may fit
+
+532
+00:56:13,215 --> 00:56:19,629
+any spot, a car may fit compact
+or large, and a bus requires five
+
+533
+00:56:19,629 --> 00:56:26,044
+contiguous large spots in one row under
+the example's rules. The important operation is
+
+534
+00:56:26,044 --> 00:56:32,458
+not finding one compatible spot; it is
+reserving the entire required set atomically. If
+
+535
+00:56:32,458 --> 00:56:38,873
+allocation fails halfway, restore all prior changes.
+Keep one authoritative owner for available counts
+
+536
+00:56:38,873 --> 00:56:45,287
+so freeing a vehicle cannot double increment
+capacity. In a concurrent implementation, protect the
+
+537
+00:56:45,287 --> 00:56:51,702
+search and reservation together or use a
+transactional allocator. Ticketing, pricing, and payment can
+
+538
+00:56:51,702 --> 00:56:58,116
+be separate policies rather than subclasses of
+a spot. Tests should cover row boundaries,
+
+539
+00:56:58,116 --> 00:57:04,531
+fragmentation, already parked vehicles, double release, and
+concurrent attempts to take the last available
+
+540
+00:57:04,531 --> 00:57:04,989
+block.
+
+
+541
+00:57:06,600 --> 00:57:13,145
+A call center routes calls to operators,
+supervisors, or directors. A call owns its
+
+542
+00:57:13,145 --> 00:57:19,691
+required rank and state. An employee owns
+at most one active call. The dispatcher
+
+543
+00:57:19,691 --> 00:57:26,236
+chooses an eligible available employee or queues
+the call. Escalation must release the current
+
+544
+00:57:26,236 --> 00:57:32,781
+employee, increase the required rank, and place
+the call into a consistent dispatch state.
+
+545
+00:57:32,781 --> 00:57:39,326
+Completion must clear both sides of the
+association and make the employee available again.
+
+546
+00:57:39,326 --> 00:57:45,872
+The original example leaves notifications unfinished and
+has constructor and field inconsistencies, so a
+
+547
+00:57:45,872 --> 00:57:52,417
+robust implementation needs explicit transition methods and
+tests. Avoid scanning every employee for every
+
+548
+00:57:52,417 --> 00:57:58,962
+call at large scale; maintain availability queues
+by rank. Discuss fairness, starvation, abandonment, and
+
+549
+00:57:58,962 --> 00:58:04,573
+what happens if the call requires
+escalation beyond the highest supported rank.
+
+550
+00:58:06,200 --> 00:58:12,334
+The hash table exercise uses separate chaining:
+each bucket contains a list of key
+
+551
+00:58:12,334 --> 00:58:18,467
+value entries. A hash selects a bucket,
+but equality on the original key decides
+
+552
+00:58:18,467 --> 00:58:24,601
+whether an entry matches. On set, update
+an existing key or append a new
+
+553
+00:58:24,601 --> 00:58:30,735
+entry. On remove, delete only that key.
+Expected constant time depends on a suitable
+
+554
+00:58:30,735 --> 00:58:36,868
+hash distribution and controlled load factor. In
+the worst case, many collisions make operations
+
+555
+00:58:36,868 --> 00:58:43,002
+linear in the number of entries. Resize
+by allocating a new bucket array and
+
+556
+00:58:43,002 --> 00:58:49,136
+rehashing every entry; changing the capacity without
+rehashing breaks lookups. The primer's modulo hash
+
+557
+00:58:49,136 --> 00:58:55,269
+assumes numeric keys and a positive size.
+State that limitation or provide a general
+
+558
+00:58:55,269 --> 00:59:01,403
+hash interface. Test colliding keys, overwrite, missing
+lookup, delete from a chain, and resizing.
+
+559
+00:59:03,200 --> 00:59:10,276
+We already derived the LRU algorithm; in
+object oriented form, separate node manipulation from
+
+560
+00:59:10,276 --> 00:59:17,352
+cache policy and keep map and list
+invariants synchronized. Online chat introduces users, private
+
+561
+00:59:17,352 --> 00:59:24,429
+and group chats, messages, and friend requests.
+A friend request has a state transition
+
+562
+00:59:24,429 --> 00:59:31,505
+model such as pending, approved, or rejected.
+Membership is not merely a list displayed
+
+563
+00:59:31,505 --> 00:59:38,581
+in the interface; it authorizes sending and
+reading. A durable message identifier and per
+
+564
+00:59:38,581 --> 00:59:45,657
+conversation sequence can support deduplication and ordering.
+The low level object model does not
+
+565
+00:59:45,657 --> 00:59:52,733
+automatically solve distributed delivery, offline users, or
+unread counts. Keep those behind service interfaces.
+
+566
+00:59:52,733 --> 00:59:59,810
+Test rejected requests, removed members, duplicate sends,
+and empty conversations. Avoid loading an unbounded
+
+567
+00:59:59,810 --> 01:00:04,864
+message history into every Chat
+object; use paginated storage access.
+
+568
+01:00:06,600 --> 01:00:12,492
+The primer lists several topics under development;
+this chapter adds introductory treatments rather than
+
+569
+01:00:12,492 --> 01:00:18,383
+pretending those source sections were complete. Consensus
+protocols help a set of nodes agree
+
+570
+01:00:18,383 --> 01:00:24,275
+on an ordered sequence despite failures under
+a stated model. They are not equivalent
+
+571
+01:00:24,275 --> 01:00:30,166
+to replicating bytes without a coordination rule.
+Leader election chooses an authority, but an
+
+572
+01:00:30,166 --> 01:00:36,058
+old leader paused by a long runtime
+stall may resume after a new leader
+
+573
+01:00:36,058 --> 01:00:41,949
+is elected. A fencing token is a
+monotonically increasing generation attached to writes; the
+
+574
+01:00:41,949 --> 01:00:47,841
+protected resource rejects older generations. A lease
+alone cannot prevent a stale process from
+
+575
+01:00:47,841 --> 01:00:53,733
+acting if the resource does not verify
+ownership. You do not need to implement
+
+576
+01:00:53,733 --> 01:00:59,624
+Raft in a general interview, but explain
+why majority availability, log agreement, membership changes,
+
+577
+01:00:59,624 --> 01:01:01,308
+and stale
+writers matter.
+
+578
+01:01:03,000 --> 01:01:09,536
+Scatter gather sends work to several partitions
+and merges results. Bound fan out, use
+
+579
+01:01:09,536 --> 01:01:16,071
+deadlines, and define whether partial results are
+acceptable when one shard fails. A Bloom
+
+580
+01:01:16,071 --> 01:01:22,607
+filter compactly tests set membership: a negative
+means definitely absent under its normal assumptions,
+
+581
+01:01:22,607 --> 01:01:29,143
+while a positive may be false. It
+can avoid unnecessary storage lookups but cannot
+
+582
+01:01:29,143 --> 01:01:35,679
+be an authoritative duplicate detector when false
+positives would drop required data. Standard Bloom
+
+583
+01:01:35,679 --> 01:01:42,214
+filters also do not support arbitrary deletion
+safely; variants add different trade offs. HyperLogLog
+
+584
+01:01:42,214 --> 01:01:48,750
+estimates distinct cardinality with compact mergeable state
+and a statistical error profile. It is
+
+585
+01:01:48,750 --> 01:01:55,286
+useful for analytics, not exact billing. Approximate
+structures save resources only when the product
+
+586
+01:01:55,286 --> 01:02:01,822
+can tolerate their specific errors and the
+team understands how to size and validate
+
+587
+01:02:01,822 --> 01:02:02,288
+them.
+
+
+588
+01:02:04,000 --> 01:02:10,580
+Geospatial indexes reduce a location search to
+nearby cells or tree regions, followed by
+
+589
+01:02:10,580 --> 01:02:17,161
+exact filtering. Handle cell boundaries, changing locations,
+and uneven density rather than assuming every
+
+590
+01:02:17,161 --> 01:02:23,741
+area has equal traffic. Distributed unique identifiers
+can combine time, worker identity, and a
+
+591
+01:02:23,741 --> 01:02:30,321
+sequence, but need a plan for clock
+rollback, worker identifier reuse, and sequence exhaustion.
+
+592
+01:02:30,321 --> 01:02:36,902
+Random identifiers avoid coordination for many workloads
+at the cost of ordering and index
+
+593
+01:02:36,902 --> 01:02:43,482
+locality characteristics. A timestamp is not proof
+of causality because clocks drift and events
+
+594
+01:02:43,482 --> 01:02:50,062
+arrive late. Logical clocks and version vectors
+answer different ordering and concurrency questions, with
+
+595
+01:02:50,062 --> 01:02:56,642
+metadata trade offs. Treat these as tools
+selected for a requirement. A global total
+
+596
+01:02:56,642 --> 01:03:03,223
+order is expensive and often unnecessary when
+only per account or per conversation ordering
+
+597
+01:03:03,223 --> 01:03:04,163
+is
+needed.
+
+598
+01:03:05,800 --> 01:03:12,129
+Rate limiting is an extension exercise that
+tests whether you can transfer the method.
+
+599
+01:03:12,129 --> 01:03:18,459
+Ask whether limits apply per user, tenant,
+address, endpoint, or cost unit. A fixed
+
+600
+01:03:18,459 --> 01:03:24,788
+window counter is simple but permits a
+burst across adjacent window boundaries. A sliding
+
+601
+01:03:24,788 --> 01:03:31,118
+window smooths that at a memory or
+approximation cost. A token bucket refills at
+
+602
+01:03:31,118 --> 01:03:37,447
+a configured rate and allows bursts up
+to its capacity. A shared store can
+
+603
+01:03:37,447 --> 01:03:43,777
+enforce atomic bucket updates across application instances,
+while local buckets reduce latency but weaken
+
+604
+01:03:43,777 --> 01:03:50,106
+global precision unless capacity is allocated carefully.
+Define what happens when the limiter fails:
+
+605
+01:03:50,106 --> 01:03:56,436
+fail open may preserve availability but expose
+abuse; fail closed may protect resources but
+
+606
+01:03:56,436 --> 01:04:02,765
+block legitimate users. Return appropriate retry guidance
+and measure false rejections, store latency, and
+
+607
+01:04:02,765 --> 01:04:04,121
+hot tenant
+contention.
+
+608
+01:04:05,800 --> 01:04:12,732
+For chat, separate durable acceptance from online
+delivery. A WebSocket connection helps low latency
+
+609
+01:04:12,732 --> 01:04:19,664
+communication but disappears on disconnect and does
+not replace storage. Partition messages by conversation
+
+610
+01:04:19,664 --> 01:04:26,597
+when per conversation ordering is required, and
+assign a sequence with a clearly scoped
+
+611
+01:04:26,597 --> 01:04:33,529
+authority. Reconnecting clients request messages after their
+last acknowledged position. Presence is usually approximate
+
+612
+01:04:33,529 --> 01:04:40,461
+and should not decide whether a durable
+message exists. Notifications add channel providers, user
+
+613
+01:04:40,461 --> 01:04:47,393
+preferences, quiet hours, retries, and suppression. A
+queue worker can crash after a provider
+
+614
+01:04:47,393 --> 01:04:54,325
+accepts a message, so use provider idempotency
+where supported and define practical duplicate tolerance
+
+615
+01:04:54,325 --> 01:05:01,258
+otherwise. This applies the same invariants and
+recovery patterns from the primer's queues, chat
+
+616
+01:05:01,258 --> 01:05:08,190
+object model, and financial alerts without pretending
+every channel can guarantee exactly one visible
+
+617
+01:05:08,190 --> 01:05:08,685
+notification.
+
+
+618
+01:05:10,400 --> 01:05:17,229
+A media platform demonstrates how to handle
+large bytes separately from small control requests.
+
+619
+01:05:17,229 --> 01:05:24,059
+The API authenticates the user and issues
+a short lived upload capability restricted to
+
+620
+01:05:24,059 --> 01:05:30,888
+an object and size policy. Clients upload
+directly to object storage rather than proxy
+
+621
+01:05:30,888 --> 01:05:37,717
+every byte through application servers. Completion is
+verified; do not trust a client declaration
+
+622
+01:05:37,717 --> 01:05:44,547
+that the upload is valid. A durable
+job triggers scanning, metadata extraction, and transcoding
+
+623
+01:05:44,547 --> 01:05:51,376
+into several renditions. Publish playable metadata only
+when the required outputs are ready. Version
+
+624
+01:05:51,376 --> 01:05:58,205
+outputs so retries cannot corrupt a rendition
+already being served. A CDN distributes manifests
+
+625
+01:05:58,205 --> 01:06:05,035
+and segments, with signed access when content
+is private. Capacity estimates must include source
+
+626
+01:06:05,035 --> 01:06:11,864
+files, every rendition, transient processing storage, retries,
+and egress. Prioritize processing fairly across tenants.
+
+627
+01:06:13,600 --> 01:06:20,025
+A commerce prompt tests correctness more strongly
+than a public feed. If stock must
+
+628
+01:06:20,025 --> 01:06:26,450
+never go below zero, use a conditional
+decrement or a transaction that atomically verifies
+
+629
+01:06:26,450 --> 01:06:32,874
+and reserves inventory. A cache check followed
+by a database write is not enough.
+
+630
+01:06:32,874 --> 01:06:39,299
+Reservations need expiration, but a payment callback
+may arrive after expiry, so define a
+
+631
+01:06:39,299 --> 01:06:45,724
+state machine for late success and refunds
+or alternate fulfillment. A payment provider is
+
+632
+01:06:45,724 --> 01:06:52,149
+outside your local transaction. Use idempotency keys,
+an outbox or workflow record, and reconciliation
+
+633
+01:06:52,149 --> 01:06:58,574
+rather than claiming a single database transaction
+covers the entire purchase. A financial ledger
+
+634
+01:06:58,574 --> 01:07:04,999
+records durable facts, while balances and order
+summaries can be derived views. Name the
+
+635
+01:07:04,999 --> 01:07:11,423
+user visible states: pending, confirmed, failed, expired,
+and compensating. Recovery is part of the
+
+636
+01:07:11,423 --> 01:07:12,341
+primary
+design.
+
+637
+01:07:14,000 --> 01:07:20,979
+Collaboration is a deliberately unfamiliar prompt beyond
+the primer's worked solutions. Define offline editing,
+
+638
+01:07:20,979 --> 01:07:27,958
+document size, concurrent users, conflict behavior, and
+permission revocation. Operational transformation and conflict free
+
+639
+01:07:27,958 --> 01:07:34,937
+replicated data types are families of techniques,
+not magic keywords. They have different assumptions
+
+640
+01:07:34,937 --> 01:07:41,916
+about operation delivery, ordering, metadata, and supported
+editing semantics. A durable operation log plus
+
+641
+01:07:41,916 --> 01:07:48,895
+periodic snapshots supports recovery and compaction. Transient
+cursor positions and presence can use weaker
+
+642
+01:07:48,895 --> 01:07:55,874
+guarantees than the document itself. Deduplicate operations
+and validate that an editor remains authorized
+
+643
+01:07:55,874 --> 01:08:02,853
+when edits arrive after a long disconnection.
+Convergence says replicas eventually agree under the
+
+644
+01:08:02,853 --> 01:08:09,832
+model; it does not automatically mean the
+merged result matches human intent. In an
+
+645
+01:08:09,832 --> 01:08:16,811
+interview, narrow the editing model before choosing
+an algorithm and identify what you would
+
+646
+01:08:16,811 --> 01:08:18,805
+prototype to
+validate it.
+
+647
+01:08:20,600 --> 01:08:26,268
+Let us rehearse an interview opening. I
+will design link creation and redirection, with
+
+648
+01:08:26,268 --> 01:08:31,937
+custom aliases and analytics out of scope
+unless you prefer otherwise. I assume ten
+
+649
+01:08:31,937 --> 01:08:37,605
+million new links per day and a
+hundred reads per write, which is roughly
+
+650
+01:08:37,605 --> 01:08:43,273
+one hundred sixteen creates and eleven thousand
+five hundred seventy four reads per second
+
+651
+01:08:43,273 --> 01:08:48,941
+on average. We should separately choose a
+peak factor. A create is successful only
+
+652
+01:08:48,941 --> 01:08:54,610
+after the mapping is durable under our
+chosen replica failure model. Redirects should be
+
+653
+01:08:54,610 --> 01:09:00,278
+fast and can use caching, but deletions
+and abuse blocks need a clear propagation
+
+654
+01:09:00,278 --> 01:09:05,946
+target. I propose a create API, an
+atomic unique mapping store, a redirect service,
+
+655
+01:09:05,946 --> 01:09:11,614
+and cacheable public lookups. I would like
+to deep dive into identifier allocation and
+
+656
+01:09:11,614 --> 01:09:16,878
+handling hot links. Are these priorities aligned
+with what you want to explore?
+
+657
+01:09:18,600 --> 01:09:25,211
+Now challenge your own architecture. If creation
+commits but the response is lost, a
+
+658
+01:09:25,211 --> 01:09:31,823
+stable idempotency key avoids duplicate logical creates.
+If one link receives thirty percent of
+
+659
+01:09:31,823 --> 01:09:38,434
+traffic, adding database shards does not spread
+that single key; edge caching, local snapshots,
+
+660
+01:09:38,434 --> 01:09:45,046
+or replicas may help. If a region
+fails, explain which acknowledged writes can be
+
+661
+01:09:45,046 --> 01:09:51,657
+lost and how routing changes without creating
+two writers. If deletion must be immediate,
+
+662
+01:09:51,657 --> 01:09:58,269
+long lived shared caches may violate the
+requirement, so use short freshness bounds, revocation
+
+663
+01:09:58,269 --> 01:10:04,880
+checks, or a different product contract. Every
+mitigation has residual cost. Stronger coordination may
+
+664
+01:10:04,880 --> 01:10:11,492
+reduce availability during a partition. More cache
+copies complicate revocation. Good answers make these
+
+665
+01:10:11,492 --> 01:10:16,687
+tensions explicit instead of stacking components
+until the diagram looks impressive.
+
+666
+01:10:18,400 --> 01:10:24,677
+Use a rubric after each practice interview.
+Did you clarify the core product? Did
+
+667
+01:10:24,677 --> 01:10:30,953
+you state scale and correctness assumptions? Can
+another engineer trace a write and a
+
+668
+01:10:30,953 --> 01:10:37,230
+read without guessing what a box does?
+Did you identify the hardest bottleneck, model
+
+669
+01:10:37,230 --> 01:10:43,507
+a failure, and explain the trade off
+in your mitigation? Did you discuss authorization,
+
+670
+01:10:43,507 --> 01:10:49,784
+privacy, operational signals, and cost where relevant?
+Give each dimension a small score and
+
+671
+01:10:49,784 --> 01:10:56,060
+write one concrete improvement, not a vague
+judgment that the interview was good or
+
+672
+01:10:56,060 --> 01:11:02,337
+bad. Record yourself if useful. Practice responding
+to changed requirements rather than reciting the
+
+673
+01:11:02,337 --> 01:11:08,614
+same architecture. Interview expectations vary by seniority,
+specialty, and organization; a staff level discussion
+
+674
+01:11:08,614 --> 01:11:14,890
+may emphasize organizational boundaries and migration strategy
+more than a junior interview. Adjust depth
+
+675
+01:11:14,890 --> 01:11:16,236
+to the
+role.
+
+676
+01:11:18,000 --> 01:11:24,993
+The primer provides short, medium, and long
+study timelines plus Anki decks. Use them
+
+677
+01:11:24,993 --> 01:11:31,985
+actively. On a short timeline, learn the
+core vocabulary, practice the four pass method,
+
+678
+01:11:31,985 --> 01:11:38,978
+and solve several representative prompts. With more
+time, work through every worked solution, then
+
+679
+01:11:38,978 --> 01:11:45,970
+change one requirement and redesign. With a
+long timeline, implement small prototypes, inspect query
+
+680
+01:11:45,970 --> 01:11:52,963
+plans, load test bottlenecks, and rehearse failure
+recovery. Flashcards support recall but do not
+
+681
+01:11:52,963 --> 01:11:59,956
+replace open ended design practice. The real
+world architecture links and company engineering blogs
+
+682
+01:11:59,956 --> 01:12:06,948
+are a bibliography for further exploration, not
+evidence that a company's architecture should be
+
+683
+01:12:06,948 --> 01:12:13,941
+copied unchanged. Read them with questions: what
+workload, what constraints, what trade off, what
+
+684
+01:12:13,941 --> 01:12:20,933
+migration? The source is historical, so verify
+changing product capabilities and benchmark claims against
+
+685
+01:12:20,933 --> 01:12:22,931
+current documentation
+and measurements.
+
+686
+01:12:24,600 --> 01:12:31,185
+Pause now and answer five drills. First,
+your cache disappears at peak traffic. A
+
+687
+01:12:31,185 --> 01:12:37,770
+strong answer bounds database fallback, coalesces fills,
+and chooses safe degradation. Second, a worker
+
+688
+01:12:37,770 --> 01:12:44,355
+receives the same job twice. A strong
+answer ties deduplication to the side effect
+
+689
+01:12:44,355 --> 01:12:50,940
+durably, not to a process local seen
+set. Third, adding shards does not improve
+
+690
+01:12:50,940 --> 01:12:57,525
+latency. Investigate a hot key, skewed ranges,
+serial dependencies, and routing before buying more
+
+691
+01:12:57,525 --> 01:13:04,110
+nodes. Fourth, a balance transfer spans regions
+during a partition. Decide where the invariant
+
+692
+01:13:04,110 --> 01:13:10,695
+is enforced and which requests may wait
+or fail. Fifth, a delete succeeds but
+
+693
+01:13:10,695 --> 01:13:17,280
+search still shows the item. Explain revocation
+enforcement and asynchronous index cleanup separately. These
+
+694
+01:13:17,280 --> 01:13:23,865
+drills are intentionally variations on the same
+few principles. Transfer comes from recognizing the
+
+695
+01:13:23,865 --> 01:13:26,216
+invariant beneath the
+product name.
+
+696
+01:13:28,000 --> 01:13:34,692
+The companion TypeScript exercises implement small, testable
+versions of ideas from this course: an
+
+697
+01:13:34,692 --> 01:13:41,383
+LRU cache, token bucket rate limiting, deduplication,
+exact integer aggregation, and base sixty two
+
+698
+01:13:41,383 --> 01:13:48,075
+encoding. They are educational local components, not
+distributed production services. Tests cover boundaries and
+
+699
+01:13:48,075 --> 01:13:54,766
+counterexamples, including the crawler reducer error. Use
+them as a starting point for experiments.
+
+700
+01:13:54,766 --> 01:14:01,458
+Add a database transaction around an idempotency
+key. Make a cache miss race reproducible.
+
+701
+01:14:01,458 --> 01:14:08,149
+Measure queue age under a burst. Inject
+a worker crash between a side effect
+
+702
+01:14:08,149 --> 01:14:14,841
+and acknowledgment. An architecture becomes more credible
+when you know which assumptions were tested
+
+703
+01:14:14,841 --> 01:14:21,533
+and which remain uncertain. Keep your design
+notes as hypotheses with evidence, not as
+
+704
+01:14:21,533 --> 01:14:23,922
+a collection of
+unquestioned patterns.
+
+705
+01:14:25,600 --> 01:14:32,478
+The core lesson is that large scale
+design is an iterative reasoning process. Scope
+
+706
+01:14:32,478 --> 01:14:39,355
+the product, identify its invariants, estimate the
+workload, trace complete data flows, and challenge
+
+707
+01:14:39,355 --> 01:14:46,233
+failure and growth assumptions. Choose consistency, caching,
+partitioning, and asynchronous work because they solve
+
+708
+01:14:46,233 --> 01:14:53,111
+a named problem, not because they appear
+in a famous diagram. Keep security, cost,
+
+709
+01:14:53,111 --> 01:14:59,988
+observability, migration, and recovery connected to the
+same flows. The System Design Primer supplies
+
+710
+01:14:59,988 --> 01:15:06,866
+a broad map, and our extensions fill
+some gaps, but real engineering still requires
+
+711
+01:15:06,866 --> 01:15:13,744
+current documentation, prototypes, review, and operations. This
+adaptation credits Donne Martin's primer under Creative
+
+712
+01:15:13,744 --> 01:15:20,621
+Commons Attribution four point zero and uses
+OpenDesign's Apache licensed HyperFrames scaffold format with
+
+713
+01:15:20,621 --> 01:15:27,499
+an offline exporter. Thank you for learning
+actively. Your next interview answer should be
+
+714
+01:15:27,499 --> 01:15:30,938
+a defensible argument, not
+a memorized picture.
+

@@ -1,0 +1,50 @@
+# System Design Field Guide — chapter map
+
+- 00:00 — 00 · THE MISSION: Design systems that survive success
+- 00:08 — 01 · INTERVIEW METHOD: Four steps. One clear conversation.
+- 00:17 — 01 · INTERVIEW METHOD: Clarify before drawing boxes
+- 00:26 — 01 · INTERVIEW METHOD: Estimate orders of magnitude
+- 00:34 — 02 · SCALE FOUNDATIONS: Performance is not scalability
+- 00:43 — 02 · SCALE FOUNDATIONS: Amdahl’s law: parallelism has limits
+- 00:52 — 02 · SCALE FOUNDATIONS: Availability, reliability, durability
+- 01:01 — 02 · SCALE FOUNDATIONS: CAP is about a partition
+- 01:09 — 03 · DATA & CONSISTENCY: Consistency is a spectrum
+- 01:18 — 03 · DATA & CONSISTENCY: Replication buys reads—and complexity
+- 01:27 — 03 · DATA & CONSISTENCY: Partition data for growth
+- 01:35 — 03 · DATA & CONSISTENCY: Relational or NoSQL?
+- 01:44 — 03 · DATA & CONSISTENCY: Schema, indexes, and query plans
+- 01:53 — 04 · REQUEST PATH: DNS and the edge
+- 02:02 — 04 · REQUEST PATH: Load balancing & reverse proxies
+- 02:10 — 04 · REQUEST PATH: Stateless services scale simply
+- 02:19 — 04 · REQUEST PATH: Cache the expensive work
+- 02:28 — 04 · REQUEST PATH: Queues turn spikes into work
+- 02:36 — 04 · REQUEST PATH: Choose the right protocol
+- 02:45 — 05 · RESILIENCE & SECURITY: Design for partial failure
+- 02:54 — 05 · RESILIENCE & SECURITY: Security is an architecture property
+- 03:03 — 05 · RESILIENCE & SECURITY: Observe the system you built
+- 03:11 — 06 · DESIGN WORKSHOP: Case study · URL shortener
+- 03:20 — 06 · DESIGN WORKSHOP: Case study · Pastebin
+- 03:29 — 06 · DESIGN WORKSHOP: Case study · Twitter-like timeline
+- 03:38 — 06 · DESIGN WORKSHOP: Case study · Web crawler
+- 03:46 — 06 · DESIGN WORKSHOP: Case study · Personal finance (Mint)
+- 03:55 — 06 · DESIGN WORKSHOP: Case study · Social graph
+- 04:04 — 06 · DESIGN WORKSHOP: Case study · Query cache
+- 04:12 — 06 · DESIGN WORKSHOP: Case study · Sales ranking
+- 04:21 — 06 · DESIGN WORKSHOP: Case study · Scale on AWS
+- 04:30 — 07 · OBJECT DESIGN: OO interviews: model responsibilities
+- 04:39 — 07 · OBJECT DESIGN: Hash table & LRU cache
+- 04:47 — 07 · OBJECT DESIGN: Call center & deck of cards
+- 04:56 — 07 · OBJECT DESIGN: Parking lot & online chat
+- 05:05 — 08 · ARCHITECTURE: Compose a reliable request path
+- 05:13 — 08 · ARCHITECTURE: Scale reads, writes, and storage separately
+- 05:22 — 08 · ARCHITECTURE: Consistency belongs to the product
+- 05:31 — 08 · ARCHITECTURE: Resilience patterns, with budgets
+- 05:40 — 09 · INTERVIEW PRACTICE: A strong 45-minute pacing plan
+- 05:48 — 09 · INTERVIEW PRACTICE: Draw readable diagrams
+- 05:57 — 09 · INTERVIEW PRACTICE: Trade-offs beat technology lists
+- 06:06 — 09 · INTERVIEW PRACTICE: Common failure modes in answers
+- 06:14 — 10 · FIELD GUIDE: Useful engineering scales
+- 06:23 — 10 · FIELD GUIDE: Your reusable design checklist
+- 06:32 — 10 · CLOSING: There is no universal architecture
+
+Runtime: 6:41.400000000000034 at 30 fps. The video uses readable on-screen teaching copy rather than synthesized narration.
