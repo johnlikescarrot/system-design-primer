@@ -280,18 +280,18 @@ export function buildCase(cfg: CaseCfg): SceneModel[] {
       // exercise card
       const e = ent(t, 2.6, { dir: 'up', dist: 26, dur: 0.55 });
       if (e.a > 0) {
-        withEnt(ctx, e, 960, 800, () => {
-          panel(ctx, 100, 722, 1720, 158, { r: 18, fill: rgba(P.green, 0.08), stroke: rgba(P.green, 0.5), lw: 1.6 });
+        withEnt(ctx, e, 960, 790, () => {
+          panel(ctx, 100, 704, 1720, 180, { r: 18, fill: rgba(P.green, 0.08), stroke: rgba(P.green, 0.5), lw: 1.6 });
           // pause glyph
-          roundRect(ctx, 132, 750, 54, 54, 12);
+          roundRect(ctx, 132, 732, 54, 54, 12);
           ctx.fillStyle = rgba(P.green, 0.2);
           ctx.fill();
           ctx.fillStyle = P.green;
-          ctx.fillRect(148, 764, 7, 26);
-          ctx.fillRect(162, 764, 7, 26);
-          text(ctx, 'PRACTICE', 210, 776, { font: mono(19, 700), color: P.green, ls: 2.4 });
-          text(ctx, cfg.exercise.prompt, 210, 818, { font: sans(29, 700), color: P.fg, maxW: 1560 });
-          text(ctx, cfg.exercise.sub, 210, 856, { font: sans(22, 400), color: P.fgDim, maxW: 1560 });
+          ctx.fillRect(148, 746, 7, 26);
+          ctx.fillRect(162, 746, 7, 26);
+          text(ctx, 'PRACTICE', 210, 758, { font: mono(19, 700), color: P.green, ls: 2.4 });
+          text(ctx, cfg.exercise.prompt, 210, 802, { font: sans(29, 700), color: P.fg, maxW: 1560 });
+          text(ctx, cfg.exercise.sub, 210, 842, { font: sans(22, 400), color: P.fgDim, maxW: 1560, lh: 1.3 });
         });
       }
     },

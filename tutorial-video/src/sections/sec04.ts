@@ -302,7 +302,7 @@ const refreshAhead: SceneModel = {
   draw(ctx, t) {
     const y = sceneHeader(ctx, t, { kicker: 'CACHE UPDATE STRATEGY', title: 'Refresh-ahead', deck: 'Refresh hot entries before they expire — if you can predict what will be hot.' });
     // timeline visual
-    const ty = y + 120;
+    const ty = y + 78;
     const x0 = 140;
     const x1 = 1780;
     const e = ent(t, 0.35, { dir: 'up', dist: 22, dur: 0.5 });
@@ -316,22 +316,22 @@ const refreshAhead: SceneModel = {
       ctx.fillStyle = rgba(P.cyan, 0.14);
       ctx.fill();
       text(ctx, 'cached entry', x0 + 20, ty - 26, { font: mono(17, 700), color: P.cyan });
-      line(ctx, ttlEnd, ty - 60, ttlEnd, ty + 60, P.red, 3);
-      text(ctx, 'TTL expires', ttlEnd, ty + 92, { font: mono(17, 700), color: P.red, align: 'center' });
+      line(ctx, ttlEnd, ty - 46, ttlEnd, ty + 34, P.red, 3);
+      text(ctx, 'TTL expires', ttlEnd + 14, ty - 40, { font: mono(17, 700), color: P.red });
       // access marker
       const ax = x0 + 380;
-      line(ctx, ax, ty - 50, ax, ty + 50, rgba(P.amber, 0.8), 2, [5, 5]);
-      text(ctx, 'read', ax, ty - 62, { font: mono(17, 700), color: P.amber, align: 'center' });
+      line(ctx, ax, ty - 40, ax, ty + 44, rgba(P.amber, 0.8), 2, [5, 5]);
+      text(ctx, 'read', ax, ty - 52, { font: mono(17, 700), color: P.amber, align: 'center' });
       // refresh marker before TTL
       const rfx = ttlEnd - 240;
       const rp = clamp(prog(t, 1.4, 0.6));
       if (rp > 0) {
         ctx.save();
         ctx.globalAlpha *= rp;
-        roundRect(ctx, rfx - 12, ty - 34, 24, 68, 8);
+        roundRect(ctx, rfx - 12, ty - 28, 24, 56, 8);
         ctx.fillStyle = P.green;
         ctx.fill();
-        text(ctx, 'refresh ahead', rfx, ty - 60, { font: mono(17, 700), color: P.green, align: 'center' });
+        text(ctx, 'refresh ahead', rfx, ty - 52, { font: mono(17, 700), color: P.green, align: 'center' });
         ctx.restore();
       }
       // new TTL window after refresh
@@ -340,7 +340,7 @@ const refreshAhead: SceneModel = {
         roundRect(ctx, rfx, ty - 12, (x1 - rfx - 40) * rp2, 24, 12);
         ctx.fillStyle = rgba(P.green, 0.16);
         ctx.fill();
-        text(ctx, 'fresh entry, new TTL', rfx + 24, ty + 44, { font: mono(17, 700), color: P.green });
+        text(ctx, 'fresh entry, new TTL', rfx + 22, ty + 44, { font: mono(17, 700), color: P.green });
       }
       ctx.restore();
     }
@@ -372,7 +372,7 @@ const refreshAhead: SceneModel = {
           'Every extra cache layer adds a sync point',
         ],
       },
-    ], { x: 100, y: 500, w: 1720, h: 330, gap: 28, t0: 2.2, size: 21 });
+    ], { x: 100, y: y + 196, w: 1720, h: 398, gap: 28, t0: 2.2, size: 22 });
   },
 };
 
