@@ -2,6 +2,15 @@
 
 A chaptered video adaptation of the System Design Primer, with original commentary, architecture diagrams, interview drills, captions and editable TypeScript production sources.
 
+## Watch and download
+
+- **[MP4 master — 1:15:32, 720p](deliverables/system-design-masterclass.mp4)**
+- [English captions (SRT)](deliverables/captions.en.srt) · [WebVTT](deliverables/captions.en.vtt)
+- [Complete transcript](deliverables/transcript.md) · [Chapter timestamps](deliverables/chapters.txt)
+- [Checksum](deliverables/SHA256SUMS) · [Measured validation](VALIDATION.md)
+
+GitHub may offer the large MP4 as a download rather than an inline player. Use “View raw” or the download button if needed. The spoken narration is synthetic English.
+
 ## Scope and honesty
 
 This course teaches a reusable decision process, not a guarantee of passing every interview or designing every possible system. The repository contains historical examples and incomplete code; these are teaching material, not production-ready implementations. Corrections and modern extensions are explicitly identified in the course.
@@ -14,7 +23,7 @@ The coverage report inventories the entire checked-in source repository at the b
 - OpenDesign integration targets its documented **HyperFrames HTML motion-source format**, derived from the actual OpenDesign scaffold. A locally renderable HTML composition is generated alongside the MP4.
 - OpenDesign's desktop/daemon is not installed in this sandbox. The offline exporter renders the same SVG scene assets to H.264/AAC with FFmpeg; it does not claim a daemon export happened.
 - Offline eSpeak NG provides clearly synthetic English narration. Replace WAV files with human/studio narration and rerun for a polished voice edition. No external voice service, identity imitation or API credentials are required.
-- Generated media and dependencies are excluded from Git. Reproducible sources, scripts, tests, coverage and attribution are tracked.
+- Intermediate media and dependencies are excluded from Git. The final MP4 and lightweight companions are versioned in `deliverables/` to satisfy the requested PR synchronization. Reproducible sources, scripts, tests, coverage and attribution are tracked.
 
 ## Rebuild locally
 
@@ -65,7 +74,7 @@ For a higher-production-value release, replace the synthetic narration with a hu
 
 `npm test` checks all lessons and references, all 228 scene SVG states, eight architecture diagrams, LRU edge cases, rate limiting, base62 precision, exact event-window aggregation, and the crawler deduplication correction. `npm run validate` decodes the entire MP4, checks its chapter count, extracts subtitle cues, validates local composition assets and invokes native HyperFrames lint. It writes a checksum and publication caveats.
 
-Large generated media is intentionally not committed. GitHub release assets, when published, provide the MP4 and lightweight companions independently of the source PR.
+The single final master and its lightweight companions are committed as requested deliverables. All scene intermediates, caches, synthesis runtimes and installed dependencies remain ignored. A GitHub release-asset upload was unavailable in this environment, so the final MP4 is distributed through the repository instead; no empty release was left published.
 
 ## Attribution
 

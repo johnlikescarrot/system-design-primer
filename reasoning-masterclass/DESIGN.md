@@ -19,7 +19,7 @@ A restrained technical classroom: dark navy canvas, high-contrast off-white typo
 
 ## Motion and pacing
 
-Five-frame-per-second slide-led master. Three staged states per lesson: initial focus, expanded reasoning/architecture, and recap. Short fade-in at lesson starts; no rapid flashing. The offline master uses simple cuts between staged states; the editable HyperFrames source adds short opacity entrances. This is intentionally not a claim of pixel-identical native OpenDesign capture.
+Five-frame-per-second slide-led master, with 48 kbit/s mono AAC speech in the compact final container. Three staged states per lesson: initial focus, expanded reasoning/architecture, and recap. Short fade-in at lesson starts; no rapid flashing. The offline master uses simple cuts between staged states; the editable HyperFrames source adds short opacity entrances. This is intentionally not a claim of pixel-identical native OpenDesign capture.
 
 Narration has a 0.4s lead-in and at least 1.2s review space. Scene lengths follow the generated audio, not an arbitrary fixed slide timer. Captions are optional soft subtitles plus SRT/VTT companions. They are approximately word-timed, not speech-aligned.
 
