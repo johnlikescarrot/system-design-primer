@@ -1,0 +1,26 @@
+{
+  "name": "system-design-primer-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript and HyperFrames source for the System Design Primer visual masterclass.",
+  "scripts": {
+    "build:video": "tsx video/readalong/src/build.ts",
+    "check:video": "npm run typecheck:video && hyperframes lint video/readalong",
+    "render:video": "npm run build:video && tsx video/readalong/src/render.ts",
+    "typecheck:video": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.12",
+    "gsap": "^3.15.0",
+    "hyperframes": "^0.10.46",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "license": "CC-BY-4.0",
+  "optionalDependencies": {
+    "@ffmpeg-installer/linux-x64": "^4.1.0",
+    "@ffprobe-installer/linux-x64": "^5.2.0"
+  }
+}
