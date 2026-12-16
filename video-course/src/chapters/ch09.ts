@@ -1,0 +1,141 @@
+import type { Chapter } from "../types.ts";
+
+/**
+ * Chapter 09 — Worked Examples: Twitter Timeline & Web Crawler
+ * From solutions/system_design/twitter (feed generation, fan-out,
+ * search) and solutions/system_design/web_crawler (BFS, frontier,
+ * politeness, traps).
+ */
+export const chapter: Chapter = {
+  id: "ch09",
+  num: 9,
+  slug: "timeline-and-crawler",
+  title: "Worked Examples",
+  subtitle: "Twitter timeline & search, and a web crawler at scale",
+  scenes: [
+    {
+      kind: "title",
+      dur: 7,
+      eyebrow: "Chapter 09 · Worked examples",
+      title: "Feeds, search, and<br>crawling <em>the whole web</em>.",
+      lead: "Two more interview staples: fan-out for social timelines, and BFS with a frontier for crawlers.",
+      chips: ["Fan-out", "Inverted index", "Frontier queue"],
+    },
+    {
+      kind: "bullets",
+      dur: 12,
+      eyebrow: "Twitter · requirements",
+      title: "Scope the feed problem",
+      items: [
+        { t: "Post a tweet · follow users", sub: "Writes are small and fast" },
+        { t: "Generate the timeline: tweets from people you follow", sub: "Read-heavy: 100:1 read-to-write is typical" },
+        { t: "Search tweets by keywords", sub: "Near-real-time index, not SQL LIKE" },
+        { t: "Celebrities break naive designs", sub: "One user with 50M followers changes the math" },
+      ],
+      note: "Fan-out is the heart of the question — everything else is bookkeeping.",
+    },
+    {
+      kind: "diagram",
+      dur: 17,
+      eyebrow: "Twitter · timeline",
+      title: "Fan-out on write — with a celebrity escape hatch",
+      nodes: [
+        { id: "poster", x: 40, y: 80, w: 250, h: 130, label: "Poster", sub: "new tweet", kind: "client" },
+        { id: "pub", x: 370, y: 80, w: 280, h: 130, label: "Publish", sub: "store tweet", kind: "service" },
+        { id: "fan", x: 370, y: 380, w: 300, h: 160, label: "Fan-out service", sub: "push to followers", kind: "hl" },
+        { id: "inbox", x: 810, y: 400, w: 300, h: 140, label: "Timeline store", sub: "precomputed inbox", kind: "db" },
+        { id: "celeb", x: 810, y: 60, w: 300, h: 140, label: "Celebrity flag", sub: "merge on read", kind: "cache" },
+        { id: "reader", x: 1260, y: 240, w: 260, h: 140, label: "Reader", sub: "GET /timeline", kind: "client" },
+      ],
+      edges: [
+        { from: "poster", to: "pub", color: "cool" },
+        { from: "pub", to: "fan", label: "event", color: "warm" },
+        { from: "fan", to: "inbox", label: "N follower writes", color: "warm" },
+        { from: "pub", to: "celeb", label: "skip the push", color: "good", kind: "dashed" },
+        { from: "inbox", to: "reader", label: "serve", color: "muted" },
+        { from: "celeb", to: "reader", label: "read-time merge", color: "good" },
+      ],
+      note: "Normal users: fan-out on write. Celebrities: fan-out on read. Hybrid wins.",
+    },
+    {
+      kind: "diagram",
+      dur: 15,
+      eyebrow: "Twitter · search",
+      title: "Search = an inverted index",
+      nodes: [
+        { id: "tw", x: 40, y: 250, w: 260, h: 140, label: "Tweets", sub: "stream of text", kind: "db" },
+        { id: "tok", x: 420, y: 250, w: 280, h: 140, label: "Tokenizer", sub: "split · normalize", kind: "service" },
+        { id: "idx", x: 840, y: 240, w: 340, h: 160, label: "Inverted index", sub: "term → [tweet ids]", kind: "hl" },
+        { id: "q", x: 840, y: 60, w: 300, h: 120, label: "Query", sub: "scalability", kind: "client" },
+        { id: "res", x: 1300, y: 250, w: 260, h: 140, label: "Results", sub: "ranked ids", kind: "cache" },
+      ],
+      edges: [
+        { from: "tw", to: "tok", label: "index offline", color: "muted", kind: "dashed" },
+        { from: "tok", to: "idx", label: "postings", color: "warm" },
+        { from: "q", to: "idx", label: "lookup term", color: "cool" },
+        { from: "idx", to: "res", label: "intersect · rank", color: "good" },
+      ],
+      note: "One write updates postings for each term — reads become set intersections.",
+    },
+    {
+      kind: "bullets",
+      dur: 12,
+      eyebrow: "Web crawler · requirements",
+      title: "Crawl a billion pages — politely",
+      items: [
+        { t: "Start from seed URLs, discover links by BFS", sub: "Breadth-first keeps the crawl wide and shallow" },
+        { t: "Scale to 1 billion pages · parallel fetch", sub: "Distribute frontier and storage across machines" },
+        { t: "Be polite: per-domain rate limits", sub: "One crawler should not DDoS the sites it indexes" },
+        { t: "Avoid traps: infinite calendars, session ids", sub: "URL normalization + depth limits" },
+      ],
+      note: "Freshness matters: revisit pages on a schedule driven by change rate.",
+    },
+    {
+      kind: "diagram",
+      dur: 17,
+      eyebrow: "Web crawler · architecture",
+      title: "The crawl loop",
+      nodes: [
+        { id: "frontier", x: 40, y: 240, w: 300, h: 160, label: "Frontier queue", sub: "URLs to visit", kind: "queue" },
+        { id: "dns", x: 460, y: 40, w: 280, h: 130, label: "DNS resolver", sub: "cache lookups", kind: "service" },
+        { id: "fetch", x: 460, y: 250, w: 280, h: 140, label: "Fetcher", sub: "HTTP · parallel", kind: "hl" },
+        { id: "parse", x: 860, y: 250, w: 280, h: 140, label: "Parser", sub: "HTML → links", kind: "service" },
+        { id: "seen", x: 860, y: 470, w: 280, h: 120, label: "Seen set", sub: "dedupe · traps", kind: "db" },
+        { id: "store", x: 1300, y: 250, w: 260, h: 140, label: "Page store", sub: "content + metadata", kind: "db" },
+      ],
+      edges: [
+        { from: "frontier", to: "fetch", label: "pop URL", color: "warm" },
+        { from: "fetch", to: "dns", label: "resolve", color: "muted", kind: "dashed" },
+        { from: "fetch", to: "parse", label: "HTML", color: "cool" },
+        { from: "parse", to: "seen", label: "normalize · check", color: "good" },
+        { from: "seen", to: "frontier", label: "new links", color: "warm" },
+        { from: "parse", to: "store", label: "save", color: "muted" },
+      ],
+      note: "Distributed: shard the frontier by domain so politeness limits are enforceable per host.",
+    },
+    {
+      kind: "cards",
+      dur: 13,
+      eyebrow: "Web crawler · scale",
+      title: "What breaks first, and the fixes",
+      cards: [
+        { title: "Duplicate work", body: "Bloom filters shrink the seen set: billions of URLs in bits, with a tolerable false-positive rate.", tag: "Dedupe", tone: "good" },
+        { title: "Hot domains", body: "Shard the frontier by domain, one in-flight request per host, polite delay between fetches.", tag: "Politeness", tone: "warm" },
+        { title: "Traps & junk", body: "Normalize URLs, cap depth, detect calendar loops — or you'll crawl one site forever.", tag: "Guard", tone: "bad" },
+      ],
+      note: "Storage partitions by URL hash; metadata by domain for the politeness layer.",
+    },
+    {
+      kind: "outro",
+      dur: 8,
+      title: "Worked examples recap",
+      recap: [
+        "Feeds: precompute for the many, merge for the few",
+        "Search: inverted index turns text into set math",
+        "Crawlers: frontier + BFS + seen set + politeness",
+        "Same 4-step method, every single time",
+      ],
+      next: "Chapter 10 · Interview Day Playbook & Cheat Sheet",
+    },
+  ],
+};
