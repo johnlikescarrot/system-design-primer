@@ -1,0 +1,10 @@
+{
+  "name": "system-design-masterclass-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:video --prefix ..",
+    "check": "npm run check:video --prefix ..",
+    "render": "npm run render:video --prefix .."
+  }
+}

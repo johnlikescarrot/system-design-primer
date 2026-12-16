@@ -15,6 +15,8 @@
 >
 > Prep for the system design interview.
 
+**New:** [Watch the System Design Masterclass video (MP4)](video/system-design-masterclass.mp4) · [read the presenter transcript](video/transcript.md) · [chapter markers](video/chapters.vtt) · [inspect the TypeScript/HyperFrames source](video/README.md). The video is a silent, visual read-along that synthesizes the guide and worked examples.
+
 ### Learn how to design large-scale systems
 
 Learning how to design scalable systems will help you become a better engineer.

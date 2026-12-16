@@ -60,5 +60,9 @@ target/
 # Repo scratch directory
 scratch/
 
+# Node-based video-authoring tools
+node_modules/
+video/renders/
+
 # IPython Notebook templates
 template.ipynb
