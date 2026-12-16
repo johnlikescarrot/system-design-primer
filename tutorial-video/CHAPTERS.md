@@ -2,6 +2,8 @@
 
 Synchronized with `tutorial-video/dist/tutorial.mp4`. Timestamps are mm:ss.
 
+Runtime: 40:13 · 102 scenes · 8 sections.
+
 
 ## Opening
 

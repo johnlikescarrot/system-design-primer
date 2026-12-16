@@ -318,6 +318,8 @@ function writeChapters(plan: PlanEntry[]) {
     '',
     'Synchronized with `tutorial-video/dist/tutorial.mp4`. Timestamps are mm:ss.',
     '',
+    `Runtime: ${tc(plan[plan.length - 1].start + plan[plan.length - 1].duration)} · ${plan.reduce((a, p) => a + p.section.scenes.length, 0)} scenes · ${plan.length} sections.`,
+    '',
   ];
   let lastSection = '';
   for (const p of plan) {
@@ -369,7 +371,8 @@ async function concat(ffmpeg: string, plan: PlanEntry[]) {
 async function main() {
   loadFonts();
   const plan0 = buildPlan();
-  const runtime = Math.ceil(plan0.total);
+  // one rounding rule everywhere: the clock label, chapters, transcript and validator all use this
+  const runtime = Math.round(plan0.total);
 
   const expanded = SECTIONS.flatMap((s) => s.scenes);
   let g = 0;
