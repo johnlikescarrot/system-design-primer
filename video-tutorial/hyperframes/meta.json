@@ -1,0 +1,7 @@
+{
+  "title": "System Design Primer — Masterclass",
+  "description": "Comprehensive tutorial covering the entire System Design Primer: foundations, building blocks, 8 system designs, OOD, interview playbook.",
+  "style": "Swiss Pulse (dark-premium)",
+  "palette": ["#0B0F19", "#FFB300", "#7DA4FF", "#2DD4BF"],
+  "source": "TypeScript src/script.ts (34 slides)"
+}

@@ -62,3 +62,9 @@ scratch/
 
 # IPython Notebook templates
 template.ipynb
+# video-tutorial build artifacts (regenerable)
+video-tutorial/node_modules/
+video-tutorial/dist/
+video-tutorial/output/frames/
+video-tutorial/output/silent-master.mp4
+video-tutorial/output/concat.txt

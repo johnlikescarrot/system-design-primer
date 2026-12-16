@@ -1,0 +1,22 @@
+{
+  "name": "system-design-primer-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comprehensive System Design Primer tutorial video — TypeScript + OpenDesign (HyperFrames / video-shortform) → MP4",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node dist/build.js",
+    "build:slides": "tsc && node dist/build.js --slides-only",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "system-design-primer-masterclass",
+  "version": "1.0.0",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 1152,
+  "entry": "index.html"
+}

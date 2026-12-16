@@ -1,0 +1,36 @@
+# Chapters
+
+- [00:00] 01 — System Design Primer
+- [00:24] 02 — Why System Design?
+- [00:52] 03 — Study Guide
+- [01:22] 04 — How to Approach ANY Question
+- [01:58] 05 — Back-of-Envelope + Latency Numbers
+- [02:30] 06 — Performance vs Scalability
+- [02:58] 07 — Latency vs Throughput
+- [03:26] 08 — Availability vs Consistency + CAP
+- [04:02] 09 — Consistency Patterns
+- [04:32] 10 — Availability Patterns
+- [05:04] 11 — Domain Name System (DNS)
+- [05:32] 12 — Content Delivery Network (CDN)
+- [06:02] 13 — Load Balancer
+- [06:36] 14 — Reverse Proxy (Web Server)
+- [07:04] 15 — Application Layer: Microservices
+- [07:34] 16 — Database: RDBMS
+- [08:12] 17 — Database: NoSQL + SQL or NoSQL?
+- [08:48] 18 — Cache
+- [09:24] 19 — Asynchronism
+- [09:54] 20 — Communication: TCP · UDP · RPC · REST
+- [10:24] 21 — Security Essentials
+- [10:52] 22 — Design Pastebin / Bit.ly (URL Shortener)
+- [11:36] 23 — Design Twitter Timeline + Search
+- [12:24] 24 — Design a Web Crawler
+- [13:04] 25 — Design Mint.com (Aggregation)
+- [13:44] 26 — Design Social Graph Data Structures
+- [14:22] 27 — Design Query Cache (Search KV Store)
+- [15:00] 28 — Design Sales Rank (Amazon)
+- [15:38] 29 — Scaling on AWS (Step by Step)
+- [16:18] 30 — OOD Interview Questions (with Solutions)
+- [16:58] 31 — Real-World Architectures + Company Blogs
+- [17:28] 32 — Interview Day Playbook
+- [18:04] 33 — Appendix + Resources + Next Steps
+- [18:34] 34 — You Can Design ANY System

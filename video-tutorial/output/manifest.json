@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-16T14:38:50.626Z",
+  "slides": 34,
+  "totalDurationSec": 1146,
+  "videos": [
+    {
+      "file": "silent-master.mp4",
+      "sizeMb": 10.19,
+      "sizeBytes": 10686499
+    },
+    {
+      "file": "system-design-primer-masterclass.mp4",
+      "sizeMb": 10.19,
+      "sizeBytes": 10686499
+    }
+  ],
+  "note": "Ordered largest → smallest by size (MB)."
+}
