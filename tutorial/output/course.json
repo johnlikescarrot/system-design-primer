@@ -1960,8 +1960,8 @@
       ],
       "extension": false,
       "start": 6214.208333333333,
-      "duration": 292.66666666666697,
-      "ready": false
+      "duration": 327.83333333333394,
+      "ready": true
     },
     {
       "id": "24",
@@ -2040,9 +2040,9 @@
         }
       ],
       "extension": true,
-      "start": 6506.875,
-      "duration": 242.08333333333303,
-      "ready": false
+      "start": 6542.041666666667,
+      "duration": 269.29166666666606,
+      "ready": true
     },
     {
       "id": "25",
@@ -2122,7 +2122,7 @@
         }
       ],
       "extension": true,
-      "start": 6748.958333333333,
+      "start": 6811.333333333333,
       "duration": 255.16666666666697,
       "ready": false
     },
@@ -2214,7 +2214,7 @@
         }
       ],
       "extension": true,
-      "start": 7004.125,
+      "start": 7066.5,
       "duration": 294.70833333333303,
       "ready": false
     },
@@ -2295,7 +2295,7 @@
         }
       ],
       "extension": true,
-      "start": 7298.833333333333,
+      "start": 7361.208333333333,
       "duration": 251.875,
       "ready": false
     },
@@ -2375,7 +2375,7 @@
         }
       ],
       "extension": true,
-      "start": 7550.708333333333,
+      "start": 7613.083333333333,
       "duration": 256.66666666666697,
       "ready": false
     },
@@ -2456,7 +2456,7 @@
         }
       ],
       "extension": true,
-      "start": 7807.375,
+      "start": 7869.75,
       "duration": 255.20833333333303,
       "ready": false
     },
@@ -2542,7 +2542,7 @@
         }
       ],
       "extension": false,
-      "start": 8062.583333333333,
+      "start": 8124.958333333333,
       "duration": 254.91666666666697,
       "ready": false
     },
@@ -2627,7 +2627,7 @@
         }
       ],
       "extension": false,
-      "start": 8317.5,
+      "start": 8379.875,
       "duration": 255,
       "ready": false
     },
@@ -2709,7 +2709,7 @@
         }
       ],
       "extension": true,
-      "start": 8572.5,
+      "start": 8634.875,
       "duration": 260.66666666666606,
       "ready": false
     },
@@ -2785,7 +2785,7 @@
         }
       ],
       "extension": false,
-      "start": 8833.166666666666,
+      "start": 8895.541666666666,
       "duration": 222.25,
       "ready": false
     }
@@ -12618,49 +12618,56 @@
       ],
       "extension": false,
       "start": 6214.208333333333,
-      "duration": 42.75,
+      "duration": 48.166666666666664,
       "sentences": [
         {
           "text": "The AWS scaling exercise is about evolution, not a rule that a particular user count requires a particular product.",
           "spoken": "The AWS scaling exercise is about evolution, not a rule that a particular user count requires a particular product.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 8.170666666666667,
+          "path": ".cache/speech/8bf0668d3fe5434c2605eb6c.wav"
         },
         {
           "text": "Start with a small application and relational database if the requirements fit.",
           "spoken": "Start with a small application and relational database if the requirements fit.",
-          "start": 8.52,
-          "duration": 4.8
+          "start": 9.090666666666667,
+          "duration": 5.056,
+          "path": ".cache/speech/d6692f9aef35aeb5738f59e4.wav"
         },
         {
           "text": "Separate concerns in code, measure CPU, memory, storage, latency, errors, and connection use, and keep deployment and recovery simple.",
           "spoken": "Separate concerns in code, measure CPU, memory, storage, latency, errors, and connection use, and keep deployment and recovery simple.",
-          "start": 13.44,
-          "duration": 7.6
+          "start": 14.266666666666667,
+          "duration": 9.088,
+          "path": ".cache/speech/cdf7af6ceb30a4a6b2bd837a.wav"
         },
         {
           "text": "A larger instance can be a sensible early step.",
           "spoken": "A larger instance can be a sensible early step.",
-          "start": 21.16,
-          "duration": 3.6
+          "start": 23.474666666666668,
+          "duration": 3.050666666666667,
+          "path": ".cache/speech/2e7fe16e1fc088a3dfa3bc3c.wav"
         },
         {
           "text": "Managed database and object-storage services can reduce operational work, but evaluate their constraints and total cost.",
           "spoken": "Managed database and object-storage services can reduce operational work, but evaluate their constraints and total cost.",
-          "start": 24.88,
-          "duration": 6.4
+          "start": 26.645333333333333,
+          "duration": 8.170666666666667,
+          "path": ".cache/speech/7ebd8ed91a69b09a065617b3.wav"
         },
         {
           "text": "Ten million registered users tells you little without active-user rates, payload sizes, access skew, and reliability objectives.",
           "spoken": "Ten million registered users tells you little without active-user rates, payload sizes, access skew, and reliability objectives.",
-          "start": 31.4,
-          "duration": 6.8
+          "start": 34.936,
+          "duration": 8.597333333333333,
+          "path": ".cache/speech/82d3953469fc51a218eccc5c.wav"
         },
         {
           "text": "Scale the measured workload and the required failure tolerance.",
           "spoken": "Scale the measured workload and the required failure tolerance.",
-          "start": 38.32,
-          "duration": 3.6
+          "start": 43.653333333333336,
+          "duration": 3.6906666666666665,
+          "path": ".cache/speech/fc2afe352e589c5f60ed1c8d.wav"
         }
       ]
     },
@@ -12682,44 +12689,50 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6256.958333333333,
-      "duration": 41.833333333333336,
+      "start": 6262.375,
+      "duration": 47.416666666666664,
       "sentences": [
         {
           "text": "As the single host becomes constrained, separate the database and large object storage from the application.",
           "spoken": "As the single host becomes constrained, separate the database and large object storage from the application.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 6.8053333333333335,
+          "path": ".cache/speech/7ef50fbd74f0d144918bb83b.wav"
         },
         {
           "text": "This permits independent capacity and lifecycle management.",
           "spoken": "This permits independent capacity and lifecycle management.",
-          "start": 7.32,
-          "duration": 2.8
+          "start": 7.725333333333333,
+          "duration": 3.9466666666666668,
+          "path": ".cache/speech/f3f4221bd05b1e666c409162.wav"
         },
         {
           "text": "Put public request handling at a controlled edge and restrict database access to the services that require it.",
           "spoken": "Put public request handling at a controlled edge and restrict database access to the services that require it.",
-          "start": 10.24,
-          "duration": 7.2
+          "start": 11.792,
+          "duration": 6.784,
+          "path": ".cache/speech/57f339b9638b48a47532c0ee.wav"
         },
         {
           "text": "Use encryption, scoped credentials, backup policy, and network controls.",
           "spoken": "Use encryption, scoped credentials, backup policy, and network controls.",
-          "start": 17.56,
-          "duration": 3.6
+          "start": 18.696,
+          "duration": 4.373333333333333,
+          "path": ".cache/speech/741a572234112184a2d73114.wav"
         },
         {
           "text": "The source discusses blocking unnecessary outbound traffic; implement an explicit egress policy rather than blindly preventing legitimate database, object-storage, update, or provider connections.",
           "spoken": "The source discusses blocking unnecessary outbound traffic; implement an explicit egress policy rather than blindly preventing legitimate database, object-storage, update, or provider connections.",
-          "start": 21.28,
-          "duration": 9.2
+          "start": 23.189333333333334,
+          "duration": 13.418666666666667,
+          "path": ".cache/speech/da55a6df21c8dd9800849f5f.wav"
         },
         {
           "text": "Every new component introduces configuration and failure modes, so add it for a specific benefit and test the new request path before removing the old one.",
           "spoken": "Every new component introduces configuration and failure modes, so add it for a specific benefit and test the new request path before removing the old one.",
-          "start": 30.6,
-          "duration": 10.4
+          "start": 36.728,
+          "duration": 9.877333333333333,
+          "path": ".cache/speech/780b025ccf1d09d93293703a.wav"
         }
       ]
     },
@@ -12741,56 +12754,64 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6298.791666666667,
-      "duration": 43.25,
+      "start": 6309.791666666667,
+      "duration": 48.583333333333336,
       "sentences": [
         {
           "text": "When the application tier needs availability or more capacity, place multiple replaceable replicas behind a redundant load-balancing layer.",
           "spoken": "When the application tier needs availability or more capacity, place multiple replaceable replicas behind a redundant load-balancing layer.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 9.045333333333334,
+          "path": ".cache/speech/3c643656f629ae5a07ba7c0d.wav"
         },
         {
           "text": "Externalize authoritative sessions and user files, and spread instances across the intended failure domains.",
           "spoken": "Externalize authoritative sessions and user files, and spread instances across the intended failure domains.",
-          "start": 8.12,
-          "duration": 5.6
+          "start": 9.965333333333334,
+          "duration": 6.72,
+          "path": ".cache/speech/47558acdaa463085dbfa07f4.wav"
         },
         {
           "text": "Health checks, draining, startup behavior, and deployment compatibility become necessary.",
           "spoken": "Health checks, draining, startup behavior, and deployment compatibility become necessary.",
-          "start": 13.84,
-          "duration": 4
+          "start": 16.805333333333333,
+          "duration": 5.354666666666667,
+          "path": ".cache/speech/5c67fad834a515cfc293da53.wav"
         },
         {
           "text": "A content delivery network can offload eligible static and public content.",
           "spoken": "A content delivery network can offload eligible static and public content.",
-          "start": 17.96,
-          "duration": 4.4
+          "start": 22.28,
+          "duration": 4.672,
+          "path": ".cache/speech/5b2788b130e752fe8794a4c3.wav"
         },
         {
           "text": "This stage may improve resilience even when average traffic is small.",
           "spoken": "This stage may improve resilience even when average traffic is small.",
-          "start": 22.48,
-          "duration": 4.4
+          "start": 27.072,
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/464a553ad649bd5f392b795f.wav"
         },
         {
           "text": "Conversely, adding more web servers does not help a saturated shared database.",
           "spoken": "Conversely, adding more web servers does not help a saturated shared database.",
-          "start": 27,
-          "duration": 4.8
+          "start": 31.373333333333335,
+          "duration": 4.757333333333333,
+          "path": ".cache/speech/0c554bbee31f61c53116c42c.wav"
         },
         {
           "text": "Preserve the connection and concurrency budget of every dependency as the application fleet grows.",
           "spoken": "Preserve the connection and concurrency budget of every dependency as the application fleet grows.",
-          "start": 31.92,
-          "duration": 5.6
+          "start": 36.25066666666667,
+          "duration": 6.1226666666666665,
+          "path": ".cache/speech/7cce556294bb4e244ebf1c23.wav"
         },
         {
           "text": "Architecture changes should follow the bottleneck, not a preprinted ladder of components.",
           "spoken": "Architecture changes should follow the bottleneck, not a preprinted ladder of components.",
-          "start": 37.64,
-          "duration": 4.8
+          "start": 42.49333333333333,
+          "duration": 5.269333333333333,
+          "path": ".cache/speech/5719d9db1e75506600a4c938.wav"
         }
       ]
     },
@@ -12812,44 +12833,50 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6342.041666666667,
-      "duration": 41.833333333333336,
+      "start": 6358.375,
+      "duration": 47,
       "sentences": [
         {
           "text": "For a read-heavy workload, begin with query plans, indexes, database buffers, and unnecessary application queries.",
           "spoken": "For a read-heavy workload, begin with query plans, indexes, database buffers, and unnecessary application queries.",
           "start": 0.8,
-          "duration": 6
+          "duration": 7.744,
+          "path": ".cache/speech/b6fdb9feaa82b0a6bb748c16.wav"
         },
         {
           "text": "Add an application cache where repeated work and freshness requirements justify it.",
           "spoken": "Add an application cache where repeated work and freshness requirements justify it.",
-          "start": 6.92,
-          "duration": 4.8
+          "start": 8.664,
+          "duration": 5.12,
+          "path": ".cache/speech/4fa4eeaeab610b9719b45347.wav"
         },
         {
           "text": "Route eligible reads to replicas, with a strategy for read-your-writes and lag.",
           "spoken": "Route eligible reads to replicas, with a strategy for read-your-writes and lag.",
-          "start": 11.84,
-          "duration": 4.8
+          "start": 13.904,
+          "duration": 4.714666666666667,
+          "path": ".cache/speech/ec348aff29cc9b3f41380be4.wav"
         },
         {
           "text": "These measures may support a large workload without sharding.",
           "spoken": "These measures may support a large workload without sharding.",
-          "start": 16.76,
-          "duration": 3.6
+          "start": 18.738666666666667,
+          "duration": 3.6266666666666665,
+          "path": ".cache/speech/f40f10a40d71696c10cdaddd.wav"
         },
         {
           "text": "The source's forty thousand reads and four hundred writes per second are assumptions, not universal limits for a single database; modern systems vary widely by schema, transaction complexity, hardware, and durability policy.",
           "spoken": "The source's forty thousand reads and four hundred writes per second are assumptions, not universal limits for a single database; modern systems vary widely by schema, transaction complexity, hardware, and durability policy.",
-          "start": 20.48,
-          "duration": 12.8
+          "start": 22.485333333333333,
+          "duration": 14.890666666666666,
+          "path": ".cache/speech/5f0153b148be48c9e636d0a5.wav"
         },
         {
           "text": "Benchmark your operations at the required latency and failure tolerance before concluding that a new storage architecture is necessary.",
           "spoken": "Benchmark your operations at the required latency and failure tolerance before concluding that a new storage architecture is necessary.",
-          "start": 33.4,
-          "duration": 7.6
+          "start": 37.496,
+          "duration": 8.704,
+          "path": ".cache/speech/9d78791dd63b23210b014aa5.wav"
         }
       ]
     },
@@ -12871,44 +12898,50 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6383.875,
-      "duration": 39,
+      "start": 6405.375,
+      "duration": 47.125,
       "sentences": [
         {
           "text": "Move work that need not finish immediately, such as thumbnail generation, email delivery, and analytical reports, into durable asynchronous pipelines.",
           "spoken": "Move work that need not finish immediately, such as thumbnail generation, email delivery, and analytical reports, into durable asynchronous pipelines.",
           "start": 0.8,
-          "duration": 8
+          "duration": 9.770666666666667,
+          "path": ".cache/speech/84a2e05cf29cf78000e75d0e.wav"
         },
         {
           "text": "Separate large analytical scans from latency-sensitive transactional traffic when they interfere.",
           "spoken": "Separate large analytical scans from latency-sensitive transactional traffic when they interfere.",
-          "start": 8.92,
-          "duration": 4.4
+          "start": 10.690666666666667,
+          "duration": 6.250666666666667,
+          "path": ".cache/speech/af44e37f8dca15f07d000769.wav"
         },
         {
           "text": "Scale worker pools according to queue age and downstream limits, not only queue depth.",
           "spoken": "Scale worker pools according to queue age and downstream limits, not only queue depth.",
-          "start": 13.44,
-          "duration": 5.6
+          "start": 17.061333333333334,
+          "duration": 5.034666666666666,
+          "path": ".cache/speech/57b3bb0139621cebfb0f11af.wav"
         },
         {
           "text": "Autoscaling can reduce idle cost, but requires safe minimum capacity, warm-up planning, quotas, and overload behavior.",
           "spoken": "Autoscaling can reduce idle cost, but requires safe minimum capacity, warm-up planning, quotas, and overload behavior.",
-          "start": 19.16,
-          "duration": 6.4
+          "start": 22.216,
+          "duration": 8.277333333333333,
+          "path": ".cache/speech/a765220e2afaca8de6897542.wav"
         },
         {
           "text": "A small team benefits from fewer independently operated systems.",
           "spoken": "A small team benefits from fewer independently operated systems.",
-          "start": 25.68,
-          "duration": 3.6
+          "start": 30.613333333333333,
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/73fe9f9cadb2ad36a8ce9629.wav"
         },
         {
           "text": "Choose a specialized store or service only when its workload advantage exceeds the additional burden of integration, observability, security, and data-lifecycle management.",
           "spoken": "Choose a specialized store or service only when its workload advantage exceeds the additional burden of integration, observability, security, and data-lifecycle management.",
-          "start": 29.4,
-          "duration": 8.8
+          "start": 34.91466666666667,
+          "duration": 11.392,
+          "path": ".cache/speech/e4e738ec1305632e0faff2ee.wav"
         }
       ]
     },
@@ -12930,44 +12963,50 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6422.875,
-      "duration": 40.208333333333336,
+      "start": 6452.5,
+      "duration": 48.25,
       "sentences": [
         {
           "text": "Eventually storage volume, write throughput, tenant isolation, or operational constraints may justify partitioning.",
           "spoken": "Eventually storage volume, write throughput, tenant isolation, or operational constraints may justify partitioning.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 7.594666666666667,
+          "path": ".cache/speech/19312f3f720d33667fba4078.wav"
         },
         {
           "text": "Choose a key that spreads actual work while keeping important transactions local.",
           "spoken": "Choose a key that spreads actual work while keeping important transactions local.",
-          "start": 6.12,
-          "duration": 4.8
+          "start": 8.514666666666667,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/a258fe9bd0068992d00f1b9d.wav"
         },
         {
           "text": "Plan routing, rebalancing, backups, and cross-shard queries before moving production traffic.",
           "spoken": "Plan routing, rebalancing, backups, and cross-shard queries before moving production traffic.",
-          "start": 11.04,
-          "duration": 4.4
+          "start": 13.264,
+          "duration": 5.589333333333333,
+          "path": ".cache/speech/53b8c075a53d1b591ea2fc88.wav"
         },
         {
           "text": "Multi-region deployment is another independent decision: nearby reads are easier than globally ordered low-latency writes.",
           "spoken": "Multi-region deployment is another independent decision: nearby reads are easier than globally ordered low-latency writes.",
-          "start": 15.56,
-          "duration": 6
+          "start": 18.973333333333333,
+          "duration": 8.064,
+          "path": ".cache/speech/451d606efcf5e4f45b2165ad.wav"
         },
         {
           "text": "A home-region ownership model may be simpler than unrestricted active-active mutation.",
           "spoken": "A home-region ownership model may be simpler than unrestricted active-active mutation.",
-          "start": 21.68,
-          "duration": 4.4
+          "start": 27.157333333333334,
+          "duration": 5.333333333333333,
+          "path": ".cache/speech/ed63ba9c2cdd4b7a8d4bcc30.wav"
         },
         {
           "text": "Preserve the same reasoning loop throughout: measure, identify the bottleneck or reliability gap, compare alternatives, implement the smallest sufficient change, and measure again under normal load and the failure you claim to survive.",
           "spoken": "Preserve the same reasoning loop throughout: measure, identify the bottleneck or reliability gap, compare alternatives, implement the smallest sufficient change, and measure again under normal load and the failure you claim to survive.",
-          "start": 26.2,
-          "duration": 13.2
+          "start": 32.61066666666667,
+          "duration": 14.826666666666666,
+          "path": ".cache/speech/a9ac68afb29342cdce504eb0.wav"
         }
       ]
     },
@@ -12989,62 +13028,71 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6463.083333333333,
-      "duration": 43.791666666666664,
+      "start": 6500.75,
+      "duration": 41.291666666666664,
       "sentences": [
         {
           "text": "Review a large final architecture and justify every component.",
           "spoken": "Review a large final architecture and justify every component.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 4.2026666666666666,
+          "path": ".cache/speech/d2288c9e50629165c444a94a.wav"
         },
         {
           "text": "If the cache disappears, which objective fails and how does the origin stay safe?",
           "spoken": "If the cache disappears, which objective fails and how does the origin stay safe?",
-          "start": 4.52,
-          "duration": 5.6
+          "start": 5.1226666666666665,
+          "duration": 4.992,
+          "path": ".cache/speech/3a861c169427e5b33cbdc6bc.wav"
         },
         {
           "text": "If search is unavailable, can users still create content?",
           "spoken": "If search is unavailable, can users still create content?",
-          "start": 10.24,
-          "duration": 3.6
+          "start": 10.234666666666667,
+          "duration": 3.456,
+          "path": ".cache/speech/c1c8ae293665e1ec912e6fdd.wav"
         },
         {
           "text": "If one region is lost, where is the latest acknowledged data?",
           "spoken": "If one region is lost, where is the latest acknowledged data?",
-          "start": 13.96,
-          "duration": 4.4
+          "start": 13.810666666666666,
+          "duration": 3.7333333333333334,
+          "path": ".cache/speech/a6500d64ea8fa760d2724c6b.wav"
         },
         {
           "text": "If the queue is delayed, what state does the user see?",
           "spoken": "If the queue is delayed, what state does the user see?",
-          "start": 18.48,
-          "duration": 4.4
+          "start": 17.664,
+          "duration": 3.008,
+          "path": ".cache/speech/338066a19ec255c08e163f68.wav"
         },
         {
           "text": "Identify components that were added out of habit and remove them from the baseline.",
           "spoken": "Identify components that were added out of habit and remove them from the baseline.",
-          "start": 23,
-          "duration": 5.6
+          "start": 20.792,
+          "duration": 4.672,
+          "path": ".cache/speech/256fd7ffe994e390a37661e7.wav"
         },
         {
           "text": "Then summarize the next three scaling decisions and the measurements that would trigger them.",
           "spoken": "Then summarize the next three scaling decisions and the measurements that would trigger them.",
-          "start": 28.72,
-          "duration": 5.6
+          "start": 25.584,
+          "duration": 4.714666666666667,
+          "path": ".cache/speech/70f411e7233f6181ca0104c4.wav"
         },
         {
           "text": "The strongest takeaway from the Primer's evolution exercise is not an AWS product list.",
           "spoken": "The strongest takeaway from the Primer's evolution exercise is not an AWS product list.",
-          "start": 34.44,
-          "duration": 5.6
+          "start": 30.418666666666667,
+          "duration": 5.824,
+          "path": ".cache/speech/6c0b8288ba20747d32e55d11.wav"
         },
         {
           "text": "It is disciplined, observable, reversible architectural growth.",
           "spoken": "It is disciplined, observable, reversible architectural growth.",
-          "start": 40.16,
-          "duration": 2.8
+          "start": 36.36266666666667,
+          "duration": 4.096,
+          "path": ".cache/speech/369a8c796d16bc9d828216ce.wav"
         }
       ]
     },
@@ -13067,44 +13115,50 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6506.875,
-      "duration": 39,
+      "start": 6542.041666666667,
+      "duration": 46.583333333333336,
       "sentences": [
         {
           "text": "For a messaging service, distinguish server acceptance, recipient-device delivery, and human read receipts.",
           "spoken": "For a messaging service, distinguish server acceptance, recipient-device delivery, and human read receipts.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 6.464,
+          "path": ".cache/speech/75599119b40027c04f721a55.wav"
         },
         {
           "text": "They are different events with different uncertainty.",
           "spoken": "They are different events with different uncertainty.",
-          "start": 6.12,
-          "duration": 2.8
+          "start": 7.384,
+          "duration": 2.56,
+          "path": ".cache/speech/24d42282aa835454b0a2a568.wav"
         },
         {
           "text": "Start with one-to-one text, offline delivery, and multiple devices; group chat and end-to-end encryption add separate requirements.",
           "spoken": "Start with one-to-one text, offline delivery, and multiple devices; group chat and end-to-end encryption add separate requirements.",
-          "start": 9.04,
-          "duration": 6.8
+          "start": 10.064,
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/5a0f03c2016ed5cd04659524.wav"
         },
         {
           "text": "A gateway maintains persistent client connections, a message service commits messages, and delivery workers route notifications to connected devices or an offline provider.",
           "spoken": "A gateway maintains persistent client connections, a message service commits messages, and delivery workers route notifications to connected devices or an offline provider.",
-          "start": 15.96,
-          "duration": 9.2
+          "start": 18.397333333333332,
+          "duration": 11.562666666666667,
+          "path": ".cache/speech/4a0dc89bbd927be61a68e7ab.wav"
         },
         {
           "text": "The conversation is a natural ordering boundary, while unrelated conversations can progress independently.",
           "spoken": "The conversation is a natural ordering boundary, while unrelated conversations can progress independently.",
-          "start": 25.28,
-          "duration": 5.2
+          "start": 30.08,
+          "duration": 6.741333333333333,
+          "path": ".cache/speech/fd16c4d8f327f59f4e9c674d.wav"
         },
         {
           "text": "Decide retention, deletion, maximum size, and whether editing or revocation must propagate to devices that already hold a copy.",
           "spoken": "Decide retention, deletion, maximum size, and whether editing or revocation must propagate to devices that already hold a copy.",
-          "start": 30.6,
-          "duration": 7.6
+          "start": 36.94133333333333,
+          "duration": 8.810666666666666,
+          "path": ".cache/speech/58a64d61d2e7748fb039b46b.wav"
         }
       ]
     },
@@ -13127,44 +13181,50 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6545.875,
-      "duration": 40.625,
+      "start": 6588.625,
+      "duration": 41.833333333333336,
       "sentences": [
         {
           "text": "A client sends a stable message identifier so retries after a disconnect can be deduplicated.",
           "spoken": "A client sends a stable message identifier so retries after a disconnect can be deduplicated.",
           "start": 0.8,
-          "duration": 6
+          "duration": 6.144,
+          "path": ".cache/speech/877dfb3ec1be853ca016ecce.wav"
         },
         {
           "text": "The server authorizes conversation membership, commits the message and sequence under the chosen ownership model, and only then acknowledges durable acceptance.",
           "spoken": "The server authorizes conversation membership, commits the message and sequence under the chosen ownership model, and only then acknowledges durable acceptance.",
-          "start": 6.92,
-          "duration": 8.4
+          "start": 7.064,
+          "duration": 9.664,
+          "path": ".cache/speech/3d1d963d955ba3b0764711c4.wav"
         },
         {
           "text": "A connection gateway is not the durable source of truth.",
           "spoken": "A connection gateway is not the durable source of truth.",
-          "start": 15.44,
-          "duration": 4
+          "start": 16.848,
+          "duration": 3.328,
+          "path": ".cache/speech/b9188113c53d4f3183dd701f.wav"
         },
         {
           "text": "On reconnect, a device presents its last acknowledged cursor and fetches later messages in bounded pages.",
           "spoken": "On reconnect, a device presents its last acknowledged cursor and fetches later messages in bounded pages.",
-          "start": 19.56,
-          "duration": 6.4
+          "start": 20.296,
+          "duration": 7.018666666666666,
+          "path": ".cache/speech/9ff0b76c58e14c635f9d9d4d.wav"
         },
         {
           "text": "Sequence gaps indicate missing data, but ordering and gap repair must account for deletion and retention.",
           "spoken": "Sequence gaps indicate missing data, but ordering and gap repair must account for deletion and retention.",
-          "start": 26.08,
-          "duration": 6.4
+          "start": 27.434666666666665,
+          "duration": 6.549333333333333,
+          "path": ".cache/speech/b6fc0ffe2118135dcd2ad8f5.wav"
         },
         {
           "text": "A client may optimistically display a pending message while clearly distinguishing it from one the service has accepted.",
           "spoken": "A client may optimistically display a pending message while clearly distinguishing it from one the service has accepted.",
-          "start": 32.6,
-          "duration": 7.2
+          "start": 34.104,
+          "duration": 6.890666666666666,
+          "path": ".cache/speech/7a913b9639c760b7e3821bf6.wav"
         }
       ]
     },
@@ -13187,50 +13247,57 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6586.5,
-      "duration": 40.75,
+      "start": 6630.458333333333,
+      "duration": 45.416666666666664,
       "sentences": [
         {
           "text": "Presence is usually approximate.",
           "spoken": "Presence is usually approximate.",
           "start": 0.8,
-          "duration": 1.6
+          "duration": 1.9413333333333334,
+          "path": ".cache/speech/2728a8aa96939e73d57d328a.wav"
         },
         {
           "text": "A gateway periodically renews a short-lived session record mapping a user or device to its current connection owner.",
           "spoken": "A gateway periodically renews a short-lived session record mapping a user or device to its current connection owner.",
-          "start": 2.52,
-          "duration": 7.2
+          "start": 2.8613333333333335,
+          "duration": 7.381333333333333,
+          "path": ".cache/speech/d16df89c0fe9838c0d601da9.wav"
         },
         {
           "text": "Missing heartbeats eventually expire the lease, but network loss and suspended mobile clients make immediate certainty impossible.",
           "spoken": "Missing heartbeats eventually expire the lease, but network loss and suspended mobile clients make immediate certainty impossible.",
-          "start": 9.84,
-          "duration": 6.8
+          "start": 10.362666666666666,
+          "duration": 8.085333333333333,
+          "path": ".cache/speech/71e2b3c7b784b54ce165d25c.wav"
         },
         {
           "text": "Treat online status as a hint rather than an authorization or financial signal.",
           "spoken": "Treat online status as a hint rather than an authorization or financial signal.",
-          "start": 16.76,
-          "duration": 5.2
+          "start": 18.568,
+          "duration": 5.205333333333333,
+          "path": ".cache/speech/1320627ee0cd3bac322ccbb2.wav"
         },
         {
           "text": "Keep typing indicators ephemeral and droppable.",
           "spoken": "Keep typing indicators ephemeral and droppable.",
-          "start": 22.08,
-          "duration": 2.4
+          "start": 23.893333333333334,
+          "duration": 3.050666666666667,
+          "path": ".cache/speech/b715524ae1850fd606ade4ad.wav"
         },
         {
           "text": "A regional failure can force millions of clients to reconnect, so add randomized backoff, admission limits, and enough authentication capacity.",
           "spoken": "A regional failure can force millions of clients to reconnect, so add randomized backoff, admission limits, and enough authentication capacity.",
-          "start": 24.6,
-          "duration": 8
+          "start": 27.064,
+          "duration": 9.365333333333334,
+          "path": ".cache/speech/a02cb35bd41041f0283b1ff4.wav"
         },
         {
           "text": "Design session ownership changes so an old gateway cannot continue delivering conflicting state after a device has moved.",
           "spoken": "Design session ownership changes so an old gateway cannot continue delivering conflicting state after a device has moved.",
-          "start": 32.72,
-          "duration": 7.2
+          "start": 36.54933333333334,
+          "duration": 8.064,
+          "path": ".cache/speech/8a34807ff2a13bba84b4a659.wav"
         }
       ]
     },
@@ -13253,50 +13320,57 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6627.25,
-      "duration": 40.333333333333336,
+      "start": 6675.875,
+      "duration": 44.791666666666664,
       "sentences": [
         {
           "text": "For small groups, writing delivery references to each member's inbox can simplify offline retrieval.",
           "spoken": "For small groups, writing delivery references to each member's inbox can simplify offline retrieval.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 6.4,
+          "path": ".cache/speech/ab69b2ac093a4968ce6be206.wav"
         },
         {
           "text": "For very large groups, a shared conversation log with per-device cursors avoids enormous fanout.",
           "spoken": "For very large groups, a shared conversation log with per-device cursors avoids enormous fanout.",
-          "start": 6.52,
-          "duration": 5.6
+          "start": 7.32,
+          "duration": 6.250666666666667,
+          "path": ".cache/speech/2738dbc6ec56c7a411ccacc0.wav"
         },
         {
           "text": "A hybrid can separate notification fanout from message storage.",
           "spoken": "A hybrid can separate notification fanout from message storage.",
-          "start": 12.24,
-          "duration": 3.6
+          "start": 13.690666666666667,
+          "duration": 3.7333333333333334,
+          "path": ".cache/speech/35a1bf90e90184b70e8f364d.wav"
         },
         {
           "text": "Authorize membership at the appropriate time and define whether joining grants access to earlier history.",
           "spoken": "Authorize membership at the appropriate time and define whether joining grants access to earlier history.",
-          "start": 15.96,
-          "duration": 6
+          "start": 17.544,
+          "duration": 6.144,
+          "path": ".cache/speech/db71fa16c282629f2e194cea.wav"
         },
         {
           "text": "If end-to-end encryption is required, group membership changes affect keys, device verification, backups, and recovery.",
           "spoken": "If end-to-end encryption is required, group membership changes affect keys, device verification, backups, and recovery.",
-          "start": 22.08,
-          "duration": 6
+          "start": 23.808,
+          "duration": 7.936,
+          "path": ".cache/speech/84833d89d9ec234bb38f6594.wav"
         },
         {
           "text": "The server cannot casually search or moderate plaintext it does not possess.",
           "spoken": "The server cannot casually search or moderate plaintext it does not possess.",
-          "start": 28.2,
-          "duration": 4.8
+          "start": 31.864,
+          "duration": 4.544,
+          "path": ".cache/speech/ef89cbee86c1dcf882534296.wav"
         },
         {
           "text": "State the encryption model explicitly instead of adding an encryption icon to an otherwise unchanged architecture.",
           "spoken": "State the encryption model explicitly instead of adding an encryption icon to an otherwise unchanged architecture.",
-          "start": 33.12,
-          "duration": 6.4
+          "start": 36.528,
+          "duration": 7.445333333333333,
+          "path": ".cache/speech/34ba26967d9b0d983aa47d47.wav"
         }
       ]
     },
@@ -13319,50 +13393,57 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6667.583333333333,
-      "duration": 40.75,
+      "start": 6720.666666666667,
+      "duration": 47.791666666666664,
       "sentences": [
         {
           "text": "A notification pipeline consumes business events, resolves recipient preferences, and creates stable delivery intents.",
           "spoken": "A notification pipeline consumes business events, resolves recipient preferences, and creates stable delivery intents.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 7.658666666666667,
+          "path": ".cache/speech/b023182a02e8d6341eb3bbdf.wav"
         },
         {
           "text": "Channel workers handle email, push, or SMS with provider-specific budgets, retry policies, and idempotency support.",
           "spoken": "Channel workers handle email, push, or SMS with provider-specific budgets, retry policies, and idempotency support.",
-          "start": 6.52,
-          "duration": 6
+          "start": 8.578666666666667,
+          "duration": 8.170666666666667,
+          "path": ".cache/speech/556652fbb7abb09699ef609f.wav"
         },
         {
           "text": "Apply opt-outs, quiet hours, priority, and suppression before sending.",
           "spoken": "Apply opt-outs, quiet hours, priority, and suppression before sending.",
-          "start": 12.64,
-          "duration": 3.6
+          "start": 16.869333333333334,
+          "duration": 4.352,
+          "path": ".cache/speech/889244c237222825352d0d0f.wav"
         },
         {
           "text": "Separate a transactional security alert from a promotional recommendation; their risk and delivery policies differ.",
           "spoken": "Separate a transactional security alert from a promotional recommendation; their risk and delivery policies differ.",
-          "start": 16.36,
-          "duration": 6
+          "start": 21.341333333333335,
+          "duration": 7.1466666666666665,
+          "path": ".cache/speech/817dd808b3de46ce75c2620b.wav"
         },
         {
           "text": "Store provider response and attempt history without exposing sensitive content.",
           "spoken": "Store provider response and attempt history without exposing sensitive content.",
-          "start": 22.48,
-          "duration": 4
+          "start": 28.608,
+          "duration": 4.970666666666666,
+          "path": ".cache/speech/c7e2e10d66b2db911c30ed08.wav"
         },
         {
           "text": "A provider accepting a request is not proof that the user received or read it.",
           "spoken": "A provider accepting a request is not proof that the user received or read it.",
-          "start": 26.6,
-          "duration": 6
+          "start": 33.69866666666667,
+          "duration": 4.949333333333334,
+          "path": ".cache/speech/14625626c3c593fab617f151.wav"
         },
         {
           "text": "Use callbacks and reconciliation where available, and define how duplicate business events and delayed preference changes are handled.",
           "spoken": "Use callbacks and reconciliation where available, and define how duplicate business events and delayed preference changes are handled.",
-          "start": 32.72,
-          "duration": 7.2
+          "start": 38.768,
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/de9150faec60dad640a22160.wav"
         }
       ]
     },
@@ -13385,44 +13466,50 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6708.333333333333,
-      "duration": 40.625,
+      "start": 6768.458333333333,
+      "duration": 42.875,
       "sentences": [
         {
           "text": "A user says a message appeared on their phone but never on their laptop.",
           "spoken": "A user says a message appeared on their phone but never on their laptop.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/b11c306d8c7c6be09b287ead.wav"
         },
         {
           "text": "Trace the stable message identity through server acceptance, durable storage, gateway routing, provider attempts, and each device's cursor.",
           "spoken": "Trace the stable message identity through server acceptance, durable storage, gateway routing, provider attempts, and each device's cursor.",
-          "start": 6.52,
-          "duration": 7.2
+          "start": 5.101333333333334,
+          "duration": 8.938666666666666,
+          "path": ".cache/speech/277d35922f8e612c513cc001.wav"
         },
         {
           "text": "The fix should replay missing history from the durable conversation store, not depend on an old gateway still having memory.",
           "spoken": "The fix should replay missing history from the durable conversation store, not depend on an old gateway still having memory.",
-          "start": 13.84,
-          "duration": 8
+          "start": 14.16,
+          "duration": 7.552,
+          "path": ".cache/speech/ab349653e77af3d8d524fa04.wav"
         },
         {
           "text": "Deduplicate client display and handle edits and deletions as versioned operations.",
           "spoken": "Deduplicate client display and handle edits and deletions as versioned operations.",
-          "start": 21.96,
-          "duration": 4.4
+          "start": 21.832,
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/8331c8f53647aad5198ad8e2.wav"
         },
         {
           "text": "Explain whether receipts mean any device or every device, and which cursor survives a reinstallation.",
           "spoken": "Explain whether receipts mean any device or every device, and which cursor survives a reinstallation.",
-          "start": 26.48,
-          "duration": 6
+          "start": 27.349333333333334,
+          "duration": 6.357333333333333,
+          "path": ".cache/speech/fb2065f9c98303375e019eaf.wav"
         },
         {
           "text": "This decomposition turns a vague messaging problem into explicit state transitions that can be observed, tested, and repaired.",
           "spoken": "This decomposition turns a vague messaging problem into explicit state transitions that can be observed, tested, and repaired.",
-          "start": 32.6,
-          "duration": 7.2
+          "start": 33.82666666666667,
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/d6a926b66f411aa8ccda619d.wav"
         }
       ]
     },
@@ -13445,7 +13532,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6748.958333333333,
+      "start": 6811.333333333333,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -13505,7 +13592,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6790.375,
+      "start": 6852.75,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13571,7 +13658,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6834.333333333333,
+      "start": 6896.708333333333,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -13637,7 +13724,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6875.875,
+      "start": 6938.25,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13704,7 +13791,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6919.833333333333,
+      "start": 6982.208333333333,
       "duration": 40.75,
       "sentences": [
         {
@@ -13770,7 +13857,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6960.583333333333,
+      "start": 7022.958333333333,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -13836,7 +13923,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7004.125,
+      "start": 7066.5,
       "duration": 42.75,
       "sentences": [
         {
@@ -13902,7 +13989,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7046.875,
+      "start": 7109.25,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -13962,7 +14049,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7088.708333333333,
+      "start": 7151.083333333333,
       "duration": 43,
       "sentences": [
         {
@@ -14022,7 +14109,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7131.708333333333,
+      "start": 7194.083333333333,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -14082,7 +14169,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7173.916666666667,
+      "start": 7236.291666666667,
       "duration": 39.958333333333336,
       "sentences": [
         {
@@ -14148,7 +14235,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7213.875,
+      "start": 7276.25,
       "duration": 42.625,
       "sentences": [
         {
@@ -14208,7 +14295,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7256.5,
+      "start": 7318.875,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14274,7 +14361,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7298.833333333333,
+      "start": 7361.208333333333,
       "duration": 40.041666666666664,
       "sentences": [
         {
@@ -14346,7 +14433,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7338.875,
+      "start": 7401.25,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -14412,7 +14499,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7380.833333333333,
+      "start": 7443.208333333333,
       "duration": 42.041666666666664,
       "sentences": [
         {
@@ -14484,7 +14571,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7422.875,
+      "start": 7485.25,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14550,7 +14637,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7466.416666666667,
+      "start": 7528.791666666667,
       "duration": 40.75,
       "sentences": [
         {
@@ -14616,7 +14703,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7507.166666666667,
+      "start": 7569.541666666667,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14681,7 +14768,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7550.708333333333,
+      "start": 7613.083333333333,
       "duration": 43.25,
       "sentences": [
         {
@@ -14752,7 +14839,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7593.958333333333,
+      "start": 7656.333333333333,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14817,7 +14904,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7636.291666666667,
+      "start": 7698.666666666667,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -14882,7 +14969,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7680.625,
+      "start": 7743,
       "duration": 41,
       "sentences": [
         {
@@ -14941,7 +15028,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7721.625,
+      "start": 7784,
       "duration": 42.75,
       "sentences": [
         {
@@ -15006,7 +15093,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7764.375,
+      "start": 7826.75,
       "duration": 43,
       "sentences": [
         {
@@ -15066,7 +15153,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7807.375,
+      "start": 7869.75,
       "duration": 41,
       "sentences": [
         {
@@ -15126,7 +15213,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7848.375,
+      "start": 7910.75,
       "duration": 39.666666666666664,
       "sentences": [
         {
@@ -15198,7 +15285,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7888.041666666667,
+      "start": 7950.416666666667,
       "duration": 43.125,
       "sentences": [
         {
@@ -15264,7 +15351,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7931.166666666667,
+      "start": 7993.541666666667,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15330,7 +15417,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7973.5,
+      "start": 8035.875,
       "duration": 43.125,
       "sentences": [
         {
@@ -15396,7 +15483,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8016.625,
+      "start": 8079,
       "duration": 45.958333333333336,
       "sentences": [
         {
@@ -15465,7 +15552,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8062.583333333333,
+      "start": 8124.958333333333,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -15533,7 +15620,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8104.125,
+      "start": 8166.5,
       "duration": 43.416666666666664,
       "sentences": [
         {
@@ -15596,7 +15683,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8147.541666666667,
+      "start": 8209.916666666666,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -15665,7 +15752,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8189.5,
+      "start": 8251.875,
       "duration": 42.625,
       "sentences": [
         {
@@ -15727,7 +15814,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8232.125,
+      "start": 8294.5,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -15789,7 +15876,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8273.541666666666,
+      "start": 8335.916666666666,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -15858,7 +15945,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8317.5,
+      "start": 8379.875,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -15921,7 +16008,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8359.333333333334,
+      "start": 8421.708333333334,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -15984,7 +16071,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8401.541666666666,
+      "start": 8463.916666666666,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -16053,7 +16140,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8443.875,
+      "start": 8506.25,
       "duration": 43,
       "sentences": [
         {
@@ -16117,7 +16204,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8486.875,
+      "start": 8549.25,
       "duration": 40.625,
       "sentences": [
         {
@@ -16180,7 +16267,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8527.5,
+      "start": 8589.875,
       "duration": 45,
       "sentences": [
         {
@@ -16258,7 +16345,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8572.5,
+      "start": 8634.875,
       "duration": 45.25,
       "sentences": [
         {
@@ -16331,7 +16418,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8617.75,
+      "start": 8680.125,
       "duration": 43,
       "sentences": [
         {
@@ -16391,7 +16478,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8660.75,
+      "start": 8723.125,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16451,7 +16538,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8702.583333333334,
+      "start": 8764.958333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -16517,7 +16604,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8745.708333333334,
+      "start": 8808.083333333334,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16577,7 +16664,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8787.916666666666,
+      "start": 8850.291666666666,
       "duration": 45.25,
       "sentences": [
         {
@@ -16654,7 +16741,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8833.166666666666,
+      "start": 8895.541666666666,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -16726,7 +16813,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8877.5,
+      "start": 8939.875,
       "duration": 43,
       "sentences": [
         {
@@ -16791,7 +16878,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8920.5,
+      "start": 8982.875,
       "duration": 44.708333333333336,
       "sentences": [
         {
@@ -16880,7 +16967,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8965.208333333334,
+      "start": 9027.583333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -16951,7 +17038,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9008.333333333334,
+      "start": 9070.708333333334,
       "duration": 47.083333333333336,
       "sentences": [
         {
@@ -17017,7 +17104,7 @@
       ]
     }
   ],
-  "duration": 9055.416666666666,
+  "duration": 9117.791666666666,
   "ready": false,
   "narrationWords": 20328
 }

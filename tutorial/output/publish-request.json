@@ -1,5 +1,8 @@
 {
   "state": "probe",
-  "url": "https://3000-iu26t1zqq46xy76n44vwb.e2b.app/output/.qa/publish-probe.txt",
-  "sha256": "43d02e071361676d2acc1b7ead9e021b21f2d0f8a4b14da948003423e42edaed"
+  "format": "github-git-blobs-v1",
+  "sha256": "43d02e071361676d2acc1b7ead9e021b21f2d0f8a4b14da948003423e42edaed",
+  "parts": [
+    {"sha": "609ee87886d8dd9e7a297dfb3c9a9a30fd67fa12", "bytes": 52}
+  ]
 }

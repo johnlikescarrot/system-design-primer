@@ -6,6 +6,7 @@ output/*.m4a
 output/*.aac
 output/*.jpg
 output/*.png
+output/.qa/
 output/frames/
 output/segments/
 output/audio/

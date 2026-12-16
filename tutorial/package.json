@@ -11,6 +11,8 @@
     "render": "tsx src/render.ts",
     "verify": "tsx src/verify.ts",
     "test": "tsx --test tests/*.test.ts",
+    "test:helpers": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "release:stage": "tsx src/stage-release.ts",
     "typecheck": "tsc --noEmit",
     "preview": "tsx src/serve.ts"
   },

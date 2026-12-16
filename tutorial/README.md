@@ -12,7 +12,7 @@ In production. The final duration, MP4 download, validation results, and chapter
 - **OpenDesign HyperFrames**: based on OpenDesign's `hyperframes@0.8.1` surface, security-patched to the compatible `0.8.231` runtime, its composition/timeline contract and adapted scaffold; upstream source and Apache-2.0 attribution are in `vendor/open-design/`.
 - Local Kokoro neural narration, following OpenDesign's documented local-TTS approach. No paid APIs or credentials required.
 - H.264 / AAC MP4, captions, chapters, transcript, source audit, study guide.
-- Python helpers only for decoding the upstream Anki/SQLite and OmniGraffle assets and local ONNX inference if needed.
+- Python helpers for static source-asset decoding, local ONNX inference, and the release runner's checksum gate. The course authoring, narration orchestration, composition, capture, media verification, and artifact staging are TypeScript.
 
 The full OpenDesign desktop/agent workspace is not required to reproduce the course. This uses its open video-authoring surface, not its hosted AI service.
 

@@ -43,13 +43,27 @@ def main():
         for sentence in job['sentences']:
             digest=hashlib.sha256(f'{VOICE}|{SPEED}|{EXPECTED}|{sentence}'.encode()).hexdigest()[:24]
             path=CACHE/f'{digest}.wav'
-            if path.exists():info=sf.info(path);frames=info.frames;sr=info.samplerate
-            else:
+            cached = False
+            if path.exists():
+                try:
+                    info=sf.info(path)
+                    cached=(info.frames > 0 and info.samplerate == 24000
+                            and info.channels == 1 and info.subtype == 'PCM_16'
+                            and path.stat().st_size >= info.frames * 2 + 44)
+                    if cached: frames=info.frames;sr=info.samplerate
+                except (RuntimeError, ValueError):
+                    cached = False
+            if not cached:
                 audio,sr=engine.create(sentence,voice=VOICE,speed=SPEED,lang='en-us')
                 if not len(audio) or not np.isfinite(audio).all():raise ValueError(f'Invalid audio: {job["id"]}')
-                sf.write(path,audio,sr,subtype='PCM_16');frames=len(audio)
+                temporary=path.with_suffix('.partial.wav')
+                sf.write(temporary,audio,sr,subtype='PCM_16')
+                temporary.replace(path);frames=len(audio)
             timings.append(dict(text=sentence,path=str(path.relative_to(ROOT)),duration=frames/sr))
-        (CACHE/f'{job["id"]}.json').write_text(json.dumps(dict(id=job['id'],voice=VOICE,speed=SPEED,sentences=timings),indent=2)+'\n')
+        metadata=CACHE/f'{job["id"]}.json'
+        temporary=metadata.with_suffix('.partial.json')
+        temporary.write_text(json.dumps(dict(id=job['id'],voice=VOICE,speed=SPEED,sentences=timings),indent=2)+'\n')
+        temporary.replace(metadata)
         print(json.dumps(dict(scene=job['id'],done=ji+1,total=len(jobs),audioSeconds=round(sum(t['duration'] for t in timings),2),elapsed=round(time.monotonic()-start,1))),flush=True)
 
 if __name__=='__main__':main()

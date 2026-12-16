@@ -157,76 +157,76 @@
     "id": "23",
     "title": "Case study · Scale from one user to millions",
     "start": 6214.208333333333,
-    "duration": 292.66666666666697,
-    "timing": "estimated"
+    "duration": 327.83333333333394,
+    "timing": "measured"
   },
   {
     "id": "24",
     "title": "Extension · Messaging and notifications",
-    "start": 6506.875,
-    "duration": 242.08333333333303,
-    "timing": "estimated"
+    "start": 6542.041666666667,
+    "duration": 269.29166666666606,
+    "timing": "measured"
   },
   {
     "id": "25",
     "title": "Extension · File sync, photos, and video",
-    "start": 6748.958333333333,
+    "start": 6811.333333333333,
     "duration": 255.16666666666697,
     "timing": "estimated"
   },
   {
     "id": "26",
     "title": "Extension · Payments, reservations, and exchanges",
-    "start": 7004.125,
+    "start": 7066.5,
     "duration": 294.70833333333303,
     "timing": "estimated"
   },
   {
     "id": "27",
     "title": "Extension · Search, recommendations, and trends",
-    "start": 7298.833333333333,
+    "start": 7361.208333333333,
     "duration": 251.875,
     "timing": "estimated"
   },
   {
     "id": "28",
     "title": "Extension · Collaborative documents",
-    "start": 7550.708333333333,
+    "start": 7613.083333333333,
     "duration": 256.66666666666697,
     "timing": "estimated"
   },
   {
     "id": "29",
     "title": "Extension · Location, games, and memory reclamation",
-    "start": 7807.375,
+    "start": 7869.75,
     "duration": 255.20833333333303,
     "timing": "estimated"
   },
   {
     "id": "30",
     "title": "Object design · Data structures that survive edge cases",
-    "start": 8062.583333333333,
+    "start": 8124.958333333333,
     "duration": 254.91666666666697,
     "timing": "estimated"
   },
   {
     "id": "31",
     "title": "Object design · Model behavior and lifecycle",
-    "start": 8317.5,
+    "start": 8379.875,
     "duration": 255,
     "timing": "estimated"
   },
   {
     "id": "32",
     "title": "Mock interview · A high-demand ticket sale",
-    "start": 8572.5,
+    "start": 8634.875,
     "duration": 260.66666666666606,
     "timing": "estimated"
   },
   {
     "id": "33",
     "title": "A practice system that keeps improving",
-    "start": 8833.166666666666,
+    "start": 8895.541666666666,
     "duration": 222.25,
     "timing": "estimated"
   }
