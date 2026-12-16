@@ -74,6 +74,10 @@ video/video/
 
 # IPython Notebook templates
 template.ipynb
+
+# Local video production cache (generated models, frames and audio)
+.arena/
+
 # Tutorial production dependencies and generated media
 .venv/
 reasoning-masterclass/node_modules/

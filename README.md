@@ -12,6 +12,8 @@ For a **75-minute narrated edition** with 23 chapters, all eight worked designs,
 
 A separate [13-minute workload-first visual companion](short-masterclass/system-design-masterclass.mp4) includes selectable captions, an original ambient bed, and a detailed [study guide and editable TypeScript/HyperFrames source](short-masterclass/README.md). It is a compact overview (no spoken narration), alongside the longer lessons above.
 
+The [System Design / Field Manual](video-course/README.md) is a separate approximately 65-minute English-narrated MP4 course with 73 scenes, eight chapters, burned-in and selectable English captions, and a transcript. It covers all eight worked systems, six object-oriented exercises, and additional interview drills. The TypeScript sources use OpenDesign/HyperFrames and GSAP; the [complete MP4](video-course/output/system-design-field-manual.mp4) and [chapter files](video-course/output/chapters) are included.
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>

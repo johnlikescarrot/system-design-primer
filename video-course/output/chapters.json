@@ -1,0 +1,566 @@
+{
+  "duration": 3876.8021000000017,
+  "chapters": [
+    {
+      "id": "01",
+      "title": "01 — The field manual & interview method",
+      "start": 0,
+      "end": 417.1403
+    },
+    {
+      "id": "02",
+      "title": "02 — Scalability, networking & availability",
+      "start": 417.1403,
+      "end": 911.8815000000001
+    },
+    {
+      "id": "03",
+      "title": "03 — Databases, caches & queues",
+      "start": 911.8815000000001,
+      "end": 1462.255
+    },
+    {
+      "id": "04",
+      "title": "04 — Communication, security & operations",
+      "start": 1462.255,
+      "end": 1851.5610000000001
+    },
+    {
+      "id": "05",
+      "title": "05 — Worked systems I: content & feeds",
+      "start": 1851.5610000000001,
+      "end": 2289.3778
+    },
+    {
+      "id": "06",
+      "title": "06 — Worked systems II: graphs, caches & scale",
+      "start": 2289.3778,
+      "end": 2713.5356000000006
+    },
+    {
+      "id": "07",
+      "title": "07 — Object-oriented interview exercises",
+      "start": 2713.5356000000006,
+      "end": 3107.1977000000006
+    },
+    {
+      "id": "08",
+      "title": "08 — Interview drills, real architectures & next steps",
+      "start": 3107.1977000000006,
+      "end": 3876.8021000000017
+    }
+  ],
+  "scenes": [
+    {
+      "id": "welcome",
+      "title": "Design systems. Defend trade-offs.",
+      "module": "01",
+      "start": 0,
+      "end": 52.6173
+    },
+    {
+      "id": "using-primer",
+      "title": "How to use this course",
+      "module": "01",
+      "start": 52.6173,
+      "end": 110.8288
+    },
+    {
+      "id": "requirements",
+      "title": "01 / Clarify before you draw",
+      "module": "01",
+      "start": 110.8288,
+      "end": 164.5839
+    },
+    {
+      "id": "estimation",
+      "title": "Back-of-envelope math is a tool",
+      "module": "01",
+      "start": 164.5839,
+      "end": 220.25650000000002
+    },
+    {
+      "id": "high-level",
+      "title": "02 / Draw the simplest useful system",
+      "module": "01",
+      "start": 220.25650000000002,
+      "end": 264.2592
+    },
+    {
+      "id": "core-components",
+      "title": "03 / Dive into the difficult core",
+      "module": "01",
+      "start": 264.2592,
+      "end": 315.0287
+    },
+    {
+      "id": "scaling-loop",
+      "title": "04 / Scale by evidence, not habit",
+      "module": "01",
+      "start": 315.0287,
+      "end": 367.855
+    },
+    {
+      "id": "interview-communication",
+      "title": "Lead the conversation",
+      "module": "01",
+      "start": 367.855,
+      "end": 417.1403
+    },
+    {
+      "id": "performance",
+      "title": "Performance is not scalability",
+      "module": "02",
+      "start": 417.1403,
+      "end": 473.9042
+    },
+    {
+      "id": "cap",
+      "title": "CAP: choose during a partition",
+      "module": "02",
+      "start": 473.9042,
+      "end": 522.4385
+    },
+    {
+      "id": "consistency-patterns",
+      "title": "Weak, eventual and strong",
+      "module": "02",
+      "start": 522.4385,
+      "end": 576.2767
+    },
+    {
+      "id": "availability",
+      "title": "Availability is a product decision",
+      "module": "02",
+      "start": 576.2767,
+      "end": 633.4238
+    },
+    {
+      "id": "dns",
+      "title": "DNS: names, records and routing",
+      "module": "02",
+      "start": 633.4238,
+      "end": 691.1978
+    },
+    {
+      "id": "cdn",
+      "title": "CDN: move bytes closer",
+      "module": "02",
+      "start": 691.1978,
+      "end": 747.3232
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load balancing & horizontal scale",
+      "module": "02",
+      "start": 747.3232,
+      "end": 801.8947000000001
+    },
+    {
+      "id": "reverse-proxy",
+      "title": "Reverse proxy is not just balancing",
+      "module": "02",
+      "start": 801.8947000000001,
+      "end": 856.0580000000001
+    },
+    {
+      "id": "application-layer",
+      "title": "Separate web, application and workers",
+      "module": "02",
+      "start": 856.0580000000001,
+      "end": 911.8815000000001
+    },
+    {
+      "id": "sql-acid",
+      "title": "Relational data and ACID",
+      "module": "03",
+      "start": 911.8815000000001,
+      "end": 973.0284
+    },
+    {
+      "id": "replication",
+      "title": "Replication: read scale vs write coordination",
+      "module": "03",
+      "start": 973.0284,
+      "end": 1028.9002
+    },
+    {
+      "id": "federation-sharding",
+      "title": "Federation vs sharding",
+      "module": "03",
+      "start": 1028.9002,
+      "end": 1083.5279
+    },
+    {
+      "id": "sql-tuning",
+      "title": "Tune before you distribute",
+      "module": "03",
+      "start": 1083.5279,
+      "end": 1140.9652
+    },
+    {
+      "id": "nosql-families",
+      "title": "NoSQL is four different abstractions",
+      "module": "03",
+      "start": 1140.9652,
+      "end": 1198.3561000000002
+    },
+    {
+      "id": "sql-or-nosql",
+      "title": "SQL or NoSQL: ask about access",
+      "module": "03",
+      "start": 1198.3561000000002,
+      "end": 1251.755
+    },
+    {
+      "id": "cache-layers",
+      "title": "Cache at the right layer",
+      "module": "03",
+      "start": 1251.755,
+      "end": 1306.3363000000002
+    },
+    {
+      "id": "cache-strategies",
+      "title": "Four cache update strategies",
+      "module": "03",
+      "start": 1306.3363000000002,
+      "end": 1355.1144000000002
+    },
+    {
+      "id": "cache-failures",
+      "title": "Cache failure is a design exercise",
+      "module": "03",
+      "start": 1355.1144000000002,
+      "end": 1408.7186000000002
+    },
+    {
+      "id": "async-queues",
+      "title": "Queues decouple work and time",
+      "module": "03",
+      "start": 1408.7186000000002,
+      "end": 1462.255
+    },
+    {
+      "id": "http",
+      "title": "HTTP: methods are contracts",
+      "module": "04",
+      "start": 1462.255,
+      "end": 1516.9853
+    },
+    {
+      "id": "tcp-udp",
+      "title": "TCP vs UDP: what must arrive?",
+      "module": "04",
+      "start": 1516.9853,
+      "end": 1574.7709
+    },
+    {
+      "id": "rpc-rest",
+      "title": "RPC vs REST: behavior vs resources",
+      "module": "04",
+      "start": 1574.7709,
+      "end": 1631.2543
+    },
+    {
+      "id": "security",
+      "title": "Security is part of the design",
+      "module": "04",
+      "start": 1631.2543,
+      "end": 1686.6232
+    },
+    {
+      "id": "observability",
+      "title": "Observe the system, not only the host",
+      "module": "04",
+      "start": 1686.6232,
+      "end": 1741.4018
+    },
+    {
+      "id": "reliability",
+      "title": "Failure modes must be explicit",
+      "module": "04",
+      "start": 1741.4018,
+      "end": 1795.2150000000001
+    },
+    {
+      "id": "data-integrity",
+      "title": "Async does not mean eventually correct",
+      "module": "04",
+      "start": 1795.2150000000001,
+      "end": 1851.5610000000001
+    },
+    {
+      "id": "pastebin-requirements",
+      "title": "Pastebin / Bit.ly: scope and estimates",
+      "module": "05",
+      "start": 1851.5610000000001,
+      "end": 1906.4441000000002
+    },
+    {
+      "id": "pastebin-design",
+      "title": "Pastebin: identifier, metadata, content",
+      "module": "05",
+      "start": 1906.4441000000002,
+      "end": 1964.6245000000001
+    },
+    {
+      "id": "twitter-requirements",
+      "title": "Twitter: fanout is the hard part",
+      "module": "05",
+      "start": 1964.6245000000001,
+      "end": 2017.1411
+    },
+    {
+      "id": "twitter-design",
+      "title": "Twitter: push, pull, and celebrity accounts",
+      "module": "05",
+      "start": 2017.1411,
+      "end": 2071.7688
+    },
+    {
+      "id": "crawler-requirements",
+      "title": "Web crawler: freshness and deduplication",
+      "module": "05",
+      "start": 2071.7688,
+      "end": 2124.3898
+    },
+    {
+      "id": "crawler-design",
+      "title": "Crawler: frontier, signatures, indexes",
+      "module": "05",
+      "start": 2124.3898,
+      "end": 2178.4138
+    },
+    {
+      "id": "mint-requirements",
+      "title": "Mint: a write-heavy financial pipeline",
+      "module": "05",
+      "start": 2178.4138,
+      "end": 2236.3968
+    },
+    {
+      "id": "mint-design",
+      "title": "Mint: extraction, categories, budgets",
+      "module": "05",
+      "start": 2236.3968,
+      "end": 2289.3778
+    },
+    {
+      "id": "graph-requirements",
+      "title": "Social graph: shortest path at scale",
+      "module": "06",
+      "start": 2289.3778,
+      "end": 2343.7501
+    },
+    {
+      "id": "graph-design",
+      "title": "Graph: BFS, lookup and locality",
+      "module": "06",
+      "start": 2343.7501,
+      "end": 2395.5933
+    },
+    {
+      "id": "query-cache-requirements",
+      "title": "Query cache: popularity is not uniform",
+      "module": "06",
+      "start": 2395.5933,
+      "end": 2447.1462
+    },
+    {
+      "id": "query-cache-design",
+      "title": "LRU: hash map plus linked list",
+      "module": "06",
+      "start": 2447.1462,
+      "end": 2495.5375000000004
+    },
+    {
+      "id": "sales-requirements",
+      "title": "Sales rank: a rolling weekly aggregate",
+      "module": "06",
+      "start": 2495.5375000000004,
+      "end": 2549.5847000000003
+    },
+    {
+      "id": "sales-design",
+      "title": "Sales rank: MapReduce plus a read model",
+      "module": "06",
+      "start": 2549.5847000000003,
+      "end": 2603.4675
+    },
+    {
+      "id": "aws-early",
+      "title": "AWS: evolve from one box",
+      "module": "06",
+      "start": 2603.4675,
+      "end": 2658.4667000000004
+    },
+    {
+      "id": "aws-late",
+      "title": "AWS: cache, replicas, autoscale, queues",
+      "module": "06",
+      "start": 2658.4667000000004,
+      "end": 2713.5356000000006
+    },
+    {
+      "id": "object-method",
+      "title": "Object design: model behavior first",
+      "module": "07",
+      "start": 2713.5356000000006,
+      "end": 2767.5015000000008
+    },
+    {
+      "id": "hash-map",
+      "title": "Hash map: collisions and complexity",
+      "module": "07",
+      "start": 2767.5015000000008,
+      "end": 2814.5131000000006
+    },
+    {
+      "id": "object-lru",
+      "title": "LRU cache: O(1) access and eviction",
+      "module": "07",
+      "start": 2814.5131000000006,
+      "end": 2863.2081000000007
+    },
+    {
+      "id": "call-center",
+      "title": "Call center: routing and escalation",
+      "module": "07",
+      "start": 2863.2081000000007,
+      "end": 2911.788900000001
+    },
+    {
+      "id": "deck-cards",
+      "title": "Deck of cards: abstraction and game rules",
+      "module": "07",
+      "start": 2911.788900000001,
+      "end": 2958.626300000001
+    },
+    {
+      "id": "parking-lot",
+      "title": "Parking lot: allocation and constraints",
+      "module": "07",
+      "start": 2958.626300000001,
+      "end": 3007.714200000001
+    },
+    {
+      "id": "online-chat",
+      "title": "Online chat: users and conversations",
+      "module": "07",
+      "start": 3007.714200000001,
+      "end": 3058.932300000001
+    },
+    {
+      "id": "circular-array",
+      "title": "Circular array: the unfinished prompt",
+      "module": "07",
+      "start": 3058.932300000001,
+      "end": 3107.1977000000006
+    },
+    {
+      "id": "drill-storage",
+      "title": "Drill: Dropbox and Google Docs",
+      "module": "08",
+      "start": 3107.1977000000006,
+      "end": 3158.9016000000006
+    },
+    {
+      "id": "drill-search",
+      "title": "Drill: search engine and crawler",
+      "module": "08",
+      "start": 3158.9016000000006,
+      "end": 3207.7592000000004
+    },
+    {
+      "id": "drill-kv",
+      "title": "Drill: Redis-like store and Memcached",
+      "module": "08",
+      "start": 3207.7592000000004,
+      "end": 3254.8191000000006
+    },
+    {
+      "id": "drill-recommendations",
+      "title": "Drill: recommendations and TinyURL",
+      "module": "08",
+      "start": 3254.8191000000006,
+      "end": 3306.5559000000007
+    },
+    {
+      "id": "drill-social",
+      "title": "Drill: WhatsApp, Instagram and Facebook",
+      "module": "08",
+      "start": 3306.5559000000007,
+      "end": 3357.166600000001
+    },
+    {
+      "id": "drill-trending",
+      "title": "Drill: CDN, trending topics and IDs",
+      "module": "08",
+      "start": 3357.166600000001,
+      "end": 3411.714900000001
+    },
+    {
+      "id": "drill-distributed",
+      "title": "Drill: regions, multiplayer and GC",
+      "module": "08",
+      "start": 3411.714900000001,
+      "end": 3466.1935000000008
+    },
+    {
+      "id": "drill-exchange",
+      "title": "Drill: stock exchange and matching",
+      "module": "08",
+      "start": 3466.1935000000008,
+      "end": 3512.986300000001
+    },
+    {
+      "id": "modern-prompts",
+      "title": "Modern extensions: notifications and video",
+      "module": "08",
+      "start": 3512.986300000001,
+      "end": 3561.681300000001
+    },
+    {
+      "id": "distributed-patterns",
+      "title": "Distributed patterns: MapReduce, hashing, scatter/gather",
+      "module": "08",
+      "start": 3561.681300000001,
+      "end": 3611.0186000000012
+    },
+    {
+      "id": "real-world",
+      "title": "Real architectures: recurring patterns",
+      "module": "08",
+      "start": 3611.0186000000012,
+      "end": 3664.291700000001
+    },
+    {
+      "id": "company-architectures",
+      "title": "Company case studies: read critically",
+      "module": "08",
+      "start": 3664.291700000001,
+      "end": 3719.457200000001
+    },
+    {
+      "id": "latency-numbers",
+      "title": "Latency numbers: know the orders of magnitude",
+      "module": "08",
+      "start": 3719.457200000001,
+      "end": 3772.2408000000014
+    },
+    {
+      "id": "study-plan",
+      "title": "A practical study plan",
+      "module": "08",
+      "start": 3772.2408000000014,
+      "end": 3826.1970000000015
+    },
+    {
+      "id": "closing",
+      "title": "You can design any system if you can explain its trade-offs.",
+      "module": "08",
+      "start": 3826.1970000000015,
+      "end": 3876.8021000000017
+    }
+  ]
+}

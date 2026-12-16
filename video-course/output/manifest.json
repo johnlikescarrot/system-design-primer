@@ -1,0 +1,227 @@
+{
+  "full": {
+    "file": "system-design-field-manual.mp4",
+    "bytes": 75333922,
+    "mb": 75.3339,
+    "duration": 3876.802,
+    "sha256": "5638ffbb16994ec22aa4732b5195ddc5aa9686cb333f79b39903eb9946588d4d",
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "3876.791667"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "3876.802000"
+      },
+      {
+        "index": 2,
+        "codec_name": "mov_text",
+        "codec_type": "subtitle",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "3876.052000"
+      },
+      {
+        "index": 3,
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "3876.802000"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "417.140000",
+        "tags": {
+          "title": "01 — The field manual & interview method"
+        }
+      },
+      {
+        "start_time": "417.140000",
+        "end_time": "911.882000",
+        "tags": {
+          "title": "02 — Scalability, networking & availability"
+        }
+      },
+      {
+        "start_time": "911.882000",
+        "end_time": "1462.255000",
+        "tags": {
+          "title": "03 — Databases, caches & queues"
+        }
+      },
+      {
+        "start_time": "1462.255000",
+        "end_time": "1851.561000",
+        "tags": {
+          "title": "04 — Communication, security & operations"
+        }
+      },
+      {
+        "start_time": "1851.561000",
+        "end_time": "2289.378000",
+        "tags": {
+          "title": "05 — Worked systems I: content & feeds"
+        }
+      },
+      {
+        "start_time": "2289.378000",
+        "end_time": "2713.536000",
+        "tags": {
+          "title": "06 — Worked systems II: graphs, caches & scale"
+        }
+      },
+      {
+        "start_time": "2713.536000",
+        "end_time": "3107.198000",
+        "tags": {
+          "title": "07 — Object-oriented interview exercises"
+        }
+      },
+      {
+        "start_time": "3107.198000",
+        "end_time": "3876.802000",
+        "tags": {
+          "title": "08 — Interview drills, real architectures & next steps"
+        }
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "01",
+      "title": "01 — The field manual & interview method",
+      "file": "chapters/01-orientation.mp4",
+      "subtitles": "chapters/01-orientation.srt",
+      "bytes": 7870845,
+      "mb": 7.8708,
+      "duration": 417.25,
+      "sha256": "02f8f355bb95a889eecae75c838aef20e26a2bf3071eed05dd9daffcc7836283"
+    },
+    {
+      "id": "02",
+      "title": "02 — Scalability, networking & availability",
+      "file": "chapters/02-foundations.mp4",
+      "subtitles": "chapters/02-foundations.srt",
+      "bytes": 9674953,
+      "mb": 9.675,
+      "duration": 494.858968,
+      "sha256": "340ce7c1a008c3850adcc5c8c7eb353223777de03cad0ecb580714ac38f4a065"
+    },
+    {
+      "id": "03",
+      "title": "03 — Databases, caches & queues",
+      "file": "chapters/03-data-state.mp4",
+      "subtitles": "chapters/03-data-state.srt",
+      "bytes": 10787378,
+      "mb": 10.7874,
+      "duration": 550.493001,
+      "sha256": "59cd2a38105df3199e4d9a60fd9e41cbdde2a3005d89b1fa083754a20eae7031"
+    },
+    {
+      "id": "04",
+      "title": "04 — Communication, security & operations",
+      "file": "chapters/04-production.mp4",
+      "subtitles": "chapters/04-production.srt",
+      "bytes": 7536562,
+      "mb": 7.5366,
+      "duration": 389.412028,
+      "sha256": "e8ee03a2c1b53c62832466c3319a993ff7f5eb0edb6755e20bdd43ebd2daf937"
+    },
+    {
+      "id": "05",
+      "title": "05 — Worked systems I: content & feeds",
+      "file": "chapters/05-case-studies-01.mp4",
+      "subtitles": "chapters/05-case-studies-01.srt",
+      "bytes": 8684809,
+      "mb": 8.6848,
+      "duration": 437.937988,
+      "sha256": "d2783bb12c5f7d0fe5f95aef6d1b41fdfd7ae0a19e8d2f13e104663cdeb00903"
+    },
+    {
+      "id": "06",
+      "title": "06 — Worked systems II: graphs, caches & scale",
+      "file": "chapters/06-case-studies-02.mp4",
+      "subtitles": "chapters/06-case-studies-02.srt",
+      "bytes": 8452691,
+      "mb": 8.4527,
+      "duration": 424.246989,
+      "sha256": "f04a841dc9c3d523304b27dbcb76787d1ac6a91cf1ae407042ba891763b2b122"
+    },
+    {
+      "id": "07",
+      "title": "07 — Object-oriented interview exercises",
+      "file": "chapters/07-object-design.mp4",
+      "subtitles": "chapters/07-object-design.srt",
+      "bytes": 7829127,
+      "mb": 7.8291,
+      "duration": 393.756022,
+      "sha256": "0e64799ce2c17ab38bb7105adfb78aebc655ea9a2a70a4f090c9facf090cd179"
+    },
+    {
+      "id": "08",
+      "title": "08 — Interview drills, real architectures & next steps",
+      "file": "chapters/08-interview-lab.mp4",
+      "subtitles": "chapters/08-interview-lab.srt",
+      "bytes": 15501099,
+      "mb": 15.5011,
+      "duration": 769.604,
+      "sha256": "9e0c55997372316b4613fd047eda2d63238662b44a2d48739080d801294a14e2"
+    }
+  ],
+  "mergeOrder": [
+    {
+      "id": "08",
+      "mb": 15.5011,
+      "file": "chapters/08-interview-lab.mp4"
+    },
+    {
+      "id": "03",
+      "mb": 10.7874,
+      "file": "chapters/03-data-state.mp4"
+    },
+    {
+      "id": "02",
+      "mb": 9.675,
+      "file": "chapters/02-foundations.mp4"
+    },
+    {
+      "id": "05",
+      "mb": 8.6848,
+      "file": "chapters/05-case-studies-01.mp4"
+    },
+    {
+      "id": "06",
+      "mb": 8.4527,
+      "file": "chapters/06-case-studies-02.mp4"
+    },
+    {
+      "id": "01",
+      "mb": 7.8708,
+      "file": "chapters/01-orientation.mp4"
+    },
+    {
+      "id": "07",
+      "mb": 7.8291,
+      "file": "chapters/07-object-design.mp4"
+    },
+    {
+      "id": "04",
+      "mb": 7.5366,
+      "file": "chapters/04-production.mp4"
+    }
+  ]
+}
