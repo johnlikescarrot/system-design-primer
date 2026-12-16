@@ -1,0 +1,568 @@
+1
+00:00:00,450 --> 00:00:07,857
+The additional interview questions include a file sync service like Dropbox
+and collaborative documents like Google Docs.
+
+2
+00:00:08,157 --> 00:00:16,679
+For Dropbox, separate metadata from file chunks, hash chunks for
+deduplication, and synchronize deltas rather than uploading whole files.
+
+3
+00:00:16,979 --> 00:00:22,981
+Handle resumable uploads, version history, and conflicts when two clients edit
+offline.
+
+4
+00:00:23,281 --> 00:00:31,199
+For Google Docs, model edits as operations with ordering and conflict
+handling, then discuss presence and offline editing.
+
+5
+00:00:31,499 --> 00:00:35,628
+Operational transformation and conflict-free replicated data types are
+
+6
+00:00:35,628 --> 00:00:40,230
+possible approaches, but do not name them without explaining their trade-offs.
+
+7
+00:00:40,530 --> 00:00:44,291
+The common interview challenge is what happens when clients disagree.
+
+8
+00:00:44,591 --> 00:00:50,954
+Define an ordering or merge policy and say how users are informed when
+automatic resolution is not possible.
+
+9
+00:00:52,154 --> 00:00:57,274
+The primer lists a search engine like Google and a scalable crawler as
+separate prompts.
+
+10
+00:00:57,574 --> 00:01:02,496
+For a search engine, separate crawling, indexing, ranking, and serving.
+
+11
+00:01:02,796 --> 00:01:10,482
+An inverted index maps terms to document identifiers; a document store
+provides titles, snippets, and metadata.
+
+12
+00:01:10,782 --> 00:01:15,239
+Ranking can start with simple relevance and evolve into more sophisticated
+
+13
+00:01:15,239 --> 00:01:19,757
+signals, but do not claim PageRank is required for a minimum viable design.
+
+14
+00:01:20,057 --> 00:01:24,364
+Crawler politeness, deduplication, and freshness remain important.
+
+15
+00:01:24,664 --> 00:01:29,157
+At serving time, cache popular queries and shard indexes when needed.
+
+16
+00:01:29,457 --> 00:01:35,262
+Explain how updates become visible, how to handle a bad index build, and how
+to roll back.
+
+17
+00:01:35,562 --> 00:01:39,811
+The key is to avoid treating search as one monolithic database query.
+
+18
+00:01:41,011 --> 00:01:46,723
+A Redis-like key-value store and a Memcached-like cache are related but not
+identical prompts.
+
+19
+00:01:47,023 --> 00:01:53,513
+A durable store must define persistence, replication, partitioning, and what
+an acknowledgment means.
+
+20
+00:01:53,813 --> 00:02:02,080
+A cache can often be rebuilt from a source of truth, but it still needs
+eviction, TTLs, hot-key handling, and stampede protection.
+
+21
+00:02:02,380 --> 00:02:05,921
+Both require a strategy for node failure and rebalancing.
+
+22
+00:02:06,221 --> 00:02:12,629
+Consistent hashing can limit movement when membership changes, but hot keys
+can still overwhelm a single owner.
+
+23
+00:02:12,929 --> 00:02:21,660
+In an interview, state whether the data is authoritative, whether it can be
+stale, and what happens if an entire cache cluster disappears.
+
+24
+00:02:21,960 --> 00:02:26,871
+The answer changes dramatically depending on whether losing a key is
+acceptable.
+
+25
+00:02:28,071 --> 00:02:33,330
+The primer lists Amazon-like recommendations and TinyURL as additional
+prompts.
+
+26
+00:02:33,630 --> 00:02:38,147
+For recommendations, separate candidate generation from ranking and serving.
+
+27
+00:02:38,447 --> 00:02:46,759
+Offline jobs can compute candidates, while an online service applies filters,
+personalization, and freshness rules.
+
+28
+00:02:47,059 --> 00:02:53,039
+Capture feedback and consider exploration so the system does not overfit to
+yesterday’s behavior.
+
+29
+00:02:53,339 --> 00:02:58,586
+For TinyURL, the core is a short identifier mapped to a target URL.
+
+30
+00:02:58,886 --> 00:03:06,026
+Choose an ID strategy, enforce uniqueness, and handle collisions, expiration,
+abuse, and redirects.
+
+31
+00:03:06,326 --> 00:03:11,748
+The read path is usually much hotter than writes, so caching and CDN behavior
+matter.
+
+32
+00:03:12,048 --> 00:03:18,608
+In both designs, separate the authoritative state from derived or cached views
+and explain how they are rebuilt.
+
+33
+00:03:19,808 --> 00:03:27,529
+The primer’s additional prompts include WhatsApp, Instagram, Facebook news
+feed, timeline, chat, and graph search.
+
+34
+00:03:27,829 --> 00:03:33,959
+For chat, model message identifiers, delivery state, ordering, and offline
+queues.
+
+35
+00:03:34,259 --> 00:03:40,923
+For photo sharing, separate upload and processing from feed delivery, and
+store media in object storage.
+
+36
+00:03:41,223 --> 00:03:48,293
+For feeds and timelines, decide between fanout on write and pull on read, then
+account for privacy and hot accounts.
+
+37
+00:03:48,593 --> 00:03:53,133
+Graph search needs relationship traversal and permission-aware results.
+
+38
+00:03:53,433 --> 00:03:56,173
+Do not reuse one architecture for all of them.
+
+39
+00:03:56,473 --> 00:04:01,560
+The interview is testing whether you can identify the hard invariant: reliable
+
+40
+00:04:01,560 --> 00:04:06,713
+message delivery, media processing, feed freshness, or relationship
+visibility.
+
+41
+00:04:07,013 --> 00:04:09,219
+Start with that invariant and build outward.
+
+42
+00:04:10,419 --> 00:04:18,499
+The primer also lists a CDN, trending topics, random identifier generation,
+and top-K requests in a time interval.
+
+43
+00:04:18,799 --> 00:04:25,278
+A CDN design needs edge routing, cache keys, invalidation, and origin
+protection.
+
+44
+00:04:25,578 --> 00:04:34,494
+Trending requires time windows, counts, decay, and a definition of what is
+significant; a naive global counter can hide emerging topics.
+
+45
+00:04:34,794 --> 00:04:40,078
+Identifier generation must choose between randomness, sortability,
+coordination, and
+
+46
+00:04:40,078 --> 00:04:45,173
+collision handling; Snowflake is a useful reference, not a universal
+requirement.
+
+47
+00:04:45,473 --> 00:04:50,733
+Top-K can use bounded structures or approximate counting when exactness is
+unnecessary.
+
+48
+00:04:51,033 --> 00:04:59,287
+For each prompt, state the observable requirement: low latency, global
+ordering, exact counts, or approximate detection.
+
+49
+00:04:59,587 --> 00:05:03,767
+The algorithm follows from that requirement, not the other way around.
+
+50
+00:05:04,967 --> 00:05:11,352
+Serving data from multiple data centers requires routing, replication, and a
+clear partition policy.
+
+51
+00:05:11,652 --> 00:05:16,947
+Decide whether writes are regional or globally coordinated and how conflicts
+are resolved.
+
+52
+00:05:17,247 --> 00:05:25,107
+An online multiplayer card game needs authoritative state, turn ordering,
+reconnect behavior, and protection against cheating.
+
+53
+00:05:25,407 --> 00:05:33,174
+Garbage collection is a systems prompt: model reachability, allocation,
+marking, sweeping, and pause behavior.
+
+54
+00:05:33,474 --> 00:05:41,322
+An API rate limiter needs a key, time window, burst policy, and a decision
+about local versus shared state.
+
+55
+00:05:41,622 --> 00:05:48,925
+Token buckets and sliding windows are common approaches, but the important
+trade-off is accuracy versus coordination cost.
+
+56
+00:05:49,225 --> 00:05:58,246
+These prompts span infrastructure and algorithms; the same method still
+applies: scope, sketch, dive into invariants, and scale.
+
+57
+00:05:59,446 --> 00:06:04,473
+The stock exchange prompt is a high-stakes exercise in ordering and
+correctness.
+
+58
+00:06:04,773 --> 00:06:10,160
+Define order types, matching rules, and how price-time priority is enforced.
+
+59
+00:06:10,460 --> 00:06:17,286
+A sequencer can establish order before a matching engine processes it, while
+market data is published separately.
+
+60
+00:06:17,586 --> 00:06:22,126
+The ledger must prevent double execution and support audit and recovery.
+
+61
+00:06:22,426 --> 00:06:27,372
+Discuss how to handle duplicate orders, reconnects, and a failed matching
+node.
+
+62
+00:06:27,672 --> 00:06:32,795
+A simple design may use a single authoritative sequencer for a market, with
+replicas
+
+63
+00:06:32,795 --> 00:06:37,552
+for recovery; scaling across markets is different from scaling one order book.
+
+64
+00:06:37,852 --> 00:06:45,038
+Explain why global ordering and low latency can conflict, and why the system
+must not acknowledge a trade before it is durable.
+
+65
+00:06:46,238 --> 00:06:49,141
+Two common modern prompts extend the same patterns.
+
+66
+00:06:49,441 --> 00:06:58,624
+A notification service must deduplicate events, respect user preferences,
+prioritize urgent messages, and retry delivery without spamming.
+
+67
+00:06:58,924 --> 00:07:03,278
+Separate event ingestion from channel delivery and track delivery state.
+
+68
+00:07:03,578 --> 00:07:11,798
+A video streaming service must ingest media, transcode into multiple bitrates,
+store objects, and serve through a CDN.
+
+69
+00:07:12,098 --> 00:07:19,029
+Adaptive streaming changes quality based on network conditions, while origin
+protection prevents a cache miss storm.
+
+70
+00:07:19,329 --> 00:07:23,660
+Both systems benefit from asynchronous work and clear retry semantics.
+
+71
+00:07:23,960 --> 00:07:28,046
+These prompts are supplemental rather than claims about the original primer.
+
+72
+00:07:28,346 --> 00:07:33,733
+They show how to transfer the same method to new domains instead of memorizing
+a fixed set of diagrams.
+
+73
+00:07:34,933 --> 00:07:42,317
+The primer lists distributed computing with MapReduce, consistent hashing, and
+scatter-gather as areas under development.
+
+74
+00:07:42,617 --> 00:07:47,614
+MapReduce expresses parallel work as map, shuffle, and reduce stages; it is
+
+75
+00:07:47,614 --> 00:07:52,544
+useful for batch aggregation and can be rerun when jobs are deterministic.
+
+76
+00:07:52,844 --> 00:07:57,501
+Consistent hashing maps keys and nodes onto a ring so adding or removing a
+node
+
+77
+00:07:57,501 --> 00:08:01,923
+moves only part of the key space, although virtual nodes help balance load.
+
+78
+00:08:02,223 --> 00:08:10,756
+Scatter-gather sends a request to many shards and merges results; it must
+bound tail latency and define whether partial results are acceptable.
+
+79
+00:08:11,056 --> 00:08:13,970
+These patterns recur throughout the worked examples.
+
+80
+00:08:14,270 --> 00:08:23,071
+Use them when the access pattern justifies them, and be explicit about
+failures, retries, and how partial or stale results are handled.
+
+81
+00:08:24,271 --> 00:08:35,862
+The primer’s real-world architecture list covers MapReduce, Spark, and Storm
+for processing; Bigtable, HBase, Cassandra, DynamoDB,
+
+82
+00:08:35,862 --> 00:08:46,829
+MongoDB, Spanner, Memcached, and Redis for storage; and GFS, HDFS, Chubby,
+Dapper, Kafka, and ZooKeeper for infrastructure.
+
+83
+00:08:47,129 --> 00:08:53,863
+The useful way to study them is to identify the problem each component solves,
+where it works, and where it does not.
+
+84
+00:08:54,163 --> 00:09:01,965
+Look for recurring patterns such as replication, partitioning, batching,
+coordination, observability, and caching.
+
+85
+00:09:02,265 --> 00:09:05,399
+Do not memorize every implementation detail.
+
+86
+00:09:05,699 --> 00:09:10,099
+Ask what constraint forced the design and what trade-off the authors accepted.
+
+87
+00:09:10,399 --> 00:09:16,344
+The companion source index preserves the original links so you can explore
+each reference in depth.
+
+88
+00:09:17,544 --> 00:09:29,045
+The company architecture section includes Amazon, Cinchcast, DataSift,
+Dropbox, ESPN, Google, Instagram, Justin.tv, Facebook, Flickr,
+
+89
+00:09:29,045 --> 00:09:41,066
+Mailbox, Netflix, Pinterest, Playfish, PlentyOfFish, Salesforce, Stack
+Overflow, TripAdvisor, Tumblr, Twitter, Uber, WhatsApp, and YouTube.
+
+90
+00:09:41,366 --> 00:09:47,275
+These articles describe different traffic shapes, data sizes, and operational
+constraints.
+
+91
+00:09:47,575 --> 00:09:52,080
+Read them critically: a historical article is not proof of a company’s current
+
+92
+00:09:52,080 --> 00:09:56,642
+stack, and a solution that worked at one scale may be inappropriate at
+another.
+
+93
+00:09:56,942 --> 00:10:00,727
+Extract the bottleneck, the mechanism, and the trade-off.
+
+94
+00:10:01,027 --> 00:10:06,205
+The primer also lists company engineering blogs for targeted interview
+preparation.
+
+95
+00:10:06,505 --> 00:10:11,509
+Choose a few relevant to the company and role, rather than trying to read
+every article.
+
+96
+00:10:12,709 --> 00:10:17,237
+The primer’s latency table is useful for order-of-magnitude reasoning.
+
+97
+00:10:17,537 --> 00:10:25,276
+It lists an L1 cache reference at about half a nanosecond, main memory at
+about one hundred nanoseconds, a four-kilobyte
+
+98
+00:10:25,276 --> 00:10:33,338
+random SSD read at about one hundred fifty microseconds, and a same-datacenter
+round trip at about five hundred microseconds.
+
+99
+00:10:33,638 --> 00:10:41,347
+An HDD seek is about ten milliseconds, and a California-to-Netherlands round
+trip is about one hundred fifty milliseconds.
+
+100
+00:10:41,647 --> 00:10:46,222
+These are historical reference values, not promises about modern hardware.
+
+101
+00:10:46,522 --> 00:10:52,408
+The useful insight is the gap between memory, storage, local networking, and
+wide-area networking.
+
+102
+00:10:52,708 --> 00:10:58,629
+A design that performs many remote calls can be slower than one that does more
+local computation.
+
+103
+00:10:58,929 --> 00:11:04,293
+Use estimates to identify which operations dominate, then benchmark real
+systems.
+
+104
+00:11:05,493 --> 00:11:11,553
+For a short timeline, review the core topics, the four-step method, and a few
+worked problems.
+
+105
+00:11:11,853 --> 00:11:20,247
+For a medium timeline, solve many problems and deepen selected areas such as
+databases, caching, or distributed consistency.
+
+106
+00:11:20,547 --> 00:11:26,422
+For a long timeline, work through most exercises and read real-world
+architecture articles.
+
+107
+00:11:26,722 --> 00:11:34,861
+The repository includes Anki decks for concepts, system design exercises, and
+object-oriented exercises.
+
+108
+00:11:35,161 --> 00:11:39,677
+Use them for spaced repetition, but do not mistake recall for design skill.
+
+109
+00:11:39,977 --> 00:11:46,455
+Practice aloud with a timer, redraw diagrams without notes, and ask a partner
+to challenge assumptions.
+
+110
+00:11:46,755 --> 00:11:52,720
+The translations, contribution guide, and credits are part of the repository;
+the English primer
+
+111
+00:11:52,720 --> 00:11:58,249
+is the source for this course, and the companion index lists the other tracked
+resources.
+
+112
+00:11:59,449 --> 00:12:01,330
+The final checklist is simple.
+
+113
+00:12:01,630 --> 00:12:04,289
+Clarify scope and assumptions.
+
+114
+00:12:04,589 --> 00:12:06,690
+Draw the smallest useful system.
+
+115
+00:12:06,990 --> 00:12:09,683
+Dive into the component that owns the hard invariant.
+
+116
+00:12:09,983 --> 00:12:13,292
+Then scale by evidence and explain the trade-offs.
+
+117
+00:12:13,592 --> 00:12:19,734
+For every component, say what problem it solves, what it costs, and what
+happens when it fails.
+
+118
+00:12:20,034 --> 00:12:26,338
+Rehearse aloud, redraw without notes, and compare your solution with the
+primer after you have tried it yourself.
+
+119
+00:12:26,638 --> 00:12:33,035
+No course can guarantee every interview question, but this method transfers
+across products and companies.
+
+120
+00:12:33,335 --> 00:12:40,499
+The original System Design Primer is by Donne Martin and is licensed under
+Creative Commons Attribution 4.0.
+
+121
+00:12:40,799 --> 00:12:45,791
+This independent adaptation credits that work and adds practical framing where
+noted.
+
+122
+00:12:46,091 --> 00:12:48,854
+Thank you for studying, and keep practicing.
