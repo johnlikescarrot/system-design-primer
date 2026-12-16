@@ -1,0 +1,27 @@
+{
+  "name": "system-design-primer-tutorial-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript renderer for the 'Designing Systems That Stay Up' tutorial film, adapted from Donne Martin's System Design Primer (CC BY 4.0). Styled after the OpenDesign HyperFrames house style.",
+  "type": "module",
+  "scripts": {
+    "list": "tsx src/render.ts --list",
+    "stills": "tsx src/stills.ts",
+    "render": "tsx src/render.ts --all",
+    "render:part": "tsx src/render.ts --only",
+    "concat": "tsx src/render.ts --concat",
+    "build": "tsx src/render.ts --all && tsx src/render.ts --concat && tsx src/transcript.ts && tsx src/validate.ts",
+    "transcript": "tsx src/transcript.ts",
+    "validate": "tsx src/validate.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0",
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "@types/node": "22.10.5"
+  }
+}

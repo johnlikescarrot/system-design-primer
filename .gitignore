@@ -62,3 +62,10 @@ scratch/
 
 # IPython Notebook templates
 template.ipynb
+
+# Tutorial video: ignore its build dir but ship the finished film + manifest.
+# (The generic `dist/` rule above excludes the directory, so it must be re-included first.)
+!tutorial-video/dist/
+tutorial-video/dist/*
+!tutorial-video/dist/tutorial.mp4
+!tutorial-video/dist/manifest.json
