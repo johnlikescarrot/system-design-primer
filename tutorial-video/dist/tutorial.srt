@@ -1,0 +1,1047 @@
+1
+00:00:00,650 --> 00:00:12,163
+The System Design Primer — an open-source guide to learning how to design large-scale systems and to prepare for the system design interview. Every idea in this film is adapted from it.
+
+2
+00:00:12,213 --> 00:00:16,250
+Everything is a trade-off. Let us begin.
+
+3
+00:00:17,050 --> 00:00:26,688
+The film follows the Primer in order: first principles, then the building blocks, then how to run the interview itself, then eight complete worked designs.
+
+4
+00:00:26,738 --> 00:00:34,563
+Every chapter is self-contained and marked in the progress bar. Pause anywhere — the on-screen text matches the written guide.
+
+5
+00:00:34,613 --> 00:00:40,850
+Treat the numbers in worked examples as stated assumptions, not universal truths.
+
+6
+00:00:41,650 --> 00:00:51,413
+Three ways to watch. Short on time: take the breadth pass — principles and the interview method. Interview tomorrow: add the playbook and two worked designs.
+
+7
+00:00:51,463 --> 00:00:59,450
+Studying deeply: work every design, then pause and solve the exercises yourself before watching the answer.
+
+8
+00:01:00,350 --> 00:01:08,425
+The Primer states its core idea early: every system design decision is a trade-off. There is no free lunch in distributed systems.
+
+9
+00:01:08,475 --> 00:01:19,050
+When you name a pattern, also name what it costs. Performance versus scalability. Latency versus throughput. Availability versus consistency.
+
+10
+00:01:19,850 --> 00:01:27,988
+The system design interview is an open-ended conversation, and you are expected to lead it. The Primer gives a four-step structure.
+
+11
+00:01:28,038 --> 00:01:38,300
+Step one: outline use cases, constraints, and assumptions. Ask who uses it, how many users, how much data, how many requests per second, and the read-to-write ratio.
+
+12
+00:01:38,350 --> 00:01:43,863
+Step two: create a high-level design with all important components, and justify each one.
+
+13
+00:01:43,913 --> 00:01:52,650
+Step three: go deep on the core components. Step four: scale the design, naming bottlenecks and trade-offs at each step.
+
+14
+00:01:53,550 --> 00:02:01,500
+Gather requirements and scope the problem before drawing anything. These are the questions the Primer suggests asking.
+
+15
+00:02:01,550 --> 00:02:11,063
+Convert those answers into numbers you can reason about: users, requests per second, storage per month and over three years, and the read-to-write ratio.
+
+16
+00:02:11,113 --> 00:02:20,250
+State your assumptions out loud. An interviewer can correct a stated assumption; they cannot correct a hidden one.
+
+17
+00:02:21,050 --> 00:02:28,063
+Step two is the high-level design: sketch the important components and their connections, and justify your ideas.
+
+18
+00:02:28,113 --> 00:02:37,438
+Step three dives into the core components — for a URL shortener, that means generating and storing a hash, translating it back, and the API around it.
+
+19
+00:02:37,488 --> 00:02:48,850
+Step four scales the design. Identify bottlenecks, then add the patterns from the rest of this film: load balancers, horizontal scaling, caching, sharding.
+
+20
+00:02:49,750 --> 00:02:59,263
+You will be asked to estimate by hand. Two references do most of the work: the powers-of-two table, and the latency numbers every programmer should know.
+
+21
+00:02:59,313 --> 00:03:08,013
+Estimate out loud, round aggressively, and sanity-check the answer against something you already know — like 2.5 million seconds in a month.
+
+22
+00:03:08,063 --> 00:03:14,450
+The same estimates reappear in every worked design later in the film.
+
+23
+00:03:15,450 --> 00:03:24,337
+These are the numbers the Primer calls out for back-of-the-envelope reasoning. They span nine orders of magnitude, so the chart is logarithmic.
+
+24
+00:03:24,388 --> 00:03:35,962
+Today’s hardware is faster than these 2012-era figures, but the ratios still teach the right lesson: memory is cheap, disk seeks are not, and cross-ocean round trips dominate everything.
+
+25
+00:03:36,013 --> 00:03:45,050
+If you remember one line: prefer memory over SSD, SSD over spinning disk, and same-datacenter over cross-region.
+
+26
+00:03:45,950 --> 00:03:54,275
+Next: the principles. Performance versus scalability, latency versus throughput, availability versus consistency, and the CAP theorem.
+
+27
+00:03:54,325 --> 00:04:01,900
+Then the building blocks — DNS, CDNs, load balancers, reverse proxies, databases, caches, queues, protocols, and security.
+
+28
+00:04:01,950 --> 00:04:09,650
+Then the playbook — a repeatable method for any design question — and eight complete worked designs.
+
+29
+00:04:10,450 --> 00:04:18,200
+A service is scalable if it produces increased performance in a manner proportional to the resources added.
+
+30
+00:04:18,250 --> 00:04:24,825
+The Primer gives a simpler test. If you have a performance problem, your system is slow for a single user.
+
+31
+00:04:24,875 --> 00:04:33,250
+If you have a scalability problem, your system is fast for a single user — but slow under heavy load.
+
+32
+00:04:34,050 --> 00:04:41,812
+Latency is the time to perform some action or produce some result. Throughput is the number of such actions per unit of time.
+
+33
+00:04:41,862 --> 00:04:49,850
+Generally you should aim for maximal throughput with acceptable latency — a wide pipe, not just a short trip.
+
+34
+00:04:50,750 --> 00:04:58,263
+In a distributed system you can only support two of three guarantees: consistency, availability, and partition tolerance.
+
+35
+00:04:58,313 --> 00:05:08,075
+Consistency means every read receives the most recent write, or an error. Availability means every request gets a response — not necessarily the latest data.
+
+36
+00:05:08,125 --> 00:05:16,700
+Networks are not reliable, so you must support partition tolerance. That leaves a software trade-off between consistency and availability.
+
+37
+00:05:16,750 --> 00:05:24,450
+CP suits atomic reads and writes. AP suits business needs that can tolerate eventual consistency.
+
+38
+00:05:25,250 --> 00:05:32,138
+With multiple copies of the same data, we must choose how to synchronize them so clients get a consistent view.
+
+39
+00:05:32,188 --> 00:05:39,888
+Weak consistency: after a write, reads may or may not see it. Think VoIP or realtime games — a dropped frame is simply gone.
+
+40
+00:05:39,938 --> 00:05:50,138
+Eventual consistency: after a write, reads will eventually see it — usually within milliseconds. DNS and email work this way, and it suits highly available systems.
+
+41
+00:05:50,188 --> 00:06:00,050
+Strong consistency: after a write, reads will see it. Data is replicated synchronously. File systems and relational databases work this way.
+
+42
+00:06:00,850 --> 00:06:07,200
+Two complementary patterns support high availability: fail-over and replication.
+
+43
+00:06:07,250 --> 00:06:16,825
+Active-passive: heartbeats run between an active and a standby server. If the heartbeat stops, the passive takes over the active’s IP and resumes service.
+
+44
+00:06:16,875 --> 00:06:28,650
+Active-active: both servers handle traffic and share the load. Fail-over adds hardware and complexity — and risks losing data written just before a failure.
+
+45
+00:06:29,450 --> 00:06:37,775
+Availability is measured in nines. Three nines allows about 8 hours 45 minutes of downtime a year. Four nines allows about 52 minutes.
+
+46
+00:06:37,825 --> 00:06:45,275
+Components combine differently in sequence and in parallel. In sequence, overall availability is the product of the two.
+
+47
+00:06:45,325 --> 00:06:54,250
+In parallel, overall availability is one minus the product of the failures. Two 99.9% components in parallel reach 99.9999%.
+
+48
+00:06:55,050 --> 00:07:03,000
+DNS translates a domain name like www.example.com into an IP address. It is hierarchical, with authoritative servers at the top.
+
+49
+00:07:03,050 --> 00:07:15,938
+Your router or ISP tells you which resolver to ask. Lower-level DNS servers cache mappings, which can go stale due to propagation delays — and so can your browser or OS, for the duration of the time to live.
+
+50
+00:07:15,988 --> 00:07:21,000
+Records: NS for name servers, MX for mail, A for address, and CNAME for an alias.
+
+51
+00:07:21,050 --> 00:07:29,850
+Managed DNS can route traffic by weight, latency, or geolocation — that makes DNS part of your load-balancing toolkit.
+
+52
+00:07:30,650 --> 00:07:42,038
+A CDN is a globally distributed network of proxy servers that serve content from locations closer to the user. Most commonly it carries static files: HTML, CSS, JS, photos, and video.
+
+53
+00:07:42,088 --> 00:07:52,288
+Push CDNs receive new content whenever it changes on your server. You upload directly to the CDN and rewrite URLs — good for low traffic or rarely changing content.
+
+54
+00:07:52,338 --> 00:08:03,450
+Pull CDNs grab new content the first time a user requests it, cache it for the TTL, and expire it. Good for heavy traffic; the first request is slower.
+
+55
+00:08:04,250 --> 00:08:11,513
+Load balancers distribute incoming requests across computing resources, and return each response to the right client.
+
+56
+00:08:11,563 --> 00:08:21,825
+They prevent requests from reaching unhealthy servers, prevent overloading, and eliminate single points of failure. They can also terminate SSL and persist sessions.
+
+57
+00:08:21,875 --> 00:08:29,575
+Common routing metrics: random, least loaded, session or cookie, round robin and weighted round robin, layer 4, and layer 7.
+
+58
+00:08:29,625 --> 00:08:38,050
+Layer 4 looks at the transport layer; layer 7 reads the application message — headers, cookies, content.
+
+59
+00:08:38,850 --> 00:08:48,175
+A layer 4 load balancer decides using transport-layer information: source and destination IP addresses and ports — but not the contents of the packet.
+
+60
+00:08:48,225 --> 00:09:01,050
+A layer 7 load balancer terminates the connection, reads the message, decides, and opens a new connection to the chosen server — so it can route video to video servers and billing to security-hardened ones.
+
+61
+00:09:01,100 --> 00:09:11,050
+Horizontal scaling adds commodity machines behind a load balancer. It is more cost-efficient and more available than scaling up — but servers must be stateless.
+
+62
+00:09:11,100 --> 00:09:17,650
+Keep sessions in a database or a persistent cache such as Redis or Memcached.
+
+63
+00:09:18,450 --> 00:09:26,775
+A reverse proxy centralizes internal services and provides a unified interface to the public. Clients only ever see the reverse proxy.
+
+64
+00:09:26,825 --> 00:09:36,088
+It adds security, scalability and flexibility, SSL termination, compression, caching, and static content serving — even with just one backend server.
+
+65
+00:09:36,138 --> 00:09:47,250
+Load balancer or reverse proxy? Use a load balancer when you have multiple servers doing the same job. A reverse proxy is useful even with one server.
+
+66
+00:09:48,050 --> 00:09:59,438
+Separating the web layer from the application layer lets you scale and configure both independently. Add an API and you add application servers without necessarily adding web servers.
+
+67
+00:09:59,488 --> 00:10:12,313
+The single responsibility principle favors small, autonomous services that work together — microservices. Pinterest, for example, could have services for profiles, followers, feed, search, and photo upload.
+
+68
+00:10:12,363 --> 00:10:23,850
+Service discovery tools like Consul, Etcd, and Zookeeper track registered names, addresses, and ports, and health-check services through HTTP endpoints.
+
+69
+00:10:24,650 --> 00:10:29,800
+A relational database like SQL is a collection of data items organized in tables.
+
+70
+00:10:29,850 --> 00:10:35,050
+ACID is the set of properties of relational transactions. Atomicity: all or nothing.
+
+71
+00:10:35,100 --> 00:10:46,925
+Consistency: any transaction moves the database from one valid state to another. Isolation: concurrent transactions behave as if run serially. Durability: once committed, it stays committed.
+
+72
+00:10:46,975 --> 00:10:58,450
+To scale a relational database we have six levers: replication, federation, sharding, denormalization and SQL tuning — and choosing the right storage engine.
+
+73
+00:10:59,250 --> 00:11:06,700
+In master–slave replication, the master serves reads and writes and replicates writes to slaves, which serve only reads.
+
+74
+00:11:06,750 --> 00:11:15,325
+Slaves can replicate to further slaves in a tree. If the master goes offline, the system can keep serving reads until a slave is promoted.
+
+75
+00:11:15,375 --> 00:11:24,075
+In master–master, both masters serve reads and writes and coordinate on writes. If either goes down, the system continues to read and write.
+
+76
+00:11:24,125 --> 00:11:36,050
+Trade-offs: writes are replayed on replicas; more slaves means more lag; and both patterns add hardware and complexity — plus the risk of losing writes not yet replicated.
+
+77
+00:11:36,850 --> 00:11:44,550
+Federation splits databases by function — instead of one monolithic database, separate ones for users, forums, and products.
+
+78
+00:11:44,600 --> 00:11:57,613
+Each database sees less read and write traffic, so replication lag drops. Smaller databases fit more data in memory, which improves cache locality and hit rates. With no central master, writes run in parallel.
+
+79
+00:11:57,663 --> 00:12:08,650
+But federation fails when your schema needs huge tables, you must change application logic to pick a database, and joins across databases get harder.
+
+80
+00:12:09,450 --> 00:12:17,713
+Sharding distributes data across different databases so each one manages only a subset. As users grow, you add shards to the cluster.
+
+81
+00:12:17,763 --> 00:12:32,025
+Like federation, each shard sees less traffic and less replication, and cache hits improve. Indexes shrink, so queries get faster. If one shard fails, the others keep working — though you will want replication to avoid data loss.
+
+82
+00:12:32,075 --> 00:12:43,588
+The costs: application logic must work with shards, data can become lopsided, and joins across shards get complex. A sharding function based on consistent hashing reduces data movement.
+
+83
+00:12:43,638 --> 00:12:49,250
+Common shard keys for users: last-name initial, or geographic location.
+
+84
+00:12:50,050 --> 00:13:01,500
+Denormalization improves read performance at the expense of write performance. Redundant copies avoid expensive joins — and reads can outnumber writes one hundred or a thousand to one.
+
+85
+00:13:01,550 --> 00:13:11,563
+SQL tuning starts with benchmarking and profiling. Then: tighten the schema, add good indices, avoid expensive joins, partition tables, and tune the query cache.
+
+86
+00:13:11,613 --> 00:13:22,063
+Use CHAR for fixed-length fields, INT for larger numbers, DECIMAL for currency, TEXT for large blocks, and avoid storing large BLOBs — store where to find them instead.
+
+87
+00:13:22,113 --> 00:13:29,850
+Indices make SELECT, GROUP BY, ORDER BY and JOIN faster — at the cost of space and slower writes.
+
+88
+00:13:30,650 --> 00:13:42,038
+NoSQL is a collection of data items represented in a key-value store, document store, wide column store, or graph database. Data is denormalized, and joins happen in application code.
+
+89
+00:13:42,088 --> 00:13:51,600
+Most NoSQL stores lack true ACID transactions and favor eventual consistency. BASE describes them: basically available, soft state, eventual consistency.
+
+90
+00:13:51,650 --> 00:14:06,450
+Key-value stores are like hash tables with O(1) reads and writes. Document stores hold documents as values. Wide column stores are nested maps with timestamps. Graph databases are built for complex relationships.
+
+91
+00:14:07,250 --> 00:14:17,888
+Reasons for SQL: structured data, strict schema, relational data, complex joins, transactions, clear scaling patterns, and a mature ecosystem. Index lookups are very fast.
+
+92
+00:14:17,938 --> 00:14:25,700
+Reasons for NoSQL: semi-structured or flexible data, no complex joins, terabytes to petabytes, very high throughput for IOPS.
+
+93
+00:14:25,750 --> 00:14:36,050
+NoSQL fits clickstream and log ingestion, leaderboards, temporary data like a shopping cart, hot tables, and metadata or lookup tables.
+
+94
+00:14:36,850 --> 00:14:47,488
+Caching improves page load times and reduces load on servers and databases. Databases like an even distribution of reads; a cache in front absorbs uneven loads and spikes.
+
+95
+00:14:47,538 --> 00:14:57,800
+Caches can live on the client, in a CDN, in the web server or reverse proxy, inside the database, or in the application as in-memory stores like Memcached and Redis.
+
+96
+00:14:57,850 --> 00:15:07,363
+Cache at the object level rather than by database query: complex queries are hard to invalidate, and one changed cell can invalidate many cached queries.
+
+97
+00:15:07,413 --> 00:15:13,650
+Avoid file-based caching — it makes cloning and auto-scaling harder.
+
+98
+00:15:14,450 --> 00:15:21,400
+In cache-aside, the application reads and writes storage itself; the cache never talks to the database directly.
+
+99
+00:15:21,450 --> 00:15:29,463
+Look for the entry in cache. On a miss: load from the database, add the entry to the cache, return it. Subsequent reads are fast.
+
+100
+00:15:29,513 --> 00:15:36,713
+It is also called lazy loading — only requested data is cached, so the cache never fills with data nobody asked for.
+
+101
+00:15:36,763 --> 00:15:45,250
+Costs: each miss makes three trips, data can go stale, and a failed node is replaced by an empty one, raising latency.
+
+102
+00:15:46,050 --> 00:15:54,375
+Write-through: the application uses the cache as its main data store, and the cache synchronously writes every change to the database.
+
+103
+00:15:54,425 --> 00:16:03,875
+Writes are slower, but reads of just-written data are fast — and the cache is never stale. Most written data might never be read, so a TTL limits waste.
+
+104
+00:16:03,925 --> 00:16:11,938
+Write-behind: the application updates the cache and the cache writes to the database asynchronously, improving write performance.
+
+105
+00:16:11,988 --> 00:16:20,850
+Its risk is data loss if the cache fails before its contents reach the database — and it is more complex to implement.
+
+106
+00:16:21,650 --> 00:16:31,100
+Refresh-ahead automatically refreshes recently accessed entries before they expire. It cuts latency when the cache can predict what will be needed next.
+
+107
+00:16:31,150 --> 00:16:35,788
+Predict wrongly and performance drops below having no refresh-ahead at all.
+
+108
+00:16:35,838 --> 00:16:42,663
+Memory is limited, so caches evict: least recently used is the standard default, with TTLs to bound staleness.
+
+109
+00:16:42,713 --> 00:16:52,450
+The hard part is not the cache — it is cache invalidation. Every cache layer must stay consistent with the source of truth.
+
+110
+00:16:53,250 --> 00:17:03,450
+Asynchronous workflows cut request time for expensive operations that would otherwise run in-line. The user is not blocked while the work happens in the background.
+
+111
+00:17:03,500 --> 00:17:12,638
+Workflow: the application publishes a job to a queue and tells the user it is accepted; a worker picks it up, processes it, and signals completion.
+
+112
+00:17:12,688 --> 00:17:22,575
+Message queues: Redis is a simple broker but can lose messages; RabbitMQ is popular but needs AMQP; SQS is hosted but has high latency and possible duplicates.
+
+113
+00:17:22,625 --> 00:17:32,050
+Task queues like Celery schedule and run compute-heavy jobs. And when queues grow, apply back pressure: limit queue size.
+
+114
+00:17:32,850 --> 00:17:44,675
+HTTP encodes and transports data between a client and a server. It is a request/response protocol; each message is self-contained, so it can flow through proxies, caches, and load balancers.
+
+115
+00:17:44,725 --> 00:17:58,738
+A request combines a verb with a resource. GET reads and is safe and cacheable. POST creates or triggers, and is neither idempotent nor safe. PUT creates or replaces and is idempotent. PATCH partially updates. DELETE removes.
+
+116
+00:17:58,788 --> 00:18:04,650
+HTTP is an application-layer protocol that runs over TCP or UDP.
+
+117
+00:18:05,450 --> 00:18:15,088
+TCP is connection-oriented. It guarantees packets arrive in order and uncorrupted, using sequence numbers, checksums, acknowledgements, and retransmission.
+
+118
+00:18:15,138 --> 00:18:26,275
+Those guarantees cost delay — and many open connections cost memory, so use connection pooling. Choose TCP when you need every byte intact: web servers, databases, SMTP, FTP, SSH.
+
+119
+00:18:26,325 --> 00:18:41,250
+UDP is connectionless. Datagrams may arrive out of order or not at all, but it is more efficient and supports broadcast — ideal for VoIP, video chat, streaming, and realtime games where late data is worse than lost data.
+
+120
+00:18:42,050 --> 00:18:50,125
+In an RPC, a client causes a procedure to execute in another address space — usually a remote server — as if it were a local call.
+
+121
+00:18:50,175 --> 00:19:01,875
+The client stub marshals the procedure id and its arguments into a request message. The server stub unmarshals them, calls the matching procedure, and the response travels back in reverse.
+
+122
+00:19:01,925 --> 00:19:14,850
+RPC is focused on exposing behaviors. It suits performance-critical internal communication. But clients become tightly coupled, every new operation needs a new API, and debugging is harder.
+
+123
+00:19:15,650 --> 00:19:23,663
+REST is an architectural style: a client acts on a set of resources managed by a server, with stateless, cacheable communication.
+
+124
+00:19:23,713 --> 00:19:35,913
+Four qualities: identify resources with URIs; change them with HTTP verbs, headers and a body; describe errors with status codes; and HATEOAS — the service should be fully accessible in a browser.
+
+125
+00:19:35,963 --> 00:19:52,450
+REST focuses on exposing data, minimizing coupling — ideal for public APIs. But resources that do not fit a clean hierarchy, or operations that are not CRUD verbs, map awkwardly. And fetching nested resources can take multiple round trips.
+
+126
+00:19:53,250 --> 00:20:01,388
+You will not be expected to design a security architecture unless the role demands it — but every candidate should know the basics.
+
+127
+00:20:01,438 --> 00:20:13,888
+Encrypt in transit and at rest. Sanitize every user input or exposed parameter to prevent cross-site scripting and SQL injection. Use parameterized queries. And apply the principle of least privilege.
+
+128
+00:20:13,938 --> 00:20:22,050
+Fold security into your design answers explicitly: it is a first-class requirement, not an afterthought.
+
+129
+00:20:22,850 --> 00:20:32,550
+Four moves handle almost every estimation question: state assumptions, convert to QPS and storage, anchor on powers of two, then sanity-check the magnitude.
+
+130
+00:20:32,600 --> 00:20:40,550
+Work the numbers on the whiteboard. Round aggressively. An answer within a factor of ten is usually fine if the method is clear.
+
+131
+00:20:40,600 --> 00:20:48,650
+Remember: 2.5 million seconds per month; one request per second is about 2.5 million requests per month.
+
+132
+00:20:49,450 --> 00:20:55,150
+System design interviews are typically 45 minutes. Budget the time before you start drawing.
+
+133
+00:20:55,200 --> 00:21:04,275
+Spend the first five minutes scoping. Ten minutes on the high-level design. Fifteen on core components. Ten on scaling. Reserve five to summarize.
+
+134
+00:21:04,325 --> 00:21:12,250
+The biggest failure mode is spending thirty minutes in the weeds of one component and never reaching scale.
+
+135
+00:21:13,050 --> 00:21:18,437
+Here is the whole film in one checklist. Use it for every design question you ever get.
+
+136
+00:21:18,487 --> 00:21:26,187
+One: restate the problem and scope. Two: state assumptions and estimate. Three: define the API. Four: define the data model.
+
+137
+00:21:26,237 --> 00:21:34,062
+Five: draw the high-level design. Six: pick storage per data shape. Seven: design the read path and the write path separately.
+
+138
+00:21:34,112 --> 00:21:45,850
+Eight: add caching, queues, and CDNs where each buys something. Nine: find the bottleneck and scale it, naming trade-offs. Ten: summarize the risks and the next steps.
+
+139
+00:21:46,650 --> 00:21:55,725
+These are the additional questions the Primer lists. Pick one, set a 45-minute timer, and design it from a blank page before reading any solution.
+
+140
+00:21:55,775 --> 00:22:04,162
+File sync like Dropbox. Search engine like Google. Scalable crawler. Google Docs. A key-value store like Redis. A cache like Memcached.
+
+141
+00:22:04,212 --> 00:22:17,287
+A recommendation system. TinyURL. Chat like WhatsApp. Photo sharing like Instagram. News feed. Timeline. Chat. Graph search. A CDN like Cloudflare. Trending topics. ID generation like Snowflake. Top-k requests.
+
+142
+00:22:17,337 --> 00:22:26,450
+Rate limiter. Stock exchange. Data across multiple data centers. Online multiplayer card game. Garbage collection.
+
+143
+00:22:27,250 --> 00:22:36,575
+You do not need to know everything here to prepare for the interview. What you are asked depends on your experience, your role, the company, and luck.
+
+144
+00:22:36,625 --> 00:22:46,887
+Short timeline: aim for breadth and solve some questions. Medium: breadth plus some depth, solve many questions. Long: breadth plus more depth, solve most questions.
+
+145
+00:22:46,937 --> 00:22:54,137
+Also read the engineering blogs of the companies you are interviewing with — questions often come from their domain.
+
+146
+00:22:54,187 --> 00:23:03,050
+Read a few real-world architectures, and work through object-oriented design questions as well as system design ones.
+
+147
+00:23:03,850 --> 00:23:16,487
+This film is adapted from Donne Martin’s System Design Primer, copyright 2017, licensed CC BY 4.0. The Primer thanks Hired in Tech, Cracking the Coding Interview, High Scalability, and many contributors.
+
+148
+00:23:16,537 --> 00:23:27,650
+The written guide contains the full text, links, diagrams, Anki flashcards, and the solutions folder with all eight designs. Read it alongside the film.
+
+149
+00:23:28,450 --> 00:23:38,087
+That is the System Design Primer in one film. Everything in it is a trade-off: choose deliberately, state the cost, and measure before you change anything.
+
+150
+00:23:38,137 --> 00:23:46,250
+Read the written guide, solve the exercises, and design systems that stay up. Good luck in your interviews.
+
+151
+00:23:46,950 --> 00:23:53,462
+Design Pastebin.com (or Bit.ly). A URL shortener: write a paste, get a short link, and read it back fast.
+
+152
+00:23:53,512 --> 00:24:00,850
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+153
+00:24:01,550 --> 00:24:10,400
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+154
+00:24:10,450 --> 00:24:18,850
+State every assumption out loud — an interviewer can correct a stated assumption, never a hidden one.
+
+155
+00:24:19,550 --> 00:24:27,600
+Step two: sketch the main components and the connections between them.
+
+156
+00:24:27,650 --> 00:24:37,450
+The relational database acts as a large hash table from shortlink to a file-server path; paste content lives in an object store.
+
+157
+00:24:38,150 --> 00:24:47,400
+Core components, part 1: Generating and storing the short link. Turn the full URL into a unique key and persist it before returning it.
+
+158
+00:24:47,450 --> 00:24:56,450
+Walk through the data flow — and name what can go wrong at each hop.
+
+159
+00:24:57,150 --> 00:25:06,400
+Core components, part 2: Reading a paste and tracking analytics. The read path must be fast; analytics can be asynchronous.
+
+160
+00:25:06,450 --> 00:25:15,450
+Walk through the data flow — and name what can go wrong at each hop.
+
+161
+00:25:16,150 --> 00:25:25,200
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+162
+00:25:25,250 --> 00:25:34,050
+State the iterative loop: benchmark and load test, profile for bottlenecks, address them while weighing trade-offs, repeat.
+
+163
+00:25:34,750 --> 00:25:41,600
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+164
+00:25:41,650 --> 00:25:50,650
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+165
+00:25:51,350 --> 00:25:58,862
+Design the Twitter timeline and search. Post a tweet, fan it out to followers, serve timelines fast, and search keywords.
+
+166
+00:25:58,912 --> 00:26:06,250
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+167
+00:26:06,950 --> 00:26:15,800
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+168
+00:26:15,850 --> 00:26:24,250
+Fanout volume is 10x ingest — that ratio shapes the entire write path.
+
+169
+00:26:24,950 --> 00:26:33,000
+Step two: sketch the main components and the connections between them.
+
+170
+00:26:33,050 --> 00:26:41,250
+Fanout pushes each tweet into follower timeline caches asynchronously; reads come straight from memory.
+
+171
+00:26:41,950 --> 00:26:51,200
+Core components, part 1: Posting a tweet — fanout on write. The write path is write-heavy at ingest and 10x heavier during fanout.
+
+172
+00:26:51,250 --> 00:27:00,250
+Walk through the data flow — and name what can go wrong at each hop.
+
+173
+00:27:00,950 --> 00:27:10,200
+Core components, part 2: Viewing timelines and searching. Reads must be fast: serve from memory, and rebuild cold users on demand.
+
+174
+00:27:10,250 --> 00:27:19,250
+Walk through the data flow — and name what can go wrong at each hop.
+
+175
+00:27:19,950 --> 00:27:29,000
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+176
+00:27:29,050 --> 00:27:37,850
+Traffic is not evenly distributed: keep active users and recent tweets hot, and rebuild cold timelines on demand.
+
+177
+00:27:38,550 --> 00:27:45,400
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+178
+00:27:45,450 --> 00:27:54,450
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+179
+00:27:55,150 --> 00:28:01,475
+Design a web crawler. Crawl a billion links, extract text, build a reverse index, and answer searches.
+
+180
+00:28:01,525 --> 00:28:09,050
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+181
+00:28:09,750 --> 00:28:18,600
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+182
+00:28:18,650 --> 00:28:27,050
+The crawl is a write-heavy ingest problem; search is a read-heavy serving problem.
+
+183
+00:28:27,750 --> 00:28:35,800
+Step two: sketch the main components and the connections between them.
+
+184
+00:28:35,850 --> 00:28:44,050
+Two loops: the crawler loop fills the index, and the search loop reads it. They scale independently.
+
+185
+00:28:44,750 --> 00:28:54,000
+Core components, part 1: Crawling — duplicates, cycles, and freshness. Dedup before fetching; cap hops; refresh by popularity.
+
+186
+00:28:54,050 --> 00:29:03,050
+Walk through the data flow — and name what can go wrong at each hop.
+
+187
+00:29:03,750 --> 00:29:13,000
+Core components, part 2: Indexing and serving search. Tokenize, store, and cache the popular queries.
+
+188
+00:29:13,050 --> 00:29:22,050
+Walk through the data flow — and name what can go wrong at each hop.
+
+189
+00:29:22,750 --> 00:29:31,800
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+190
+00:29:31,850 --> 00:29:40,050
+The Primer’s note: the reverse index and document services will likely need heavy sharding and federation.
+
+191
+00:29:40,750 --> 00:29:47,600
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+192
+00:29:47,650 --> 00:29:56,650
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+193
+00:29:57,350 --> 00:30:02,675
+Design Mint.com. Aggregate bank transactions, categorize them, and recommend a budget.
+
+194
+00:30:02,725 --> 00:30:10,250
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+195
+00:30:10,950 --> 00:30:19,800
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+196
+00:30:19,850 --> 00:30:28,250
+Write-heavy: design the ingest path first, then make the reads cheap.
+
+197
+00:30:28,950 --> 00:30:37,000
+Step two: sketch the main components and the connections between them.
+
+198
+00:30:37,050 --> 00:30:45,850
+Raw statements land in an object store; normalized transactions go to SQL; budget rollups are computed by workers.
+
+199
+00:30:46,550 --> 00:30:55,800
+Core components, part 1: Connecting accounts and extracting transactions. A daily batch per active user, normalized into a queryable schema.
+
+200
+00:30:55,850 --> 00:31:04,850
+Walk through the data flow — and name what can go wrong at each hop.
+
+201
+00:31:05,550 --> 00:31:14,800
+Core components, part 2: Recommending a budget. Start from a template; store only what the user overrides.
+
+202
+00:31:14,850 --> 00:31:23,850
+Walk through the data flow — and name what can go wrong at each hop.
+
+203
+00:31:24,550 --> 00:31:33,600
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+204
+00:31:33,650 --> 00:31:41,850
+Write-heavy with bursts: ingest and rollups belong on queues; the user-facing read path belongs on a cache.
+
+205
+00:31:42,550 --> 00:31:49,400
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+206
+00:31:49,450 --> 00:31:58,450
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+207
+00:31:59,150 --> 00:32:06,912
+Design the data structures for a social network. 100M users, 5B friend edges — find the shortest path between any two people.
+
+208
+00:32:06,962 --> 00:32:14,050
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+209
+00:32:14,750 --> 00:32:23,600
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+210
+00:32:23,650 --> 00:32:32,050
+A BFS that touches a node costs a machine jump — keep traversals cached and local.
+
+211
+00:32:32,750 --> 00:32:40,800
+Step two: sketch the main components and the connections between them.
+
+212
+00:32:40,850 --> 00:32:49,050
+Person data is sharded across servers; a BFS hops between shards, so caching partial traversals pays off.
+
+213
+00:32:49,750 --> 00:32:59,000
+Core components, part 1: Representing the graph. Adjacency lists on sharded person servers — no special graph database required.
+
+214
+00:32:59,050 --> 00:33:08,050
+Walk through the data flow — and name what can go wrong at each hop.
+
+215
+00:33:08,750 --> 00:33:18,000
+Core components, part 2: Shortest path with BFS. Breadth-first search, bounded by hops and time.
+
+216
+00:33:18,050 --> 00:33:27,050
+Walk through the data flow — and name what can go wrong at each hop.
+
+217
+00:33:27,750 --> 00:33:36,800
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+218
+00:33:36,850 --> 00:33:45,050
+People you search for are often searched more than once — cache traversals, not just profiles.
+
+219
+00:33:45,750 --> 00:33:52,600
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+220
+00:33:52,650 --> 00:34:01,650
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+221
+00:34:02,350 --> 00:34:10,612
+Design a key-value cache for search. Save the results of the most recent web-server queries — an LRU cache, sharded to many machines.
+
+222
+00:34:10,662 --> 00:34:17,250
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+223
+00:34:17,950 --> 00:34:26,800
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+224
+00:34:26,850 --> 00:34:35,250
+Memory is the constraint: an eviction policy and an expiration policy are the design.
+
+225
+00:34:35,950 --> 00:34:44,000
+Step two: sketch the main components and the connections between them.
+
+226
+00:34:44,050 --> 00:34:52,250
+The cache sits between the web tier and the search cluster; a miss falls through to the index.
+
+227
+00:34:52,950 --> 00:35:02,200
+Core components, part 1: An LRU cache in memory. O(1) lookup with a hash map; O(1) eviction with a doubly linked list.
+
+228
+00:35:02,250 --> 00:35:11,250
+Walk through the data flow — and name what can go wrong at each hop.
+
+229
+00:35:11,950 --> 00:35:21,200
+Core components, part 2: Scaling the cache to many machines. Three options from the Primer — sharding is usually the right one.
+
+230
+00:35:21,250 --> 00:35:30,250
+Walk through the data flow — and name what can go wrong at each hop.
+
+231
+00:35:30,950 --> 00:35:40,000
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+232
+00:35:40,050 --> 00:35:48,250
+The Primer walks three ways to spread the cache — pick sharding, then add replication for availability.
+
+233
+00:35:48,950 --> 00:35:55,800
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+234
+00:35:55,850 --> 00:36:04,850
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+235
+00:36:05,550 --> 00:36:14,187
+Design Amazon's sales rank by category. Ingest a transaction log, compute top sellers per category each hour, and serve 100B reads a month.
+
+236
+00:36:14,237 --> 00:36:21,450
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+237
+00:36:22,150 --> 00:36:31,000
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+238
+00:36:31,050 --> 00:36:39,450
+With 100:1 reads, the cache is the design; aggregation is the easy half.
+
+239
+00:36:40,150 --> 00:36:48,200
+Step two: sketch the main components and the connections between them.
+
+240
+00:36:48,250 --> 00:36:56,450
+An hourly batch turns the raw transaction log into a small, cacheable top-K list per category.
+
+241
+00:36:57,150 --> 00:37:06,400
+Core components, part 1: Aggregating the transaction log. Parse, group by category, keep a top-K — every hour.
+
+242
+00:37:06,450 --> 00:37:15,450
+Walk through the data flow — and name what can go wrong at each hop.
+
+243
+00:37:16,150 --> 00:37:25,400
+Core components, part 2: Serving the read path. 40,000 reads/s belongs in memory — not in the database.
+
+244
+00:37:25,450 --> 00:37:34,450
+Walk through the data flow — and name what can go wrong at each hop.
+
+245
+00:37:35,150 --> 00:37:44,200
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+246
+00:37:44,250 --> 00:37:52,450
+The Analytics Database can be a warehouse such as Redshift or BigQuery; the hot path never touches it.
+
+247
+00:37:53,150 --> 00:38:00,000
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+248
+00:38:00,050 --> 00:38:09,050
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
+
+249
+00:38:09,750 --> 00:38:17,950
+Scale to millions of users on AWS. Evolve a single EC2 box into a highly-available, autoscaling architecture — Users+ to Users+++++.
+
+250
+00:38:18,000 --> 00:38:24,650
+As the Primer does: scope it, sketch it, go deep on the core components, then scale it.
+
+251
+00:38:25,350 --> 00:38:34,200
+State your assumptions first. Then turn them into numbers: users, requests per second, and storage growth.
+
+252
+00:38:34,250 --> 00:38:42,650
+The Primer scales this one step at a time — never jump straight to the final diagram.
+
+253
+00:38:43,350 --> 00:38:51,400
+Step two: sketch the main components and the connections between them.
+
+254
+00:38:51,450 --> 00:38:59,650
+Each layer is added only when a measured bottleneck demands it — benchmark, profile, fix, repeat.
+
+255
+00:39:00,350 --> 00:39:09,600
+Core components, part 1: Users to Users+++ — one box to a fleet. Stateless web tier, managed storage, and read replicas.
+
+256
+00:39:09,650 --> 00:39:18,650
+Walk through the data flow — and name what can go wrong at each hop.
+
+257
+00:39:19,350 --> 00:39:28,600
+Core components, part 2: Users++++ to Users+++++ — autoscaling and sharding. Scale what is measured, then shard what cannot scale further.
+
+258
+00:39:28,650 --> 00:39:37,650
+Walk through the data flow — and name what can go wrong at each hop.
+
+259
+00:39:38,350 --> 00:39:47,400
+Step four: find the bottlenecks and address them — benchmark, profile, fix, then repeat.
+
+260
+00:39:47,450 --> 00:39:56,250
+Iterate: benchmark, profile, fix bottlenecks, repeat. The final diagram is the end of a process, not its start.
+
+261
+00:39:56,950 --> 00:40:03,800
+Close by restating the trade-offs you made, then try the design yourself from a blank page.
+
+262
+00:40:03,850 --> 00:40:12,850
+Pause here. Give yourself 45 minutes, sketch your own answer, then compare it with the Primer’s written solution.
