@@ -754,9 +754,11 @@ function drawFormula(ctx: Ctx, v: VisualFormula, t: number, r: Reveal): void {
 // ---------------------------------------------------------------------------
 
 function drawBars(ctx: Ctx, v: VisualBars, t: number, r: Reveal): void {
+  const noteH = v.note ? 46 : 0;
+  // Only reserve the "LOG SCALE" caption when the chart actually is logarithmic.
+  const showScaleLabel = v.scale === 'log';
   const labelW = 470;
   const valueW = 250;
-  const noteH = v.note ? 46 : 0;
   const chartX = STAGE.x + labelW;
   const chartW = STAGE.w - labelW - valueW;
   const n = v.bars.length;
@@ -782,7 +784,7 @@ function drawBars(ctx: Ctx, v: VisualBars, t: number, r: Reveal): void {
     ctx.fillStyle = COLOR.dim;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(scale === 'log' ? 'LOG SCALE' : 'LINEAR SCALE', chartX, top - 4);
+    if (showScaleLabel) ctx.fillText('LOG SCALE', chartX, top - 4);
     ctx.restore();
   }
   v.bars.forEach((bar, i) => {

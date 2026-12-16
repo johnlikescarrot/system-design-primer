@@ -67,71 +67,117 @@ function getGrid(): Canvas {
   return gridCanvas;
 }
 
-export function drawBackground(ctx: Ctx, chr: ChromeState): void {
-  // Base canvas
-  ctx.fillStyle = COLOR.bg;
-  ctx.fillRect(0, 0, W, H);
+/**
+ * The whole backdrop (base fill + grid + ambient glows + ghost chapter type +
+ * vignette) moves imperceptibly slowly, so it is composited into an offscreen
+ * canvas at most ~4 times per second and then blitted as a single image.
+ * That turns ~20 ms of gradients and large text rasterization per frame into
+ * one ~12 ms blit, while keeping the ambient motion (revealed every 0.25 s).
+ */
+const BG_REFRESH_INTERVAL = 0.25;
+let bgCanvas: Canvas | null = null;
+let bgVignette: Canvas | null = null;
+let bgGrid: Canvas | null = null;
+let bgGlow: Canvas | null = null;
+let bgLastKey = '';
+let bgLastT = -1e9;
 
+const GLOW_SCALE = 0.25;
+
+function getBgVignette(): Canvas {
+  if (!bgVignette) {
+    const c = createCanvas(W, H);
+    const g = c.getContext('2d');
+    const vig = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05);
+    vig.addColorStop(0, 'rgba(5,7,10,0)');
+    vig.addColorStop(1, 'rgba(5,7,10,0.42)');
+    g.fillStyle = vig;
+    g.fillRect(0, 0, W, H);
+    bgVignette = c;
+  }
+  return bgVignette;
+}
+
+function paintBackdrop(bg: Ctx, chr: ChromeState): void {
+  // Base
+  bg.fillStyle = COLOR.bg;
+  bg.fillRect(0, 0, W, H);
   // Grid
-  ctx.save();
-  ctx.globalAlpha = 0.9;
-  ctx.drawImage(getGrid(), 0, 0);
-  ctx.restore();
+  bg.save();
+  bg.globalAlpha = 0.9;
+  bg.drawImage(getGrid(), 0, 0);
+  bg.restore();
 
-  // Breathing amber glow, top-right (slow ambient — sine, ~11s cycle)
+  // Ambient glows at quarter resolution, upscaled
+  if (!bgGlow) bgGlow = createCanvas(Math.round(W * GLOW_SCALE), Math.round(H * GLOW_SCALE));
+  const gw = Math.round(W * GLOW_SCALE);
+  const gh = Math.round(H * GLOW_SCALE);
+  const g = bgGlow.getContext('2d');
+  g.clearRect(0, 0, gw, gh);
+  g.save();
+  g.scale(GLOW_SCALE, GLOW_SCALE);
   const breathe = 0.5 + 0.5 * Math.sin((chr.globalT / 11) * Math.PI * 2 - Math.PI / 2);
   const radius = 560 + breathe * 70;
   const cx = 1640 + Math.sin(chr.globalT / 17) * 22;
   const cy = 120 + Math.cos(chr.globalT / 19) * 16;
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+  const glow = g.createRadialGradient(cx, cy, 0, cx, cy, radius);
   glow.addColorStop(0, rgba(COLOR.amber, 0.135 + breathe * 0.035));
   glow.addColorStop(0.55, rgba(COLOR.amber, 0.04));
   glow.addColorStop(1, rgba(COLOR.amber, 0));
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, H);
-
-  // Cool counter-glow bottom-left
+  g.fillStyle = glow;
+  g.fillRect(0, 0, W, H);
   const radius2 = 620;
   const gx = 140 + Math.sin(chr.globalT / 23) * 26;
   const gy = 980 + Math.cos(chr.globalT / 21) * 14;
-  const glow2 = ctx.createRadialGradient(gx, gy, 0, gx, gy, radius2);
+  const glow2 = g.createRadialGradient(gx, gy, 0, gx, gy, radius2);
   glow2.addColorStop(0, rgba(COLOR.ice, 0.085));
   glow2.addColorStop(0.6, rgba(COLOR.ice, 0.025));
   glow2.addColorStop(1, rgba(COLOR.ice, 0));
-  ctx.fillStyle = glow2;
-  ctx.fillRect(0, 0, W, H);
+  g.fillStyle = glow2;
+  g.fillRect(0, 0, W, H);
+  g.restore();
+  bg.save();
+  bg.imageSmoothingEnabled = true;
+  bg.drawImage(bgGlow, 0, 0, W, H);
+  bg.restore();
 
-  // Ghost chapter number — very large, very faint, slow drift (editorial texture)
+  // Ghost chapter number / label (slow drift)
   if (chr.chapterNo) {
-    ctx.save();
-    ctx.globalAlpha = 0.05;
+    bg.save();
+    bg.globalAlpha = 0.05;
     const drift = Math.sin(chr.globalT / 13) * 10;
-    setFont(ctx, FONT.displayBlack, 620, -10);
-    ctx.fillStyle = COLOR.text;
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText(chr.chapterNo, W - 40 + drift, H - 40);
-    ctx.restore();
+    setFont(bg, FONT.displayBlack, 620, -10);
+    bg.fillStyle = COLOR.text;
+    bg.textAlign = 'right';
+    bg.textBaseline = 'alphabetic';
+    bg.fillText(chr.chapterNo, W - 40 + drift, H - 40);
+    bg.restore();
   } else {
-    // Faint oversized chapter label bleeding off the right edge
-    ctx.save();
-    ctx.globalAlpha = 0.022;
-    setFont(ctx, FONT.displayBlack, 220, -4);
-    ctx.fillStyle = COLOR.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
+    bg.save();
+    bg.globalAlpha = 0.022;
+    setFont(bg, FONT.displayBlack, 220, -4);
+    bg.fillStyle = COLOR.text;
+    bg.textAlign = 'left';
+    bg.textBaseline = 'top';
     const drift = Math.sin(chr.globalT / 15) * 12;
     const label = (chr.chapter || '').toUpperCase().replace('PART ', 'P');
-    ctx.fillText(label, 1180 + drift, 640);
-    ctx.restore();
+    bg.fillText(label, 1180 + drift, 640);
+    bg.restore();
   }
 
-  // Subtle vignette at edges (radial, not linear gradient across frame)
-  const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05);
-  vig.addColorStop(0, 'rgba(5,7,10,0)');
-  vig.addColorStop(1, 'rgba(5,7,10,0.42)');
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, 0, W, H);
+  // Vignette on top
+  bg.drawImage(getBgVignette(), 0, 0);
+}
+
+export function drawBackground(ctx: Ctx, chr: ChromeState): void {
+  if (!bgCanvas) bgCanvas = createCanvas(W, H);
+  const key = `${chr.chapterNo ?? ''}|${chr.chapter}`;
+  if (key !== bgLastKey || chr.globalT - bgLastT >= BG_REFRESH_INTERVAL || chr.globalT < bgLastT) {
+    paintBackdrop(bgCanvas.getContext('2d') as unknown as Ctx, chr);
+    bgLastKey = key;
+    bgLastT = chr.globalT;
+  }
+  ctx.drawImage(bgCanvas, 0, 0);
 }
 
 /** Brand row + chapter tag at top-left; part tag top-right. */

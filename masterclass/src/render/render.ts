@@ -3,7 +3,7 @@
  * per-part narration WAV (AAC) into an MP4. Frames are generated on demand —
  * no intermediate PNGs — so each part renders as a single streaming pass.
  *
- *   npx tsx src/render/render.ts [--part N] [--crf 23] [--preset veryfast]
+ *   npx tsx src/render/render.ts [--part N] [--crf 28] [--preset veryfast]
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -83,7 +83,7 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
   registerFonts();
   const log = opts.log ?? (() => {});
   const fps = opts.fps ?? FPS;
-  const crf = opts.crf ?? 23;
+  const crf = opts.crf ?? 28;
   const preset = opts.preset ?? 'veryfast';
   const threads = opts.threads ?? 2;
   const manifestPath = path.join(AUDIO_DIR, `part${String(part.part).padStart(2, '0')}.json`);
@@ -153,7 +153,7 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
     '-threads', String(threads),
   );
   if (hasAudio) {
-    args.push('-c:a', 'aac', '-b:a', '160k', '-ar', '24000', '-ac', '1');
+    args.push('-c:a', 'aac', '-b:a', '64k', '-ar', '24000', '-ac', '1');
   }
   args.push('-t', (to - from).toFixed(3), '-movflags', '+faststart', outFile);
 
@@ -165,14 +165,46 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
 
   const t0 = Date.now();
   let lastLog = 0;
-  const write = (buf: Buffer): Promise<void> =>
-    new Promise((resolve, reject) => {
-      if (ff.stdin.write(buf)) resolve();
-      else ff.stdin.once('drain', () => resolve());
-      ff.stdin.once('error', reject);
-    });
+  // Time-sliced pipeline: drawing a frame costs a few ms, and `canvas.data()`
+  // (an 8.3 MB RGBA readback) forces Skia to rasterize the frame. We keep a
+  // small number of 8.3 MB frame buffers in flight to ffmpeg so the encoder
+  // stays fed while the next frames are drawn.
+  let streamErr: Error | null = null;
+  ff.stdin.on('error', (err) => {
+    streamErr = err;
+  });
 
-  for (let f = startFrame; f < endFrame; f++) {
+  const PIPE_DEPTH = 3;
+  const FRAME_BYTES = W * H * 4;
+  let inFlight = 0;
+  let nextFrame = startFrame;
+  const slotWaiters: (() => void)[] = [];
+  const wakeAll = (): void => {
+    for (const w of slotWaiters.splice(0)) w();
+  };
+  const waitForSlot = (): Promise<void> =>
+    inFlight < PIPE_DEPTH
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => {
+          slotWaiters.push(resolve);
+        });
+
+  const logProgress = (f: number): void => {
+    const doneFrames = f - startFrame + 1;
+    const now = Date.now();
+    if (now - lastLog > 20000 || f === endFrame - 1) {
+      lastLog = now;
+      const elapsed = Math.max((now - t0) / 1000, 0.001);
+      const rate = doneFrames / elapsed;
+      log(`  frame ${doneFrames}/${totalFrames} (${((doneFrames / totalFrames) * 100).toFixed(0)}%) · ${rate.toFixed(1)} fps · eta ${(((totalFrames - doneFrames) / Math.max(rate, 0.1)) / 60).toFixed(1)} min`);
+    }
+  };
+
+  while (nextFrame < endFrame) {
+    if (streamErr) throw streamErr;
+    await waitForSlot();
+    if (streamErr) throw streamErr;
+    const f = nextFrame++;
     const globalT = f / fps;
     // find active scene
     let active = sceneInputs[sceneInputs.length - 1]!;
@@ -182,16 +214,20 @@ export async function renderPart(part: Part, opts: RenderOptions = {}): Promise<
     }
     const localT = Math.max(0, Math.min(active.input.duration, globalT - active.start));
     renderSceneAt(ctx, active.input, localT, globalT, manifest.duration);
+    // Copy the pixels into a fresh buffer that ffmpeg can drain asynchronously.
     const raw = canvas.data();
-    await write(Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength));
-    const doneFrames = f - startFrame + 1;
-    const now = Date.now();
-    if (now - lastLog > 20000) {
-      lastLog = now;
-      const elapsed = (now - t0) / 1000;
-      const rate = doneFrames / elapsed;
-      log(`  frame ${doneFrames}/${totalFrames} (${((doneFrames / totalFrames) * 100).toFixed(0)}%) · ${rate.toFixed(1)} fps · eta ${(((totalFrames - doneFrames) / Math.max(rate, 0.1)) / 60).toFixed(1)} min`);
-    }
+    const frameBuf = Buffer.allocUnsafe(FRAME_BYTES);
+    raw.copy(frameBuf);
+    inFlight++;
+    ff.stdin.write(frameBuf, () => {
+      inFlight--;
+      wakeAll();
+    });
+    logProgress(f);
+  }
+  // Wait for every in-flight write to complete.
+  while (inFlight > 0) {
+    await new Promise<void>((resolve) => slotWaiters.push(resolve));
   }
   ff.stdin.end();
   await done;
