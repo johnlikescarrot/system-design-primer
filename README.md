@@ -57,6 +57,25 @@ Additional topics for interview prep:
 * [Object-oriented design interview questions, **with solutions**](#object-oriented-design-interview-questions-with-solutions)
 * [Additional system design interview questions](#additional-system-design-interview-questions)
 
+## Video course
+
+A **10-chapter visual tutorial** produced from this repository — how to design *any* large-scale system, and how to prepare for *every* system design interview. Each chapter is a 1080p MP4 built with TypeScript + [HyperFrames](https://github.com/heygen-com/hyperframes) (the video framework used by [OpenDesign](https://github.com/nexu-io/open-design)):
+
+| Chapters | Topic |
+|---|---|
+| 01 | Orientation — the interview, the 4-step method, the study guide |
+| 02 | Core concepts — performance, availability, consistency, CAP |
+| 03 | Scaling & load balancing |
+| 04 | Databases — SQL, NoSQL, replication, sharding |
+| 05 | Caching — layers, patterns, invalidation |
+| 06 | Asynchronous messaging & microservices |
+| 07 | Networking & the web layer — DNS, CDN, TCP/UDP, REST vs RPC |
+| 08 | Worked example — design Pastebin.com / Bit.ly |
+| 09 | Worked examples — Twitter timeline & a web crawler |
+| 10 | Interview day playbook & cheat sheet |
+
+**[Start watching → video-course/README.md](video-course/README.md)** — sources, rebuild instructions, and every MP4.
+
 ## Anki flashcards
 
 <p align="center">
