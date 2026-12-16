@@ -1,0 +1,5 @@
+{
+  "name":"system-design-primer-video","private":true,"type":"module",
+  "scripts":{"render":"tsx src/render.ts"},
+  "devDependencies":{"sharp":"^0.34.5","tsx":"^4.20.6","typescript":"^5.9.3"}
+}

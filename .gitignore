@@ -60,5 +60,14 @@ target/
 # Repo scratch directory
 scratch/
 
+# Generated tutorial video intermediates and local tool installs
+.venv-video/
+node_modules/
+video/node_modules/
+video/output/frame-*.png
+video/output/frames.txt
+video/video/
+
+
 # IPython Notebook templates
 template.ipynb
