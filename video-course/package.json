@@ -9,6 +9,7 @@
     "assets": "tsx src/assets.ts",
     "audio": "tsx src/audio.ts",
     "build": "tsx src/build.ts",
+    "lint": "hyperframes lint .work --include-unmounted",
     "render": "tsx src/render.ts",
     "package": "tsx src/package.ts",
     "validate": "tsx src/validate.ts",

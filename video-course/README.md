@@ -41,6 +41,7 @@ npm run assets
 npm run audio
 npm run build
 npm test
+npm run lint
 npm run render
 npm run package
 npm run preview
