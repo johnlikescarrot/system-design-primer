@@ -353,16 +353,14 @@ async function concat(ffmpeg: string, plan: PlanEntry[]) {
   }
   fs.writeFileSync(listFile, lines.join('\n') + '\n');
   const out = path.join(DIST, 'tutorial.mp4');
-  // verify every input first
-  for (let i = 0; i < 1; i++) {
-    const ff = spawn(
-      ffmpeg,
-      ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', '-movflags', '+faststart', out],
-      { stdio: 'inherit' }
-    );
-    const code = await new Promise<number>((res) => ff.on('close', (c) => res(c ?? 1)));
-    if (code !== 0) throw new Error('concat failed');
-  }
+  // stream-copy the parts together in order, then sanity-check the result
+  const ff = spawn(
+    ffmpeg,
+    ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', '-movflags', '+faststart', out],
+    { stdio: 'inherit' }
+  );
+  const code = await new Promise<number>((res) => ff.on('close', (c) => res(c ?? 1)));
+  if (code !== 0) throw new Error('concat failed');
   const size = fs.statSync(out).size;
   console.log(`concat: wrote ${out} (${(size / 1048576).toFixed(1)} MB, ${lines.length} parts)`);
 }

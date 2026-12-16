@@ -293,11 +293,23 @@ export function columns(
       roundRect(ctx, cx + 28, y, cw - 56, 5, 2.5);
       ctx.fillStyle = accent;
       ctx.fill();
-      text(ctx, c.title, cx + 32, y + 66, { font: sans(34, 700), color: P.fg, maxW: cw - 64 });
+      // title: shrink to fit one line, then wrap (and push the body down) if it still does not fit
+      let titleSize = 34;
+      ctx.font = sans(titleSize, 700);
+      while (titleSize > 24 && ctx.measureText(c.title).width > cw - 64) {
+        titleSize -= 2;
+        ctx.font = sans(titleSize, 700);
+      }
+      ctx.font = sans(titleSize, 700);
+      const titleLines = wrapText(ctx, c.title, cw - 64);
+      titleLines.forEach((tl, k) => {
+        text(ctx, tl, cx + 32, y + 66 + k * titleSize * 1.16, { font: sans(titleSize, 700), color: P.fg, maxW: cw - 64 });
+      });
+      const bodyTop = 110 + (titleLines.length - 1) * titleSize * 1.16;
 
       // fit pass: shrink text size and item gap until every item clears the verdict pill
       const padBottom = c.verdict ? 96 : 28;
-      const avail = h - 118 - padBottom;
+      const avail = h - bodyTop - padBottom;
       const layout = (sz: number, gapY: number) => {
         ctx.font = sans(sz, 400);
         const lines = c.items.map((it) => wrapText(ctx, it, cw - 92));
@@ -316,7 +328,7 @@ export function columns(
         lay = layout(sz, gapY);
       }
 
-      let yy = y + 110;
+      let yy = y + bodyTop;
       ctx.font = sans(sz, 400);
       c.items.forEach((it, k) => {
         const ia = clamp(prog(t, t0 + 0.35 + i * stagger + k * 0.12, 0.35));
