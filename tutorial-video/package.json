@@ -10,10 +10,11 @@
     "render": "tsx src/render.ts --all",
     "render:part": "tsx src/render.ts --only",
     "concat": "tsx src/render.ts --concat",
-    "build": "tsx src/render.ts --all && tsx src/render.ts --concat && tsx src/transcript.ts && tsx src/srt.ts && tsx src/validate.ts",
     "transcript": "tsx src/transcript.ts",
+    "srt": "tsx src/srt.ts",
     "validate": "tsx src/validate.ts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsx src/render.ts --all && tsx src/render.ts --concat && tsx src/transcript.ts && tsx src/srt.ts && tsx src/validate.ts"
   },
   "dependencies": {
     "@ffmpeg-installer/linux-x64": "4.1.0",
