@@ -9,7 +9,7 @@ In production. The final duration, MP4 download, validation results, and chapter
 ## Stack
 
 - TypeScript: curriculum, composition generation, narration orchestration, capture, encoding, verification, preview.
-- **OpenDesign HyperFrames**: pinned to OpenDesign's `hyperframes@0.8.1`, its composition/timeline contract and adapted scaffold; upstream source and Apache-2.0 attribution are in `vendor/open-design/`.
+- **OpenDesign HyperFrames**: based on OpenDesign's `hyperframes@0.8.1` surface, security-patched to the compatible `0.8.231` runtime, its composition/timeline contract and adapted scaffold; upstream source and Apache-2.0 attribution are in `vendor/open-design/`.
 - Local Kokoro neural narration, following OpenDesign's documented local-TTS approach. No paid APIs or credentials required.
 - H.264 / AAC MP4, captions, chapters, transcript, source audit, study guide.
 - Python helpers only for decoding the upstream Anki/SQLite and OmniGraffle assets and local ONNX inference if needed.
@@ -41,3 +41,16 @@ npm run preview -- --port 3000
 ```
 
 Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request.
+
+## Production checkpoint
+
+The 33-chapter / 203-scene script and resumable narrator are complete. The
+TypeScript composition, caption, audio-assembly, and browser-capture pipeline is
+under active verification; **this checkpoint is not the finished MP4**. Final
+media is deliberately excluded from Git and will be published as a release
+asset, with checksum and measured verification report. OpenDesign's standalone
+scaffold/runtime integration is pinned and attributed under `vendor/open-design`.
+
+`npm test` currently exercises reference algorithms, caption word preservation,
+source references, scene counts, diagram coverage, and scaffold path validation.
+The renderer additionally audits each lesson's layout and records browser errors.

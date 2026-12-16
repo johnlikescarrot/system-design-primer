@@ -19,16 +19,22 @@
     "@ffprobe-installer/linux-x64": "5.2.0",
     "@fontsource/dm-sans": "5.2.8",
     "@fontsource/ibm-plex-mono": "5.2.7",
-    "@sparticuz/chromium": "138.0.2",
+    "@sparticuz/chromium": "158.0.1",
     "gsap": "3.14.2",
-    "hyperframes": "0.8.1",
-    "kokoro-js": "1.2.1",
+    "hyperframes": "0.8.231",
     "kokoro-q8-shards": "1.0.0",
-    "puppeteer-core": "24.15.0"
+    "puppeteer-core": "26.2.0"
   },
   "devDependencies": {
     "@types/node": "22.15.30",
     "tsx": "4.22.3",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "puppeteer-core": "26.2.0",
+    "tar": "8.1.9",
+    "basic-ftp": "5.3.2",
+    "zod": "4.6.7",
+    "undici": "7.30.5"
   }
 }

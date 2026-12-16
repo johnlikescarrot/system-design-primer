@@ -26,7 +26,7 @@ def load():
     if hashlib.sha256(MODEL.read_bytes()).hexdigest()!=EXPECTED:raise ValueError('Model checksum mismatch')
     voicefile=CACHE/'voices.npz'
     if not voicefile.exists():
-        v=np.fromfile(ROOT/f'node_modules/kokoro-js/voices/{VOICE}.bin',dtype=np.float32).reshape(-1,1,256)
+        v=np.fromfile(ROOT/f'vendor/kokoro/{VOICE}.bin',dtype=np.float32).reshape(-1,1,256)
         np.savez(voicefile,**{VOICE:v})
     opts=ort.SessionOptions();opts.intra_op_num_threads=int(os.environ.get('TTS_THREADS','2'));opts.inter_op_num_threads=1
     opts.log_severity_level=3
