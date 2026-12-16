@@ -67,6 +67,7 @@ scratch/
 .venv-video/
 node_modules/
 video/node_modules/
+video/.build/
 video/output/frame-*.png
 video/output/frames.txt
 video/video/
