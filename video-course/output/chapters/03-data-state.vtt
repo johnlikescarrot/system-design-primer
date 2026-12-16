@@ -1,0 +1,335 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:07.497
+A relational database organizes data into tables and is a strong default for
+structured records and relationships.
+
+00:00:07.797 --> 00:00:10.699
+ACID describes transaction guarantees.
+
+00:00:10.999 --> 00:00:13.983
+Atomicity means a transaction is all or nothing.
+
+00:00:14.283 --> 00:00:18.300
+Consistency means it preserves declared database invariants.
+
+00:00:18.600 --> 00:00:24.649
+Isolation defines how concurrent transactions interact; stronger isolation can
+cost throughput.
+
+00:00:24.949 --> 00:00:28.258
+Durability means committed changes survive failures.
+
+00:00:28.558 --> 00:00:31.983
+The C in ACID is not the same as CAP consistency.
+
+00:00:32.283 --> 00:00:37.298
+A relational database also offers indexes, joins, and mature tooling.
+
+00:00:37.598 --> 00:00:47.269
+Scaling it can involve primary-replica replication, multi-primary replication,
+federation, sharding, denormalization, and query tuning.
+
+00:00:47.569 --> 00:00:54.791
+Start with a schema that reflects the business invariants, and choose a
+scaling technique only after identifying the bottleneck.
+
+00:00:55.091 --> 00:01:00.396
+Do not equate SQL with an inability to scale, or NoSQL with automatic
+scalability.
+
+00:01:01.596 --> 00:01:07.518
+Primary-replica replication lets one primary accept writes while replicas
+serve reads.
+
+00:01:07.818 --> 00:01:12.577
+It improves read capacity and provides redundancy, but asynchronous replicas
+
+00:01:12.577 --> 00:01:17.024
+can lag, and a failed primary may lose writes that were not replicated.
+
+00:01:17.324 --> 00:01:23.605
+Promotion requires logic and fencing so the old primary cannot accept
+conflicting writes after recovery.
+
+00:01:23.905 --> 00:01:29.333
+Multi-primary replication lets multiple nodes accept writes, which can improve
+
+00:01:29.333 --> 00:01:34.552
+availability, but introduces conflict resolution and synchronization costs.
+
+00:01:34.852 --> 00:01:39.972
+The more replicas you add, the more replication work and potential lag there
+may be.
+
+00:01:40.272 --> 00:01:46.425
+Replication is not a substitute for backups, and it does not automatically
+give you strong consistency.
+
+00:01:46.725 --> 00:01:51.685
+In an interview, state whether reads may lag, how a failed primary is
+detected,
+
+00:01:51.685 --> 00:01:56.269
+and whether a write is acknowledged before it is durable on another node.
+
+00:01:57.468 --> 00:02:04.539
+Federation splits databases by function: users, products, and forums might
+live in separate databases.
+
+00:02:04.839 --> 00:02:11.607
+It reduces contention and improves locality, but cross-database joins and
+routing become more complex.
+
+00:02:11.907 --> 00:02:18.850
+Sharding splits rows of the same dataset across machines, for example by user
+identifier or geography.
+
+00:02:19.150 --> 00:02:24.676
+It can distribute reads and writes and reduce index size, but hot keys can
+overload a shard.
+
+00:02:24.976 --> 00:02:31.722
+Rebalancing data is operationally expensive; consistent hashing can reduce how
+much data moves when nodes change.
+
+00:02:32.022 --> 00:02:37.560
+A shard key should match the dominant access pattern and avoid concentrating
+power users.
+
+00:02:37.860 --> 00:02:44.374
+Cross-shard transactions and joins are difficult, so prefer keeping frequently
+accessed records together.
+
+00:02:44.674 --> 00:02:50.896
+Explain how you route a request, recover a failed shard, and move data when
+capacity changes.
+
+00:02:52.097 --> 00:02:55.278
+SQL tuning begins with measurement, not guesses.
+
+00:02:55.578 --> 00:02:58.875
+Benchmark realistic load and profile slow queries.
+
+00:02:59.174 --> 00:03:03.587
+Choose appropriate types, use decimal for currency, avoid storing large
+
+00:03:03.587 --> 00:03:08.184
+blobs when an object store is better, and set constraints when applicable.
+
+00:03:08.484 --> 00:03:17.156
+Index columns used in filters, joins, grouping, and sorting, but remember that
+each index consumes storage and adds write work.
+
+00:03:17.456 --> 00:03:22.820
+A B-tree index supports logarithmic lookup and ordered access; it is not free.
+
+00:03:23.120 --> 00:03:30.192
+Partition hot tables when it improves locality, and consider denormalization
+when repeated joins dominate reads.
+
+00:03:30.491 --> 00:03:36.446
+Denormalization duplicates data and can slow writes, so establish how copies
+stay consistent.
+
+00:03:36.747 --> 00:03:42.376
+The primer also mentions query caches, but engine-specific behavior changes
+over time;
+
+00:03:42.376 --> 00:03:48.333
+validate current documentation and benchmark before relying on a database’s
+internal cache.
+
+00:03:49.533 --> 00:03:51.937
+NoSQL is not one database model.
+
+00:03:52.237 --> 00:03:57.995
+Key-value stores offer fast lookup by key and shift complex querying into
+application code.
+
+00:03:58.295 --> 00:04:03.717
+Document stores group fields into flexible documents and may offer query
+languages.
+
+00:04:04.017 --> 00:04:12.318
+Wide-column stores organize data by row key and column families and are useful
+for very large datasets and selective key ranges.
+
+00:04:12.618 --> 00:04:18.226
+Graph databases represent nodes and relationships and optimize traversals
+across them.
+
+00:04:18.526 --> 00:04:24.376
+The primer describes BASE as basically available, soft state, and eventual
+consistency,
+
+00:04:24.376 --> 00:04:30.426
+but modern NoSQL products vary widely and some offer transactions and stronger
+guarantees.
+
+00:04:30.726 --> 00:04:35.753
+Choose based on access patterns, consistency needs, and operational maturity.
+
+00:04:36.053 --> 00:04:41.006
+Do not choose a graph database simply because a product has social features; a
+graph
+
+00:04:41.006 --> 00:04:45.724
+service can also be built with simpler stores when the access pattern is
+narrow.
+
+00:04:46.924 --> 00:04:54.889
+SQL is attractive when data is structured, schemas are stable, joins are
+important, and transactions preserve business rules.
+
+00:04:55.189 --> 00:05:05.116
+NoSQL is attractive for flexible schemas, very large datasets, simple access
+paths, or high-throughput workloads such as clickstreams and logs.
+
+00:05:05.415 --> 00:05:11.847
+The primer lists hot tables, leaderboards, temporary carts, and metadata
+lookups as examples.
+
+00:05:12.147 --> 00:05:15.862
+Neither category is universally faster or more reliable.
+
+00:05:16.163 --> 00:05:25.253
+Many real systems combine them: relational records for money or accounts,
+object storage for large blobs, and a key-value cache for hot reads.
+
+00:05:25.553 --> 00:05:31.336
+This is called polyglot persistence, but it adds synchronization and
+operational complexity.
+
+00:05:31.636 --> 00:05:39.124
+Choose a default that minimizes uncertainty, then introduce another store only
+when a concrete workload or invariant justifies it.
+
+00:05:40.323 --> 00:05:46.871
+Caching can occur at the client, CDN, web server, database, or application
+layer.
+
+00:05:47.171 --> 00:05:53.243
+In-memory stores such as Redis and Memcached reduce latency and protect
+databases from hot keys.
+
+00:05:53.543 --> 00:05:58.381
+Redis also provides data structures such as lists and sorted sets and optional
+
+00:05:58.381 --> 00:06:02.785
+persistence; Memcached is simpler and commonly used for object caching.
+
+00:06:03.086 --> 00:06:09.251
+You can cache rows, query results, fully assembled objects, or rendered HTML.
+
+00:06:09.550 --> 00:06:14.112
+Query-result caching is hard to invalidate when any underlying row changes.
+
+00:06:14.413 --> 00:06:21.053
+Object caching is easier to reason about if the application owns the object
+and its invalidation rules.
+
+00:06:21.353 --> 00:06:27.286
+Avoid file-based caches on individual application servers when you need to
+clone or autoscale them.
+
+00:06:27.587 --> 00:06:33.704
+The key design questions are what to cache, where, for how long, and how stale
+data is detected.
+
+00:06:34.905 --> 00:06:43.310
+Cache-aside, also called lazy loading, lets the application read the cache,
+fetch from storage on a miss, and populate the cache.
+
+00:06:43.610 --> 00:06:49.126
+It only stores requested data, but misses cost extra trips and data can become
+stale.
+
+00:06:49.425 --> 00:06:53.663
+Write-through writes to the cache and synchronously to storage, so subsequent
+
+00:06:53.663 --> 00:06:57.459
+reads are current, but writes are slower and cold nodes may be empty.
+
+00:06:57.760 --> 00:07:01.976
+Write-behind acknowledges the cache immediately and persists asynchronously;
+
+00:07:01.976 --> 00:07:05.805
+it improves write performance but risks data loss if the cache fails.
+
+00:07:06.106 --> 00:07:13.140
+Refresh-ahead updates hot entries before expiration to reduce misses, but
+incorrect predictions waste resources.
+
+00:07:13.440 --> 00:07:17.051
+Choose based on read/write patterns and failure tolerance.
+
+00:07:17.351 --> 00:07:22.482
+A TTL is a useful safety net, but it is not a correctness guarantee.
+
+00:07:23.683 --> 00:07:25.900
+A cache is not a magic speedup.
+
+00:07:26.201 --> 00:07:30.879
+It adds consistency, invalidation, and operational complexity.
+
+00:07:31.179 --> 00:07:37.751
+When a popular key expires, many requests can hit the database simultaneously,
+causing a stampede.
+
+00:07:38.050 --> 00:07:43.600
+Request coalescing, jittered expirations, and stale-while-revalidate patterns
+can help.
+
+00:07:43.900 --> 00:07:46.860
+Hot keys may need replication or special handling.
+
+00:07:47.160 --> 00:07:52.885
+If a cache node fails, the replacement may be empty and latency may spike
+while it warms.
+
+00:07:53.184 --> 00:08:00.254
+Least recently used eviction keeps recently touched entries, but it does not
+guarantee a good hit rate for every workload.
+
+00:08:00.554 --> 00:08:08.995
+Use versioned keys or explicit invalidation when correctness matters, and
+monitor hit rate, memory pressure, and database load.
+
+00:08:09.295 --> 00:08:16.088
+If the database is the source of truth, make sure the system still behaves
+correctly when the cache is unavailable.
+
+00:08:17.288 --> 00:08:22.476
+Asynchronous workflows reduce request time when expensive work does not need
+to finish inline.
+
+00:08:22.776 --> 00:08:28.153
+A producer enqueues a job, a worker processes it, and the user can be notified
+later.
+
+00:08:28.453 --> 00:08:35.348
+Message queues deliver messages; task queues such as Celery also provide
+scheduling and task execution.
+
+00:08:35.648 --> 00:08:41.179
+Redis can be a simple broker but may lose messages, RabbitMQ requires protocol
+
+00:08:41.179 --> 00:08:46.852
+and operational knowledge, and hosted queues such as SQS can deliver
+duplicates.
+
+00:08:47.153 --> 00:08:52.910
+Design workers to be idempotent and use acknowledgments, retries, and
+dead-letter handling.
+
+00:08:53.211 --> 00:08:58.703
+If a queue grows without bound, memory pressure and disk access can make the
+system slower.
+
+00:08:59.002 --> 00:09:06.235
+Apply back pressure by bounding capacity and returning a retryable response
+such as HTTP 503.
+
+00:09:06.535 --> 00:09:09.624
+Clients can retry with exponential backoff and jitter.
