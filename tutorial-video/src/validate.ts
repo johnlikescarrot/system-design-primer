@@ -140,6 +140,25 @@ for (const [name, keys] of coverage) {
 }
 for (const m of missing) failures.push(`topic not covered in captions/titles: ${m}`);
 
+/* ---------- 2b. subtitle track check (written by src/srt.ts) ---------- */
+const srtPath = path.join(ROOT, 'dist', 'tutorial.srt');
+if (fs.existsSync(srtPath)) {
+  const srt = fs.readFileSync(srtPath, 'utf8');
+  const cues = srt.split(/\n\n+/).filter((b) => b.trim());
+  const texts = cues.map((c) => c.split('\n').slice(2).join(' ').trim());
+  if (cues.length !== allCaptions.length) {
+    failures.push(`tutorial.srt has ${cues.length} cues but the film has ${allCaptions.length} captions`);
+  }
+  for (let i = 0; i < Math.min(cues.length, allCaptions.length); i++) {
+    if (texts[i] !== allCaptions[i]) {
+      failures.push(`tutorial.srt cue ${i + 1} text differs from caption ${i + 1}`);
+      break;
+    }
+  }
+} else {
+  warnings.push('dist/tutorial.srt not generated yet (run npm run srt)');
+}
+
 /* ---------- 3. artifact checks ---------- */
 const out = path.join(ROOT, 'dist', 'tutorial.mp4');
 let artifact: Record<string, unknown> | null = null;
