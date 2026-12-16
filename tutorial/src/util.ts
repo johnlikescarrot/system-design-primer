@@ -1,11 +1,12 @@
-import { spawn } from 'node:child_process';
+import { spawn,execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { access } from 'node:fs/promises';
 const require=createRequire(import.meta.url);
 export const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export const FFMPEG=process.env.FFMPEG_PATH??resolve(dirname(require.resolve('@ffmpeg-installer/linux-x64/package.json')),'ffmpeg');
+const imageioFfmpeg=()=>{try{return execFileSync('python3',['-c','import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return resolve(dirname(require.resolve('@ffmpeg-installer/linux-x64/package.json')),'ffmpeg');}};
+export const FFMPEG=process.env.FFMPEG_PATH??imageioFfmpeg();
 export const FFPROBE=process.env.FFPROBE_PATH??resolve(dirname(require.resolve('@ffprobe-installer/linux-x64/package.json')),'ffprobe');
 export const esc=(s:unknown)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 export const jsonForHtml=(x:unknown)=>JSON.stringify(x).replace(/</g,'\\u003c');

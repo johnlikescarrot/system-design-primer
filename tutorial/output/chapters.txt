@@ -1,0 +1,35 @@
+PROVISIONAL · SOME TIMINGS STILL ESTIMATED
+
+00:00:00  Think in guarantees
+00:03:34  Turn ambiguity into a contract
+00:08:03  Capacity estimates that guide decisions
+00:12:28  Performance, tails, and queues
+00:16:51  Consistency, CAP, and time
+00:21:26  Availability and recovery
+00:25:53  Follow a request from the edge
+00:30:30  APIs, protocols, and service boundaries
+00:35:18  Relational data and transaction design
+00:39:55  Partitioning and choosing storage
+00:44:32  Caching without losing correctness
+00:48:59  Queues, logs, and reliable side effects
+00:53:32  Distributed primitives and data processing
+00:58:15  Security, privacy, and abuse resistance
+01:03:11  Operate, observe, and evolve the system
+01:07:48  Case study · Pastebin and short links
+01:13:13  Case study · Timeline, fanout, and search
+01:18:30  Case study · A responsible web crawler
+01:24:04  Case study · Financial aggregation
+01:29:14  Case study · The social graph
+01:33:31  Case study · A distributed query cache
+01:37:45  Case study · Sales rank and rolling top-k
+01:42:36  Case study · Scale from one user to millions
+01:47:28  Extension · Messaging and notifications
+01:51:30  Extension · File sync, photos, and video
+01:55:45  Extension · Payments, reservations, and exchanges
+02:00:40  Extension · Search, recommendations, and trends
+02:04:52  Extension · Collaborative documents
+02:09:09  Extension · Location, games, and memory reclamation
+02:13:24  Object design · Data structures that survive edge cases
+02:17:39  Object design · Model behavior and lifecycle
+02:21:54  Mock interview · A high-demand ticket sale
+02:26:14  A practice system that keeps improving

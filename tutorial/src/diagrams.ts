@@ -72,14 +72,49 @@ const svgHeader='<svg class="architecture" viewBox="0 0 1040 570" xmlns="http://
 export function diagram(name:string):string {
  if(name==='cap')return svgHeader+`<defs><marker id="arrow-cap" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#9bb1ce"/></marker></defs><rect x="40" y="80" width="430" height="330" rx="24" fill="#10243a" stroke="#3f607c"/><rect x="570" y="80" width="430" height="330" rx="24" fill="#10243a" stroke="#3f607c"/><text x="80" y="133" class="svg-label">REGION A</text><text x="610" y="133" class="svg-label">REGION B</text><rect x="100" y="190" width="310" height="120" rx="18" fill="#183c43" stroke="#76e5c1"/><rect x="630" y="190" width="310" height="120" rx="18" fill="#183c43" stroke="#76e5c1"/><text x="255" y="240" text-anchor="middle" class="svg-title">Replica A</text><text x="255" y="278" text-anchor="middle" class="svg-detail">balance: 100</text><text x="785" y="240" text-anchor="middle" class="svg-title">Replica B</text><text x="785" y="278" text-anchor="middle" class="svg-detail">balance: ?</text><path d="M415 250H490M550 250H625" stroke="#ffb580" stroke-width="5" stroke-dasharray="10 8"/><path d="M507 227L534 274M534 227L507 274" stroke="#ffb580" stroke-width="6"/><text x="520" y="458" text-anchor="middle" class="svg-title" fill="#ffb580">PARTITION: REQUIRED COMMUNICATION FAILS</text><text x="520" y="505" text-anchor="middle" class="svg-detail">Reject / delay for one-copy order — or accept a weaker contract</text></svg>`;
  const labels=graphs[aliases[name]??name];if(!labels)throw new Error(`unknown diagram ${name}`);
- const special=new Set(['cache','pastebin','reservation','timeline','chat','outbox','payments']);
- const coords=special.has(name)?[[170,140],[520,140],[870,140],[170,390],[520,390],[870,390]]:[[170,140],[520,140],[870,140],[870,390],[520,390],[170,390]];
- const edges=special.has(name)?[[0,1],[1,2],[1,3],[2,4],[3,4],[4,5]]:[[0,1],[1,2],[2,3],[3,4],[4,5]];
- const edge=(a:number,b:number)=>{const [x,y]=coords[a],[u,v]=coords[b],dx=u-x,dy=v-y,l=Math.hypot(dx,dy),rx=Math.abs(dx)>Math.abs(dy)?145:0,ry=rx?0:70;
+ type Edge=[number,number];
+ // Sequential models use a reading-order snake. Architectures below specify
+ // their real dependencies instead of forcing every system through one chain.
+ const snake=[[170,140],[520,140],[870,140],[870,390],[520,390],[170,390]];
+ const grid=[[170,140],[520,140],[870,140],[170,390],[520,390],[870,390]];
+ const plans:Record<string,{coords:number[][];edges:Edge[];note:string}>={
+  request:{coords:grid,edges:[[0,1],[1,2],[2,3],[2,4],[2,5]],note:'REQUEST PATH + DATA DEPENDENCIES · RESPONSES OMITTED'},
+  fanout:{coords:grid,edges:[[0,1],[1,2],[2,3],[2,4],[3,5],[4,5]],note:'DURABLE SOURCE → BOUNDED WORK → MATERIALIZED INBOXES'},
+  transactions:{coords:grid,edges:[[0,2],[1,2],[2,3],[3,4],[4,5]],note:'CONCURRENT INTENTS MEET AT ONE INVARIANT OWNER'},
+  quorum:{coords:grid,edges:[[0,1],[1,2],[1,3],[1,4],[2,5],[3,5],[4,5]],note:'COMMIT DEPENDS ON THE PROTOCOL, NOT JUST THE COUNT'},
+  consensus:{coords:grid,edges:[[0,1],[1,2],[1,3],[2,4],[3,4],[4,5]],note:'LEADER PROPOSES · QUORUM COMMITS · STATE MACHINE APPLIES'},
+  availability:{coords:grid,edges:[[0,1],[1,2],[1,3],[4,2],[4,3],[2,5],[3,5]],note:'MULTIPLE ZONES DO NOT REMOVE SHARED FAILURE MODES'},
+  balancer:{coords:grid,edges:[[0,1],[1,2],[1,3],[2,4],[3,4],[2,5],[3,5]],note:'ROUTE ONLY TO HEALTHY CAPACITY · BOUND DOWNSTREAM LOAD'},
+  sharding:{coords:grid,edges:[[0,1],[1,2],[1,3],[1,4],[2,5],[3,5],[4,5]],note:'OWNERSHIP PARTITIONS DATA · REPLICATION IS WITHIN A SHARD'},
+  stores:{coords:grid,edges:[[0,1],[0,2],[0,3],[0,4],[0,5]],note:'ALTERNATIVES, NOT A MANDATORY STACK · CHOOSE BY ACCESS PATTERN'},
+  cache:{coords:grid,edges:[[0,1],[1,2],[1,3],[3,4],[4,2],[5,1]],note:'HIT: REUSE · MISS: READ ORIGIN · FILL / INVALIDATE WITH POLICY'},
+  log:{coords:grid,edges:[[0,1],[0,2],[1,3],[2,4],[3,5],[4,5]],note:'ORDER IS PER PARTITION · CONSUMERS OWN THEIR PROGRESS'},
+  hashring:{coords:grid,edges:[[0,1],[1,2],[1,3],[1,4],[5,1]],note:'MEMBERSHIP CHANGE MOVES A SUBSET OF KEYS · HOT KEYS REMAIN'},
+  pastebin:{coords:snake,edges:[[0,1],[1,2],[1,3],[2,4],[3,4],[1,5]],note:'SQL OWNS ID + EXPIRY · OBJECT STORE OWNS BODY · CACHE IS DERIVED'},
+  timeline:{coords:snake,edges:[[0,1],[1,2],[2,3],[3,4],[1,4],[1,5]],note:'PUSH ORDINARY AUTHORS · PULL CELEBRITIES · HYDRATE AND AUTHORIZE'},
+  graph:{coords:grid,edges:[[0,1],[1,2],[1,3],[2,4],[3,4],[4,5]],note:'BATCH ADJACENCY FETCHES · VISITED AND PARENT STATE ARE REQUEST-LOCAL'},
+  reservation:{coords:snake,edges:[[0,1],[1,2],[2,3],[3,4],[4,2],[3,5],[5,4]],note:'INVENTORY OWNER DECIDES · PAYMENT OUTCOME MAY ARRIVE LATE'},
+  payments:{coords:snake,edges:[[0,1],[1,2],[1,3],[2,4],[4,1],[3,5]],note:'WORKFLOW OWNS STATUS · LEDGER OWNS FACTS · RECONCILE UNCERTAINTY'},
+  search:{coords:grid,edges:[[0,1],[1,2],[3,4],[2,4],[4,5]],note:'INDEX BUILD PATH ABOVE · QUERY PATH BELOW · AUTHORIZE AT SERVING'},
+  callcenter:{coords:snake,edges:[[0,1],[1,2],[2,3],[3,4],[2,5],[4,5],[5,1]],note:'ESCALATE REQUIRED CAPABILITY · COMPLETION RELEASES OWNERSHIP'},
+ };
+ const plan=plans[aliases[name]??name],coords=plan?.coords??snake;
+ const edges:Edge[]=plan?.edges??[[0,1],[1,2],[2,3],[3,4],[4,5]];
+ const edge=(a:number,b:number)=>{
+  const [x,y]=coords[a],[u,v]=coords[b],dx=u-x,dy=v-y;
+  // A long horizontal edge must arc around the intervening node.
+  if(dy===0&&Math.abs(dx)>400){const sign=y<250?1:-1,ay=y+70*sign,cy=y+135*sign;return `<path d="M${x},${ay} C${x},${cy} ${u},${cy} ${u},${ay}" class="edge"/>`;}
+  const horizontal=Math.abs(dx)>=Math.abs(dy),rx=horizontal?145:0,ry=horizontal?0:70;
   const ax=x+(dx?Math.sign(dx)*rx:0),ay=y+(dy?Math.sign(dy)*ry:0),bx=u-(dx?Math.sign(dx)*rx:0),by=v-(dy?Math.sign(dy)*ry:0);
-  return `<path d="M${ax},${ay} L${bx},${by}" fill="none" stroke="#627f9f" stroke-width="3" marker-end="url(#a-${name})"/>`;};
- let out=svgHeader+`<defs><marker id="a-${name}" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#8aabc7"/></marker></defs>`;
- out+=edges.map(([a,b])=>edge(a,b)).join('');
- labels.forEach((s,i)=>{const [title,detail]=s.split('|'),[x,y]=coords[i];out+=`<g class="node node-${i}" data-node="${i}"><rect x="${x-145}" y="${y-70}" width="290" height="140" rx="20" fill="${i===0?'#173934':'#11243a'}" stroke="${i===0?'#76e5c1':'#45627d'}" stroke-width="2.5"/><text x="${x}" y="${y-9}" text-anchor="middle" class="svg-title">${esc(title)}</text><text x="${x}" y="${y+31}" text-anchor="middle" class="svg-detail">${esc(detail)}</text></g>`;});
- return out+'<text x="520" y="552" text-anchor="middle" class="svg-note">LOGICAL FLOW · OWNERSHIP AND GUARANTEES MATTER MORE THAN BOX COUNT</text></svg>';
+  return `<path d="M${ax},${ay} L${bx},${by}" class="edge"/>`;
+ };
+ let out=svgHeader+`<defs><marker id="a-${name}" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#8aabc7"/></marker></defs><g fill="none" stroke="#627f9f" stroke-width="3" marker-end="url(#a-${name})">`;
+ out+=edges.map(([a,b])=>edge(a,b)).join('')+'</g>';
+ const wrap=(s:string,n:number)=>{const lines:string[]=[];let line='';for(const w of s.split(' ')){if(line&&line.length+w.length+1>n){lines.push(line);line=w;}else line+=(line?' ':'')+w;}if(line)lines.push(line);return lines;};
+ labels.forEach((s,i)=>{
+  const [title,detail]=s.split('|'),[x,y]=coords[i],titles=wrap(title,18),details=wrap(detail,29);
+  const text=(lines:string[],start:number,step:number,cls:string)=>`<text x="${x}" y="${start}" text-anchor="middle" class="${cls}">`+lines.map((line,j)=>`<tspan x="${x}" dy="${j?step:0}">${esc(line)}</tspan>`).join('')+'</text>';
+  out+=`<g class="node node-${i}" data-node="${i}"><rect x="${x-145}" y="${y-70}" width="290" height="140" rx="20" fill="${i===0?'#173934':'#11243a'}" stroke="${i===0?'#76e5c1':'#45627d'}" stroke-width="2.5"/>${text(titles,y-(titles.length>1?32:12),28,'svg-title')}${text(details,y+24,23,'svg-detail')}</g>`;
+ });
+ return out+`<text x="520" y="552" text-anchor="middle" class="svg-note">${esc(plan?.note??'REASONING SEQUENCE · OWNERSHIP AND GUARANTEES MATTER MORE THAN BOX COUNT')}</text></svg>`;
 }

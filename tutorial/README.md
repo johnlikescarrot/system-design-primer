@@ -18,7 +18,7 @@ The full OpenDesign desktop/agent workspace is not required to reproduce the cou
 
 ## Scope
 
-All 139 original tracked files are inventoried and hashed. Markdown, translated editions, Python implementations, notebooks, Anki notes, Graffle labels, and image dimensions are audited. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks. Potential mistakes in the original educational skeletons are discussed rather than silently reproduced.
+All 139 original tracked files are inventoried and hashed. Semantic review progress is recorded separately in `content/source-review.json`; an inventory is not proof that every file has been read. Markdown, translated editions, Python implementations, notebooks, Anki notes, Graffle labels, and image dimensions are audited. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks. Potential mistakes in the original educational skeletons are discussed rather than silently reproduced.
 
 ## Licensing
 
@@ -29,6 +29,7 @@ Primer-derived educational content: Donne Martin and contributors, **CC BY 4.0**
 ```sh
 cd tutorial
 npm ci
+python3 -m pip install -r scripts/requirements.txt
 npm run audit
 npm run typecheck
 npm test
@@ -36,9 +37,11 @@ npm run build
 npm run narrate
 npm run build
 npm run render
-npm run verify
+npm run verify -- --layout
 npm run preview -- --port 3000
 ```
+
+Production targets Linux x64 with Node 22+ and Python 3.11+. `imageio-ffmpeg` supplies the modern FFmpeg used by the sparse VFR encoder; set `FFMPEG_PATH` and `FFPROBE_PATH` to compatible local executables to override them.
 
 Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request.
 
@@ -54,3 +57,5 @@ scaffold/runtime integration is pinned and attributed under `vendor/open-design`
 `npm test` currently exercises reference algorithms, caption word preservation,
 source references, scene counts, diagram coverage, and scaffold path validation.
 The renderer additionally audits each lesson's layout and records browser errors.
+
+Latest completed visual QA: all **203 layouts** passed, with **33 pixel-identical deterministic seek round-trips**. This is not yet final-media verification; see `output/layout-verification.json`.

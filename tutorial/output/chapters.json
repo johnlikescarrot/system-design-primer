@@ -1,0 +1,233 @@
+[
+  {
+    "id": "01",
+    "title": "Think in guarantees",
+    "start": 0,
+    "duration": 214.75,
+    "timing": "measured"
+  },
+  {
+    "id": "02",
+    "title": "Turn ambiguity into a contract",
+    "start": 214.75,
+    "duration": 269.1666666666667,
+    "timing": "measured"
+  },
+  {
+    "id": "03",
+    "title": "Capacity estimates that guide decisions",
+    "start": 483.9166666666667,
+    "duration": 264.12499999999994,
+    "timing": "measured"
+  },
+  {
+    "id": "04",
+    "title": "Performance, tails, and queues",
+    "start": 748.0416666666666,
+    "duration": 263.5,
+    "timing": "measured"
+  },
+  {
+    "id": "05",
+    "title": "Consistency, CAP, and time",
+    "start": 1011.5416666666666,
+    "duration": 274.66666666666663,
+    "timing": "measured"
+  },
+  {
+    "id": "06",
+    "title": "Availability and recovery",
+    "start": 1286.2083333333333,
+    "duration": 266.79166666666674,
+    "timing": "measured"
+  },
+  {
+    "id": "07",
+    "title": "Follow a request from the edge",
+    "start": 1553,
+    "duration": 277.33333333333326,
+    "timing": "measured"
+  },
+  {
+    "id": "08",
+    "title": "APIs, protocols, and service boundaries",
+    "start": 1830.3333333333333,
+    "duration": 288.58333333333326,
+    "timing": "measured"
+  },
+  {
+    "id": "09",
+    "title": "Relational data and transaction design",
+    "start": 2118.9166666666665,
+    "duration": 276.2083333333335,
+    "timing": "measured"
+  },
+  {
+    "id": "10",
+    "title": "Partitioning and choosing storage",
+    "start": 2395.125,
+    "duration": 277.0833333333335,
+    "timing": "measured"
+  },
+  {
+    "id": "11",
+    "title": "Caching without losing correctness",
+    "start": 2672.2083333333335,
+    "duration": 266.875,
+    "timing": "measured"
+  },
+  {
+    "id": "12",
+    "title": "Queues, logs, and reliable side effects",
+    "start": 2939.0833333333335,
+    "duration": 273.0416666666665,
+    "timing": "measured"
+  },
+  {
+    "id": "13",
+    "title": "Distributed primitives and data processing",
+    "start": 3212.125,
+    "duration": 283.375,
+    "timing": "measured"
+  },
+  {
+    "id": "14",
+    "title": "Security, privacy, and abuse resistance",
+    "start": 3495.5,
+    "duration": 295.875,
+    "timing": "measured"
+  },
+  {
+    "id": "15",
+    "title": "Operate, observe, and evolve the system",
+    "start": 3791.375,
+    "duration": 277.4166666666665,
+    "timing": "measured"
+  },
+  {
+    "id": "16",
+    "title": "Case study · Pastebin and short links",
+    "start": 4068.7916666666665,
+    "duration": 324.62500000000045,
+    "timing": "measured"
+  },
+  {
+    "id": "17",
+    "title": "Case study · Timeline, fanout, and search",
+    "start": 4393.416666666667,
+    "duration": 316.75,
+    "timing": "measured"
+  },
+  {
+    "id": "18",
+    "title": "Case study · A responsible web crawler",
+    "start": 4710.166666666667,
+    "duration": 333.875,
+    "timing": "measured"
+  },
+  {
+    "id": "19",
+    "title": "Case study · Financial aggregation",
+    "start": 5044.041666666667,
+    "duration": 310.70833333333303,
+    "timing": "estimated"
+  },
+  {
+    "id": "20",
+    "title": "Case study · The social graph",
+    "start": 5354.75,
+    "duration": 256.5,
+    "timing": "estimated"
+  },
+  {
+    "id": "21",
+    "title": "Case study · A distributed query cache",
+    "start": 5611.25,
+    "duration": 254.5,
+    "timing": "estimated"
+  },
+  {
+    "id": "22",
+    "title": "Case study · Sales rank and rolling top-k",
+    "start": 5865.75,
+    "duration": 290.25,
+    "timing": "estimated"
+  },
+  {
+    "id": "23",
+    "title": "Case study · Scale from one user to millions",
+    "start": 6156,
+    "duration": 292.66666666666697,
+    "timing": "estimated"
+  },
+  {
+    "id": "24",
+    "title": "Extension · Messaging and notifications",
+    "start": 6448.666666666667,
+    "duration": 242.08333333333303,
+    "timing": "estimated"
+  },
+  {
+    "id": "25",
+    "title": "Extension · File sync, photos, and video",
+    "start": 6690.75,
+    "duration": 255.16666666666697,
+    "timing": "estimated"
+  },
+  {
+    "id": "26",
+    "title": "Extension · Payments, reservations, and exchanges",
+    "start": 6945.916666666667,
+    "duration": 294.70833333333303,
+    "timing": "estimated"
+  },
+  {
+    "id": "27",
+    "title": "Extension · Search, recommendations, and trends",
+    "start": 7240.625,
+    "duration": 251.875,
+    "timing": "estimated"
+  },
+  {
+    "id": "28",
+    "title": "Extension · Collaborative documents",
+    "start": 7492.5,
+    "duration": 256.66666666666697,
+    "timing": "estimated"
+  },
+  {
+    "id": "29",
+    "title": "Extension · Location, games, and memory reclamation",
+    "start": 7749.166666666667,
+    "duration": 255.20833333333303,
+    "timing": "estimated"
+  },
+  {
+    "id": "30",
+    "title": "Object design · Data structures that survive edge cases",
+    "start": 8004.375,
+    "duration": 254.91666666666606,
+    "timing": "estimated"
+  },
+  {
+    "id": "31",
+    "title": "Object design · Model behavior and lifecycle",
+    "start": 8259.291666666666,
+    "duration": 255,
+    "timing": "estimated"
+  },
+  {
+    "id": "32",
+    "title": "Mock interview · A high-demand ticket sale",
+    "start": 8514.291666666666,
+    "duration": 260.6666666666679,
+    "timing": "estimated"
+  },
+  {
+    "id": "33",
+    "title": "A practice system that keeps improving",
+    "start": 8774.958333333334,
+    "duration": 222.25,
+    "timing": "estimated"
+  }
+]

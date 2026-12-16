@@ -7,7 +7,7 @@ import { browserOptions } from './browser.js';
 import { buildCourse } from './build.js';
 import { loadChapters } from './curriculum.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
-import { ROOT,FFMPEG,exists,run,main } from './util.js';
+import { ROOT,FFMPEG,FFPROBE,exists,run,main } from './util.js';
 import type { TimedScene } from './types.js';
 export function frameSchedule(scenes:TimedScene[],duration:number):number[]{
  const values=new Set<number>();
@@ -31,7 +31,7 @@ export async function renderCourse(){
    }
    const course=await buildCourse(),chapter=course.chapters.find(x=>x.id===c.id)!;
    if(!chapter.ready)throw new Error(`Chapter ${c.id} has stale narration metadata`);
-   const source=resolve('motion-source','chapter-'+c.id,'index.html'),html=await readFile(source,'utf8'),hash=createHash('sha256').update(html+'sparse-v5').digest('hex');
+   const source=resolve('motion-source','chapter-'+c.id,'index.html'),html=await readFile(source,'utf8'),hash=createHash('sha256').update(html+'sparse-v6-medium').digest('hex');
    const segment=resolve('.cache/render',`chapter-${c.id}.mp4`),done=resolve('.cache/render',`chapter-${c.id}.json`);
    if(await exists(segment)&&await readFile(done,'utf8').then(JSON.parse).then(j=>j.hash===hash).catch(()=>false)){console.log(`Chapter ${c.id} render cached.`);continue;}
    const dir=resolve('.cache/render','frames-'+c.id);await mkdir(dir,{recursive:true});
@@ -56,7 +56,8 @@ export async function renderCourse(){
    if(errors.length>before)throw new Error(`Browser errors: ${errors.slice(before).join('; ')}`);
    const list=frames.map((f,i)=>`file '${f.replace(/'/g,"'\\''")}'\noption framerate 24\nduration ${i<frames.length-1?(times[i+1]-times[i]).toFixed(8):(chapter.duration-times[i]).toFixed(8)}`).join('\n')+`\nfile '${frames.at(-1)}'\noption framerate 24\n`;
    const listPath=resolve(dir,'frames.txt');await writeFile(listPath,list);
-   await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',listPath,'-an','-c:v','libx264','-preset','veryfast','-crf','21','-tune','stillimage','-pix_fmt','yuv420p','-r','24','-vsync','vfr','-video_track_timescale','24000','-t',chapter.duration.toFixed(8),'-movflags','+faststart',segment]);
+   await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',listPath,'-an','-c:v','libx264','-preset','medium','-crf','24','-bf','0','-tune','stillimage','-pix_fmt','yuv420p','-enc_time_base','1:24','-fps_mode','vfr','-video_track_timescale','24000','-t',chapter.duration.toFixed(8),'-movflags','+faststart',segment]);
+   const probe=JSON.parse(await run(FFPROBE,['-v','error','-show_entries','format=duration','-of','json',segment]));if(Math.abs(Number(probe.format.duration)-chapter.duration)>1/24+.001)throw new Error(`Chapter ${c.id} encoded duration mismatch`);
    const info={chapter:c.id,hash,frames:times.length,duration:chapter.duration,bytes:(await stat(segment)).size,runtime,layoutLessonsAudited:local.length,browserErrors:errors.slice(before)};
    await writeFile(done,JSON.stringify(info,null,2)+'\n');report.push(info);
    if(c.id==='01'){await seek(page,1.25);await writeFile(resolve('output','poster.jpg'),await page.screenshot({type:'jpeg',quality:94}));}
@@ -69,7 +70,7 @@ export async function renderCourse(){
  const course=await buildCourse({requireAudio:true});
  const list=resolve('.cache/render/chapters.txt');await writeFile(list,chapters.map(c=>`file '${resolve('.cache/render','chapter-'+c.id+'.mp4')}'\nduration ${course.chapters.find(x=>x.id===c.id)!.duration.toFixed(8)}`).join('\n')+'\n');
  const destination=resolve('output/system-design-masterclass.mp4');
- await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0','-map','1:a:0','-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','56k','-ac','1','-ar','24000','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',destination]);
+ await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0','-map','1:a:0','-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','48k','-ac','1','-ar','24000','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',destination]);
  await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,staticHolds:'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,chapters:await Promise.all(chapters.map(c=>readFile(resolve('.cache/render','chapter-'+c.id+'.json'),'utf8').then(JSON.parse))),bytes:(await stat(destination)).size},null,2)+'\n');
  console.log(`FINAL MP4 READY: ${destination} (${((await stat(destination)).size/1e6).toFixed(2)} MB)`);
 }
