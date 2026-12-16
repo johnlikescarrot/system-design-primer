@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { brotliDecompressSync } from 'node:zlib';
@@ -59,6 +59,7 @@ for (const [index, scene] of scenes.entries()) {
 }
 await browser.close();
 if (overflow) throw new Error(`${overflow} layout overflow(s); fix before encoding.`);
+await copyFile(path.join(framesDir, 'welcome', 'frame-11.png'), path.join(outputDir, 'poster.png'));
 
 const meta = await captions(timings);
 const quote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
