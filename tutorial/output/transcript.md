@@ -748,475 +748,475 @@ The query-cache exercise assumes ten billion monthly queries and limited memory.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:34:47 · 21-02 · LRU combines a map with a linked list
+## 01:34:51 · 21-02 · LRU combines a map with a linked list
 
 An exact in-memory least-recently-used cache combines a hash map for key lookup with a doubly linked list for recency. On a hit, detach the node and move it to the front. On insertion at capacity, remove the tail and its map entry. Updating an existing key must change the value without increasing the size. Handle capacity zero, missing keys, one-element lists, and repeated updates. The repository's code leaves important linked-list methods incomplete; our TypeScript reference includes tested behavior. Expected constant-time map operations do not remove the need for concurrency protection when multiple workers mutate one shared structure.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:35:28 · 21-03 · Expiration is independent of recency
+## 01:35:34 · 21-03 · Expiration is independent of recency
 
 A result can be frequently used and still outdated because the corpus or ranking model changed. Combine recency-based eviction with a freshness policy. A short expiry is simple but increases origin load; proactive refresh can protect popular keys. Versioning the ranking or index generation in the key can invalidate a whole family safely, at the cost of a cold transition. Negative results need shorter or carefully chosen lifetimes because new matching content may appear. Distinguish a cached empty result from a missing cache entry, and avoid using a value like undefined as an ambiguous miss sentinel if it is a legitimate cached result.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:36:11 · 21-04 · Choose cluster placement consciously
+## 01:36:17 · 21-04 · Choose cluster placement consciously
 
 The source discusses three choices: each machine keeps an independent cache, every machine stores the same full cache, or keys are sharded across machines. Independent caches are simple but duplicate work and depend on routing locality. Full replication has a limited total working set. Sharding increases aggregate capacity but adds routing, node-loss, and rebalancing concerns. Consistent hashing is one possible placement strategy. Replicate or locally cache exceptionally hot values so one key does not overload a single owner. On membership change, warm or migrate carefully and limit origin fills. A cache cluster is still part of the request path and needs capacity planning under node loss.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:36:56 · 21-05 · Coalesce fills and define failure behavior
+## 01:37:04 · 21-05 · Coalesce fills and define failure behavior
 
 A query cache should coalesce simultaneous misses and cap total in-flight origin work. A slow or failed search should not leave a permanent loading marker or cache an exception as a valid result. Set a fill timeout and clean up ownership safely. A local single-flight map coalesces only within one process; cluster-wide coalescing needs additional coordination or accepts some duplicate fills. During a cache outage, choose bounded bypass, safe stale results, or admission failure rather than unlimited fallback. Observe hit rate, fill duration, origin requests avoided, evictions, memory, and the age of the oldest served result.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:37:37 · 21-06 · Interview drill: normalize without leaking results
+## 01:37:47 · 21-06 · Interview drill: normalize without leaking results
 
 Two users search for the same phrase, but one can access a confidential project and the other cannot. If the cache key contains only normalized text, the first user's results may be returned to the second. Include the relevant permission scope or cache only a safe candidate set followed by current authorization filtering. Avoid constructing enormous per-user caches if a carefully defined shared scope works, but do not trade correctness for a better hit rate. The same issue applies to locale, personalization, experiment assignments, and ranking versions. Cache equivalence means equivalent answers under the whole contract, not merely matching query strings.
 
 Source: solutions/system_design/query_cache/README.md, solutions/system_design/query_cache/query_cache_snippets.py, solutions/object_oriented_design/lru_cache/lru_cache.ipynb
 
-## 01:38:19 · 22-01 · Define what “popular” actually means
+## 01:38:29 · 22-01 · Define what “popular” actually means
 
 The sales-rank exercise asks for the past week's most popular products by category, refreshed hourly. Before coding, define popularity: units sold, revenue, distinct buyers, or a weighted score. Decide how refunds, cancellations, fraud, category changes, and ties affect rank. The source assumes ten million products, one thousand categories, one billion monthly sales events, and one hundred billion rank reads. Those are roughly three hundred eighty-six events and thirty-eight thousand six hundred reads per second on average. The read-heavy shape suggests a small materialized ranking per category rather than recomputing a week's transaction scan for every request.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:39:00 · 22-02 · Capture durable sales facts
+## 01:39:14 · 22-02 · Capture durable sales facts
 
 The sales service commits an authoritative sale and publishes a durable event through an outbox or equivalent reliable mechanism. Include event identity, product, category assignment, quantity, currency where relevant, event time, and version or correction information. Deduplicate before adding to aggregates, or a replay will inflate rank. The original sample reads tab-separated fields and leaves parsing details incomplete; quantities must become numbers before summation. Keep raw or normalized durable history sufficient for reconciliation and rebuild, within retention policy. A cache or leaderboard should not be the only record of why a product's rank changed.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:39:40 · 22-03 · Batch pipeline: aggregate, then rank
+## 01:39:58 · 22-03 · Batch pipeline: aggregate, then rank
 
 In the first MapReduce stage, emit category and product as the composite key and numeric quantity as the value. Reduce to a per-product total within the chosen time window. In the second stage, rank products within each category. The source's illustrative sort output is ascending, while a popularity API normally wants the highest totals first; make the comparator explicit and include a stable product-identifier tie breaker. A bounded heap can compute top-k without sorting every product when the algorithm's input partitioning makes that valid. Handle a product appearing in multiple categories according to the defined business semantics.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:40:21 · 22-04 · Incremental windows need expiry and correction
+## 01:40:40 · 22-04 · Incremental windows need expiry and correction
 
 If hourly freshness is sufficient, maintain hourly product-category aggregates and combine the most recent one hundred sixty-eight hours. That reduces repeated scans of raw transactions. A continuously sliding exact seven-day window may need finer granularity or per-event expiry. Late events, refunds, and corrected quantities require updates to the affected bucket and ranking. Define event-time boundaries, time zones, and lateness policy. A stream processor can maintain these views, while periodic batch recomputation checks for drift. Do not claim that keeping a cumulative sorted set automatically computes a rolling window; old contributions must leave the window somehow.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:41:01 · 22-05 · Publish one coherent ranking generation
+## 01:41:26 · 22-05 · Publish one coherent ranking generation
 
 A ranking refresh should not expose a half-written mixture of old and new rows. Build a new generation for a category, validate it, and atomically switch an active-version pointer. Readers fetch a stable version and can paginate consistently within it. Cache the small top pages aggressively if the freshness contract allows. Store computed-at time and window boundaries so users and operators know what the ranking represents. If one refresh fails, serving the previous complete generation may be safer than publishing incomplete data. Retain enough prior generations for rollback, with explicit cleanup so storage does not grow forever.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:41:42 · 22-06 · Local top-k is not always globally sufficient
+## 01:42:07 · 22-06 · Local top-k is not always globally sufficient
 
 A common shortcut is to take each worker's local top products and merge them. This can fail when one product's sales are split across workers. A product that is second on every shard may have the largest total globally, yet be absent from every local top-one list. First ensure each product's full relevant score is aggregated, or use an algorithm with a proven bound on discarded candidates. Once ownership partitions complete product scores, merging bounded local top-k lists under one comparator can be valid. The key interview skill is proving which information a summary preserves rather than assuming every distributed top-k problem has the same merge rule.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:42:27 · 22-07 · Interview drill: an hourly refresh is incomplete
+## 01:42:50 · 22-07 · Interview drill: an hourly refresh is incomplete
 
 An hourly ranking job loses one input partition near the end. If the contract permits an older complete ranking, keep serving the previous generation and expose its age while retrying or repairing the failed job. If partial results are allowed, label them explicitly and avoid implying a complete ordering. Verify input completeness and deduplication before publication. Replay must not add the same sales twice or resurrect refunded quantities. Explain the recovery path, alert ownership, and the effect on cached pages. A top-k design is not complete until its users receive a coherent answer during both normal refreshes and failed ones.
 
 Source: solutions/system_design/sales_rank/README.md, solutions/system_design/sales_rank/sales_rank_mapreduce.py
 
-## 01:43:10 · 23-01 · Start with a small observable system
+## 01:43:34 · 23-01 · Start with a small observable system
 
 The AWS scaling exercise is about evolution, not a rule that a particular user count requires a particular product. Start with a small application and relational database if the requirements fit. Separate concerns in code, measure CPU, memory, storage, latency, errors, and connection use, and keep deployment and recovery simple. A larger instance can be a sensible early step. Managed database and object-storage services can reduce operational work, but evaluate their constraints and total cost. Ten million registered users tells you little without active-user rates, payload sizes, access skew, and reliability objectives. Scale the measured workload and the required failure tolerance.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:43:52 · 23-02 · Separate independently constrained resources
+## 01:44:16 · 23-02 · Separate independently constrained resources
 
 As the single host becomes constrained, separate the database and large object storage from the application. This permits independent capacity and lifecycle management. Put public request handling at a controlled edge and restrict database access to the services that require it. Use encryption, scoped credentials, backup policy, and network controls. The source discusses blocking unnecessary outbound traffic; implement an explicit egress policy rather than blindly preventing legitimate database, object-storage, update, or provider connections. Every new component introduces configuration and failure modes, so add it for a specific benefit and test the new request path before removing the old one.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:44:34 · 23-03 · Remove the application single point of failure
+## 01:44:58 · 23-03 · Remove the application single point of failure
 
 When the application tier needs availability or more capacity, place multiple replaceable replicas behind a redundant load-balancing layer. Externalize authoritative sessions and user files, and spread instances across the intended failure domains. Health checks, draining, startup behavior, and deployment compatibility become necessary. A content delivery network can offload eligible static and public content. This stage may improve resilience even when average traffic is small. Conversely, adding more web servers does not help a saturated shared database. Preserve the connection and concurrency budget of every dependency as the application fleet grows. Architecture changes should follow the bottleneck, not a preprinted ladder of components.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:45:17 · 23-04 · Relieve reads before distributing every write
+## 01:45:42 · 23-04 · Relieve reads before distributing every write
 
 For a read-heavy workload, begin with query plans, indexes, database buffers, and unnecessary application queries. Add an application cache where repeated work and freshness requirements justify it. Route eligible reads to replicas, with a strategy for read-your-writes and lag. These measures may support a large workload without sharding. The source's forty thousand reads and four hundred writes per second are assumptions, not universal limits for a single database; modern systems vary widely by schema, transaction complexity, hardware, and durability policy. Benchmark your operations at the required latency and failure tolerance before concluding that a new storage architecture is necessary.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:45:59 · 23-05 · Add asynchronous and specialized workloads
+## 01:46:23 · 23-05 · Add asynchronous and specialized workloads
 
 Move work that need not finish immediately, such as thumbnail generation, email delivery, and analytical reports, into durable asynchronous pipelines. Separate large analytical scans from latency-sensitive transactional traffic when they interfere. Scale worker pools according to queue age and downstream limits, not only queue depth. Autoscaling can reduce idle cost, but requires safe minimum capacity, warm-up planning, quotas, and overload behavior. A small team benefits from fewer independently operated systems. Choose a specialized store or service only when its workload advantage exceeds the additional burden of integration, observability, security, and data-lifecycle management.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:46:38 · 23-06 · Partition when a clear limit demands it
+## 01:47:02 · 23-06 · Partition when a clear limit demands it
 
 Eventually storage volume, write throughput, tenant isolation, or operational constraints may justify partitioning. Choose a key that spreads actual work while keeping important transactions local. Plan routing, rebalancing, backups, and cross-shard queries before moving production traffic. Multi-region deployment is another independent decision: nearby reads are easier than globally ordered low-latency writes. A home-region ownership model may be simpler than unrestricted active-active mutation. Preserve the same reasoning loop throughout: measure, identify the bottleneck or reliability gap, compare alternatives, implement the smallest sufficient change, and measure again under normal load and the failure you claim to survive.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:47:18 · 23-07 · Interview drill: remove unnecessary boxes
+## 01:47:43 · 23-07 · Interview drill: remove unnecessary boxes
 
 Review a large final architecture and justify every component. If the cache disappears, which objective fails and how does the origin stay safe? If search is unavailable, can users still create content? If one region is lost, where is the latest acknowledged data? If the queue is delayed, what state does the user see? Identify components that were added out of habit and remove them from the baseline. Then summarize the next three scaling decisions and the measurements that would trigger them. The strongest takeaway from the Primer's evolution exercise is not an AWS product list. It is disciplined, observable, reversible architectural growth.
 
 Source: solutions/system_design/scaling_aws/README.md
 
-## 01:48:02 · 24-01 · A chat system has multiple promises
+## 01:48:26 · 24-01 · A chat system has multiple promises
 
 For a messaging service, distinguish server acceptance, recipient-device delivery, and human read receipts. They are different events with different uncertainty. Start with one-to-one text, offline delivery, and multiple devices; group chat and end-to-end encryption add separate requirements. A gateway maintains persistent client connections, a message service commits messages, and delivery workers route notifications to connected devices or an offline provider. The conversation is a natural ordering boundary, while unrelated conversations can progress independently. Decide retention, deletion, maximum size, and whether editing or revocation must propagate to devices that already hold a copy.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:48:41 · 24-02 · Persist before acknowledging acceptance
+## 01:49:05 · 24-02 · Persist before acknowledging acceptance
 
 A client sends a stable message identifier so retries after a disconnect can be deduplicated. The server authorizes conversation membership, commits the message and sequence under the chosen ownership model, and only then acknowledges durable acceptance. A connection gateway is not the durable source of truth. On reconnect, a device presents its last acknowledged cursor and fetches later messages in bounded pages. Sequence gaps indicate missing data, but ordering and gap repair must account for deletion and retention. A client may optimistically display a pending message while clearly distinguishing it from one the service has accepted.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:49:22 · 24-03 · Presence is a lease, not an eternal fact
+## 01:49:46 · 24-03 · Presence is a lease, not an eternal fact
 
 Presence is usually approximate. A gateway periodically renews a short-lived session record mapping a user or device to its current connection owner. Missing heartbeats eventually expire the lease, but network loss and suspended mobile clients make immediate certainty impossible. Treat online status as a hint rather than an authorization or financial signal. Keep typing indicators ephemeral and droppable. A regional failure can force millions of clients to reconnect, so add randomized backoff, admission limits, and enough authentication capacity. Design session ownership changes so an old gateway cannot continue delivering conflicting state after a device has moved.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:50:03 · 24-04 · Group fanout changes with group size
+## 01:50:27 · 24-04 · Group fanout changes with group size
 
 For small groups, writing delivery references to each member's inbox can simplify offline retrieval. For very large groups, a shared conversation log with per-device cursors avoids enormous fanout. A hybrid can separate notification fanout from message storage. Authorize membership at the appropriate time and define whether joining grants access to earlier history. If end-to-end encryption is required, group membership changes affect keys, device verification, backups, and recovery. The server cannot casually search or moderate plaintext it does not possess. State the encryption model explicitly instead of adding an encryption icon to an otherwise unchanged architecture.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:50:43 · 24-05 · Notifications are a preference-aware pipeline
+## 01:51:07 · 24-05 · Notifications are a preference-aware pipeline
 
 A notification pipeline consumes business events, resolves recipient preferences, and creates stable delivery intents. Channel workers handle email, push, or SMS with provider-specific budgets, retry policies, and idempotency support. Apply opt-outs, quiet hours, priority, and suppression before sending. Separate a transactional security alert from a promotional recommendation; their risk and delivery policies differ. Store provider response and attempt history without exposing sensitive content. A provider accepting a request is not proof that the user received or read it. Use callbacks and reconciliation where available, and define how duplicate business events and delayed preference changes are handled.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:51:24 · 24-06 · Drill: recover a missed-message report
+## 01:51:48 · 24-06 · Drill: recover a missed-message report
 
 A user says a message appeared on their phone but never on their laptop. Trace the stable message identity through server acceptance, durable storage, gateway routing, provider attempts, and each device's cursor. The fix should replay missing history from the durable conversation store, not depend on an old gateway still having memory. Deduplicate client display and handle edits and deletions as versioned operations. Explain whether receipts mean any device or every device, and which cursor survives a reinstallation. This decomposition turns a vague messaging problem into explicit state transitions that can be observed, tested, and repaired.
 
 Source: README.md#additional-system-design-interview-questions, solutions/object_oriented_design/online_chat/online_chat.ipynb
 
-## 01:52:04 · 25-01 · Separate metadata from large-object transfer
+## 01:52:28 · 25-01 · Separate metadata from large-object transfer
 
 A file or media service has a control plane for metadata and authorization and a data plane for large bytes. The application can authorize a bounded direct upload to object storage, then validate completion before publishing a visible file record. Do not proxy every gigabyte through a small API fleet unless the product requires it. Bind upload authority to the intended object, size, content policy, and expiry. A failed client may leave incomplete uploads, so define cleanup. Keep a versioned object identity distinct from the human filename, which can change and is not a safe storage ownership key.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:52:46 · 25-02 · File sync is version reconciliation
+## 01:53:10 · 25-02 · File sync is version reconciliation
 
 A sync client compares local state with a server-side change log using a durable cursor. Metadata includes file identity, parent, version, content reference, and deletion state. Conditional writes against an expected version prevent silently overwriting a newer remote change. If two offline clients edit the same file, choose a documented conflict behavior: keep both versions, prompt for merge, or apply a format-specific merge algorithm. Deletion tombstones must remain long enough for offline clients to learn about them. A full rescan provides recovery when a cursor expires. File synchronization is not solved by uploading bytes; the difficult part is reconciling histories across intermittently connected devices.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:53:30 · 25-03 · Chunking trades reuse against complexity
+## 01:53:54 · 25-03 · Chunking trades reuse against complexity
 
 Chunking lets a client resume uploads and reuse unchanged portions of large files. Fixed-size chunks are simple, while content-defined chunking can preserve reuse after inserted bytes shift offsets. A manifest lists ordered chunks and their integrity hashes. Verify uploaded data before trusting a client-supplied hash. Deduplication saves space but introduces reference counting, garbage collection, privacy concerns, and side channels if one user's upload reveals that another user already stored the same content. Define the deduplication scope and ownership checks. Garbage collection must not delete a chunk still referenced by a valid file version or an in-progress committed upload.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:54:11 · 25-04 · Media processing is an asynchronous DAG
+## 01:54:35 · 25-04 · Media processing is an asynchronous DAG
 
 Photos and videos need processing after upload: metadata extraction, content validation, malware or policy checks where appropriate, thumbnails, transcoding, and packaging. Model this as a durable workflow or directed acyclic graph with versioned inputs and outputs. A rendition identifier should include the source version and processing recipe so retries do not overwrite unrelated results. Publish only the states that are ready under the product policy. Keep failed or suspicious assets quarantined from public serving. CPU-intensive processing scales differently from metadata requests; bound its queue and cost. Reprocessing after a codec or policy update should be a planned operation rather than an ad hoc rewrite.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:54:55 · 25-05 · Video delivery is a bandwidth problem too
+## 01:55:19 · 25-05 · Video delivery is a bandwidth problem too
 
 On-demand video commonly uses a manifest and segmented adaptive-bitrate renditions so clients can switch quality according to network conditions. The exact codec and packaging choices depend on supported devices, licensing, and product constraints. Estimate egress from concurrent viewers or total watch time multiplied by delivered bitrate. A small number of popular uploads can generate enormous delivery traffic. Cache immutable segments at the edge, protect origin access, and use signed authorization where content is private. Live streaming adds ingest, packaging latency, regional distribution, and failure recovery. Do not confuse object-storage durability with the end-to-end availability of playback.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:55:36 · 25-06 · Drill: delete a shared private file
+## 01:56:00 · 25-06 · Drill: delete a shared private file
 
 A user deletes a private file that was shared with three collaborators. Define whether the action deletes only their reference, revokes a share, or removes the underlying object for everyone. Update metadata and authorization, propagate tombstones to sync clients, and expire or revoke serving paths according to the contract. Existing signed URLs may remain usable until expiry unless the design includes another revocation check. Offline recipients may already possess bytes that the server cannot remotely erase. Backups and deduplicated chunks require explicit retention and reference policies. Honest lifecycle guarantees are more valuable than promising instant universal deletion that the architecture cannot actually enforce.
 
 Source: README.md#additional-system-design-interview-questions, README.md#content-delivery-network
 
-## 01:56:19 · 26-01 · Separate the ledger from a payment workflow
+## 01:56:44 · 26-01 · Separate the ledger from a payment workflow
 
 A payment system combines an internal ledger with workflows involving external providers. The ledger records balanced, immutable entries under strong local invariants. The workflow records intents and state transitions such as created, pending, authorized, captured, reversed, or failed as appropriate to the product. A provider timeout does not prove failure; the external operation may have completed. Use a stable operation identity, durable state, callbacks, and reconciliation. Never create a second charge merely because the first response was lost. This is an extension beyond the Primer's brief security and consistency sections and is not a substitute for specialist financial or regulatory review.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 01:57:02 · 26-02 · Idempotency keys need a durable contract
+## 01:57:26 · 26-02 · Idempotency keys need a durable contract
 
 For a money-moving operation, persist the caller-scoped idempotency key together with a fingerprint of the intended request and its result or state. Concurrent requests with the same key must converge through an atomic uniqueness or locking mechanism. Reusing the key for a different amount or recipient should fail, not return an unrelated success. Define expiry and retention according to the maximum retry and reconciliation window. An in-memory map is insufficient across restarts and replicas. Carry a stable identity through the external provider where supported, and distinguish an operation still in progress from one that has definitively failed or settled.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 01:57:44 · 26-03 · A transfer must preserve the accounting invariant
+## 01:58:08 · 26-03 · A transfer must preserve the accounting invariant
 
 For a simple internal transfer, debit and credit entries must balance within the correct currency and transaction boundary. Store exact amounts, enforce account and policy constraints, and commit the authoritative state atomically under the required isolation level. A cached balance can accelerate display but should not independently authorize spending. If accounts live on different shards, the invariant becomes more complex: choose a coordinated transaction, a constrained ownership model, or a workflow with explicit reservations and pending states. A saga's compensating action is not the same as erasing history. The ledger should preserve what happened, including reversals, rather than rewriting an inconvenient past.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 01:58:27 · 26-04 · Reservations separate a hold from a purchase
+## 01:58:51 · 26-04 · Reservations separate a hold from a purchase
 
 Ticketing and inventory systems often reserve a resource briefly while payment completes. A hold needs an owner, version, expiry, and atomic transition rules. Prevent two buyers from acquiring the same seat with a constraint or serialized ownership decision, not a stale cache read. The hold's expiry and an external payment callback can race, so define which transitions are legal and how a late successful payment is refunded or reconciled. A distributed lock alone is not a complete solution if an expired holder can still commit; use authoritative conditional writes or fencing. Separate high-volume browsing from the much stricter purchase path.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 01:59:09 · 26-05 · Sagas coordinate long-running business state
+## 01:59:33 · 26-05 · Sagas coordinate long-running business state
 
 A saga coordinates a workflow through local transactions and explicit subsequent steps. For example, reserve inventory, authorize payment, confirm the order, then request fulfillment. If a later step fails, compensate where the business permits: release a hold or issue a refund. Not every action is perfectly reversible, especially after shipping or external settlement. Store progress durably, make handlers idempotent, and define ownership of stuck states. A timeout creates uncertainty; reconcile the external outcome before choosing compensation. Choreography and orchestration are both possible, but either must make state transitions, retries, observability, and manual intervention understandable.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 01:59:49 · 26-06 · An exchange prioritizes deterministic ordering
+## 02:00:13 · 26-06 · An exchange prioritizes deterministic ordering
 
 A simplified exchange matching engine receives validated orders, sequences them, and applies deterministic price-time priority for each instrument under a stated rule set. Persist a journal sufficient for recovery and replay, and produce market data from committed outcomes. Risk checks, cancellation races, account limits, and cross-instrument operations require careful ownership. A single-writer engine per instrument can simplify ordering, while hot instruments and failover require tested capacity and recovery. Separate the low-latency matching path from reporting and analytics. This is a conceptual interview design, not a production trading-system specification; real exchanges have extensive domain, regulatory, and failure-mode requirements beyond a general course.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 02:00:32 · 26-07 · Drill: the provider timed out after capture
+## 02:00:56 · 26-07 · Drill: the provider timed out after capture
 
 A payment provider times out after receiving a capture request. The user presses pay again. Your service should find the same durable operation through its idempotency key, return or expose a pending state, and reconcile the provider outcome using its stable identifier. A webhook may arrive before or after a polling result, so state transitions must be idempotent and version-aware. Never let two asynchronous observers independently settle the same ledger effect. If the provider ultimately confirms capture after a reservation expired, follow an explicit refund or recovery policy. This example brings together transactions, messaging, idempotency, leases, and honest user-facing uncertainty.
 
 Source: README.md#additional-system-design-interview-questions, README.md#consistency-patterns
 
-## 02:01:14 · 27-01 · Search is ingestion plus query execution
+## 02:01:38 · 27-01 · Search is ingestion plus query execution
 
 A search engine has an ingestion pipeline and a serving pipeline. Ingestion parses documents, normalizes terms, updates postings, and publishes a coherent index version. Query execution analyzes the query, retrieves candidates, ranks them, and hydrates authorized document details. Decide the corpus, language behavior, freshness target, latency budget, and relevance measure. The index is usually a projection of retained source documents. Handle deletions and access changes deliberately, especially in enterprise search. A search result that is relevant but unauthorized is incorrect. Evaluate quality with representative queries and labels rather than only measuring queries per second.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:01:54 · 27-02 · Autocomplete optimizes prefix retrieval
+## 02:02:18 · 27-02 · Autocomplete optimizes prefix retrieval
 
 Autocomplete returns a small ranked list for a rapidly changing prefix. A trie or compact finite-state structure can retrieve prefix candidates efficiently; a prefix-indexed store or search engine may be simpler for some workloads. Keep top suggestions bounded and rank using relevance, popularity, freshness, and product rules. Cache common prefixes, debounce clients where appropriate, and protect against enumeration or sensitive-query leakage. Personalization changes cache scope and privacy requirements. Build a new index generation and switch atomically when publishing batch updates, or define versioned incremental behavior. The right structure depends on vocabulary size, update rate, language, and the ranking contract.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:02:36 · 27-03 · Recommendations split candidate generation and ranking
+## 02:03:00 · 27-03 · Recommendations split candidate generation and ranking
 
 A recommendation system usually separates candidate generation from ranking. Candidates can come from item similarity, collaborative signals, content features, popularity, and exploration. A ranker combines features to score the bounded set, followed by diversity, safety, availability, and business constraints. Offline training and evaluation need leakage controls and representative splits. Online serving needs low-latency feature access, freshness, fallback candidates, and model-version compatibility. A model registry or feature store is useful only if its operational value justifies the additional system. Discuss cold-start users and items, feedback loops, and consent. Optimizing clicks alone may not optimize user value or long-term product health.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:03:18 · 27-04 · Trends measure change, not just cumulative popularity
+## 02:03:42 · 27-04 · Trends measure change, not just cumulative popularity
 
 A trending topic is often one growing unusually fast relative to a baseline, not simply the largest cumulative counter. Define the event, time window, geography, language, and anti-abuse policy. Aggregate by event time with late-data handling and deduplicate replayed events. Exact counters may be appropriate at modest scale; sketches can reduce memory when bounded approximation is acceptable. State error guarantees and which operations the chosen sketch supports. Popular topics can create hot keys, so use partial aggregation and merge rules that preserve the desired statistic. Keep a batch reconciliation path and do not let bot traffic dominate a feature described as organic interest.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:04:02 · 27-05 · A durable key-value engine has internal trade-offs
+## 02:04:26 · 27-05 · A durable key-value engine has internal trade-offs
 
 Designing a key-value store requires a storage engine as well as a distributed routing layer. A write-ahead log can make accepted mutations recoverable under a stated sync policy. An LSM-style design writes memory tables, flushes immutable sorted files, and compacts them later. This improves sequential write behavior but introduces write, read, and space amplification. Bloom filters can avoid some unnecessary reads for absent keys but do not prove presence and do not solve all scans. B-tree designs make different trade-offs. Add replication and partitioning only after defining local durability, crash recovery, deletion tombstones, and compaction behavior.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:04:43 · 27-06 · Drill: the new model is fast but harmful
+## 02:05:07 · 27-06 · Drill: the new model is fast but harmful
 
 A recommendation model meets the latency target but repeatedly recommends unavailable or unsafe items. This is not a successful system. Separate candidate generation, ranking, and policy enforcement so each can be evaluated and constrained. Check training-serving skew, stale inventory features, feedback loops, and model-version compatibility. Use a controlled rollout with quality and safety gates in addition to latency and error metrics. Keep a fallback and rollback path that can read the current feature schema. The broader lesson applies to search and trends too: a scalable pipeline must produce an answer that is meaningful, permitted, and useful, not merely an answer that arrives quickly.
 
 Source: README.md#additional-system-design-interview-questions, README.md#real-world-architectures
 
-## 02:05:26 · 28-01 · Define collaboration semantics first
+## 02:05:50 · 28-01 · Define collaboration semantics first
 
 A collaborative editor must say what happens when multiple users edit the same document concurrently. Is the document plain text or structured rich text? Must users edit offline? Are comments, cursors, suggestions, and version history required? Convergence means replicas eventually agree under the protocol's assumptions; it does not automatically mean the merged text reflects every user's intent. Separate durable edits from ephemeral cursor and presence messages. Define access revocation and the behavior of an offline client returning with old operations. The data model and merge strategy should follow those requirements rather than starting with a WebSocket server and assuming synchronization is solved.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:06:09 · 28-02 · A sequencer provides one ordered history
+## 02:06:33 · 28-02 · A sequencer provides one ordered history
 
 For an online-first editor, a document owner or sequencer can order accepted operations into a durable log. Clients optimistically apply local edits, then reconcile with the authoritative sequence. Persist snapshots periodically so new clients do not replay the entire history. Sequence by document rather than globally unless a cross-document invariant requires more. The owner must fail over without admitting conflicting histories, and clients need stable operation identities for retries. A sequencer simplifies ordering but does not by itself define how concurrent position-based edits transform against each other. That is where an operational transformation or another explicit merge algorithm becomes necessary.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:06:52 · 28-03 · Operational transformation needs rigorous rules
+## 02:07:16 · 28-03 · Operational transformation needs rigorous rules
 
 Operational transformation adjusts operations to account for concurrent changes in the document context. If another user inserts text before your intended position, your operation may need a new position when applied to the updated document. Real algorithms must handle deletion, overlapping edits, rich-text structure, undo, and operation histories correctly. A few hand-written offset adjustments are not a production editor. Use a proven algorithm and implementation, and test properties across generated operation sequences. Explain the assumptions about central ordering, client acknowledgement, and reconnect state. The interview goal is to identify the consistency problem and the algorithmic contract, not improvise an entire correct editor protocol in minutes.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:07:36 · 28-04 · CRDTs encode mergeable concurrent state
+## 02:08:00 · 28-04 · CRDTs encode mergeable concurrent state
 
 A conflict-free replicated data type is designed so specified concurrent updates can merge deterministically under its assumptions. For a text sequence, stable element identifiers and ordering rules can avoid relying only on shifting character positions. This can support offline and peer-like editing patterns, but it is not a universal replacement for every invariant or transaction. Rich-text semantics, tombstone growth, compaction, undo, and access control remain substantial engineering work. Different CRDTs have different capabilities and costs. State the chosen data type, communication assumptions, and what convergence guarantees, then separately discuss whether the merged result is acceptable to users.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:08:17 · 28-05 · Snapshots and compaction must respect offline clients
+## 02:08:41 · 28-05 · Snapshots and compaction must respect offline clients
 
 Snapshots reduce replay cost, while compaction removes obsolete history and metadata. In a collaborative system, an offline client may return with operations based on an old state. The server must either understand and transform those operations against a retained boundary or require a safe resynchronization and conflict flow. Do not delete tombstones or identifier mappings merely because the active clients appear caught up. Track supported history windows and make expiration behavior explicit. Snapshot creation and publication should be atomic with a known log position. Backups, exports, and access changes need the same document identity and version semantics as the live editor.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:09:00 · 28-06 · Drill: revoke an offline collaborator
+## 02:09:24 · 28-06 · Drill: revoke an offline collaborator
 
 A collaborator loses access while their laptop is offline, then reconnects with a batch of edits. The server must reauthorize the current identity and document permission before accepting operations, even if the client has an old session or cached document. Decide whether rejected local edits can be exported privately by the user or require another recovery workflow. Revocation cannot erase bytes already downloaded to an uncontrolled device, so distinguish stopping future access from remote deletion claims. Audit accepted and rejected operation identities without logging unnecessary document contents. This case shows why convergence algorithms do not replace the surrounding security and lifecycle design.
 
 Source: README.md#additional-system-design-interview-questions
 
-## 02:09:43 · 29-01 · Nearby search starts with a spatial index
+## 02:10:07 · 29-01 · Nearby search starts with a spatial index
 
 A nearby-driver or nearby-place service maps locations into spatial cells or another spatial index. Query the relevant cell and neighbors, then calculate exact distance for candidates; sharing a cell is not the same as meeting a radius constraint. Choose resolution according to density, update rate, and query cost. Dense city centers can be hot even when geographic area is evenly divided. Mobile entities cross boundaries, so updates need versions and expiry to avoid stale duplicates. Separate approximate discovery from an authoritative assignment decision, and define location privacy, retention, precision, and who is allowed to query whose position.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:10:24 · 29-02 · Assignment is a reservation problem
+## 02:10:48 · 29-02 · Assignment is a reservation problem
 
 Finding nearby drivers or couriers can tolerate some stale location data. Assigning the same driver to two simultaneous jobs may not. Separate the candidate-search projection from an authoritative assignment state machine. An offer has an identity, version, recipient, and expiry. Acceptance conditionally transitions the eligible state, preventing competing accepts from both winning. Timeouts, client disconnects, and late responses require explicit handling. If a lease expires, an old holder must not complete a conflicting assignment without revalidation. This is the same reasoning used for ticket holds and resource reservations, transferred into a location-based product.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:11:03 · 29-03 · Real-time games distinguish inputs from state
+## 02:11:28 · 29-03 · Real-time games distinguish inputs from state
 
 In many multiplayer games, clients send inputs and an authoritative server validates actions and advances game state. Client prediction and reconciliation improve responsiveness without trusting a client to decide authoritative outcomes. Snapshots or deltas distribute state, while interpolation smooths remote motion. Tick rate, bandwidth, connection count, simulation cost, and acceptable latency determine the architecture. Some state updates can tolerate loss because a newer snapshot supersedes them; critical actions may require reliable handling. Do not choose UDP solely because a game is real time. Choose delivery semantics per message class and include congestion control, security, and anti-cheat boundaries in the actual protocol design.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:11:47 · 29-04 · An asynchronous card game needs less machinery
+## 02:12:11 · 29-04 · An asynchronous card game needs less machinery
 
 A turn-based card game is very different from a high-frequency action game. Persist the game state or ordered actions, authorize whose turn it is, validate legal moves, and conditionally advance a version. Clients reconnect by fetching the latest state and missing actions. The server should control shuffling and hidden information; a client must not receive opponents' private cards merely because the interface hides them. Use an appropriate randomness source and audit strategy for the product's risk. Stable request identities prevent a retry from playing a card twice. A simple durable state machine may be better than a specialized real-time transport.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:12:29 · 29-05 · Garbage collection is a reachability problem
+## 02:12:53 · 29-05 · Garbage collection is a reachability problem
 
 The repository includes garbage collection among additional interview prompts. Locally, tracing collection finds objects reachable from roots, while reference counting tracks ownership counts but needs additional handling for cycles. Concurrent collectors must coordinate with mutations and may trade pause time, throughput, and memory overhead. Distributed object reclamation is harder because an unreachable participant may still hold a live reference. Leases, epochs, explicit ownership, and conservative retention can help under stated assumptions. Do not delete an object merely because one replica has not recently heard from its owner. The same safety issue appears in file-chunk garbage collection and removal of old collaboration metadata.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:13:12 · 29-06 · Drill: apply the same framework to an unfamiliar domain
+## 02:13:36 · 29-06 · Drill: apply the same framework to an unfamiliar domain
 
 Compare a nearby-driver system, an online card game, and distributed garbage collection. Their surface features differ, but each needs clear ownership, versioned state transitions, and a response to stale information. Location discovery may be approximate while assignment is exclusive. A game client may predict motion while the server validates outcomes. A collector may suspect an object is unused while retaining it until safety is established. This is how you approach unfamiliar interview domains: identify what must never happen, isolate the authoritative decision, bound the cost, and define how the system repairs or rejects uncertain work. Specialized knowledge deepens the answer, but disciplined reasoning gives you a reliable starting point.
 
 Source: README.md#additional-system-design-interview-questions, README.md#communication
 
-## 02:13:58 · 30-01 · A hash map needs a collision policy
+## 02:14:22 · 30-01 · A hash map needs a collision policy
 
 The hash-map notebook assumes integer keys, in-memory storage, and chaining, and explicitly leaves load-factor management out of scope. Each bucket contains entries, so two keys with the same bucket remain distinct by equality. Updating an existing key must replace its value rather than append a duplicate. Missing-key behavior should be part of the interface. A production extension needs resizing, a load-factor policy, and protection against pathological collision patterns where relevant. Expected constant-time access is not a worst-case guarantee. Test collisions deliberately with a tiny bucket count, then test removal at the beginning, middle, and end of a bucket.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:14:39 · 30-02 · Complete the LRU invariants
+## 02:15:04 · 30-02 · Complete the LRU invariants
 
 The repository's LRU skeleton motivates a useful object-design exercise. Write the invariants first: every map entry points to exactly one linked-list node, head and tail links agree, the head is most recent, and the size never exceeds capacity. A hit moves the node; an update does not increase size; eviction removes both list and map ownership. Capacity zero should be a defined no-storage cache, not a null-tail crash. Our TypeScript implementation exposes key presence separately so a stored undefined value is not confused with absence. A simple reference model and randomized operation sequences can reveal pointer bugs more effectively than one happy-path example.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:15:23 · 30-03 · A local token bucket is a small state machine
+## 02:15:47 · 30-03 · A local token bucket is a small state machine
 
 A token bucket stores capacity, refill rate, current tokens, and the last observation time. Before consuming, add elapsed time multiplied by the refill rate, capped at capacity. Accept only when enough tokens remain. Inject a monotonic clock so tests can advance time deterministically and production code does not depend on wall-clock jumps. Validate negative rates, invalid costs, and time moving backward. This local object is not automatically a distributed limiter: multiple replicas need shared atomic state or explicitly allocated approximate budgets. Distinguish algorithm correctness within one owner from consistency across owners, just as we did for inventory and caches.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:16:05 · 30-04 · Identifiers encode assumptions
+## 02:16:29 · 30-04 · Identifiers encode assumptions
 
 A base-sixty-two encoder is a good small implementation exercise. Handle zero, reject negative input, and use integers large enough for the required range; JavaScript numbers stop representing every integer exactly beyond their safe limit, so bigint is appropriate for large identifiers. Time-based distributed identifiers can combine a timestamp, worker identity, and local sequence, but require rules for clock regression, worker reuse, and sequence exhaustion. Random identifiers need enough entropy and atomic collision handling. Never imply that a monotonic or encoded identifier is secret. The implementation should expose the assumptions that the architecture relies on rather than burying them in bit operations.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:16:47 · 30-05 · Keep algorithm state local to the request
+## 02:17:12 · 30-05 · Keep algorithm state local to the request
 
 The social-graph code highlights a broader object-design principle: request-specific traversal state should not live permanently on shared nodes. Otherwise one query changes the result of another. Likewise, inject clocks into expiry logic and storage interfaces into business workflows so tests can control failure. Separate a pure decision, such as whether a hold may transition to confirmed, from the external effect that sends an email. Prefer small explicit interfaces over a deep inheritance tree when responsibilities vary independently. Correct object design and distributed design share the same foundation: clear ownership of state, explicit invariants, and controlled boundaries for mutation.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:17:29 · 30-06 · Test properties and failure boundaries
+## 02:17:53 · 30-06 · Test properties and failure boundaries
 
 For data structures, test invariant preservation after every operation and compare against a simple slower reference. For workflows, test crashes before and after the acknowledgement boundary, duplicate events, reordered versions, and partial failure. For capacity arithmetic, test units and explicit examples from the lesson. Deterministic seeds make randomized tests reproducible. A green unit test suite does not establish production performance, but it prevents teaching obviously broken examples. The accompanying TypeScript tests cover the core reference algorithms and course structure; media verification separately checks the actual render, timing, captions, and audio. Treat educational code as code that deserves validation, not decorative syntax on a slide.
 
 Source: solutions/object_oriented_design/hash_table/hash_map.ipynb, solutions/object_oriented_design/lru_cache/lru_cache.ipynb, solutions/object_oriented_design/hash_table/hash_map.py, solutions/object_oriented_design/lru_cache/lru_cache.py
 
-## 02:18:13 · 31-01 · Call center: route capability and state
+## 02:18:37 · 31-01 · Call center: route capability and state
 
 The call-center notebook defines operators, supervisors, and directors, escalating when no eligible employee can handle a call. Model call state, required capability, assignment, and queue ownership explicitly. Completion must release the employee and trigger a bounded dispatch policy; escalation must clear the old assignment before a new one is established. The source leaves several methods unfinished and contains constructor inconsistencies, so it is a design prompt rather than a ready-to-run library. A capability field and dispatch strategy may be simpler than duplicating routing logic across many subclasses. Test all-busy queues, repeated completion, escalation, and one employee being assigned twice.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:18:55 · 31-02 · Deck of cards: separate rank from game score
+## 02:19:19 · 31-02 · Deck of cards: separate rank from game score
 
 The deck notebook starts with a generic fifty-two-card deck and extends it for blackjack. Keep rank and suit as stable card properties while a scoring strategy interprets them for the game. A blackjack ace can count as one or eleven; a hand algorithm must choose the highest nonbusting total when possible. Dealing advances ownership without duplicating cards, and shuffling should be unbiased under the chosen random source. Test empty decks, every card dealt once, multiple aces, and a bust. The source's unfinished shuffle and possible-score methods are invitations to complete the design, not evidence that inheritance alone implements the rules.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:19:37 · 31-03 · Parking lot: allocate a compatible contiguous set
+## 02:20:01 · 31-03 · Parking lot: allocate a compatible contiguous set
 
 The parking-lot exercise distinguishes motorcycles, cars, and buses. A bus requiring five consecutive large spots is a multi-resource allocation problem, not five unrelated successful single-spot allocations. Search within a row, validate compatibility and availability, then reserve the full set atomically within the object model's concurrency boundary. Releasing a vehicle must update every spot and the available count exactly once. Prefer explicit interfaces and state over a large inheritance hierarchy with inconsistent field names. Test row boundaries, fragmentation, partial allocation failure, repeated release, and two simultaneous requests for overlapping sets. These local invariants mirror distributed reservation problems at a smaller scale.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:20:19 · 31-04 · Online chat: enforce membership and request transitions
+## 02:20:43 · 31-04 · Online chat: enforce membership and request transitions
 
 The online-chat notebook models users, friend requests, private conversations, group conversations, and messages without scaling initially. Improve the design by making allowed transitions explicit: a request cannot be accepted twice or accepted after rejection unless a new request is created. Group membership controls sending and reading, and message identity and timestamp are distinct from content. Decide who owns conversation creation and user removal cleanup. Avoid putting all business behavior into a giant user object simply because it references many entities. Once the local contract is clear, the distributed extension adds persistence, ordering, retries, and device synchronization without changing the fundamental authorization rules.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:21:02 · 31-05 · Circular array: define the abstraction first
+## 02:21:26 · 31-05 · Circular array: define the abstraction first
 
 The Primer lists a circular array as an unfinished exercise. A useful implementation keeps a backing array and a logical start offset. Map logical index i to the physical position given by offset plus i modulo length, normalizing negative rotations carefully. Define behavior for an empty array, out-of-range access, insertion, deletion, and iteration. If the abstraction is instead a bounded ring buffer, define head, tail, full-versus-empty state, and overwrite policy; that is a related but different contract. The interview skill is to clarify the abstraction before coding an elegant modulo expression that solves the wrong problem.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:21:43 · 31-06 · Drill: design around a change request
+## 02:22:07 · 31-06 · Drill: design around a change request
 
 Take any of the six object-oriented exercises and introduce a realistic change. A call center adds language skills. A card game adds a new scoring rule. A parking lot adds charging requirements. A chat service adds temporary membership. Identify which responsibility varies and isolate it behind an explicit policy or interface. Explain the invariants that remain unchanged and the tests that prove old behavior still works. Avoid both extremes: one enormous conditional method and a speculative framework with dozens of classes. The purpose of object design is to make behavior understandable and safe to change, not to maximize the number of patterns named in the answer.
 
 Source: solutions/object_oriented_design/call_center/call_center.ipynb, solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb, solutions/object_oriented_design/parking_lot/parking_lot.ipynb, solutions/object_oriented_design/online_chat/online_chat.ipynb, README.md#object-oriented-design-interview-questions-with-solutions
 
-## 02:22:28 · 32-01 · Minute 0–5: establish the contract
+## 02:22:52 · 32-01 · Minute 0–5: establish the contract
 
 Let us run a compact mock interview. The prompt is to design a high-demand ticket sale. I would first clarify assigned seats versus general admission, fairness, geographic scope, payment integration, and expected bursts. We will support browsing, a short seat hold, payment, and confirmation. Our central invariant is that a seat is confirmed to at most one order for an event. We can place users in a waiting room and show pending states. Search recommendations and resale are out of scope. A payment success after a hold expires needs an explicit reconciliation or refund policy, so I will not hide that case behind a generic error response.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:23:13 · 32-02 · Minute 5–10: estimate and isolate the hot path
+## 02:23:37 · 32-02 · Minute 5–10: estimate and isolate the hot path
 
 For this mock, assume one hundred thousand event-page reads per second at peak and two thousand purchase attempts per second. These are stated workload assumptions, not vendor benchmarks. Cache static event details and media at the edge. Seat availability can be a slightly delayed display projection, but final allocation must consult authoritative state. One extremely popular event may dominate traffic, so hashing only event identifier might leave the allocation path on one hot owner. I would estimate the number of seats, transaction cost, hold churn, payment latency, and provider limits before deciding whether to partition by event, section, or another ownership boundary.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:23:56 · 32-03 · Minute 10–20: draw the baseline and APIs
+## 02:24:20 · 32-03 · Minute 10–20: draw the baseline and APIs
 
 The baseline has an edge and waiting room, a browse API and cache, an inventory-and-order owner backed by a transactional database, and an asynchronous payment workflow. The hold API takes event, seat set, and an idempotency identity. It authorizes the user and conditionally reserves the requested seats in one appropriate transaction. Checkout references the hold and creates a durable payment intent. A status API exposes pending, confirmed, expired, and recovery states. I would draw the authoritative write path in a different color from cached discovery so it is impossible to mistake the seat map for the source of truth.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:24:38 · 32-04 · Minute 20–30: prove the critical transition
+## 02:25:02 · 32-04 · Minute 20–30: prove the critical transition
 
 The deep dive is the transition from held inventory to a confirmed order. I would specify a state machine and conditional transaction that validates the hold owner and version and prevents a conflicting confirmation. Payment is external, so it cannot be assumed atomic with our database. Persist intent and process callbacks idempotently. A late callback after expiry follows a documented recovery path. Use an outbox to publish committed order events to fulfillment and notification services. I would test concurrent checkout, duplicate requests, process crashes, delayed callbacks, and database failover rather than claiming that a distributed lock makes the whole purchase exactly once.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:25:21 · 32-05 · Minute 30–40: overload and failure decisions
+## 02:25:45 · 32-05 · Minute 30–40: overload and failure decisions
 
 For overload, keep browsing mostly at the edge and admit purchase work at a rate the allocation database and provider can sustain. A waiting room can improve fairness and prevent a thundering herd, but its admission tokens need expiry and replay protection. Bound queues and in-flight transactions. During a payment-provider outage, retain pending intents or stop new checkout according to policy rather than exhausting all workers with retries. During inventory-owner failure, fail over with fencing and the required durability. Serve stale event descriptions if permitted, but never bypass the authoritative seat decision just to keep the purchase endpoint returning success.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:26:03 · 32-06 · Minute 40–45: summarize the argument
+## 02:26:27 · 32-06 · Minute 40–45: summarize the argument
 
 I would finish by summarizing the guarantees and costs. Cached browsing scales separately from authoritative allocation. A transactional ownership boundary prevents double confirmation. Durable idempotency and a payment state machine handle retries and uncertain provider outcomes. Admission control trades immediate access for a sustainable and fairer purchase path. The main risks are a hot event owner, payment reconciliation, hold-expiry races, and failover correctness. My next steps would be load testing the allocation transaction with realistic contention, testing recovery during a live hold, and auditing reconciliation. That is a coherent design argument: requirements, mechanisms, trade-offs, and evidence still needed, not just a final diagram full of recognizable brands.
 
 Source: README.md#how-to-approach-a-system-design-interview-question, README.md#additional-system-design-interview-questions
 
-## 02:26:49 · 33-01 · Use breadth first, then deliberate depth
+## 02:27:13 · 33-01 · Use breadth first, then deliberate depth
 
 Adapt the study plan to your time and target role. With a short timeline, learn the four-step method, capacity arithmetic, consistency, storage, caching, queues, and one complete case. With more time, work all eight Primer cases and revisit weak mechanisms. With a longer runway, implement small components, inspect real query plans, run load tests, and study failure reports and primary papers. Senior candidates should practice ownership boundaries, migrations, reliability, cost, and organizational constraints as well as throughput. The source explicitly says you do not need to know everything to prepare for an interview. Use that advice to prioritize understanding rather than chasing an impossible checklist.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:27:33 · 33-02 · Practice active recall, not passive familiarity
+## 02:27:57 · 33-02 · Practice active recall, not passive familiarity
 
 The three original Anki decks contain forty-two concept notes, eight system-design exercises, and six object-design exercises. They are useful prompts for active recall, but memorizing a flashcard answer is not the same as reasoning under changed constraints. Explain why a cache can serve stale data, write a tiny counterexample to an unsafe algorithm, and redraw a design from memory. Add your own cards for decisions you repeatedly miss. After each practice session, record one incorrect assumption, one trade-off you could not explain, and one failure mode you overlooked. Review those items on a spaced schedule rather than repeatedly rereading the easiest chapter.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:28:16 · 33-03 · Score the reasoning, not the box count
+## 02:28:40 · 33-03 · Score the reasoning, not the box count
 
 Use a rubric after every mock. Did you clarify the product and define the main invariant? Were estimates connected to actual decisions? Did you trace one read and one write completely, including APIs, data layout, and ownership? Did you justify consistency and freshness per workflow? Did you identify the dominant bottleneck and handle overload, retries, and partial failure? Did you cover security, recovery, observability, and an evolution path? Finally, was the explanation structured and responsive to feedback? Score each area and choose one targeted drill for the next session. A detailed rubric produces more improvement than judging whether your diagram resembles a famous company's architecture.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:29:01 · 33-04 · Learn from real architectures carefully
+## 02:29:25 · 33-04 · Learn from real architectures carefully
 
 The Primer links to company architectures, engineering blogs, and systems such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and distributed tracing. Use these as paths to deeper study. Ask which workload and organizational constraint motivated each choice, what changed over time, and what failed. Historic architecture articles are snapshots, not current authoritative specifications. The Dynamo paper and the DynamoDB service are related historically but are not interchangeable descriptions. Verify current vendor behavior and prices before production use. The transferable lesson is the relationship between constraints and mechanisms, not the exact set of technologies a company happened to use in one published year.
 
 Source: README.md#study-guide, README.md#anki-flashcards, README.md#company-architectures, README.md#company-engineering-blogs, CONTRIBUTING.md, TRANSLATIONS.md, LICENSE.txt
 
-## 02:29:44 · 33-05 · The reusable design checklist
+## 02:30:08 · 33-05 · The reusable design checklist
 
 You now have a method that transfers across feeds, crawlers, finance, graphs, caches, rankings, media, chat, collaboration, and transactional workflows. Start with the contract. Estimate the workload with units and uncertainty. Draw the simplest viable read and write paths. Deep-dive the core invariant and access pattern. Add scale where measured limits demand it. Walk through failure, retries, recovery, security, observability, cost, and migration. Then summarize what the system guarantees, what it deliberately approximates, and what must be validated next. This course adapts the System Design Primer by Donne Martin and contributors under Creative Commons Attribution four point zero, with original explanations and corrections. Keep testing your assumptions: everything is a trade-off.
 

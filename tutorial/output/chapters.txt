@@ -21,15 +21,15 @@ PROVISIONAL · SOME TIMINGS STILL ESTIMATED
 01:24:04  Case study · Financial aggregation
 01:29:34  Case study · The social graph
 01:34:05  Case study · A distributed query cache
-01:38:19  Case study · Sales rank and rolling top-k
-01:43:10  Case study · Scale from one user to millions
-01:48:02  Extension · Messaging and notifications
-01:52:04  Extension · File sync, photos, and video
-01:56:19  Extension · Payments, reservations, and exchanges
-02:01:14  Extension · Search, recommendations, and trends
-02:05:26  Extension · Collaborative documents
-02:09:43  Extension · Location, games, and memory reclamation
-02:13:58  Object design · Data structures that survive edge cases
-02:18:13  Object design · Model behavior and lifecycle
-02:22:28  Mock interview · A high-demand ticket sale
-02:26:49  A practice system that keeps improving
+01:38:29  Case study · Sales rank and rolling top-k
+01:43:34  Case study · Scale from one user to millions
+01:48:26  Extension · Messaging and notifications
+01:52:28  Extension · File sync, photos, and video
+01:56:44  Extension · Payments, reservations, and exchanges
+02:01:38  Extension · Search, recommendations, and trends
+02:05:50  Extension · Collaborative documents
+02:10:07  Extension · Location, games, and memory reclamation
+02:14:22  Object design · Data structures that survive edge cases
+02:18:37  Object design · Model behavior and lifecycle
+02:22:52  Mock interview · A high-demand ticket sale
+02:27:13  A practice system that keeps improving

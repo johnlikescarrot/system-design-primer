@@ -1777,8 +1777,8 @@
       ],
       "extension": false,
       "start": 5645.291666666667,
-      "duration": 254.5,
-      "ready": false
+      "duration": 264.5,
+      "ready": true
     },
     {
       "id": "22",
@@ -1868,9 +1868,9 @@
         }
       ],
       "extension": false,
-      "start": 5899.791666666667,
-      "duration": 290.25,
-      "ready": false
+      "start": 5909.791666666667,
+      "duration": 304.41666666666606,
+      "ready": true
     },
     {
       "id": "23",
@@ -1959,8 +1959,8 @@
         }
       ],
       "extension": false,
-      "start": 6190.041666666667,
-      "duration": 292.66666666666606,
+      "start": 6214.208333333333,
+      "duration": 292.66666666666697,
       "ready": false
     },
     {
@@ -2040,8 +2040,8 @@
         }
       ],
       "extension": true,
-      "start": 6482.708333333333,
-      "duration": 242.08333333333394,
+      "start": 6506.875,
+      "duration": 242.08333333333303,
       "ready": false
     },
     {
@@ -2122,8 +2122,8 @@
         }
       ],
       "extension": true,
-      "start": 6724.791666666667,
-      "duration": 255.16666666666606,
+      "start": 6748.958333333333,
+      "duration": 255.16666666666697,
       "ready": false
     },
     {
@@ -2214,8 +2214,8 @@
         }
       ],
       "extension": true,
-      "start": 6979.958333333333,
-      "duration": 294.70833333333394,
+      "start": 7004.125,
+      "duration": 294.70833333333303,
       "ready": false
     },
     {
@@ -2295,7 +2295,7 @@
         }
       ],
       "extension": true,
-      "start": 7274.666666666667,
+      "start": 7298.833333333333,
       "duration": 251.875,
       "ready": false
     },
@@ -2375,8 +2375,8 @@
         }
       ],
       "extension": true,
-      "start": 7526.541666666667,
-      "duration": 256.66666666666606,
+      "start": 7550.708333333333,
+      "duration": 256.66666666666697,
       "ready": false
     },
     {
@@ -2456,8 +2456,8 @@
         }
       ],
       "extension": true,
-      "start": 7783.208333333333,
-      "duration": 255.20833333333394,
+      "start": 7807.375,
+      "duration": 255.20833333333303,
       "ready": false
     },
     {
@@ -2542,7 +2542,7 @@
         }
       ],
       "extension": false,
-      "start": 8038.416666666667,
+      "start": 8062.583333333333,
       "duration": 254.91666666666697,
       "ready": false
     },
@@ -2627,7 +2627,7 @@
         }
       ],
       "extension": false,
-      "start": 8293.333333333334,
+      "start": 8317.5,
       "duration": 255,
       "ready": false
     },
@@ -2709,7 +2709,7 @@
         }
       ],
       "extension": true,
-      "start": 8548.333333333334,
+      "start": 8572.5,
       "duration": 260.66666666666606,
       "ready": false
     },
@@ -2785,7 +2785,7 @@
         }
       ],
       "extension": false,
-      "start": 8809,
+      "start": 8833.166666666666,
       "duration": 222.25,
       "ready": false
     }
@@ -11713,43 +11713,49 @@
       ],
       "extension": false,
       "start": 5645.291666666667,
-      "duration": 41.833333333333336,
+      "duration": 45.916666666666664,
       "sentences": [
         {
           "text": "The query-cache exercise assumes ten billion monthly queries and limited memory.",
           "spoken": "The query-cache exercise assumes ten billion monthly queries and limited memory.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 5.354666666666667,
+          "path": ".cache/speech/25b6596fc866a20574471830.wav"
         },
         {
           "text": "Over thirty days, that is about thirty-eight hundred fifty-eight queries per second on average.",
           "spoken": "Over thirty days, that is about thirty-eight hundred fifty-eight queries per second on average.",
-          "start": 5.32,
-          "duration": 5.6
+          "start": 6.274666666666667,
+          "duration": 5.482666666666667,
+          "path": ".cache/speech/60aa94ec714310e76a4998ba.wav"
         },
         {
           "text": "The source estimates two hundred seventy bytes per cached query and simplified result, but a real result can contain many documents plus object and allocator overhead.",
           "spoken": "The source estimates two hundred seventy bytes per cached query and simplified result, but a real result can contain many documents plus object and allocator overhead.",
-          "start": 11.04,
-          "duration": 10.4
+          "start": 11.877333333333333,
+          "duration": 10.496,
+          "path": ".cache/speech/8ed4b4e0c21e184b91bdce2f.wav"
         },
         {
           "text": "Measure the actual distribution.",
           "spoken": "Measure the actual distribution.",
-          "start": 21.56,
-          "duration": 1.6
+          "start": 22.493333333333332,
+          "duration": 1.856,
+          "path": ".cache/speech/d722acd1aab40d2071e00117.wav"
         },
         {
           "text": "Normalize query representation only when semantics are preserved, and include locale, filters, ranking version, tenant, and access scope where they affect results.",
           "spoken": "Normalize query representation only when semantics are preserved, and include locale, filters, ranking version, tenant, and access scope where they affect results.",
-          "start": 23.28,
-          "duration": 8.8
+          "start": 24.469333333333335,
+          "duration": 11.050666666666666,
+          "path": ".cache/speech/7e10ca3af6100afcefb04ca7.wav"
         },
         {
           "text": "The cache serves popular expensive queries; it should not store every unique query indefinitely or become an unprotected gateway for private results.",
           "spoken": "The cache serves popular expensive queries; it should not store every unique query indefinitely or become an unprotected gateway for private results.",
-          "start": 32.2,
-          "duration": 8.8
+          "start": 35.64,
+          "duration": 9.472,
+          "path": ".cache/speech/5360c0f50ebf4b2ea5a3d1a8.wav"
         }
       ]
     },
@@ -11774,50 +11780,57 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5687.125,
-      "duration": 41.125,
+      "start": 5691.208333333333,
+      "duration": 43.416666666666664,
       "sentences": [
         {
           "text": "An exact in-memory least-recently-used cache combines a hash map for key lookup with a doubly linked list for recency.",
           "spoken": "An exact in-memory least-recently-used cache combines a hash map for key lookup with a doubly linked list for recency.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 7.850666666666666,
+          "path": ".cache/speech/1fbf8db227e9fd3810c6df2e.wav"
         },
         {
           "text": "On a hit, detach the node and move it to the front.",
           "spoken": "On a hit, detach the node and move it to the front.",
-          "start": 8.52,
-          "duration": 4.8
+          "start": 8.770666666666667,
+          "duration": 2.752,
+          "path": ".cache/speech/2ecdb76d26be3fe1b1df19c7.wav"
         },
         {
           "text": "On insertion at capacity, remove the tail and its map entry.",
           "spoken": "On insertion at capacity, remove the tail and its map entry.",
-          "start": 13.44,
-          "duration": 4.4
+          "start": 11.642666666666667,
+          "duration": 3.8186666666666667,
+          "path": ".cache/speech/97822e12d33e19f6ffd03dd9.wav"
         },
         {
           "text": "Updating an existing key must change the value without increasing the size.",
           "spoken": "Updating an existing key must change the value without increasing the size.",
-          "start": 17.96,
-          "duration": 4.8
+          "start": 15.581333333333333,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/da214be9632426faa5bf7e96.wav"
         },
         {
           "text": "Handle capacity zero, missing keys, one-element lists, and repeated updates.",
           "spoken": "Handle capacity zero, missing keys, one-element lists, and repeated updates.",
-          "start": 22.88,
-          "duration": 4
+          "start": 20.330666666666666,
+          "duration": 4.8853333333333335,
+          "path": ".cache/speech/f1b52f216adb71d93e243840.wav"
         },
         {
           "text": "The repository's code leaves important linked-list methods incomplete; our TypeScript reference includes tested behavior.",
           "spoken": "The repository's code leaves important linked-list methods incomplete; our TypeScript reference includes tested behavior.",
-          "start": 27,
-          "duration": 5.6
+          "start": 25.336,
+          "duration": 7.957333333333334,
+          "path": ".cache/speech/db14820c2615326cf4e34571.wav"
         },
         {
           "text": "Expected constant-time map operations do not remove the need for concurrency protection when multiple workers mutate one shared structure.",
           "spoken": "Expected constant-time map operations do not remove the need for concurrency protection when multiple workers mutate one shared structure.",
-          "start": 32.72,
-          "duration": 7.6
+          "start": 33.413333333333334,
+          "duration": 9.173333333333334,
+          "path": ".cache/speech/3308ed3f2f3bd30ed9487c1d.wav"
         }
       ]
     },
@@ -11841,44 +11854,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5728.25,
-      "duration": 43.416666666666664,
+      "start": 5734.625,
+      "duration": 43.166666666666664,
       "sentences": [
         {
           "text": "A result can be frequently used and still outdated because the corpus or ranking model changed.",
           "spoken": "A result can be frequently used and still outdated because the corpus or ranking model changed.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 5.781333333333333,
+          "path": ".cache/speech/86a492d13b9f1a8a6ee4cb19.wav"
         },
         {
           "text": "Combine recency-based eviction with a freshness policy.",
           "spoken": "Combine recency-based eviction with a freshness policy.",
-          "start": 7.32,
-          "duration": 2.8
+          "start": 6.701333333333333,
+          "duration": 3.477333333333333,
+          "path": ".cache/speech/a1caa9d631037ccf1f6202a8.wav"
         },
         {
           "text": "A short expiry is simple but increases origin load; proactive refresh can protect popular keys.",
           "spoken": "A short expiry is simple but increases origin load; proactive refresh can protect popular keys.",
-          "start": 10.24,
-          "duration": 6
+          "start": 10.298666666666668,
+          "duration": 6.570666666666667,
+          "path": ".cache/speech/e672fbfa0cd39cc95f52b7f5.wav"
         },
         {
           "text": "Versioning the ranking or index generation in the key can invalidate a whole family safely, at the cost of a cold transition.",
           "spoken": "Versioning the ranking or index generation in the key can invalidate a whole family safely, at the cost of a cold transition.",
-          "start": 16.36,
-          "duration": 8.8
+          "start": 16.989333333333335,
+          "duration": 8.298666666666668,
+          "path": ".cache/speech/1d11e4cb56ada5e1b885e693.wav"
         },
         {
           "text": "Negative results need shorter or carefully chosen lifetimes because new matching content may appear.",
           "spoken": "Negative results need shorter or carefully chosen lifetimes because new matching content may appear.",
-          "start": 25.28,
-          "duration": 5.6
+          "start": 25.408,
+          "duration": 6.229333333333333,
+          "path": ".cache/speech/b0b5b138df2ffe6b837f3b28.wav"
         },
         {
           "text": "Distinguish a cached empty result from a missing cache entry, and avoid using a value like undefined as an ambiguous miss sentinel if it is a legitimate cached result.",
           "spoken": "Distinguish a cached empty result from a missing cache entry, and avoid using a value like undefined as an ambiguous miss sentinel if it is a legitimate cached result.",
-          "start": 31,
-          "duration": 11.6
+          "start": 31.75733333333333,
+          "duration": 10.602666666666666,
+          "path": ".cache/speech/ec6c0fb95d807b479aeeb3ff.wav"
         }
       ]
     },
@@ -11902,56 +11921,64 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5771.666666666667,
-      "duration": 44.875,
+      "start": 5777.791666666667,
+      "duration": 46.875,
       "sentences": [
         {
           "text": "The source discusses three choices: each machine keeps an independent cache, every machine stores the same full cache, or keys are sharded across machines.",
           "spoken": "The source discusses three choices: each machine keeps an independent cache, every machine stores the same full cache, or keys are sharded across machines.",
           "start": 0.8,
-          "duration": 9.6
+          "duration": 10.005333333333333,
+          "path": ".cache/speech/0877876b3ba9b5d279427f2c.wav"
         },
         {
           "text": "Independent caches are simple but duplicate work and depend on routing locality.",
           "spoken": "Independent caches are simple but duplicate work and depend on routing locality.",
-          "start": 10.52,
-          "duration": 4.8
+          "start": 10.925333333333333,
+          "duration": 5.248,
+          "path": ".cache/speech/6ba0fa97a884bfd914ce5748.wav"
         },
         {
           "text": "Full replication has a limited total working set.",
           "spoken": "Full replication has a limited total working set.",
-          "start": 15.44,
-          "duration": 3.2
+          "start": 16.293333333333333,
+          "duration": 3.1573333333333333,
+          "path": ".cache/speech/e5e71e2baa971edc41505074.wav"
         },
         {
           "text": "Sharding increases aggregate capacity but adds routing, node-loss, and rebalancing concerns.",
           "spoken": "Sharding increases aggregate capacity but adds routing, node-loss, and rebalancing concerns.",
-          "start": 18.76,
-          "duration": 4.4
+          "start": 19.570666666666668,
+          "duration": 6.336,
+          "path": ".cache/speech/b3fe864baeb0ef3b7eedf2d8.wav"
         },
         {
           "text": "Consistent hashing is one possible placement strategy.",
           "spoken": "Consistent hashing is one possible placement strategy.",
-          "start": 23.28,
-          "duration": 2.8
+          "start": 26.026666666666667,
+          "duration": 3.4346666666666668,
+          "path": ".cache/speech/4a1a1f75262f7398ae6b9408.wav"
         },
         {
           "text": "Replicate or locally cache exceptionally hot values so one key does not overload a single owner.",
           "spoken": "Replicate or locally cache exceptionally hot values so one key does not overload a single owner.",
-          "start": 26.2,
-          "duration": 6.4
+          "start": 29.581333333333333,
+          "duration": 6.058666666666666,
+          "path": ".cache/speech/8a27aac4a1457479c45f34f5.wav"
         },
         {
           "text": "On membership change, warm or migrate carefully and limit origin fills.",
           "spoken": "On membership change, warm or migrate carefully and limit origin fills.",
-          "start": 32.72,
-          "duration": 4.4
+          "start": 35.76,
+          "duration": 4.608,
+          "path": ".cache/speech/50642fd828ec2cdf2343652a.wav"
         },
         {
           "text": "A cache cluster is still part of the request path and needs capacity planning under node loss.",
           "spoken": "A cache cluster is still part of the request path and needs capacity planning under node loss.",
-          "start": 37.24,
-          "duration": 6.8
+          "start": 40.488,
+          "duration": 5.546666666666667,
+          "path": ".cache/speech/c9a16c70e9be1582ee2a0ca7.wav"
         }
       ]
     },
@@ -11975,44 +12002,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5816.541666666667,
-      "duration": 40.625,
+      "start": 5824.666666666667,
+      "duration": 42.791666666666664,
       "sentences": [
         {
           "text": "A query cache should coalesce simultaneous misses and cap total in-flight origin work.",
           "spoken": "A query cache should coalesce simultaneous misses and cap total in-flight origin work.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 5.525333333333333,
+          "path": ".cache/speech/4c3779e6c292913b0db8dc92.wav"
         },
         {
           "text": "A slow or failed search should not leave a permanent loading marker or cache an exception as a valid result.",
           "spoken": "A slow or failed search should not leave a permanent loading marker or cache an exception as a valid result.",
-          "start": 6.12,
-          "duration": 8
+          "start": 6.445333333333333,
+          "duration": 6.698666666666667,
+          "path": ".cache/speech/eabf80ef986720610f79a50d.wav"
         },
         {
           "text": "Set a fill timeout and clean up ownership safely.",
           "spoken": "Set a fill timeout and clean up ownership safely.",
-          "start": 14.24,
-          "duration": 3.6
+          "start": 13.264,
+          "duration": 2.88,
+          "path": ".cache/speech/3f092d56dcab3e55a5dc50a9.wav"
         },
         {
           "text": "A local single-flight map coalesces only within one process; cluster-wide coalescing needs additional coordination or accepts some duplicate fills.",
           "spoken": "A local single-flight map coalesces only within one process; cluster-wide coalescing needs additional coordination or accepts some duplicate fills.",
-          "start": 17.96,
-          "duration": 7.6
+          "start": 16.264,
+          "duration": 10.112,
+          "path": ".cache/speech/9975290d231f2b84832cb82d.wav"
         },
         {
           "text": "During a cache outage, choose bounded bypass, safe stale results, or admission failure rather than unlimited fallback.",
           "spoken": "During a cache outage, choose bounded bypass, safe stale results, or admission failure rather than unlimited fallback.",
-          "start": 25.68,
-          "duration": 6.8
+          "start": 26.496,
+          "duration": 7.36,
+          "path": ".cache/speech/0acecc4f697313c137e2ed00.wav"
         },
         {
           "text": "Observe hit rate, fill duration, origin requests avoided, evictions, memory, and the age of the oldest served result.",
           "spoken": "Observe hit rate, fill duration, origin requests avoided, evictions, memory, and the age of the oldest served result.",
-          "start": 32.6,
-          "duration": 7.2
+          "start": 33.976,
+          "duration": 8,
+          "path": ".cache/speech/58d76b73eafcd85726c7a789.wav"
         }
       ]
     },
@@ -12036,44 +12069,50 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.ipynb"
       ],
       "extension": false,
-      "start": 5857.166666666667,
-      "duration": 42.625,
+      "start": 5867.458333333333,
+      "duration": 42.333333333333336,
       "sentences": [
         {
           "text": "Two users search for the same phrase, but one can access a confidential project and the other cannot.",
           "spoken": "Two users search for the same phrase, but one can access a confidential project and the other cannot.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 6.101333333333334,
+          "path": ".cache/speech/7e7bdee4d2c9aced5044fde6.wav"
         },
         {
           "text": "If the cache key contains only normalized text, the first user's results may be returned to the second.",
           "spoken": "If the cache key contains only normalized text, the first user's results may be returned to the second.",
-          "start": 8.12,
-          "duration": 7.2
+          "start": 7.021333333333334,
+          "duration": 6.250666666666667,
+          "path": ".cache/speech/a1c3b8674e200b4dc50a4a9c.wav"
         },
         {
           "text": "Include the relevant permission scope or cache only a safe candidate set followed by current authorization filtering.",
           "spoken": "Include the relevant permission scope or cache only a safe candidate set followed by current authorization filtering.",
-          "start": 15.44,
-          "duration": 6.8
+          "start": 13.392,
+          "duration": 7.082666666666666,
+          "path": ".cache/speech/aa1021f432b37bd2cab0431d.wav"
         },
         {
           "text": "Avoid constructing enormous per-user caches if a carefully defined shared scope works, but do not trade correctness for a better hit rate.",
           "spoken": "Avoid constructing enormous per-user caches if a carefully defined shared scope works, but do not trade correctness for a better hit rate.",
-          "start": 22.36,
-          "duration": 8.8
+          "start": 20.594666666666665,
+          "duration": 8.533333333333333,
+          "path": ".cache/speech/b38709c2eb8fd404c0986f8d.wav"
         },
         {
           "text": "The same issue applies to locale, personalization, experiment assignments, and ranking versions.",
           "spoken": "The same issue applies to locale, personalization, experiment assignments, and ranking versions.",
-          "start": 31.28,
-          "duration": 4.8
+          "start": 29.248,
+          "duration": 6.1226666666666665,
+          "path": ".cache/speech/1f2a34f1b732d17b2a353288.wav"
         },
         {
           "text": "Cache equivalence means equivalent answers under the whole contract, not merely matching query strings.",
           "spoken": "Cache equivalence means equivalent answers under the whole contract, not merely matching query strings.",
-          "start": 36.2,
-          "duration": 5.6
+          "start": 35.49066666666667,
+          "duration": 6.016,
+          "path": ".cache/speech/65863f9d16158231c3872e92.wav"
         }
       ]
     },
@@ -12096,44 +12135,50 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5899.791666666667,
-      "duration": 40.625,
+      "start": 5909.791666666667,
+      "duration": 44.25,
       "sentences": [
         {
           "text": "The sales-rank exercise asks for the past week's most popular products by category, refreshed hourly.",
           "spoken": "The sales-rank exercise asks for the past week's most popular products by category, refreshed hourly.",
           "start": 0.8,
-          "duration": 6
+          "duration": 6.570666666666667,
+          "path": ".cache/speech/706f6f851fa77458d5504fba.wav"
         },
         {
           "text": "Before coding, define popularity: units sold, revenue, distinct buyers, or a weighted score.",
           "spoken": "Before coding, define popularity: units sold, revenue, distinct buyers, or a weighted score.",
-          "start": 6.92,
-          "duration": 5.2
+          "start": 7.490666666666667,
+          "duration": 6.058666666666666,
+          "path": ".cache/speech/bca2df25748e0f90f0dc2821.wav"
         },
         {
           "text": "Decide how refunds, cancellations, fraud, category changes, and ties affect rank.",
           "spoken": "Decide how refunds, cancellations, fraud, category changes, and ties affect rank.",
-          "start": 12.24,
-          "duration": 4.4
+          "start": 13.669333333333332,
+          "duration": 5.482666666666667,
+          "path": ".cache/speech/9909bb98e76fdfec361ea5df.wav"
         },
         {
           "text": "The source assumes ten million products, one thousand categories, one billion monthly sales events, and one hundred billion rank reads.",
           "spoken": "The source assumes ten million products, one thousand categories, one billion monthly sales events, and one hundred billion rank reads.",
-          "start": 16.76,
-          "duration": 8
+          "start": 19.272,
+          "duration": 8.533333333333333,
+          "path": ".cache/speech/df9dc185944812b1e633e878.wav"
         },
         {
           "text": "Those are roughly three hundred eighty-six events and thirty-eight thousand six hundred reads per second on average.",
           "spoken": "Those are roughly three hundred eighty-six events and thirty-eight thousand six hundred reads per second on average.",
-          "start": 24.88,
-          "duration": 6.8
+          "start": 27.925333333333334,
+          "duration": 6.4,
+          "path": ".cache/speech/2cdc63fe7e2b164357724a2f.wav"
         },
         {
           "text": "The read-heavy shape suggests a small materialized ranking per category rather than recomputing a week's transaction scan for every request.",
           "spoken": "The read-heavy shape suggests a small materialized ranking per category rather than recomputing a week's transaction scan for every request.",
-          "start": 31.8,
-          "duration": 8
+          "start": 34.44533333333333,
+          "duration": 9.002666666666666,
+          "path": ".cache/speech/5dd27be8c84fa08e5570139c.wav"
         }
       ]
     },
@@ -12156,44 +12201,50 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5940.416666666667,
-      "duration": 39.833333333333336,
+      "start": 5954.041666666667,
+      "duration": 44.541666666666664,
       "sentences": [
         {
           "text": "The sales service commits an authoritative sale and publishes a durable event through an outbox or equivalent reliable mechanism.",
           "spoken": "The sales service commits an authoritative sale and publishes a durable event through an outbox or equivalent reliable mechanism.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 8.085333333333333,
+          "path": ".cache/speech/a70afbbdc87236c19195e212.wav"
         },
         {
           "text": "Include event identity, product, category assignment, quantity, currency where relevant, event time, and version or correction information.",
           "spoken": "Include event identity, product, category assignment, quantity, currency where relevant, event time, and version or correction information.",
-          "start": 8.52,
-          "duration": 6.8
+          "start": 9.005333333333333,
+          "duration": 8.789333333333333,
+          "path": ".cache/speech/765c403ac17cf9d89b6dc58a.wav"
         },
         {
           "text": "Deduplicate before adding to aggregates, or a replay will inflate rank.",
           "spoken": "Deduplicate before adding to aggregates, or a replay will inflate rank.",
-          "start": 15.44,
-          "duration": 4.4
+          "start": 17.914666666666665,
+          "duration": 4.245333333333333,
+          "path": ".cache/speech/569c494efeb7f1a158cdc098.wav"
         },
         {
           "text": "The original sample reads tab-separated fields and leaves parsing details incomplete; quantities must become numbers before summation.",
           "spoken": "The original sample reads tab-separated fields and leaves parsing details incomplete; quantities must become numbers before summation.",
-          "start": 19.96,
-          "duration": 6.8
+          "start": 22.28,
+          "duration": 8.704,
+          "path": ".cache/speech/0665904d834796804bbc6b59.wav"
         },
         {
           "text": "Keep raw or normalized durable history sufficient for reconciliation and rebuild, within retention policy.",
           "spoken": "Keep raw or normalized durable history sufficient for reconciliation and rebuild, within retention policy.",
-          "start": 26.88,
-          "duration": 5.6
+          "start": 31.104,
+          "duration": 7.488,
+          "path": ".cache/speech/86690132a8a428a5ec8056f6.wav"
         },
         {
           "text": "A cache or leaderboard should not be the only record of why a product's rank changed.",
           "spoken": "A cache or leaderboard should not be the only record of why a product's rank changed.",
-          "start": 32.6,
-          "duration": 6.4
+          "start": 38.712,
+          "duration": 5.013333333333334,
+          "path": ".cache/speech/57c2ff19ea3d5351fd1be777.wav"
         }
       ]
     },
@@ -12216,44 +12267,50 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 5980.25,
-      "duration": 41,
+      "start": 5998.583333333333,
+      "duration": 41.916666666666664,
       "sentences": [
         {
           "text": "In the first MapReduce stage, emit category and product as the composite key and numeric quantity as the value.",
           "spoken": "In the first MapReduce stage, emit category and product as the composite key and numeric quantity as the value.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 7.168,
+          "path": ".cache/speech/4719552343f0df2dd6464b94.wav"
         },
         {
           "text": "Reduce to a per-product total within the chosen time window.",
           "spoken": "Reduce to a per-product total within the chosen time window.",
-          "start": 8.52,
-          "duration": 4
+          "start": 8.088,
+          "duration": 3.456,
+          "path": ".cache/speech/156953737450867d8918fedb.wav"
         },
         {
           "text": "In the second stage, rank products within each category.",
           "spoken": "In the second stage, rank products within each category.",
-          "start": 12.64,
-          "duration": 3.6
+          "start": 11.664,
+          "duration": 3.2853333333333334,
+          "path": ".cache/speech/efd5c4a7afe1867b578ef214.wav"
         },
         {
           "text": "The source's illustrative sort output is ascending, while a popularity API normally wants the highest totals first; make the comparator explicit and include a stable product-identifier tie breaker.",
           "spoken": "The source's illustrative sort output is ascending, while a popularity A P I normally wants the highest totals first; make the comparator explicit and include a stable product-identifier tie breaker.",
-          "start": 16.36,
-          "duration": 11.2
+          "start": 15.069333333333333,
+          "duration": 12.736,
+          "path": ".cache/speech/49a74de67db621a9cebaab65.wav"
         },
         {
           "text": "A bounded heap can compute top-k without sorting every product when the algorithm's input partitioning makes that valid.",
           "spoken": "A bounded heap can compute top-k without sorting every product when the algorithm's input partitioning makes that valid.",
-          "start": 27.68,
-          "duration": 7.2
+          "start": 27.925333333333334,
+          "duration": 7.381333333333333,
+          "path": ".cache/speech/a702041f47a46a2e034af9d1.wav"
         },
         {
           "text": "Handle a product appearing in multiple categories according to the defined business semantics.",
           "spoken": "Handle a product appearing in multiple categories according to the defined business semantics.",
-          "start": 35,
-          "duration": 5.2
+          "start": 35.42666666666667,
+          "duration": 5.653333333333333,
+          "path": ".cache/speech/4a7b23d5be4793c03a8002f8.wav"
         }
       ]
     },
@@ -12276,50 +12333,57 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6021.25,
-      "duration": 40.333333333333336,
+      "start": 6040.5,
+      "duration": 46.083333333333336,
       "sentences": [
         {
           "text": "If hourly freshness is sufficient, maintain hourly product-category aggregates and combine the most recent one hundred sixty-eight hours.",
           "spoken": "If hourly freshness is sufficient, maintain hourly product-category aggregates and combine the most recent one hundred sixty-eight hours.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 8.725333333333333,
+          "path": ".cache/speech/20a422850f03316e95f83df8.wav"
         },
         {
           "text": "That reduces repeated scans of raw transactions.",
           "spoken": "That reduces repeated scans of raw transactions.",
-          "start": 8.12,
-          "duration": 2.8
+          "start": 9.645333333333333,
+          "duration": 3.072,
+          "path": ".cache/speech/c5565851d75cf2d3d3e6c6e6.wav"
         },
         {
           "text": "A continuously sliding exact seven-day window may need finer granularity or per-event expiry.",
           "spoken": "A continuously sliding exact seven-day window may need finer granularity or per-event expiry.",
-          "start": 11.04,
-          "duration": 5.2
+          "start": 12.837333333333333,
+          "duration": 6.656,
+          "path": ".cache/speech/9197cc487dd303ff661c5b2a.wav"
         },
         {
           "text": "Late events, refunds, and corrected quantities require updates to the affected bucket and ranking.",
           "spoken": "Late events, refunds, and corrected quantities require updates to the affected bucket and ranking.",
-          "start": 16.36,
-          "duration": 5.6
+          "start": 19.613333333333333,
+          "duration": 6.272,
+          "path": ".cache/speech/f5958ba0c64943bd35333bff.wav"
         },
         {
           "text": "Define event-time boundaries, time zones, and lateness policy.",
           "spoken": "Define event-time boundaries, time zones, and lateness policy.",
-          "start": 22.08,
-          "duration": 3.2
+          "start": 26.005333333333333,
+          "duration": 3.904,
+          "path": ".cache/speech/858b26dd6b8d05baa5853c67.wav"
         },
         {
           "text": "A stream processor can maintain these views, while periodic batch recomputation checks for drift.",
           "spoken": "A stream processor can maintain these views, while periodic batch recomputation checks for drift.",
-          "start": 25.4,
-          "duration": 5.6
+          "start": 30.029333333333334,
+          "duration": 6.229333333333333,
+          "path": ".cache/speech/18d87aefab8e0c596ac6af4b.wav"
         },
         {
           "text": "Do not claim that keeping a cumulative sorted set automatically computes a rolling window; old contributions must leave the window somehow.",
           "spoken": "Do not claim that keeping a cumulative sorted set automatically computes a rolling window; old contributions must leave the window somehow.",
-          "start": 31.12,
-          "duration": 8.4
+          "start": 36.37866666666667,
+          "duration": 8.874666666666666,
+          "path": ".cache/speech/dff47e57fcce79b249bee8db.wav"
         }
       ]
     },
@@ -12342,50 +12406,57 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6061.583333333333,
-      "duration": 41.125,
+      "start": 6086.583333333333,
+      "duration": 40.958333333333336,
       "sentences": [
         {
           "text": "A ranking refresh should not expose a half-written mixture of old and new rows.",
           "spoken": "A ranking refresh should not expose a half-written mixture of old and new rows.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 4.693333333333333,
+          "path": ".cache/speech/51578f65f9d9092dde8210dc.wav"
         },
         {
           "text": "Build a new generation for a category, validate it, and atomically switch an active-version pointer.",
           "spoken": "Build a new generation for a category, validate it, and atomically switch an active-version pointer.",
-          "start": 6.52,
-          "duration": 6
+          "start": 5.613333333333333,
+          "duration": 5.888,
+          "path": ".cache/speech/e77bf384666fda7e1b484b49.wav"
         },
         {
           "text": "Readers fetch a stable version and can paginate consistently within it.",
           "spoken": "Readers fetch a stable version and can paginate consistently within it.",
-          "start": 12.64,
-          "duration": 4.4
+          "start": 11.621333333333334,
+          "duration": 4.266666666666667,
+          "path": ".cache/speech/6090ee0aa1f5e2db64decc87.wav"
         },
         {
           "text": "Cache the small top pages aggressively if the freshness contract allows.",
           "spoken": "Cache the small top pages aggressively if the freshness contract allows.",
-          "start": 17.16,
-          "duration": 4.4
+          "start": 16.008,
+          "duration": 4.352,
+          "path": ".cache/speech/f4a0b7b24c6fb76676d1c90d.wav"
         },
         {
           "text": "Store computed-at time and window boundaries so users and operators know what the ranking represents.",
           "spoken": "Store computed-at time and window boundaries so users and operators know what the ranking represents.",
-          "start": 21.68,
-          "duration": 6
+          "start": 20.48,
+          "duration": 6.293333333333333,
+          "path": ".cache/speech/4843bddcfdbce82d282db074.wav"
         },
         {
           "text": "If one refresh fails, serving the previous complete generation may be safer than publishing incomplete data.",
           "spoken": "If one refresh fails, serving the previous complete generation may be safer than publishing incomplete data.",
-          "start": 27.8,
-          "duration": 6.4
+          "start": 26.893333333333334,
+          "duration": 6.912,
+          "path": ".cache/speech/c41627fbd5aa0342c16b8977.wav"
         },
         {
           "text": "Retain enough prior generations for rollback, with explicit cleanup so storage does not grow forever.",
           "spoken": "Retain enough prior generations for rollback, with explicit cleanup so storage does not grow forever.",
-          "start": 34.32,
-          "duration": 6
+          "start": 33.925333333333334,
+          "duration": 6.229333333333333,
+          "path": ".cache/speech/194b606a5f576a88ad25be2f.wav"
         }
       ]
     },
@@ -12408,44 +12479,50 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6102.708333333333,
-      "duration": 45,
+      "start": 6127.541666666667,
+      "duration": 43.25,
       "sentences": [
         {
           "text": "A common shortcut is to take each worker's local top products and merge them.",
           "spoken": "A common shortcut is to take each worker's local top products and merge them.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 4.906666666666666,
+          "path": ".cache/speech/77828ba667411d0763b4f491.wav"
         },
         {
           "text": "This can fail when one product's sales are split across workers.",
           "spoken": "This can fail when one product's sales are split across workers.",
-          "start": 6.52,
-          "duration": 4.4
+          "start": 5.826666666666667,
+          "duration": 3.584,
+          "path": ".cache/speech/082e50d52cdafdb821ca0835.wav"
         },
         {
           "text": "A product that is second on every shard may have the largest total globally, yet be absent from every local top-one list.",
           "spoken": "A product that is second on every shard may have the largest total globally, yet be absent from every local top-one list.",
-          "start": 11.04,
-          "duration": 8.8
+          "start": 9.530666666666667,
+          "duration": 7.466666666666667,
+          "path": ".cache/speech/bbe56da1961437b5b700fdcb.wav"
         },
         {
           "text": "First ensure each product's full relevant score is aggregated, or use an algorithm with a proven bound on discarded candidates.",
           "spoken": "First ensure each product's full relevant score is aggregated, or use an algorithm with a proven bound on discarded candidates.",
-          "start": 19.96,
-          "duration": 8
+          "start": 17.117333333333335,
+          "duration": 8.149333333333333,
+          "path": ".cache/speech/c66e6fd9517af4d05199828a.wav"
         },
         {
           "text": "Once ownership partitions complete product scores, merging bounded local top-k lists under one comparator can be valid.",
           "spoken": "Once ownership partitions complete product scores, merging bounded local top-k lists under one comparator can be valid.",
-          "start": 28.08,
-          "duration": 6.8
+          "start": 25.386666666666667,
+          "duration": 7.488,
+          "path": ".cache/speech/a0c6b367338d892646478638.wav"
         },
         {
           "text": "The key interview skill is proving which information a summary preserves rather than assuming every distributed top-k problem has the same merge rule.",
           "spoken": "The key interview skill is proving which information a summary preserves rather than assuming every distributed top-k problem has the same merge rule.",
-          "start": 35,
-          "duration": 9.2
+          "start": 32.99466666666667,
+          "duration": 9.450666666666667,
+          "path": ".cache/speech/17c47e320bc7bf464ae54309.wav"
         }
       ]
     },
@@ -12468,50 +12545,57 @@
         "solutions/system_design/sales_rank/sales_rank_mapreduce.py"
       ],
       "extension": false,
-      "start": 6147.708333333333,
-      "duration": 42.333333333333336,
+      "start": 6170.791666666667,
+      "duration": 43.416666666666664,
       "sentences": [
         {
           "text": "An hourly ranking job loses one input partition near the end.",
           "spoken": "An hourly ranking job loses one input partition near the end.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/1a6e15eb988563a7fefd0a2c.wav"
         },
         {
           "text": "If the contract permits an older complete ranking, keep serving the previous generation and expose its age while retrying or repairing the failed job.",
           "spoken": "If the contract permits an older complete ranking, keep serving the previous generation and expose its age while retrying or repairing the failed job.",
-          "start": 5.32,
-          "duration": 9.6
+          "start": 5.101333333333334,
+          "duration": 9.365333333333334,
+          "path": ".cache/speech/a0f4d2a58d13b282bfec27e6.wav"
         },
         {
           "text": "If partial results are allowed, label them explicitly and avoid implying a complete ordering.",
           "spoken": "If partial results are allowed, label them explicitly and avoid implying a complete ordering.",
-          "start": 15.04,
-          "duration": 5.6
+          "start": 14.586666666666666,
+          "duration": 5.674666666666667,
+          "path": ".cache/speech/f20bdacd4bee5d2b74a5d405.wav"
         },
         {
           "text": "Verify input completeness and deduplication before publication.",
           "spoken": "Verify input completeness and deduplication before publication.",
-          "start": 20.76,
-          "duration": 2.8
+          "start": 20.381333333333334,
+          "duration": 4.224,
+          "path": ".cache/speech/c9b7092d1833f9408f8d1f35.wav"
         },
         {
           "text": "Replay must not add the same sales twice or resurrect refunded quantities.",
           "spoken": "Replay must not add the same sales twice or resurrect refunded quantities.",
-          "start": 23.68,
-          "duration": 4.8
+          "start": 24.72533333333333,
+          "duration": 4.693333333333333,
+          "path": ".cache/speech/f2cb030ebbb4c9713a4f1d35.wav"
         },
         {
           "text": "Explain the recovery path, alert ownership, and the effect on cached pages.",
           "spoken": "Explain the recovery path, alert ownership, and the effect on cached pages.",
-          "start": 28.6,
-          "duration": 4.8
+          "start": 29.538666666666668,
+          "duration": 4.8,
+          "path": ".cache/speech/d2f419063cba61eabcd5d668.wav"
         },
         {
           "text": "A top-k design is not complete until its users receive a coherent answer during both normal refreshes and failed ones.",
           "spoken": "A top-k design is not complete until its users receive a coherent answer during both normal refreshes and failed ones.",
-          "start": 33.52,
-          "duration": 8
+          "start": 34.458666666666666,
+          "duration": 8.128,
+          "path": ".cache/speech/aa05c82c28a8f66a8c59b389.wav"
         }
       ]
     },
@@ -12533,7 +12617,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6190.041666666667,
+      "start": 6214.208333333333,
       "duration": 42.75,
       "sentences": [
         {
@@ -12598,7 +12682,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6232.791666666667,
+      "start": 6256.958333333333,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -12657,7 +12741,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6274.625,
+      "start": 6298.791666666667,
       "duration": 43.25,
       "sentences": [
         {
@@ -12728,7 +12812,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6317.875,
+      "start": 6342.041666666667,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -12787,7 +12871,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6359.708333333333,
+      "start": 6383.875,
       "duration": 39,
       "sentences": [
         {
@@ -12846,7 +12930,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6398.708333333333,
+      "start": 6422.875,
       "duration": 40.208333333333336,
       "sentences": [
         {
@@ -12905,7 +12989,7 @@
         "solutions/system_design/scaling_aws/README.md"
       ],
       "extension": false,
-      "start": 6438.916666666667,
+      "start": 6463.083333333333,
       "duration": 43.791666666666664,
       "sentences": [
         {
@@ -12983,7 +13067,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6482.708333333333,
+      "start": 6506.875,
       "duration": 39,
       "sentences": [
         {
@@ -13043,7 +13127,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6521.708333333333,
+      "start": 6545.875,
       "duration": 40.625,
       "sentences": [
         {
@@ -13103,7 +13187,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6562.333333333333,
+      "start": 6586.5,
       "duration": 40.75,
       "sentences": [
         {
@@ -13169,7 +13253,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6603.083333333333,
+      "start": 6627.25,
       "duration": 40.333333333333336,
       "sentences": [
         {
@@ -13235,7 +13319,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6643.416666666667,
+      "start": 6667.583333333333,
       "duration": 40.75,
       "sentences": [
         {
@@ -13301,7 +13385,7 @@
         "solutions/object_oriented_design/online_chat/online_chat.ipynb"
       ],
       "extension": true,
-      "start": 6684.166666666667,
+      "start": 6708.333333333333,
       "duration": 40.625,
       "sentences": [
         {
@@ -13361,7 +13445,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6724.791666666667,
+      "start": 6748.958333333333,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -13421,7 +13505,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6766.208333333333,
+      "start": 6790.375,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13487,7 +13571,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6810.166666666667,
+      "start": 6834.333333333333,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -13553,7 +13637,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6851.708333333333,
+      "start": 6875.875,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -13620,7 +13704,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6895.666666666667,
+      "start": 6919.833333333333,
       "duration": 40.75,
       "sentences": [
         {
@@ -13686,7 +13770,7 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6936.416666666667,
+      "start": 6960.583333333333,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -13752,7 +13836,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 6979.958333333333,
+      "start": 7004.125,
       "duration": 42.75,
       "sentences": [
         {
@@ -13818,7 +13902,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7022.708333333333,
+      "start": 7046.875,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -13878,7 +13962,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7064.541666666667,
+      "start": 7088.708333333333,
       "duration": 43,
       "sentences": [
         {
@@ -13938,7 +14022,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7107.541666666667,
+      "start": 7131.708333333333,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -13998,7 +14082,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7149.75,
+      "start": 7173.916666666667,
       "duration": 39.958333333333336,
       "sentences": [
         {
@@ -14064,7 +14148,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7189.708333333333,
+      "start": 7213.875,
       "duration": 42.625,
       "sentences": [
         {
@@ -14124,7 +14208,7 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7232.333333333333,
+      "start": 7256.5,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14190,7 +14274,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7274.666666666667,
+      "start": 7298.833333333333,
       "duration": 40.041666666666664,
       "sentences": [
         {
@@ -14262,7 +14346,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7314.708333333333,
+      "start": 7338.875,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -14328,7 +14412,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7356.666666666667,
+      "start": 7380.833333333333,
       "duration": 42.041666666666664,
       "sentences": [
         {
@@ -14400,7 +14484,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7398.708333333333,
+      "start": 7422.875,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14466,7 +14550,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7442.25,
+      "start": 7466.416666666667,
       "duration": 40.75,
       "sentences": [
         {
@@ -14532,7 +14616,7 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7483,
+      "start": 7507.166666666667,
       "duration": 43.541666666666664,
       "sentences": [
         {
@@ -14597,7 +14681,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7526.541666666667,
+      "start": 7550.708333333333,
       "duration": 43.25,
       "sentences": [
         {
@@ -14668,7 +14752,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7569.791666666667,
+      "start": 7593.958333333333,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -14733,7 +14817,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7612.125,
+      "start": 7636.291666666667,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -14798,7 +14882,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7656.458333333333,
+      "start": 7680.625,
       "duration": 41,
       "sentences": [
         {
@@ -14857,7 +14941,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7697.458333333333,
+      "start": 7721.625,
       "duration": 42.75,
       "sentences": [
         {
@@ -14922,7 +15006,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7740.208333333333,
+      "start": 7764.375,
       "duration": 43,
       "sentences": [
         {
@@ -14982,7 +15066,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7783.208333333333,
+      "start": 7807.375,
       "duration": 41,
       "sentences": [
         {
@@ -15042,7 +15126,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7824.208333333333,
+      "start": 7848.375,
       "duration": 39.666666666666664,
       "sentences": [
         {
@@ -15114,7 +15198,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7863.875,
+      "start": 7888.041666666667,
       "duration": 43.125,
       "sentences": [
         {
@@ -15180,7 +15264,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7907,
+      "start": 7931.166666666667,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15246,7 +15330,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7949.333333333333,
+      "start": 7973.5,
       "duration": 43.125,
       "sentences": [
         {
@@ -15312,7 +15396,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7992.458333333333,
+      "start": 8016.625,
       "duration": 45.958333333333336,
       "sentences": [
         {
@@ -15381,7 +15465,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8038.416666666667,
+      "start": 8062.583333333333,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -15449,7 +15533,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8079.958333333333,
+      "start": 8104.125,
       "duration": 43.416666666666664,
       "sentences": [
         {
@@ -15512,7 +15596,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8123.375,
+      "start": 8147.541666666667,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -15581,7 +15665,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8165.333333333333,
+      "start": 8189.5,
       "duration": 42.625,
       "sentences": [
         {
@@ -15643,7 +15727,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8207.958333333334,
+      "start": 8232.125,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -15705,7 +15789,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8249.375,
+      "start": 8273.541666666666,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -15774,7 +15858,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8293.333333333334,
+      "start": 8317.5,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -15837,7 +15921,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8335.166666666666,
+      "start": 8359.333333333334,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -15900,7 +15984,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8377.375,
+      "start": 8401.541666666666,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15969,7 +16053,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8419.708333333334,
+      "start": 8443.875,
       "duration": 43,
       "sentences": [
         {
@@ -16033,7 +16117,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8462.708333333334,
+      "start": 8486.875,
       "duration": 40.625,
       "sentences": [
         {
@@ -16096,7 +16180,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8503.333333333334,
+      "start": 8527.5,
       "duration": 45,
       "sentences": [
         {
@@ -16174,7 +16258,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8548.333333333334,
+      "start": 8572.5,
       "duration": 45.25,
       "sentences": [
         {
@@ -16247,7 +16331,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8593.583333333334,
+      "start": 8617.75,
       "duration": 43,
       "sentences": [
         {
@@ -16307,7 +16391,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8636.583333333334,
+      "start": 8660.75,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16367,7 +16451,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8678.416666666666,
+      "start": 8702.583333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -16433,7 +16517,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8721.541666666666,
+      "start": 8745.708333333334,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16493,7 +16577,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8763.75,
+      "start": 8787.916666666666,
       "duration": 45.25,
       "sentences": [
         {
@@ -16570,7 +16654,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8809,
+      "start": 8833.166666666666,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -16642,7 +16726,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8853.333333333334,
+      "start": 8877.5,
       "duration": 43,
       "sentences": [
         {
@@ -16707,7 +16791,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8896.333333333334,
+      "start": 8920.5,
       "duration": 44.708333333333336,
       "sentences": [
         {
@@ -16796,7 +16880,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8941.041666666666,
+      "start": 8965.208333333334,
       "duration": 43.125,
       "sentences": [
         {
@@ -16867,7 +16951,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8984.166666666666,
+      "start": 9008.333333333334,
       "duration": 47.083333333333336,
       "sentences": [
         {
@@ -16933,7 +17017,7 @@
       ]
     }
   ],
-  "duration": 9031.25,
+  "duration": 9055.416666666666,
   "ready": false,
   "narrationWords": 20328
 }
