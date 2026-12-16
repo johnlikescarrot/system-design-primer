@@ -4,7 +4,13 @@ A narrated, chaptered masterclass derived from the **entire checked-in System De
 
 ## Production status
 
-In production. The final duration, MP4 download, validation results, and chapter list will be recorded here after the actual render. No claim of covering every possible system or guaranteeing interview success is made.
+**Final film rendered and verified:** 02:35:44.208 · **243.45 MB** (243,451,055 bytes) · 1920 × 1080 H.264 / AAC · **33 chapters, 203 lessons, 20,328 narration words**. Includes 2,514 selectable English caption cues, SRT/VTT sidecars, transcript, chapter times, and interview workbook.
+
+[MP4 release download](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4) · [Release and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717) · [Measured verification](output/verification.json). Release upload is pending; the links become available when the checksum-gated publishing workflow succeeds.
+
+SHA-256: `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`.
+
+No claim of covering every possible system or guaranteeing interview success is made.
 
 ## Stack
 
@@ -27,7 +33,7 @@ Primer-derived educational content: Donne Martin and contributors, **CC BY 4.0**
 ## Development
 
 ```sh
-cd tutorial
+cd system-design-course
 npm ci
 python3 -m pip install -r scripts/requirements.txt
 npm run audit
@@ -45,23 +51,22 @@ npm run preview -- --port 3000
 
 Production targets Linux x64 with Node 22+ and Python 3.11+. `imageio-ffmpeg` supplies the modern FFmpeg used by the sparse VFR encoder; set `FFMPEG_PATH` and `FFPROBE_PATH` to compatible local executables to override them.
 
-Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request. For strict reproduction, use this release's source commit in a normal Git clone: the original-file integrity check intentionally compares the supplied 139 files with their pinned input, not unrelated modifications subsequently merged from other PRs.
+Large generated media and model weights are excluded from Git. The final MP4 is distributed as a release asset rather than a Git blob in the committed tree. For reproduction, use the release source commit in a normal Git clone: source verification reads all 139 immutable input blobs from the pinned Git commit and checks their SHA-256 hashes. Later working-tree changes from other courses do not silently redefine that input. The separate working-tree match count is informational.
 
 ### Release publication
 
 A release maintainer with an authenticated `gh` CLI can run `npm run release:stage` **after both media and browser verification pass**. The TypeScript stager uploads checksummed binary parts through the Git Data API without putting them in a commit or branch; it writes `output/publish-request.json`. Pushing that request on the current branch starts `.github/workflows/publish-system-design-course.yml`. Its GitHub-hosted runner reconstructs the exact MP4, checks every part and the full SHA-256 against the final reports, and uploads the release assets through GitHub's separate upload service. The binary's durable home is the published release, not temporary unreferenced staging objects. After success, set the request state to `published` so subsequent merges do not re-upload it. No token is embedded in the request or sent to the course viewer.
 
-## Production checkpoint
+## Final validation
 
-The 33-chapter / 203-scene script and resumable narrator are complete. The
-TypeScript composition, caption, audio-assembly, and browser-capture pipeline is
-under active verification; **this checkpoint is not the finished MP4**. Final
-media is deliberately excluded from Git and will be published as a release
-asset, with checksum and measured verification report. OpenDesign's standalone
-scaffold/runtime integration is pinned and attributed under `vendor/open-design`.
+- All 139 pinned source blobs verified; semantic review complete, zero pending files.
+- 23 TypeScript tests, 8 Python helper tests, and TypeScript typecheck passed; production npm audit reported zero known vulnerabilities.
+- All 203 layouts fit the canvas; 33 composition seek round-trips are pixel-identical. Fourteen contact sheets were visually reviewed.
+- All 33 rendered composition hashes and all 7,052 encoded frames match the deterministic sparse capture schedule. Entrances use 24 fps; static explanations intentionally use VFR holds.
+- Complete final MP4 decoded without error; video/audio/container durations agree within 90 ms.
+- Final AAC narration measured **−17.08 LUFS integrated / −1.70 dBTP**. Every one of the 1,368 measured sentence files contains non-silent PCM.
+- Actual Chromium H.264/AAC playback, decoded audio activity, all 33 chapter seeks, final seek, English caption loading, and byte-range requests passed with zero page errors. See [browser verification](output/browser-verification.json).
 
-`npm test` currently exercises reference algorithms, caption word preservation,
-source references, scene counts, diagram coverage, and scaffold path validation.
-The renderer additionally audits each lesson's layout and records browser errors.
+The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
-Latest completed visual QA: all **203 layouts** passed, with **33 pixel-identical deterministic seek round-trips**. This is not yet final-media verification; see `output/layout-verification.json`.
+This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.

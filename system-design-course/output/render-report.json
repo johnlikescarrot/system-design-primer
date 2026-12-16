@@ -12,6 +12,13 @@
     "crf": 18,
     "reason": "Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709."
   },
+  "normalizedVideoHash": "0a4d59b971c3676996355ae055b06018254a37a915a8161788f0961c189e734b",
+  "audioEncoding": {
+    "codec": "AAC",
+    "bitrateKbps": 64,
+    "targetIntegratedLufs": -16,
+    "limiterTruePeakDb": -3.5
+  },
   "chapters": [
     {
       "chapter": "01",
@@ -839,5 +846,5 @@
       "browserErrors": []
     }
   ],
-  "bytes": 222788345
+  "bytes": 243451055
 }

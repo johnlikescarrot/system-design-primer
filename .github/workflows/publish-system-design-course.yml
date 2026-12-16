@@ -3,7 +3,7 @@ name: Publish verified system design course
 on:
   push:
     paths:
-      - 'tutorial/output/publish-request.json'
+      - 'system-design-course/output/publish-request.json'
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
       - name: Fetch and checksum the staged artifact
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tutorial/scripts/publish_release.py
+        run: python3 system-design-course/scripts/publish_release.py
       - name: Upload the verified film and companion files
         if: env.PUBLISH_COURSE == 'true'
         env:
@@ -32,15 +32,15 @@ jobs:
         run: |
           gh release upload system-design-masterclass-v1-8bc64717 \
             "$RUNNER_TEMP/system-design-masterclass.mp4" \
-            tutorial/output/captions.srt tutorial/output/captions.vtt \
-            tutorial/output/chapters.json tutorial/output/chapters.txt \
-            tutorial/output/transcript.md tutorial/output/study-guide.md \
-            tutorial/output/verification.json tutorial/output/SHA256SUMS \
-            tutorial/output/source-coverage.json tutorial/output/render-report.json \
-            tutorial/output/layout-verification.json tutorial/output/visual-review.json \
-            tutorial/output/browser-verification.json \
-            tutorial/docs/SOURCE-REVIEW-NOTES.md tutorial/docs/ATTRIBUTION.md \
-            tutorial/LICENSE-CODE.txt --clobber
+            system-design-course/output/captions.srt system-design-course/output/captions.vtt \
+            system-design-course/output/chapters.json system-design-course/output/chapters.txt \
+            system-design-course/output/transcript.md system-design-course/output/study-guide.md \
+            system-design-course/output/verification.json system-design-course/output/SHA256SUMS \
+            system-design-course/output/source-coverage.json system-design-course/output/render-report.json \
+            system-design-course/output/layout-verification.json system-design-course/output/visual-review.json \
+            system-design-course/output/browser-verification.json \
+            system-design-course/docs/SOURCE-REVIEW-NOTES.md system-design-course/docs/ATTRIBUTION.md \
+            system-design-course/LICENSE-CODE.txt --clobber
           gh release edit system-design-masterclass-v1-8bc64717 \
             --target "$GITHUB_SHA" --draft=false --latest=false \
-            --notes-file tutorial/output/RELEASE-NOTES.md
+            --notes-file system-design-course/output/RELEASE-NOTES.md
