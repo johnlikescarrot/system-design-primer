@@ -13,14 +13,22 @@ const stamp = (seconds: number, separator = ',') => {
 };
 const assStamp = (seconds: number) => { const value = stamp(seconds, '.'); return value.slice(0, -1); };
 const escape = (value: string) => value.replace(/\\/g, '\\\\').replace(/\{/g, '\\{').replace(/\}/g, '\\}');
-const wrap = (text: string, max = 72) => {
+const wrap = (text: string, max = 78) => {
   const words = text.split(/\s+/); const lines: string[] = []; let line = '';
   for (const word of words) { if (line && `${line} ${word}`.length > max) { lines.push(line); line = word; } else line = line ? `${line} ${word}` : word; }
   if (line) lines.push(line); return lines;
 };
 const chunks = (text: string) => {
-  const words = text.split(/\s+/); const result: string[] = []; let current = '';
-  for (const word of words) { if (current && `${current} ${word}`.length > 112) { result.push(current); current = word; } else current = current ? `${current} ${word}` : word; }
+  if (text.length <= 145) return [text];
+  const count = Math.ceil(text.length / 145), words = text.split(/\s+/), result: string[] = [];
+  let current = '', used = 0;
+  for (let index = 0; index < words.length; index++) {
+    const word = words[index], next = current ? `${current} ${word}` : word;
+    const target = (text.length - used) / (count - result.length);
+    const nextWord = words[index + 1];
+    if (current && nextWord && result.length < count - 1 && (Math.abs(next.length - target) >= Math.abs(current.length - target) || next.length > 145)) { result.push(current); used += current.length + 1; current = word; }
+    else current = next;
+  }
   if (current) result.push(current); return result;
 };
 
