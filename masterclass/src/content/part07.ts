@@ -1,0 +1,236 @@
+import type { Part } from './types.js';
+
+export const part07: Part = {
+  part: 7,
+  slug: 'caching',
+  title: 'Caching',
+  subtitle: 'Client, CDN, web, application and database caches — and the four update strategies.',
+  file: 'part07-caching',
+  scenes: [
+    {
+      id: 'p7-01-chapter',
+      kind: 'chapter',
+      chapterNo: '07',
+      chapter: 'Part 07 · Caching',
+      title: 'Caching',
+      deck: 'The fastest request is the one you never make.',
+      narration: [
+        'Caching is the art of trading capacity for proximity: keeping data in faster storage that sits closer to the consumer.',
+        'Part seven goes through every layer where a cache lives, what to cache, and the four strategies for keeping it fresh.',
+      ],
+    },
+    {
+      id: 'p7-02-layers',
+      chapter: 'Part 07 · Caching',
+      title: 'Where caches live',
+      deck: 'Every layer can cache — and each layer has a different lifetime.',
+      narration: [
+        'Caching can happen at every layer of the stack. On the client, browsers cache responses and assets respecting headers such as cache-control and expires.',
+        'A CDN caches at the edge, close to users. A web server caches static assets and precomputed pages. The application layer caches hot objects in memory, and the database has a query cache or buffer pool.',
+        'The closer the cache is to the user, the faster the hit, and the harder it is to invalidate.',
+        'Choose the layer that matches the data’s volatility: long-lived assets at the edge, personalized data in the app.',
+      ],
+      visual: {
+        kind: 'arch',
+        tiers: [
+          { label: 'CLIENT', tone: 'amber', nodes: [{ label: 'Browser cache', sub: 'HTTP caching headers', tone: 'amber' }] },
+          { label: 'EDGE', tone: 'ice', nodes: [{ label: 'CDN', sub: 'static + dynamic responses', tone: 'ice' }] },
+          { label: 'WEB', tone: 'mint', nodes: [{ label: 'Web server cache', sub: 'reverse proxy cache', tone: 'mint' }] },
+          { label: 'APP', tone: 'violet', nodes: [{ label: 'In-memory cache', sub: 'object cache per process', tone: 'violet' }] },
+          { label: 'DATA', tone: 'rose', nodes: [{ label: 'Database cache', sub: 'query cache, buffer pool', tone: 'rose' }] },
+        ],
+        note: 'Closer to the user = faster hit + harder invalidation.',
+      },
+    },
+    {
+      id: 'p7-03-client-cdn',
+      chapter: 'Part 07 · Caching',
+      title: 'Client and CDN caching',
+      deck: 'Tell the browser and the edge how long an asset stays valid.',
+      narration: [
+        'Client caching is controlled by headers. Cache-control with max-age and public or private tells browsers and shared caches how long a response is fresh. Expires sets an absolute time.',
+        'Fingerprinted asset URLs — app.3f9c1.js — let you cache forever, while HTML documents stay short-lived.',
+        'A CDN caches the response at points of presence. A cache hit is served from the edge; a miss goes back to the origin, and the CDN stores the answer for the next user.',
+        'Set time to live per content type, respect the origin’s cache-control, and purge or version keys when content must change immediately.',
+      ],
+      visual: {
+        kind: 'split',
+        bullets: [
+          { text: 'Cache-Control: max-age, public vs private', sub: 'Freshness budget for browsers and shared caches.' },
+          { text: 'Expires as an absolute fallback', sub: 'Use both for older clients.' },
+          { text: 'Fingerprinted URLs → cache forever', sub: 'app.3f9c1.js changes name when content changes.' },
+          { text: 'CDN TTL per content type', sub: 'HTML short, images and JS long.' },
+        ],
+        diagram: {
+          kind: 'cards',
+          cols: 2,
+          cards: [
+            { tag: 'HIT', title: '<10 ms', body: 'Served from the point of presence.', tone: 'mint' },
+            { tag: 'MISS', title: '20–60 ms', body: 'One round trip back to your origin.', tone: 'amber' },
+            { tag: 'HEADERS', title: 'Cache-Control', body: 'max-age, public vs private, s-maxage.', tone: 'ice' },
+            { tag: 'METRIC', title: 'Hit ratio', body: 'The number to watch after every deploy.', tone: 'violet' },
+          ],
+        },
+      },
+    },
+    {
+      id: 'p7-04-web-app-db',
+      chapter: 'Part 07 · Caching',
+      title: 'Web server, application and database caches',
+      deck: 'From reverse-proxy page cache to per-process object cache.',
+      narration: [
+        'A web server or reverse proxy cache can store static and precomputed content, and even full page responses for anonymous users, directly at the front door.',
+        'An application cache stores the result of expensive queries, computations, or remote calls in memory — Redis or Memcached as a shared cache, or a local in-process cache for the hottest items. Cache-aside is the most common pattern.',
+        'A database cache includes the query cache and the buffer pool: pages loaded from disk into memory. It is transparent, but it is still a cache, and it obeys the same rules of locality and eviction.',
+        'The trade-off at every layer is the same: memory is fast and finite, and the moment data changes you have a freshness problem.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 3,
+        cards: [
+          { tag: 'WEB', title: 'Reverse-proxy cache', body: 'Static assets and precomputed pages at the front door.', tone: 'amber' },
+          { tag: 'APP', title: 'Object cache', body: 'Redis or Memcached: query results, sessions, hot objects.', tone: 'ice' },
+          { tag: 'DB', title: 'Buffer pool', body: 'Pages kept in memory; query cache for repeated SQL.', tone: 'mint' },
+        ],
+        note: 'Memory is fast and finite — eviction and freshness are the real design questions.',
+      },
+    },
+    {
+      id: 'p7-05-query-vs-object',
+      chapter: 'Part 07 · Caching',
+      title: 'Cache a query string, or cache an object?',
+      deck: 'Granularity decides invalidation cost.',
+      narration: [
+        'You can cache the result of a database query as a string keyed by the SQL text. That is simple, and it is fragile: the key contains the exact parameters, and any write to either table must invalidate every dependent query.',
+        'Or you can cache objects or fragments keyed by entity: user:42, product:7. When one row changes, you invalidate one key.',
+        'In practice, cache objects when you need targeted invalidation and query results when a complex aggregate is expensive and derivable.',
+        'Cache keys should include everything that changes the answer: tenant, locale, permissions, and a schema or version number.',
+      ],
+      visual: {
+        kind: 'compare',
+        left: {
+          title: 'Query cache',
+          tone: 'amber',
+          items: [
+            { text: 'Key = exact SQL or request', sub: 'Simple to add, very brittle.' },
+            { text: 'Invalidation is coarse', sub: 'Any write to a table hits all dependent queries.' },
+            { text: 'Good for expensive aggregates', sub: 'Reports and leaderboards.' },
+          ],
+        },
+        right: {
+          title: 'Object cache',
+          tone: 'ice',
+          items: [
+            { text: 'Key = entity id', sub: 'user:42, product:7.' },
+            { text: 'Precise invalidation', sub: 'One row changes → one key deleted.' },
+            { text: 'Good for hot read-mostly entities', sub: 'Profiles, catalogs, sessions.' },
+          ],
+        },
+        verdict: 'Include tenant, locale, permissions, and a version in every key.',
+      },
+    },
+    {
+      id: 'p7-06-strategies',
+      chapter: 'Part 07 · Caching',
+      title: 'Four cache update strategies',
+      deck: 'Cache-aside, write-through, write-behind, refresh-ahead.',
+      narration: [
+        'Cache-aside, or lazy loading, checks the cache first. A miss loads from the database and populates the cache. The application owns the logic, and a cold cache is slow.',
+        'Write-through writes to the cache and the database synchronously, so the cache is always fresh. That adds write latency and may cache data that is never read.',
+        'Write-behind, or write-back, writes to the cache first and flushes to the database asynchronously. It is fast and can batch writes, but risks data loss if the cache dies.',
+        'Refresh-ahead reloads hot data before it expires, predicting what will be needed. It reduces latency, but can waste work on data that is not accessed again.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 4,
+        cards: [
+          { tag: 'LAZY', title: 'Cache-aside', body: 'Read through cache; on miss, load and populate. App owns invalidation.', tone: 'amber' },
+          { tag: 'SYNC', title: 'Write-through', body: 'Write to cache + DB together. Fresh, but slower writes.', tone: 'ice' },
+          { tag: 'ASYNC', title: 'Write-behind', body: 'Write cache first, flush to DB later. Fast, risk of loss.', tone: 'mint' },
+          { tag: 'PREDICT', title: 'Refresh-ahead', body: 'Reload hot keys before expiry. Fewer misses, some waste.', tone: 'violet' },
+        ],
+        note: 'Most systems start with cache-aside; add the others only when a specific bottleneck demands it.',
+      },
+    },
+    {
+      id: 'p7-07-ttl-and-invalidations',
+      chapter: 'Part 07 · Caching',
+      title: 'TTL, eviction, and invalidation',
+      deck: 'Every cache has a policy for what leaves and when.',
+      narration: [
+        'A time to live bounds how stale data may become. Short TTLs mean fresher data and more misses; long TTLs mean fewer misses and risk of serving old values.',
+        'When the cache is full, an eviction policy decides what leaves. LRU evicts the least recently used item; LFU the least frequently used; random is surprisingly effective at scale.',
+        'Invalidation can be time-based, write-based, or event-driven via a publish-subscribe channel. Thundering herds happen when a hot key expires and thousands of requests refill it at once.',
+        'Mitigate with stale-while-revalidate, per-key lock or coalescing, and jittered TTLs to spread expirations.',
+      ],
+      visual: {
+        kind: 'table',
+        columns: ['Policy', 'Removes', 'Watch out for'],
+        colWeights: [1.2, 2.2, 2.6],
+        highlightCol: 0,
+        rows: [
+          ['TTL', 'Keys older than N seconds', 'Stampedes when hot keys expire together'],
+          ['LRU', 'Least recently used', 'A scan evicts your working set'],
+          ['LFU', 'Least frequently used', 'Old popular items resist eviction'],
+          ['Explicit', 'Keys deleted on write/publish', 'Must enumerate every dependency'],
+        ],
+        note: 'Jitter TTLs and coalesce refills to avoid thundering herds.',
+      },
+    },
+    {
+      id: 'p7-08-cache-patterns-summary',
+      chapter: 'Part 07 · Caching',
+      title: 'Caching: the four questions',
+      deck: 'What, where, how fresh, and what happens on a miss.',
+      narration: [
+        'Whenever you add a cache, answer four questions. What are you caching: a query, an object, a page, or a file?',
+        'Where does the cache live: client, edge, proxy, app process, or shared cache like Redis?',
+        'How fresh must it be: can the application tolerate seconds of staleness, or does it need strong consistency?',
+        'And what happens on a miss or a stampede: does the origin survive the refill, and does the cache fail open or closed?',
+      ],
+      visual: {
+        kind: 'split',
+        bullets: [
+          { text: 'What is cached?', sub: 'Query result, object, page, or file.' },
+          { text: 'Where does it live?', sub: 'Browser, CDN, proxy, app, Redis, database.' },
+          { text: 'How fresh must it be?', sub: 'Seconds of staleness vs strong consistency.' },
+          { text: 'What happens on a miss?', sub: 'Origin load, stampede, fail open or closed.' },
+        ],
+        diagram: {
+          kind: 'flow',
+          direction: 'v',
+          nodes: [
+            { label: 'Request', tone: 'neutral' },
+            { label: 'Cache hit?', sub: 'return if fresh', tone: 'amber' },
+            { label: 'Origin', sub: 'load + populate', tone: 'ice' },
+            { label: 'Invalidate on write', sub: 'delete, version, or publish', tone: 'mint' },
+          ],
+        },
+      },
+    },
+    {
+      id: 'p7-09-recap',
+      chapter: 'Part 07 · Caching',
+      title: 'Recap: caching',
+      deck: 'Push data toward the user, and be explicit about freshness.',
+      narration: [
+        'To recap: caching happens at the client, the CDN, the web server, the application, and the database. Each layer trades freshness for speed.',
+        'Cache objects when invalidation must be precise, and query results when computation is expensive.',
+        'Pick a strategy — cache-aside by default, write-through for freshness, write-behind for write speed, refresh-ahead for hot reads — and define TTL, eviction, and stampede protection.',
+        'Next: asynchronism — queues, task queues, back pressure, and exponential backoff.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 4,
+        cards: [
+          { tag: 'LAYERS', title: 'Client → DB', body: 'Every layer can cache; nearer means faster and harder to invalidate.', tone: 'amber' },
+          { tag: 'GRANULARITY', title: 'Query vs object', body: 'Object keys give precise invalidation.', tone: 'ice' },
+          { tag: 'STRATEGY', title: 'Four update paths', body: 'Aside, through, behind, ahead.', tone: 'mint' },
+          { tag: 'SAFETY', title: 'TTL + eviction', body: 'Jitter, coalesce, and decide fail-open.', tone: 'violet' },
+        ],
+      },
+      keyIdea: 'Next: asynchronism.',
+      hold: 0.8,
+    },
+  ],
+};

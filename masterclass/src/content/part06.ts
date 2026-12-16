@@ -1,0 +1,271 @@
+import type { Part } from './types.js';
+
+export const part06: Part = {
+  part: 6,
+  slug: 'databases-rdbms-nosql-and-scaling-data',
+  title: 'Databases: RDBMS, NoSQL & Scaling Data',
+  subtitle: 'Replication, federation, sharding, denormalization and SQL tuning — plus when to choose NoSQL.',
+  file: 'part06-databases-rdbms-nosql-and-scaling-data',
+  scenes: [
+    {
+      id: 'p6-01-chapter',
+      kind: 'chapter',
+      chapterNo: '06',
+      chapter: 'Part 06 · Data layer',
+      title: 'Databases: RDBMS, NoSQL & Scaling Data',
+      deck: 'The hardest thing to change later is usually your data model. Get it right.',
+      narration: [
+        'Part six is the data layer: relational databases, the patterns for scaling them, and when a NoSQL store is the right answer.',
+        'This is the part of the interview where depth is most visible, so we will go methodically.',
+      ],
+    },
+    {
+      id: 'p6-02-rdbms-acid',
+      chapter: 'Part 06 · Data layer',
+      title: 'Relational databases and ACID',
+      deck: 'Tables, transactions, and four guarantees that make them trustworthy.',
+      narration: [
+        'A relational database like SQL is a collection of data items organized in tables. ACID is a set of properties of relational database transactions.',
+        'Atomicity means each transaction is all or nothing. Consistency means any transaction brings the database from one valid state to another.',
+        'Isolation means executing transactions concurrently has the same result as executing them serially. Durability means once a transaction has been committed, it will remain so.',
+        'There are many techniques to scale a relational database: master-slave replication, master-master replication, federation, sharding, denormalization, and SQL tuning.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 4,
+        cards: [
+          { tag: 'A', title: 'Atomicity', body: 'Each transaction is all or nothing.', tone: 'amber' },
+          { tag: 'C', title: 'Consistency', body: 'Only valid states before and after a transaction.', tone: 'ice' },
+          { tag: 'I', title: 'Isolation', body: 'Concurrent transactions behave like serial ones.', tone: 'mint' },
+          { tag: 'D', title: 'Durability', body: 'Committed means committed — it remains.', tone: 'violet' },
+        ],
+        note: 'Scaling options: master-slave, master-master, federation, sharding, denormalization, SQL tuning.',
+      },
+    },
+    {
+      id: 'p6-03-replication',
+      chapter: 'Part 06 · Data layer',
+      title: 'Master-slave and master-master replication',
+      deck: 'Copy data to scale reads, and to survive a failed master.',
+      narration: [
+        'In master-slave replication, the master serves reads and writes, replicating writes to one or more slaves, which serve only reads. Slaves can also replicate to additional slaves in a tree-like fashion.',
+        'If the master goes offline, the system can continue in read-only mode until a slave is promoted to master or a new master is provisioned. That promotion needs additional logic.',
+        'In master-master replication, both masters serve reads and writes and coordinate with each other on writes. If either goes down, the system can continue to operate with both reads and writes.',
+        'But most master-master systems are loosely consistent, or have increased write latency due to synchronization, and conflict resolution comes into play as write nodes and latency increase.',
+      ],
+      visual: {
+        kind: 'arch',
+        tiers: [
+          { label: 'MASTER-SLAVE', tone: 'ice', nodes: [{ label: 'Master', sub: 'reads + writes', tone: 'amber' }, { label: 'Slave', sub: 'reads', tone: 'ice' }, { label: 'Slave of slave', sub: 'tree replication', tone: 'ice' }] },
+          { label: 'MASTER-MASTER', tone: 'mint', nodes: [{ label: 'Master A', sub: 'reads + writes', tone: 'mint' }, { label: 'Master B', sub: 'reads + writes', tone: 'mint' }] },
+        ],
+        note: 'Replication drawbacks: data loss on failover, replay lag, more slaves means more lag, extra hardware.',
+      },
+    },
+    {
+      id: 'p6-04-federation',
+      chapter: 'Part 06 · Data layer',
+      title: 'Federation (functional partitioning)',
+      deck: 'Split monolithic databases by function.',
+      narration: [
+        'Federation, or functional partitioning, splits up databases by function. Instead of a single monolithic database, you could have three databases: forums, users, and products.',
+        'That results in less read and write traffic to each database, and therefore less replication lag. Smaller databases mean more data fits in memory, which improves cache hits through better locality.',
+        'With no single central master serializing writes, you can write in parallel, increasing throughput.',
+        'The downside: federation is not effective if your schema requires huge functions or tables, you must update application logic to choose the database, and joining data across databases becomes more complex.',
+      ],
+      visual: {
+        kind: 'split',
+        bullets: [
+          { text: 'Split by function: forums, users, products', sub: 'One database per bounded context.' },
+          { text: 'Less traffic and less replication lag per database', sub: 'Smaller working set fits in memory.' },
+          { text: 'Parallel writes, higher throughput', sub: 'No single central master.' },
+          { text: 'Cost: app logic routes queries; joins get harder', sub: 'Cross-database joins need a server link.' },
+        ],
+        diagram: {
+          kind: 'cards',
+          cols: 2,
+          cards: [
+            { title: 'Users DB', body: 'accounts, profiles, sessions', tone: 'amber' },
+            { title: 'Forums DB', body: 'posts, threads, replies', tone: 'ice' },
+            { title: 'Products DB', body: 'catalog, inventory, prices', tone: 'mint' },
+            { title: 'App routing', body: 'knows which store answers', tone: 'violet' },
+          ],
+        },
+      },
+    },
+    {
+      id: 'p6-05-sharding',
+      chapter: 'Part 06 · Data layer',
+      title: 'Sharding',
+      deck: 'Distribute data across databases so each manages a subset.',
+      narration: [
+        'Sharding distributes data across different databases such that each database can only manage a subset of the data. As the number of users increases, more shards are added to the cluster.',
+        'Like federation, sharding results in less read and write traffic, less replication, and more cache hits. Index size is reduced, which generally improves query performance. If one shard goes down, the others keep operating, though you will want replication to avoid data loss.',
+        'A common way to shard a users table is by the user’s last name initial or by geographic location.',
+        'The costs: application logic must handle shards, data distribution can become lopsided — a set of power users on one shard can hotspot it — cross-shard joins get complex, and rebalancing adds complexity. Consistent hashing reduces the data transferred.',
+      ],
+      visual: {
+        kind: 'split',
+        bullets: [
+          { text: 'Each shard owns a subset of the keyspace', sub: 'Shard by user id range, hash, or geography.' },
+          { text: 'Smaller indexes, less replication, more cache hits', sub: 'And isolation: one shard down does not stop the rest.' },
+          { text: 'Hot shards need a better key', sub: 'Power users can concentrate load.' },
+          { text: 'Consistent hashing limits rebalancing', sub: 'When you add shards.' },
+        ],
+        diagram: {
+          kind: 'flow',
+          direction: 'v',
+          nodes: [
+            { label: 'Router / sharding key', sub: 'user_id → shard map', tone: 'amber' },
+            { label: 'Shard A · users 0–3M', sub: 'primary + replicas', tone: 'ice' },
+            { label: 'Shard B · users 3–6M', sub: 'primary + replicas', tone: 'ice' },
+            { label: 'Shard C · users 6–9M', sub: 'primary + replicas', tone: 'ice' },
+          ],
+        },
+      },
+      keyIdea: 'Sharding splits one big table into independent databases — pick the key that matches your hottest query.',
+    },
+    {
+      id: 'p6-06-denormalization',
+      chapter: 'Part 06 · Data layer',
+      title: 'Denormalization',
+      deck: 'Trade write speed and duplication for faster reads.',
+      narration: [
+        'Denormalization attempts to improve read performance at the expense of some write performance. Redundant copies of the data are written in multiple tables to avoid expensive joins.',
+        'Some relational databases, such as PostgreSQL and Oracle, support materialized views, which handle the work of storing redundant information and keeping copies consistent.',
+        'Once data becomes distributed with federation and sharding, managing joins across data centers further increases complexity. Denormalization might circumvent the need for such complex joins.',
+        'In most systems, reads heavily outnumber writes — one hundred to one, or even a thousand to one — and a read that results in a complex join can be very expensive. But data is duplicated, constraints get more complex, and heavy write load may perform worse.',
+      ],
+      visual: {
+        kind: 'compare',
+        left: {
+          title: 'Normalized',
+          tone: 'ice',
+          items: [
+            { text: 'One source of truth per fact', sub: 'Joins assemble the view.' },
+            { text: 'Cheaper, safer writes', sub: 'No copies to keep in sync.' },
+            { text: 'Reads pay for joins', sub: 'Expensive at scale, especially across shards.' },
+          ],
+        },
+        right: {
+          title: 'Denormalized',
+          tone: 'amber',
+          items: [
+            { text: 'Redundant copies in multiple tables', sub: 'Reads become simple lookups.' },
+            { text: 'Materialized views can maintain copies', sub: 'PostgreSQL, Oracle.' },
+            { text: 'Writes and consistency get harder', sub: 'Constraints and sync logic multiply.' },
+          ],
+        },
+        verdict: 'Reads often outnumber writes 100:1 or 1000:1 — that is what makes denormalization pay.',
+      },
+    },
+    {
+      id: 'p6-07-sql-tuning',
+      chapter: 'Part 06 · Data layer',
+      title: 'SQL tuning',
+      deck: 'Benchmark, profile, then optimize with knowledge.',
+      narration: [
+        'SQL tuning is a broad topic. The important part is to benchmark and profile to simulate and uncover bottlenecks.',
+        'Benchmark with tools such as ab to simulate high-load situations. Profile with tools such as the slow query log to track performance issues.',
+        'Tighten up the schema: use CHAR for fixed-length fields, TEXT for large blocks, INT for large numbers, DECIMAL for currency, and avoid storing large BLOBs — store the location of the object instead.',
+        'Use good indices on columns you query, group, order or join by. Avoid expensive joins by denormalizing where performance demands it, partition tables to keep hot spots in memory, and tune the query cache carefully.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 4,
+        cards: [
+          { tag: 'SCHEMA', title: 'Tighten types', body: 'CHAR vs VARCHAR, DECIMAL for money, no BLOBs in rows.', tone: 'amber' },
+          { tag: 'INDEX', title: 'Index what you query', body: 'SELECT, GROUP BY, ORDER BY, JOIN columns.', tone: 'ice' },
+          { tag: 'JOIN', title: 'Avoid expensive joins', body: 'Denormalize where performance demands it.', tone: 'mint' },
+          { tag: 'PARTITION', title: 'Split hot tables', body: 'Keep hot spots in memory; tune the query cache.', tone: 'violet' },
+        ],
+        note: 'Benchmark (ab) and profile (slow query log) before you tune anything.',
+      },
+    },
+    {
+      id: 'p6-08-nosql',
+      chapter: 'Part 06 · Data layer',
+      title: 'NoSQL: four families',
+      deck: 'Key-value, document, wide column, and graph.',
+      narration: [
+        'NoSQL is a collection of data items represented in a key-value store, document store, wide column store, or graph database. Data is denormalized and joins are generally done in application code.',
+        'A key-value store is a hash table abstraction that allows O of one reads and writes, often backed by memory or SSD. It is the basis for more complex systems like document stores.',
+        'A document store is a key-value store with documents stored as values — XML, JSON, binary — with APIs to query based on internal structure. MongoDB and CouchDB are examples.',
+        'A wide column store has columns grouped in column families, with row keys and timestamps for versioning; Bigtable, HBase and Cassandra. And a graph database stores nodes and relationships, optimized for complex many-to-many relationships.',
+      ],
+      visual: {
+        kind: 'cards',
+        cols: 4,
+        cards: [
+          { tag: 'KV', title: 'Key-value store', body: 'Hash table: O(1) reads and writes. Redis, Memcached, Dynamo.', tone: 'amber' },
+          { tag: 'DOC', title: 'Document store', body: 'JSON-like documents with flexible fields. MongoDB, CouchDB.', tone: 'ice' },
+          { tag: 'COL', title: 'Wide column store', body: 'Column families, row keys, timestamps. Bigtable, HBase, Cassandra.', tone: 'mint' },
+          { tag: 'GRAPH', title: 'Graph database', body: 'Nodes and edges for relationships. Neo4j, FlockDB.', tone: 'violet' },
+        ],
+        note: 'BASE instead of ACID: basically available, soft state, eventual consistency.',
+      },
+    },
+    {
+      id: 'p6-09-sql-or-nosql',
+      chapter: 'Part 06 · Data layer',
+      title: 'SQL or NoSQL?',
+      deck: 'Choose by data shape, consistency needs, and workload — not fashion.',
+      narration: [
+        'Reasons for SQL: structured data, strict schema, relational data, a need for complex joins, transactions, clear patterns for scaling, a mature ecosystem, and very fast lookups by index.',
+        'Reasons for NoSQL: semi-structured data, a dynamic or flexible schema, non-relational data, no need for complex joins, and storing many terabytes or petabytes.',
+        'Good NoSQL workloads include rapid ingest of clickstream and log data, leaderboard or scoring data, temporary data such as a shopping cart, frequently accessed hot tables, and metadata lookups.',
+        'NoSQL is not one thing, and SQL versus NoSQL is not a scale-only decision. Pick by access pattern, invariants, and operational maturity.',
+      ],
+      visual: {
+        kind: 'compare',
+        left: {
+          title: 'Choose SQL when…',
+          tone: 'ice',
+          items: [
+            { text: 'Data is structured and relational', sub: 'Strict schema, clear relationships.' },
+            { text: 'You need joins and transactions', sub: 'Invariants the database must protect.' },
+            { text: 'You want an established ecosystem', sub: 'Tools, talent, mature scaling patterns.' },
+          ],
+        },
+        right: {
+          title: 'Choose NoSQL when…',
+          tone: 'amber',
+          items: [
+            { text: 'Schema is flexible or evolving', sub: 'Semi-structured, document-shaped data.' },
+            { text: 'Scale is measured in TB or PB', sub: 'Very high write throughput, IOPS.' },
+            { text: 'Workload: logs, carts, hot tables, lookup', sub: 'Simple access patterns at huge volume.' },
+          ],
+        },
+        verdict: 'NewSQL options such as Spanner aim to keep SQL semantics while scaling horizontally.',
+      },
+    },
+    {
+      id: 'p6-10-recap',
+      chapter: 'Part 06 · Data layer',
+      title: 'Recap: how to scale data',
+      deck: 'Replicate for reads and availability; partition when one node is not enough.',
+      narration: [
+        'To recap the data layer: relational databases give you ACID transactions and flexible queries.',
+        'Scale reads with replication, split by function with federation, and split by key range with sharding. Denormalize when read-heavy workloads make joins expensive, and tune schema and indexes.',
+        'Choose NoSQL for semi-structured data, flexible schemas, and very large or very hot workloads; remember BASE trades consistency for availability.',
+        'Next: the cache layer — where it lives, what to cache, and when to update it.',
+      ],
+      visual: {
+        kind: 'table',
+        columns: ['Technique', 'Solves', 'Costs'],
+        colWeights: [1.3, 2.4, 2.3],
+        highlightCol: 0,
+        rows: [
+          ['Replication', 'Read capacity, failover', 'Replication lag, promotion logic'],
+          ['Federation', 'Per-function traffic, parallel writes', 'App routing, cross-DB joins'],
+          ['Sharding', 'Data and write scale', 'Hot shards, rebalancing, cross-shard joins'],
+          ['Denormalization', 'Read speed, avoid joins', 'Duplication, sync complexity'],
+          ['SQL tuning', 'Latency and throughput per query', 'Engineering time, index write cost'],
+        ],
+        note: 'These compose: most large systems use several at once.',
+      },
+      keyIdea: 'Next: caching — the fastest request is the one you never make.',
+      hold: 0.8,
+    },
+  ],
+};
