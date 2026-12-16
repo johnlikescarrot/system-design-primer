@@ -19,7 +19,9 @@ fade-only scene transitions, captions derived from the script, and title-safe ma
 | `dist/tutorial.mp4` | The complete film, 1920×1080, H.264 High, yuv420p, 24 fps, `+faststart` |
 | `dist/manifest.json` | Machine-readable chapter list: start, duration, bytes per section |
 | `dist/parts/*.mp4` | Per-section render parts (concat inputs; git-ignored) |
-| `../../CHAPTERS.md` | Human-readable chapter guide with mm:ss timestamps |
+| `CHAPTERS.md` | Human-readable chapter guide with mm:ss timestamps |
+| `TRANSCRIPT.md` | Full on-screen narration with mm:ss timestamps (generated from caption data) |
+| `dist/tutorial.srt` | Matching subtitle track (262 cues) |
 
 The film is silent with rich on-screen narration (captions) so it can be paused and
 read at any pace — the same convention the Primer's written guide uses. Every number
@@ -63,6 +65,10 @@ npm run list            # sections, durations, scene counts
 npm run stills          # PNG stills for visual QA (tutorial-video/.stills)
 npm run render          # render all sections to dist/parts/ (resumable, ~1x realtime on 2 cores)
 npm run concat          # stitch parts into dist/tutorial.mp4 + manifest + CHAPTERS.md
+npm run transcript      # regenerate TRANSCRIPT.md from the caption data
+npm run srt             # regenerate dist/tutorial.srt
+npm run validate        # structural, pacing, coverage and MP4/SRT checks
+npm run build           # render + concat + transcript + srt + validate, end to end
 ```
 
 Useful flags (pass after `--`):
@@ -96,10 +102,15 @@ tutorial-video/
 │   ├── cases.ts          the eight worked-design configurations (all facts from solutions/)
 │   ├── sections.ts       section registry
 │   ├── sections/         sec00 … sec06 — hand-built scenes per chapter
+│   ├── schedule.ts       caption pacing engine: readable hold times and derived scene durations
 │   ├── render.ts         CLI: --all / --only / --concat / --list / --budget
-│   └── stills.ts         CLI: PNG stills for QA
-├── dist/                 render output (tutorial.mp4, manifest.json, parts/)
-└── CHAPTERS.md           generated chapter guide
+│   ├── stills.ts         CLI: PNG stills for QA
+│   ├── transcript.ts     emits TRANSCRIPT.md from the caption data
+│   ├── srt.ts            emits dist/tutorial.srt from the paced caption schedule
+│   └── validate.ts       checks structure, pacing, 58-topic coverage, SRT and the MP4
+├── dist/                 render output (tutorial.mp4, tutorial.srt, manifest.json, parts/)
+├── CHAPTERS.md           generated chapter guide
+└── TRANSCRIPT.md         generated narration transcript
 ```
 
 ## Attribution and license

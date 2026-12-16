@@ -1,0 +1,89 @@
+{
+  "runtime": 2414,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "updated": "2026-12-16T15:34:21.412Z",
+  "sections": [
+    {
+      "id": "sec-00",
+      "title": "Opening · Why systems stay up (title, agenda, the 4-step method, estimation)",
+      "section": "Opening",
+      "start": 0,
+      "duration": 250,
+      "rendered": true,
+      "bytes": 7798701,
+      "stamp": "87a4f135"
+    },
+    {
+      "id": "sec-01",
+      "title": "Principles · Performance, latency, CAP, consistency, availability",
+      "section": "Principles",
+      "start": 250,
+      "duration": 164.6,
+      "rendered": true,
+      "bytes": 5136259,
+      "stamp": "dc77cedb"
+    },
+    {
+      "id": "sec-02",
+      "title": "Networking · DNS, CDN, load balancers, reverse proxy, app layer",
+      "section": "Networking",
+      "start": 414.6,
+      "duration": 209.6,
+      "rendered": true,
+      "bytes": 6707610,
+      "stamp": "2571602b"
+    },
+    {
+      "id": "sec-03",
+      "title": "Data · ACID, replication, federation, sharding, SQL tuning, NoSQL",
+      "section": "Data",
+      "start": 624.2,
+      "duration": 252.2,
+      "rendered": true,
+      "bytes": 7265111,
+      "stamp": "a07e53a9"
+    },
+    {
+      "id": "sec-04",
+      "title": "Caching · Cache levels, cache-aside, write-through, write-behind, refresh-ahead",
+      "section": "Caching",
+      "start": 876.4,
+      "duration": 136.4,
+      "rendered": true,
+      "bytes": 3930745,
+      "stamp": "c8ca74f7"
+    },
+    {
+      "id": "sec-05",
+      "title": "Async & comms · Queues, HTTP, TCP/UDP, RPC, REST",
+      "section": "Async & comms",
+      "start": 1012.8,
+      "duration": 180,
+      "rendered": true,
+      "bytes": 5495496,
+      "stamp": "591849fc"
+    },
+    {
+      "id": "sec-06",
+      "title": "Security, estimation method, interview clock, playbook, exercises, study guide, credits",
+      "section": "Playbook & close",
+      "start": 1192.8,
+      "duration": 233.8,
+      "rendered": true,
+      "bytes": 6794140,
+      "stamp": "f30da919"
+    },
+    {
+      "id": "sec-07",
+      "title": "Worked designs · Eight complete systems, six scenes each",
+      "section": "Worked designs",
+      "start": 1426.6,
+      "duration": 986.6,
+      "rendered": true,
+      "bytes": 33749151,
+      "stamp": "014c87fe"
+    }
+  ]
+}
