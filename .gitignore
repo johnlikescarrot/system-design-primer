@@ -60,10 +60,17 @@ target/
 # Repo scratch directory
 scratch/
 
-# Tutorial video build cache and dependencies
+# Generated HyperFrames assets and offline raster frames
 .hyperframes-cache/
+
+# Generated tutorial video intermediates and local tool installs
+.venv-video/
+node_modules/
 video/node_modules/
 video/.build/
+video/output/frame-*.png
+video/output/frames.txt
+video/video/
 
 # IPython Notebook templates
 template.ipynb

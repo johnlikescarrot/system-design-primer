@@ -1,10 +1,11 @@
 {
-  "name": "system-design-primer-masterclass-video",
+  "name": "system-design-primer-video",
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "TypeScript-authored, OpenDesign HyperFrames-compatible system design tutorial video",
+  "description": "TypeScript sources and render pipelines for the System Design Primer tutorial videos",
   "scripts": {
+    "render": "tsx src/render.ts",
     "build": "tsx src/build.ts",
     "typecheck": "tsc --noEmit"
   },
