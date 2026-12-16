@@ -1,0 +1,23 @@
+00:00:00 01 / The design mindset
+00:02:44 02 / Capacity and performance
+00:05:29 03 / Consistency and availability
+00:09:15 04 / The request journey
+00:13:14 05 / Transport and API contracts
+00:16:13 06 / Data models and storage
+00:22:15 07 / Caching in depth
+00:26:01 08 / Asynchrony and messaging
+00:28:57 09 / Reliability and operations — extension
+00:31:51 10 / Security and cost
+00:33:57 11 / Case study: Pastebin and short links
+00:36:55 12 / Case study: timelines and search
+00:39:55 13 / Case study: web crawler
+00:43:02 14 / Case study: financial aggregation
+00:46:13 15 / Case study: social graph
+00:48:08 16 / Case study: distributed query cache
+00:50:02 17 / Case study: sales ranking
+00:52:06 18 / Case study: scaling on AWS
+00:54:08 19 / Object-oriented design
+01:00:06 20 / Missing topics — explicit extensions
+01:03:05 21 / Transfer drills: unfamiliar prompts
+01:08:20 22 / Mock interview and study plan
+01:12:24 23 / Practice lab and closing

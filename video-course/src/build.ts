@@ -1,58 +1,39 @@
-/**
- * Build CLI: compiles a chapter module into a HyperFrames project.
- *
- *   node --experimental-strip-types src/build.ts ch01
- *
- * Output: compositions/<id>/ { index.html, hyperframes.json, meta.json,
- *                              gsap.min.js, fonts/*.woff2 }
- */
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { lintHyperframeHtml } from '@hyperframes/core/lint';
+import { modules, scenes, sceneModule } from './course/index.js';
+import { sceneHtml } from './design.js';
+import { assetsDir, compositionsDir, templatesDir, workDir } from './paths.js';
+import './sources.js';
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { renderChapter } from "./render.ts";
-import type { Chapter } from "./types.ts";
-
-const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, "..");
-const vendor = join(root, "vendor");
-
-const id = process.argv[2];
-if (!id) {
-  console.error("usage: build.ts <chapter-id>   e.g. ch01");
-  process.exit(1);
+await mkdir(compositionsDir, { recursive: true });
+await mkdir(templatesDir, { recursive: true });
+await mkdir(assetsDir, { recursive: true });
+await mkdir(path.join(compositionsDir, 'assets'), { recursive: true });
+for (const name of ['gsap.min.js', 'space-grotesk.woff2', 'inter.woff2', 'ibm-plex-mono.woff2']) await copyFile(path.join(assetsDir, name), path.join(compositionsDir, 'assets', name));
+let errors = 0;
+for (const [index, scene] of scenes.entries()) {
+  const module = sceneModule.get(scene.id)!;
+  const html = sceneHtml(scene, module, index, scenes.length);
+  const template = sceneHtml(scene, module, index, scenes.length, 'assets', true);
+  await writeFile(path.join(compositionsDir, `${scene.id}.html`), html);
+  await writeFile(path.join(templatesDir, `${scene.id}.html`), template);
+  const lint = await lintHyperframeHtml(html, { filePath: path.join(compositionsDir, `${scene.id}.html`), host: 'cli' });
+  if (lint.errorCount) { errors += lint.errorCount; console.error(scene.id, lint.findings.filter(f => f.severity === 'error')); }
 }
-
-const mod = await import(join(here, "chapters", `${id}.ts`)) as { chapter: Chapter };
-const ch = mod.chapter;
-
-const { html, total } = renderChapter(ch);
-const out = join(root, "compositions", ch.id);
-mkdirSync(join(out, "fonts"), { recursive: true });
-
-writeFileSync(join(out, "index.html"), html);
-writeFileSync(
-  join(out, "hyperframes.json"),
-  JSON.stringify(
-    {
-      $schema: "https://hyperframes.heygen.com/schema/hyperframes.json",
-      paths: { blocks: ".", components: ".", assets: "." },
-      media: { autoProxy: true },
-    },
-    null,
-    2
-  )
-);
-writeFileSync(
-  join(out, "meta.json"),
-  JSON.stringify({ id: ch.id, name: `system-design-primer-${ch.id}-${ch.slug}` }, null, 2)
-);
-
-cpSync(join(vendor, "gsap.min.js"), join(out, "gsap.min.js"));
-for (const f of ["inter-400.woff2", "inter-600.woff2", "inter-700.woff2", "inter-800.woff2", "jbm-400.woff2", "jbm-700.woff2"]) {
-  cpSync(join(vendor, "fonts", f), join(out, "fonts", f));
-}
-
-const sceneCount = ch.scenes.length;
-console.log(`built ${ch.id} (${ch.slug}): ${sceneCount} scenes, ${total}s -> ${out}`);
-if (!existsSync(join(out, "index.html"))) process.exit(1);
+let total = 0;
+let timings: Array<{ id: string; duration: number }> = [];
+try { timings = JSON.parse(await readFile(path.join(workDir, 'timings.json'), 'utf8')); } catch {}
+const timing = new Map(timings.map(value => [value.id, value.duration]));
+const clips = scenes.map((scene, index) => {
+  const duration = timing.get(scene.id) ?? 48;
+  const start = total; total += duration;
+  return `  <div id="mount-${scene.id}" data-composition-id="${scene.id}" data-composition-src="templates/${scene.id}.html" data-start="${start.toFixed(3)}" data-duration="${duration.toFixed(3)}" data-track-index="${index}" data-width="1920" data-height="1080"></div>`;
+}).join('\n');
+const index = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"><title>System Design / Field Manual</title><script src="assets/gsap.min.js"></script><style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b1220}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="${total.toFixed(3)}" data-width="1920" data-height="1080">\n${clips}\n</div><script>window.__timelines=window.__timelines||{};window.__timelines.main=gsap.timeline({paused:true});</script></body></html>`;
+await writeFile(path.join(workDir, 'index.html'), index);
+await writeFile(path.join(workDir, 'hyperframes.json'), JSON.stringify({ $schema: 'https://hyperframes.heygen.com/schema/hyperframes.json', registry: 'https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry', paths: { blocks: 'templates', components: 'templates/components', assets: 'assets' }, media: { autoProxy: true } }, null, 2));
+await writeFile(path.join(workDir, 'meta.json'), JSON.stringify({ id: 'system-design-field-manual', name: 'System Design / Field Manual', createdAt: '2026-12-16T00:00:00.000Z', modules: modules.length, scenes: scenes.length }, null, 2));
+await writeFile(path.join(workDir, 'manifest.json'), JSON.stringify({ modules, scenes: scenes.map((scene, index) => ({ ...scene, module: sceneModule.get(scene.id)!.id, index, duration: timing.get(scene.id) ?? 48 })) }, null, 2));
+if (errors) process.exit(1);
+console.log(`Built ${scenes.length} TypeScript-authored OpenDesign/HyperFrames scenes and a ${total.toFixed(1)}s project timeline; no lint errors.`);

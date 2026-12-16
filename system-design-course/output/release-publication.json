@@ -1,0 +1,19 @@
+{
+  "status": "published",
+  "releaseId": 485033094,
+  "releaseUrl": "https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717",
+  "tag": "system-design-masterclass-v1-8bc64717",
+  "publishedAt": "2026-12-16T16:38:58Z",
+  "workflowRunId": 49848284200,
+  "workflowRunUrl": "https://github.com/johnlikescarrot/system-design-primer/actions/runs/49848284200",
+  "releaseSourceCommit": "2a091a0a365ec4cb8e01da592edcb6e3442c8321",
+  "video": {
+    "assetId": 891406499,
+    "url": "https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4",
+    "bytes": 243451055,
+    "sha256": "84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad",
+    "githubReportedDigest": "sha256:84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad"
+  },
+  "totalReleaseAssets": 17,
+  "verification": "GitHub release metadata confirms the exact local byte count and SHA-256; the successful runner reconstructed and checksummed every transport part before upload."
+}

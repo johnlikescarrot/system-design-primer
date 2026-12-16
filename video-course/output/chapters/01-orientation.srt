@@ -1,0 +1,344 @@
+1
+00:00:00,450 --> 00:00:03,190
+Welcome to the System Design Field Manual.
+
+2
+00:00:03,490 --> 00:00:10,816
+This is a complete, practical course for designing large-scale systems and for
+preparing for system design interviews.
+
+3
+00:00:11,116 --> 00:00:17,536
+We will move from first principles through databases, networking, caching,
+queues, and reliability.
+
+4
+00:00:17,836 --> 00:00:26,346
+Then we will work through every system design solution in the primer, its
+object-oriented exercises, and the additional interview prompts.
+
+5
+00:00:26,646 --> 00:00:29,793
+The goal is not to memorize a famous architecture.
+
+6
+00:00:30,093 --> 00:00:34,720
+It is to learn a repeatable way to turn ambiguous requirements into a
+defensible
+
+7
+00:00:34,720 --> 00:00:39,636
+design, explain trade-offs, and identify what would fail first when the system
+grows.
+
+8
+00:00:39,936 --> 00:00:42,409
+You can watch in order or jump to a chapter.
+
+9
+00:00:42,709 --> 00:00:47,295
+Every chapter includes concrete examples and questions to practice aloud.
+
+10
+00:00:47,595 --> 00:00:51,867
+The original primer is credited throughout and in the companion materials.
+
+11
+00:00:53,067 --> 00:00:59,639
+The primer is an organized collection of open-source resources, not a
+checklist that every candidate must memorize.
+
+12
+00:00:59,939 --> 00:01:07,868
+The study guide recommends a short, medium, or long path depending on your
+experience, role, company, and time available.
+
+13
+00:01:08,168 --> 00:01:12,162
+For a short timeline, aim for breadth and solve a few problems.
+
+14
+00:01:12,462 --> 00:01:17,431
+For a medium timeline, solve many problems and go deeper in selected areas.
+
+15
+00:01:17,731 --> 00:01:22,921
+For a long timeline, solve most problems and deepen your understanding of the
+trade-offs.
+
+16
+00:01:23,221 --> 00:01:25,299
+This course mirrors that progression.
+
+17
+00:01:25,599 --> 00:01:29,837
+Pause after each worked example and redraw the diagram from memory.
+
+18
+00:01:30,137 --> 00:01:33,921
+Read the original solution only after you have tried it yourself.
+
+19
+00:01:34,221 --> 00:01:44,160
+The repository also includes three Anki decks: system design concepts, system
+design exercises, and object-oriented exercises.
+
+20
+00:01:44,459 --> 00:01:50,079
+Spaced repetition is useful for terminology; it does not replace explaining a
+design aloud.
+
+21
+00:01:51,279 --> 00:01:55,923
+The interview is an open-ended conversation, and you are expected to lead it.
+
+22
+00:01:56,223 --> 00:01:58,765
+Start with requirements, not technology.
+
+23
+00:01:59,065 --> 00:02:06,856
+Ask who uses the system, what they are trying to do, what the inputs and
+outputs are, and how much data and traffic are expected.
+
+24
+00:02:07,156 --> 00:02:13,529
+Ask about the read-to-write ratio, expected latency, availability, and data
+retention.
+
+25
+00:02:13,830 --> 00:02:19,298
+Clarify whether consistency, privacy, or regulatory constraints matter.
+
+26
+00:02:19,598 --> 00:02:23,801
+Then state your assumptions and explicitly identify what is out of scope.
+
+27
+00:02:24,101 --> 00:02:30,765
+A good candidate says, for example, that this version supports anonymous
+pastes but not accounts or editing.
+
+28
+00:02:31,065 --> 00:02:34,734
+The point is not to ask an endless list of questions.
+
+29
+00:02:35,034 --> 00:02:39,516
+It is to narrow ambiguity to a design you can explain in the available time
+and to
+
+30
+00:02:39,516 --> 00:02:43,834
+give the interviewer an opportunity to correct you before you commit to a
+path.
+
+31
+00:02:45,034 --> 00:02:50,282
+Use rough numbers to reveal bottlenecks, not to pretend you know exact
+production traffic.
+
+32
+00:02:50,582 --> 00:02:54,529
+The primer uses about two and a half million seconds per month.
+
+33
+00:02:54,829 --> 00:02:58,998
+One request per second is therefore about two and a half million requests
+
+34
+00:02:58,998 --> 00:03:03,281
+per month; four hundred requests per second is about one billion per month.
+
+35
+00:03:03,581 --> 00:03:09,525
+If you have one hundred billion reads per month, that is about forty thousand
+reads per second on average.
+
+36
+00:03:09,825 --> 00:03:14,257
+If each of one billion writes contains one kilobyte, that is about one
+
+37
+00:03:14,257 --> 00:03:19,195
+terabyte per month, or thirty-six terabytes in three years before replication.
+
+38
+00:03:19,495 --> 00:03:23,872
+State a peak factor separately, because averages can hide spikes.
+
+39
+00:03:24,172 --> 00:03:34,307
+Convert bytes, time, and request rates explicitly, and explain which dimension
+dominates: storage, bandwidth, memory, or compute.
+
+40
+00:03:34,607 --> 00:03:39,507
+If the interviewer does not want calculations, summarize the result and move
+on.
+
+41
+00:03:40,707 --> 00:03:43,655
+The second step is to sketch a high-level design.
+
+42
+00:03:43,955 --> 00:03:47,961
+Draw the client, entry point, service, and data store.
+
+43
+00:03:48,261 --> 00:03:51,872
+Add only the components needed to explain the core workflows.
+
+44
+00:03:52,172 --> 00:03:56,850
+Trace a read and a write through the diagram and say what happens when each
+step fails.
+
+45
+00:03:57,150 --> 00:04:02,665
+Identify the source of truth, which operations are synchronous, and which can
+happen later.
+
+46
+00:04:02,965 --> 00:04:07,017
+Do not jump directly to a final diagram with dozens of boxes.
+
+47
+00:04:07,317 --> 00:04:11,009
+Interviewers want to see how your design evolves under constraints.
+
+48
+00:04:11,309 --> 00:04:19,308
+A simple first drawing creates a shared mental model and makes it easy to
+introduce a cache, queue, or replica when evidence shows it is useful.
+
+49
+00:04:19,608 --> 00:04:23,509
+Every component must earn its place by solving a problem you can name.
+
+50
+00:04:24,709 --> 00:04:30,247
+Once the high-level picture is clear, dive into the component that makes the
+problem interesting.
+
+51
+00:04:30,547 --> 00:04:35,493
+For a link shortener, that might be generating unique identifiers and handling
+collisions.
+
+52
+00:04:35,793 --> 00:04:40,089
+For a timeline, it might be fanout, ordering, and hot accounts.
+
+53
+00:04:40,389 --> 00:04:46,844
+Define the API contract and data model, including primary keys, indexes, and
+ownership.
+
+54
+00:04:47,144 --> 00:04:51,614
+Explain what must remain true even when requests are retried or a node fails.
+
+55
+00:04:51,914 --> 00:04:55,791
+For a write, decide whether an idempotency key is needed.
+
+56
+00:04:56,091 --> 00:04:59,737
+For a read, decide whether stale data is acceptable.
+
+57
+00:05:00,037 --> 00:05:03,334
+Describe the failure path, not only the happy path.
+
+58
+00:05:03,634 --> 00:05:07,024
+Ask how much code the interviewer expects before writing it.
+
+59
+00:05:07,324 --> 00:05:14,279
+The goal is to show that you can turn a vague requirement into a concrete
+mechanism without losing sight of the larger architecture.
+
+60
+00:05:15,479 --> 00:05:17,894
+The fourth step is scaling the design.
+
+61
+00:05:18,194 --> 00:05:23,395
+Start with a bottleneck that follows from your assumptions, then select a
+mechanism to remove it.
+
+62
+00:05:23,695 --> 00:05:28,513
+If the application is stateless and CPU-bound, horizontal scaling may help.
+
+63
+00:05:28,813 --> 00:05:34,676
+If reads overwhelm a database, consider caching or replicas, but account for
+stale data.
+
+64
+00:05:34,976 --> 00:05:41,466
+If writes are the bottleneck, federation or sharding may help, but cross-shard
+transactions become harder.
+
+65
+00:05:41,766 --> 00:05:49,243
+The primer’s AWS example uses a loop: benchmark, profile, address the
+bottleneck, then repeat.
+
+66
+00:05:49,543 --> 00:05:53,490
+Never present the final architecture as if it appeared fully formed.
+
+67
+00:05:53,790 --> 00:06:00,617
+Explain how you would observe the system, what metric would trigger a change,
+and what new complexity that change introduces.
+
+68
+00:06:00,917 --> 00:06:07,105
+A good design is a sequence of defensible trade-offs, not a collection of
+fashionable technologies.
+
+69
+00:06:08,305 --> 00:06:12,787
+A system design interview is also a communication exercise.
+
+70
+00:06:13,087 --> 00:06:16,035
+Use a visible structure and keep track of time.
+
+71
+00:06:16,335 --> 00:06:24,497
+Spend a few minutes clarifying requirements, sketch the high-level design,
+dive into the hardest component, then scale and summarize.
+
+72
+00:06:24,797 --> 00:06:28,930
+If you are unsure, state a reasonable assumption and invite correction.
+
+73
+00:06:29,230 --> 00:06:33,642
+Do not hide uncertainty behind jargon or list products without explaining why
+they help.
+
+74
+00:06:33,942 --> 00:06:37,553
+Explain alternatives, including why you did not choose them.
+
+75
+00:06:37,853 --> 00:06:43,193
+When the interviewer redirects you, adapt rather than defending a plan that no
+longer fits.
+
+76
+00:06:43,493 --> 00:06:49,461
+At the end, recap the core invariants, the main bottleneck, and what you would
+measure after launch.
+
+77
+00:06:49,761 --> 00:06:56,390
+A strong candidate can explain the architecture in one minute without naming a
+vendor, then go deeper when asked.

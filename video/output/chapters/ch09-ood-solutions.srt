@@ -1,0 +1,71 @@
+1
+00:00:00,550 --> 00:00:08,547
+Chapter nine covers all six object-oriented design solutions from the repository: Hash Map, LRU Cache, Call
+
+2
+00:00:08,597 --> 00:00:12,984
+Center, Deck of Cards, Parking Lot, and Online Chat Server.
+
+3
+00:00:13,034 --> 00:00:19,501
+For a hash map, clarify integer keys and separate chaining, ignoring resizing initially.
+
+4
+00:00:19,551 --> 00:00:27,499
+Hash modulo table size into a bucket array of lists holding Item objects, supporting set, get, and remove in
+
+5
+00:00:27,549 --> 00:00:29,128
+average constant time.
+
+6
+00:00:29,178 --> 00:00:35,883
+For an in-memory LRU cache, combine a dictionary mapping query keys to doubly-linked list nodes.
+
+7
+00:00:35,933 --> 00:00:43,482
+Store the key inside each node alongside previous and next pointers so eviction removes the tail and its map
+
+8
+00:00:43,532 --> 00:00:44,749
+entry in O of one.
+
+9
+00:00:44,799 --> 00:00:52,605
+The Call Center defines Rank and CallState enums, an abstract Employee subclassed by Operator, Supervisor, and
+
+10
+00:00:52,655 --> 00:00:59,390
+Director, and a dispatcher that escalates upward or appends to a deque when every tier is busy.
+
+11
+00:00:59,440 --> 00:01:07,110
+Deck of Cards keeps Card, Hand, and Deck generic, then extends them into BlackJackCard and BlackJackHand.
+
+12
+00:01:07,160 --> 00:01:15,199
+Face cards score ten, Aces evaluate flexibly across possible scores, and scoring picks the highest total at or
+
+13
+00:01:15,249 --> 00:01:16,449
+under twenty-one.
+
+14
+00:01:16,499 --> 00:01:24,762
+Parking Lot models levels, rows of ten spots, and an abstract Vehicle with Motorcycle, Car, and Bus subclasses.
+
+15
+00:01:24,812 --> 00:01:30,828
+Each defines can fit in spot; buses need five consecutive large spots on one row.
+
+16
+00:01:30,878 --> 00:01:39,006
+Finally, Online Chat separates UserService, User, AddRequest with RequestStatus, Message, and an abstract Chat
+
+17
+00:01:39,056 --> 00:01:42,128
+subclassed into PrivateChat and GroupChat.
+
+18
+00:01:42,178 --> 00:01:46,514
+Note that Circular Array is also listed for extra practice.

@@ -1,0 +1,9 @@
+{
+  "status": "reviewed",
+  "scope": "Visual review of all 203 lesson layouts through 14 local contact sheets, plus a refreshed full-size view of the corrected 27-03 diagram label.",
+  "contactSheetsReviewed": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"],
+  "lessons": 203,
+  "correctedFindings": ["Candidate generation labels in 27-03 and 27-06 were too wide; diagram title wrapping reduced to 18 characters and all layout bounds rechecked."],
+  "automatedEvidence": "layout-verification.json: 203 canvas-bound checks, 33 pixel-identical deterministic chapter seek round-trips, no browser errors or remaining layout findings.",
+  "limits": ["Contact sheets are layout samples, not a frame-by-frame audit of the encoded film.", "Contact sheets predate the final label-wrapping refresh; refreshed individual screenshots passed the automated bounds audit.", "Final MP4 decode, browser playback, audio-level measurement, and checksum are separate production checks."]
+}

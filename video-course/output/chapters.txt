@@ -1,0 +1,8 @@
+00:00:00 01 — The field manual & interview method
+00:06:57 02 — Scalability, networking & availability
+00:15:11 03 — Databases, caches & queues
+00:24:22 04 — Communication, security & operations
+00:30:51 05 — Worked systems I: content & feeds
+00:38:09 06 — Worked systems II: graphs, caches & scale
+00:45:13 07 — Object-oriented interview exercises
+00:51:47 08 — Interview drills, real architectures & next steps

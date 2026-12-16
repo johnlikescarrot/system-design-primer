@@ -1,0 +1,67 @@
+1
+00:00:00,550 --> 00:00:08,582
+Chapter four covers distributed glue: multi-tier caching, update strategies, async queues with back pressure,
+
+2
+00:00:08,632 --> 00:00:12,586
+network protocols, security, and three bonus patterns.
+
+3
+00:00:12,636 --> 00:00:19,278
+Cache across five tiers: browser, CDN, reverse proxy, Redis or Memcached, and database.
+
+4
+00:00:19,328 --> 00:00:25,893
+Prefer object caching over query hashing, evict with LRU, and avoid local file caches.
+
+5
+00:00:25,943 --> 00:00:31,136
+Cache-aside lazy-loads on demand, taking three trips per miss with a TTL.
+
+6
+00:00:31,186 --> 00:00:37,529
+Write-through updates cache and database together for fresh reads, trading slower writes.
+
+7
+00:00:37,579 --> 00:00:43,469
+Write-behind returns fast and flushes asynchronously, risking loss on a cache crash.
+
+8
+00:00:43,519 --> 00:00:48,843
+Refresh-ahead reloads hot keys before expiry when predictions stay accurate.
+
+9
+00:00:48,893 --> 00:00:54,785
+Queues move heavy work off the request path via Redis, RabbitMQ, SQS, or Celery.
+
+10
+00:00:54,835 --> 00:01:00,800
+Add back pressure: bound queue size and return HTTP 503 with exponential backoff.
+
+11
+00:01:00,850 --> 00:01:04,971
+HTTP defines verbs with clear safety and idempotency rules.
+
+12
+00:01:05,021 --> 00:01:12,745
+Below it, TCP guarantees ordered delivery via handshakes and retries; UDP drops guarantees for low latency and
+
+13
+00:01:12,795 --> 00:01:13,593
+broadcast.
+
+14
+00:01:13,643 --> 00:01:21,313
+RPC invokes actions via Protobuf, Thrift, or Avro, great for fast internal services though tightly coupled.
+
+15
+00:01:21,363 --> 00:01:26,579
+REST exposes stateless resources via URIs and HTTP verbs for public APIs.
+
+16
+00:01:26,629 --> 00:01:34,393
+Encrypt in transit and at rest, sanitize inputs, use parameterized queries, and enforce least privilege.
+
+17
+00:01:34,443 --> 00:01:39,051
+Also master consistent hashing, MapReduce, and scatter-gather.

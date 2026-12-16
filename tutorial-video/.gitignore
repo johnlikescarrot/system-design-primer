@@ -1,0 +1,8 @@
+node_modules/
+.stills/
+dist/*
+!dist/tutorial.mp4
+!dist/manifest.json
+dist/parts/
+dist/concat.txt
+*.tmp.mp4

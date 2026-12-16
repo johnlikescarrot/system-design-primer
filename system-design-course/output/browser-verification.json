@@ -1,0 +1,199 @@
+{
+  "status": "passed",
+  "videoSha256": "84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad",
+  "browser": "HeadlessChrome/158.0.8127.0",
+  "metadata": {
+    "duration": 9344.208333,
+    "width": 1920,
+    "height": 1080,
+    "status": "Final MP4 verified · 02:35:44 · 243.45 MB · 1920 × 1080 H.264 / AAC. Full-file decode, audio levels, chapters, and captions checked.",
+    "chapterButtons": 33
+  },
+  "audio": {
+    "contextState": "running",
+    "sampledSeconds": 1.2,
+    "maxRms": 0.24691877127582093,
+    "maxPeak": 0.6746541261672974
+  },
+  "seeks": [
+    {
+      "chapter": "01",
+      "target": 2,
+      "actual": 2
+    },
+    {
+      "chapter": "02",
+      "target": 216.75,
+      "actual": 216.75
+    },
+    {
+      "chapter": "03",
+      "target": 485.9166666666667,
+      "actual": 485.916666
+    },
+    {
+      "chapter": "04",
+      "target": 750.0416666666666,
+      "actual": 750.041666
+    },
+    {
+      "chapter": "05",
+      "target": 1013.5416666666666,
+      "actual": 1013.541666
+    },
+    {
+      "chapter": "06",
+      "target": 1288.2083333333333,
+      "actual": 1288.208333
+    },
+    {
+      "chapter": "07",
+      "target": 1555,
+      "actual": 1555
+    },
+    {
+      "chapter": "08",
+      "target": 1832.3333333333333,
+      "actual": 1832.333333
+    },
+    {
+      "chapter": "09",
+      "target": 2120.9166666666665,
+      "actual": 2120.916666
+    },
+    {
+      "chapter": "10",
+      "target": 2397.125,
+      "actual": 2397.125
+    },
+    {
+      "chapter": "11",
+      "target": 2674.2083333333335,
+      "actual": 2674.208333
+    },
+    {
+      "chapter": "12",
+      "target": 2941.0833333333335,
+      "actual": 2941.083333
+    },
+    {
+      "chapter": "13",
+      "target": 3214.125,
+      "actual": 3214.125
+    },
+    {
+      "chapter": "14",
+      "target": 3497.5,
+      "actual": 3497.5
+    },
+    {
+      "chapter": "15",
+      "target": 3793.375,
+      "actual": 3793.375
+    },
+    {
+      "chapter": "16",
+      "target": 4070.7916666666665,
+      "actual": 4070.791666
+    },
+    {
+      "chapter": "17",
+      "target": 4395.416666666667,
+      "actual": 4395.416666
+    },
+    {
+      "chapter": "18",
+      "target": 4712.166666666667,
+      "actual": 4712.166666
+    },
+    {
+      "chapter": "19",
+      "target": 5046.041666666667,
+      "actual": 5046.041666
+    },
+    {
+      "chapter": "20",
+      "target": 5376.541666666667,
+      "actual": 5376.541666
+    },
+    {
+      "chapter": "21",
+      "target": 5647.291666666667,
+      "actual": 5647.291666
+    },
+    {
+      "chapter": "22",
+      "target": 5911.791666666667,
+      "actual": 5911.791666
+    },
+    {
+      "chapter": "23",
+      "target": 6216.208333333333,
+      "actual": 6216.208333
+    },
+    {
+      "chapter": "24",
+      "target": 6544.041666666667,
+      "actual": 6544.041666
+    },
+    {
+      "chapter": "25",
+      "target": 6813.333333333333,
+      "actual": 6813.333333
+    },
+    {
+      "chapter": "26",
+      "target": 7094.541666666667,
+      "actual": 7094.541666
+    },
+    {
+      "chapter": "27",
+      "target": 7420.541666666667,
+      "actual": 7420.541666
+    },
+    {
+      "chapter": "28",
+      "target": 7706.583333333333,
+      "actual": 7706.583333
+    },
+    {
+      "chapter": "29",
+      "target": 7993.666666666667,
+      "actual": 7993.666666
+    },
+    {
+      "chapter": "30",
+      "target": 8273.125,
+      "actual": 8273.125
+    },
+    {
+      "chapter": "31",
+      "target": 8558.458333333334,
+      "actual": 8558.458333
+    },
+    {
+      "chapter": "32",
+      "target": 8840.375,
+      "actual": 8840.375
+    },
+    {
+      "chapter": "33",
+      "target": 9109.416666666666,
+      "actual": 9109.416666
+    }
+  ],
+  "finalSeek": 9343.958333,
+  "captionTracks": [
+    {
+      "kind": "captions",
+      "language": "en",
+      "cues": 2514
+    }
+  ],
+  "rangeRequests": 807,
+  "browserErrors": [],
+  "limits": [
+    "The 1.2-second Web Audio probe verifies decoded signal activity, not a full subjective listening review.",
+    "All chapter seeks are checked; every encoded frame is separately checked by the FFmpeg full-decode verifier."
+  ]
+}

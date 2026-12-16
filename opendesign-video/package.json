@@ -1,0 +1,21 @@
+{
+  "name": "system-design-primer-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The most comprehensive system design tutorial video series — produced with TypeScript following the nexu-io/open-design video-hyperframes workflow.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "render": "tsx src/render.ts",
+    "render:all": "tsx src/render.ts --all",
+    "concat": "tsx src/render.ts --concat",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
