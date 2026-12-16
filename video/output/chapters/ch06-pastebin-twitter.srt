@@ -1,0 +1,63 @@
+1
+00:00:00,550 --> 00:00:08,315
+Chapter six applies our four steps to two classic prompts: Pastebin or Bitly, and Twitter timeline and search.
+
+2
+00:00:08,365 --> 00:00:16,409
+Pastebin saves text to a short expiring link, serves pastes, and tracks analytics; Bitly simply stores a URL.
+
+3
+00:00:16,459 --> 00:00:21,384
+Ten million monthly writes at 1.27 KB need 450 GB over three years.
+
+4
+00:00:21,434 --> 00:00:28,916
+Build links by Base62 encoding an MD5 of IP plus timestamp, taking seven characters for 62 to the seventh
+
+5
+00:00:28,966 --> 00:00:29,920
+URL-safe keys.
+
+6
+00:00:29,970 --> 00:00:35,156
+Check SQL for collisions, store text in S3, and count hits via MapReduce.
+
+7
+00:00:35,206 --> 00:00:40,415
+At scale, put a memory cache before SQL read replicas for viral spikes.
+
+8
+00:00:40,465 --> 00:00:47,007
+S3 absorbs 12.7 GB monthly, while MapReduce writes monthly stats to Redshift or BigQuery.
+
+9
+00:00:47,057 --> 00:00:49,682
+Next, Twitter timeline and search.
+
+10
+00:00:49,732 --> 00:00:58,255
+One hundred million users post 500 million tweets daily: 6,000 writes, 60,000 fanout writes, 100,000 timeline
+
+11
+00:00:58,305 --> 00:01:01,165
+reads, and 4,000 searches per second.
+
+12
+00:01:01,215 --> 00:01:08,475
+On each tweet, Fan Out writes a 17-byte entry into every follower's Redis home timeline and indexes it for
+
+13
+00:01:08,525 --> 00:01:09,302
+search.
+
+14
+00:01:09,352 --> 00:01:14,681
+Reads pull that list in constant time, then multi-get tweet and user services.
+
+15
+00:01:14,731 --> 00:01:20,705
+The bottleneck is celebrities: pushing to millions takes minutes and races replies.
+
+16
+00:01:20,755 --> 00:01:28,326
+Use a hybrid: skip push fanout for huge accounts, merge them on read, and cache only 30-day active users.

@@ -12,8 +12,8 @@
   "audio": {
     "contextState": "running",
     "sampledSeconds": 1.2,
-    "maxRms": 0.24564028079549016,
-    "maxPeak": 0.677969217300415
+    "maxRms": 0.24691877127582093,
+    "maxPeak": 0.6746541261672974
   },
   "seeks": [
     {
@@ -190,7 +190,7 @@
       "cues": 2514
     }
   ],
-  "rangeRequests": 667,
+  "rangeRequests": 807,
   "browserErrors": [],
   "limits": [
     "The 1.2-second Web Audio probe verifies decoded signal activity, not a full subjective listening review.",

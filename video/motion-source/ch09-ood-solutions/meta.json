@@ -1,0 +1,9 @@
+{
+  "id": "ch09-ood-solutions",
+  "name": "Object-Oriented Design Solutions",
+  "description": "All 6 complete OOD interview blueprints: Hash Map, LRU Cache, Call Center, Deck of Cards (Blackjack), Parking Lot, and Online Chat Server.",
+  "scenes": 7,
+  "durationSeconds": 107.414,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

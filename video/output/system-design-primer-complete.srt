@@ -1,0 +1,707 @@
+1
+00:00:00,550 --> 00:00:08,194
+Welcome to The System Design Primer, the complete masterclass on designing large-scale distributed systems and
+
+2
+00:00:08,244 --> 00:00:11,411
+excelling in every technical design interview.
+
+3
+00:00:11,461 --> 00:00:14,850
+You do not need to memorize everything at once.
+
+4
+00:00:14,900 --> 00:00:22,824
+Match your study timeline from short to long, start broad then go deep, and reinforce concepts with the three
+
+5
+00:00:22,874 --> 00:00:24,360
+Anki flashcard decks.
+
+6
+00:00:24,410 --> 00:00:30,282
+Treat every system design interview as an open-ended conversation that you lead.
+
+7
+00:00:30,332 --> 00:00:38,277
+Follow four repeatable steps: scope requirements, sketch the high-level design, detail core components, then
+
+8
+00:00:38,327 --> 00:00:39,610
+scale iteratively.
+
+9
+00:00:39,660 --> 00:00:42,034
+First, separate core trade-offs.
+
+10
+00:00:42,084 --> 00:00:49,459
+A performance issue slows one user down, while a scalability issue only surfaces under heavy load.
+
+11
+00:00:49,509 --> 00:00:54,005
+Meanwhile, aim for maximal throughput at acceptable latency.
+
+12
+00:00:54,055 --> 00:01:01,047
+In distributed systems, networks inevitably partition, so you must support partition tolerance.
+
+13
+00:01:01,097 --> 00:01:09,275
+The CAP theorem forces a choice between consistency, returning fresh data or an error, and availability, always
+
+14
+00:01:09,325 --> 00:01:10,832
+returning a response.
+
+15
+00:01:10,882 --> 00:01:18,775
+When data has multiple copies, choose how replicas synchronize: weak consistency for real-time audio and video,
+
+16
+00:01:18,825 --> 00:01:26,147
+eventual consistency for high availability like DNS, or strong consistency for transactional databases.
+
+17
+00:01:26,197 --> 00:01:30,750
+Finally, high availability relies on failover and replication.
+
+18
+00:01:30,800 --> 00:01:37,506
+Active-passive uses heartbeats and hot or cold standby, while active-active shares traffic.
+
+19
+00:01:37,556 --> 00:01:44,486
+Remember the nines: components in sequence drop uptime, while parallel components multiply it.
+
+20
+00:01:45,936 --> 00:01:54,331
+Chapter two traces a request from browser to application tier: DNS, CDNs, load balancers, horizontal scaling,
+
+21
+00:01:54,381 --> 00:01:57,042
+reverse proxies, and microservices.
+
+22
+00:01:57,092 --> 00:02:04,538
+DNS translates human domain names into IP addresses through a cached hierarchy governed by time to live.
+
+23
+00:02:04,588 --> 00:02:11,962
+Managed providers like Route 53 and Cloudflare route via weighted round robin, latency, or geolocation.
+
+24
+00:02:12,012 --> 00:02:19,392
+Content delivery networks place static and sometimes dynamic assets close to users, cutting latency and
+
+25
+00:02:19,442 --> 00:02:21,051
+offloading your origin.
+
+26
+00:02:21,101 --> 00:02:27,543
+Push CDNs fit low-traffic stable files, while pull CDNs fit heavy traffic with TTL expiry.
+
+27
+00:02:27,593 --> 00:02:35,441
+Load balancers spread incoming traffic across healthy servers, terminate SSL, and eliminate single points of
+
+28
+00:02:35,491 --> 00:02:36,318
+failure.
+
+29
+00:02:36,368 --> 00:02:44,509
+Layer four routes fast using IP addresses and ports, while layer seven inspects HTTP headers, URLs, and cookies.
+
+30
+00:02:44,559 --> 00:02:50,137
+Horizontal scaling adds commodity servers instead of buying one larger machine.
+
+31
+00:02:50,187 --> 00:02:58,044
+It is cheaper and more resilient than vertical scaling, provided your servers stay stateless by moving sessions
+
+32
+00:02:58,094 --> 00:02:59,825
+into Redis or a database.
+
+33
+00:02:59,875 --> 00:03:04,595
+A reverse proxy hides internal services behind one public address.
+
+34
+00:03:04,645 --> 00:03:12,689
+Unlike a load balancer for multiple servers, it adds security, compression, caching, and static serving even for
+
+35
+00:03:12,739 --> 00:03:13,557
+one.
+
+36
+00:03:13,607 --> 00:03:19,430
+Separating the web tier from the application layer lets each scale independently.
+
+37
+00:03:19,480 --> 00:03:27,405
+Microservices break systems into small deployable units like feed and search, while Consul, Etcd, or Zookeeper
+
+38
+00:03:27,455 --> 00:03:30,523
+handle service discovery and health checks.
+
+39
+00:03:31,973 --> 00:03:39,777
+Chapter three covers persistence: ACID relational databases, six SQL scaling patterns, BASE semantics, four
+
+40
+00:03:39,827 --> 00:03:43,079
+NoSQL families, and choosing the right store.
+
+41
+00:03:43,129 --> 00:03:51,196
+Relational databases store structured tables with ACID transactions: atomicity, consistency, isolation, and
+
+42
+00:03:51,246 --> 00:03:52,107
+durability.
+
+43
+00:03:52,157 --> 00:03:58,403
+Scale them with replication, federation, sharding, denormalization, and SQL tuning.
+
+44
+00:03:58,453 --> 00:04:05,062
+Master-slave replication writes to one master and reads from replicas, promoting on failure.
+
+45
+00:04:05,112 --> 00:04:12,445
+Master-master accepts writes on both, adding conflict resolution, sync latency, or looser consistency.
+
+46
+00:04:12,495 --> 00:04:16,987
+Federation splits databases by function like users and products.
+
+47
+00:04:17,037 --> 00:04:24,439
+Sharding splits one table across machines, shrinking indices for parallel writes, but adds hot shards and
+
+48
+00:04:24,489 --> 00:04:25,717
+cross-shard joins.
+
+49
+00:04:25,767 --> 00:04:30,141
+Denormalization duplicates data to avoid joins on heavy reads.
+
+50
+00:04:30,191 --> 00:04:38,132
+Pair it with SQL tuning: profile the slow query log, tighten column types, add B-tree indices, and partition hot
+
+51
+00:04:38,182 --> 00:04:38,989
+tables.
+
+52
+00:04:39,039 --> 00:04:42,940
+NoSQL denormalizes data and joins in application code.
+
+53
+00:04:42,990 --> 00:04:50,770
+Most follow BASE: basically available, soft state, and eventual consistency, trading strict consistency for
+
+54
+00:04:50,820 --> 00:04:52,453
+availability and scale.
+
+55
+00:04:52,503 --> 00:05:00,379
+Match four NoSQL models to your data: key-value acts like a hash table, document stores JSON, wide-column holds
+
+56
+00:05:00,429 --> 00:05:04,378
+sparse nested maps, and graphs model rich relationships.
+
+57
+00:05:04,428 --> 00:05:08,740
+Pick SQL for structured schemas, complex joins, and ACID.
+
+58
+00:05:08,790 --> 00:05:17,309
+Pick NoSQL for semi-structured data, rapid prototyping, or extreme scale like clickstreams, leaderboards, carts,
+
+59
+00:05:17,359 --> 00:05:18,228
+and lookups.
+
+60
+00:05:19,678 --> 00:05:27,709
+Chapter four covers distributed glue: multi-tier caching, update strategies, async queues with back pressure,
+
+61
+00:05:27,759 --> 00:05:31,713
+network protocols, security, and three bonus patterns.
+
+62
+00:05:31,763 --> 00:05:38,405
+Cache across five tiers: browser, CDN, reverse proxy, Redis or Memcached, and database.
+
+63
+00:05:38,455 --> 00:05:45,021
+Prefer object caching over query hashing, evict with LRU, and avoid local file caches.
+
+64
+00:05:45,071 --> 00:05:50,264
+Cache-aside lazy-loads on demand, taking three trips per miss with a TTL.
+
+65
+00:05:50,314 --> 00:05:56,656
+Write-through updates cache and database together for fresh reads, trading slower writes.
+
+66
+00:05:56,706 --> 00:06:02,596
+Write-behind returns fast and flushes asynchronously, risking loss on a cache crash.
+
+67
+00:06:02,646 --> 00:06:07,971
+Refresh-ahead reloads hot keys before expiry when predictions stay accurate.
+
+68
+00:06:08,021 --> 00:06:13,912
+Queues move heavy work off the request path via Redis, RabbitMQ, SQS, or Celery.
+
+69
+00:06:13,962 --> 00:06:19,928
+Add back pressure: bound queue size and return HTTP 503 with exponential backoff.
+
+70
+00:06:19,978 --> 00:06:24,098
+HTTP defines verbs with clear safety and idempotency rules.
+
+71
+00:06:24,148 --> 00:06:31,873
+Below it, TCP guarantees ordered delivery via handshakes and retries; UDP drops guarantees for low latency and
+
+72
+00:06:31,923 --> 00:06:32,721
+broadcast.
+
+73
+00:06:32,771 --> 00:06:40,440
+RPC invokes actions via Protobuf, Thrift, or Avro, great for fast internal services though tightly coupled.
+
+74
+00:06:40,490 --> 00:06:45,707
+REST exposes stateless resources via URIs and HTTP verbs for public APIs.
+
+75
+00:06:45,757 --> 00:06:53,520
+Encrypt in transit and at rest, sanitize inputs, use parameterized queries, and enforce least privilege.
+
+76
+00:06:53,570 --> 00:06:58,178
+Also master consistent hashing, MapReduce, and scatter-gather.
+
+77
+00:06:59,628 --> 00:07:07,196
+Chapter five gives you the numbers to memorize, then walks step by step through scaling an app from one box to
+
+78
+00:07:07,246 --> 00:07:08,927
+ten million users on AWS.
+
+79
+00:07:08,977 --> 00:07:15,322
+Memorize powers of two from one KB at two to the tenth to one TB at two to the fortieth.
+
+80
+00:07:15,372 --> 00:07:21,499
+At 2.5 million seconds per month, one billion monthly requests equals 400 per second.
+
+81
+00:07:21,549 --> 00:07:29,443
+Latency spans eight orders of magnitude: RAM is 100 nanoseconds, 1 MB sequential RAM is 250 microseconds, SSD is
+
+82
+00:07:29,493 --> 00:07:37,102
+four times slower, intra-datacenter round trip is half a millisecond, and transatlantic is 150 milliseconds.
+
+83
+00:07:37,152 --> 00:07:44,130
+Case one targets 10 million users, 400 writes and 40,000 reads per second, and 1 TB monthly.
+
+84
+00:07:44,180 --> 00:07:51,157
+Start at Stage zero: one EC2 box with web and MySQL, Elastic IP, Route 53, and locked ports.
+
+85
+00:07:51,207 --> 00:07:56,206
+At Users plus, move assets to S3 and MySQL to RDS in a private VPC.
+
+86
+00:07:56,256 --> 00:08:03,665
+At double plus, add ELB with SSL, split web and app servers, CloudFront CDN, and multi-AZ failover.
+
+87
+00:08:03,715 --> 00:08:11,660
+At triple plus, ease 100-to-1 reads with ElastiCache for hot queries and sessions, plus MySQL read replicas.
+
+88
+00:08:11,710 --> 00:08:17,656
+At quadruple plus, add autoscaling, DevOps automation, and six monitoring layers.
+
+89
+00:08:17,706 --> 00:08:25,751
+At quintuple plus, move cold data to Redshift, use DynamoDB where fit, shard or federate SQL writes, and offload
+
+90
+00:08:25,801 --> 00:08:29,003
+thumbnails to SQS with EC2 or Lambda workers.
+
+91
+00:08:29,053 --> 00:08:34,609
+Golden rule for every case study: never leap straight to the final diagram.
+
+92
+00:08:34,659 --> 00:08:40,738
+Benchmark, profile, fix the real bottleneck while weighing trade-offs, and repeat.
+
+93
+00:08:42,188 --> 00:08:49,953
+Chapter six applies our four steps to two classic prompts: Pastebin or Bitly, and Twitter timeline and search.
+
+94
+00:08:50,003 --> 00:08:58,046
+Pastebin saves text to a short expiring link, serves pastes, and tracks analytics; Bitly simply stores a URL.
+
+95
+00:08:58,096 --> 00:09:03,021
+Ten million monthly writes at 1.27 KB need 450 GB over three years.
+
+96
+00:09:03,071 --> 00:09:10,553
+Build links by Base62 encoding an MD5 of IP plus timestamp, taking seven characters for 62 to the seventh
+
+97
+00:09:10,603 --> 00:09:11,558
+URL-safe keys.
+
+98
+00:09:11,608 --> 00:09:16,794
+Check SQL for collisions, store text in S3, and count hits via MapReduce.
+
+99
+00:09:16,844 --> 00:09:22,053
+At scale, put a memory cache before SQL read replicas for viral spikes.
+
+100
+00:09:22,103 --> 00:09:28,645
+S3 absorbs 12.7 GB monthly, while MapReduce writes monthly stats to Redshift or BigQuery.
+
+101
+00:09:28,695 --> 00:09:31,319
+Next, Twitter timeline and search.
+
+102
+00:09:31,369 --> 00:09:39,892
+One hundred million users post 500 million tweets daily: 6,000 writes, 60,000 fanout writes, 100,000 timeline
+
+103
+00:09:39,942 --> 00:09:42,802
+reads, and 4,000 searches per second.
+
+104
+00:09:42,852 --> 00:09:50,112
+On each tweet, Fan Out writes a 17-byte entry into every follower's Redis home timeline and indexes it for
+
+105
+00:09:50,162 --> 00:09:50,940
+search.
+
+106
+00:09:50,990 --> 00:09:56,319
+Reads pull that list in constant time, then multi-get tweet and user services.
+
+107
+00:09:56,369 --> 00:10:02,343
+The bottleneck is celebrities: pushing to millions takes minutes and races replies.
+
+108
+00:10:02,393 --> 00:10:09,964
+Use a hybrid: skip push fanout for huge accounts, merge them on read, and cache only 30-day active users.
+
+109
+00:10:11,414 --> 00:10:19,258
+Chapter seven contrasts two workloads: a petabyte-scale web crawler avoiding loops, and Mint, a write-heavy
+
+110
+00:10:19,308 --> 00:10:20,808
+financial aggregator.
+
+111
+00:10:20,858 --> 00:10:24,718
+Build a web crawler from scratch without Solr or Nutch.
+
+112
+00:10:24,768 --> 00:10:32,681
+One billion links refreshed weekly equal four billion crawls per month, or two petabytes monthly and seventy-two
+
+113
+00:10:32,731 --> 00:10:37,728
+petabytes in three years, alongside forty thousand searches per second.
+
+114
+00:10:37,778 --> 00:10:44,988
+Store ranked links to crawl in a Redis sorted set and crawled links in NoSQL with page signatures.
+
+115
+00:10:45,038 --> 00:10:53,136
+Lower priority on similar signatures to break cycles, dedup with MapReduce, compare via Jaccard or cosine, and
+
+116
+00:10:53,186 --> 00:10:54,321
+obey robots.txt.
+
+117
+00:10:54,371 --> 00:11:02,291
+To scale, cache hot queries in RAM, shard and federate reverse index and document services, add a local DNS
+
+118
+00:11:02,341 --> 00:11:06,388
+cache, pool connections, and size bandwidth generously.
+
+119
+00:11:06,438 --> 00:11:14,143
+Mint.com connects thirty million financial accounts for ten million users and is ten-to-one write-heavy: five
+
+120
+00:11:14,193 --> 00:11:22,110
+billion transactions monthly equal two thousand writes and two hundred reads per second, totaling nine terabytes
+
+121
+00:11:22,160 --> 00:11:23,178
+in three years.
+
+122
+00:11:23,228 --> 00:11:25,953
+Queue slow bank syncs asynchronously.
+
+123
+00:11:26,003 --> 00:11:32,253
+A 50,000-seller dictionary fits in 12 MB of RAM, backed by a heap of user overrides.
+
+124
+00:11:32,303 --> 00:11:36,753
+Income-tier templates avoid 100 million default budget rows.
+
+125
+00:11:36,803 --> 00:11:39,865
+At scale, serve summaries via cache-aside.
+
+126
+00:11:39,915 --> 00:11:47,866
+Keep one hot month in SQL, archive older logs to S3 and Redshift, and shard or federate for 2,000 writes per
+
+127
+00:11:47,916 --> 00:11:48,755
+second.
+
+128
+00:11:50,205 --> 00:11:58,023
+Chapter eight finishes our eight solutions: social graph shortest path, a distributed query cache, and Amazon
+
+129
+00:11:58,073 --> 00:11:59,683
+sales rank by category.
+
+130
+00:11:59,733 --> 00:12:05,787
+Find the shortest path across 100 million users and 5 billion edges without a graph DB.
+
+131
+00:12:05,837 --> 00:12:12,172
+Shard users on Person Servers via a Lookup Service, tracking visited IDs externally in BFS.
+
+132
+00:12:12,222 --> 00:12:14,746
+Avoid hopping machines per friend.
+
+133
+00:12:14,796 --> 00:12:23,072
+Batch lookups per server, shard by geography, cache traversals, run bidirectional BFS, favor high-degree hubs,
+
+134
+00:12:23,122 --> 00:12:24,661
+and cap hops or time.
+
+135
+00:12:24,711 --> 00:12:30,255
+Next, cache search queries for 10 million users at 4,000 reads per second.
+
+136
+00:12:30,305 --> 00:12:37,738
+Ten billion monthly queries at 270 bytes take 2.7 TB, so build an O of 1 LRU cache with a hash map,
+
+137
+00:12:37,788 --> 00:12:39,854
+doubly-linked list, and TTL.
+
+138
+00:12:39,904 --> 00:12:47,616
+Across many machines, compare three options: per-node caches suffer low hits; full copies waste RAM; sharding
+
+139
+00:12:47,666 --> 00:12:52,601
+with consistent hashing maximizes both hit rate and memory efficiency.
+
+140
+00:12:52,651 --> 00:13:00,443
+Eighth, Amazon sales rank: 10 million products, 1,000 categories, 400 writes and 40,000 reads per second,
+
+141
+00:13:00,493 --> 00:13:01,339
+hourly.
+
+142
+00:13:01,389 --> 00:13:07,987
+A two-step MapReduce sums weekly sales, then moves quantity into the key for a free sort.
+
+143
+00:13:08,037 --> 00:13:15,916
+Write raw logs to S3 instead of running your own DFS, save ranks in indexed SQL plus Redshift, and serve 40,000
+
+144
+00:13:15,966 --> 00:13:18,416
+reads per second from memory cache.
+
+145
+00:13:19,866 --> 00:13:27,863
+Chapter nine covers all six object-oriented design solutions from the repository: Hash Map, LRU Cache, Call
+
+146
+00:13:27,913 --> 00:13:32,300
+Center, Deck of Cards, Parking Lot, and Online Chat Server.
+
+147
+00:13:32,350 --> 00:13:38,817
+For a hash map, clarify integer keys and separate chaining, ignoring resizing initially.
+
+148
+00:13:38,867 --> 00:13:46,815
+Hash modulo table size into a bucket array of lists holding Item objects, supporting set, get, and remove in
+
+149
+00:13:46,865 --> 00:13:48,444
+average constant time.
+
+150
+00:13:48,494 --> 00:13:55,199
+For an in-memory LRU cache, combine a dictionary mapping query keys to doubly-linked list nodes.
+
+151
+00:13:55,249 --> 00:14:02,798
+Store the key inside each node alongside previous and next pointers so eviction removes the tail and its map
+
+152
+00:14:02,848 --> 00:14:04,065
+entry in O of one.
+
+153
+00:14:04,115 --> 00:14:11,921
+The Call Center defines Rank and CallState enums, an abstract Employee subclassed by Operator, Supervisor, and
+
+154
+00:14:11,971 --> 00:14:18,706
+Director, and a dispatcher that escalates upward or appends to a deque when every tier is busy.
+
+155
+00:14:18,756 --> 00:14:26,426
+Deck of Cards keeps Card, Hand, and Deck generic, then extends them into BlackJackCard and BlackJackHand.
+
+156
+00:14:26,476 --> 00:14:34,515
+Face cards score ten, Aces evaluate flexibly across possible scores, and scoring picks the highest total at or
+
+157
+00:14:34,565 --> 00:14:35,765
+under twenty-one.
+
+158
+00:14:35,815 --> 00:14:44,078
+Parking Lot models levels, rows of ten spots, and an abstract Vehicle with Motorcycle, Car, and Bus subclasses.
+
+159
+00:14:44,128 --> 00:14:50,144
+Each defines can fit in spot; buses need five consecutive large spots on one row.
+
+160
+00:14:50,194 --> 00:14:58,322
+Finally, Online Chat separates UserService, User, AddRequest with RequestStatus, Message, and an abstract Chat
+
+161
+00:14:58,372 --> 00:15:01,444
+subclassed into PrivateChat and GroupChat.
+
+162
+00:15:01,494 --> 00:15:05,830
+Note that Circular Array is also listed for extra practice.
+
+163
+00:15:07,280 --> 00:15:15,211
+Finally, synthesize the whole repo: blueprints for all 23 extra interview questions, real-world systems, and
+
+164
+00:15:15,261 --> 00:15:17,353
+your interview-day checklist.
+
+165
+00:15:17,403 --> 00:15:25,402
+Storage and search: Dropbox chunks and dedups files with a watcher and metadata DB; Google Search uses inverted
+
+166
+00:15:25,452 --> 00:15:32,797
+indices and PageRank; Docs syncs via OT or CRDTs; Redis and Memcached pair RAM, LRU, and partitioning.
+
+167
+00:15:32,847 --> 00:15:40,270
+Social and messaging: Instagram serves S3 photos via CDN with sharded metadata; WhatsApp uses Erlang for
+
+168
+00:15:40,320 --> 00:15:47,527
+millions of sockets; News Feed uses hybrid fanout; Timeline denormalizes; Graph Search indexes edges.
+
+169
+00:15:47,577 --> 00:15:55,444
+Infrastructure and streaming: TinyURL uses Base62; Cloudflare pairs Anycast with edge cache; Trending Topics
+
+170
+00:15:55,494 --> 00:16:03,360
+runs sliding windows; Snowflake packs timestamp, node, and sequence in 64 bits; Top-K uses Count-Min Sketch.
+
+171
+00:16:03,410 --> 00:16:11,135
+Rounding out all 23: Recommendations use collaborative filtering; Rate Limiters use Redis token buckets; Stock
+
+172
+00:16:11,185 --> 00:16:18,415
+Exchanges pair an in-memory order book with a sequencer; plus multiplayer games and garbage collectors.
+
+173
+00:16:18,465 --> 00:16:24,155
+When studying the 17 foundational systems and 23 company stacks, skip trivia.
+
+174
+00:16:24,205 --> 00:16:30,939
+Focus on shared patterns, what each component solves, where it breaks, and lessons learned.
+
+175
+00:16:30,989 --> 00:16:39,450
+Remember our eight-point checklist: clarify scope, run math, sketch the simple path, design APIs and schema, add
+
+176
+00:16:39,500 --> 00:16:46,290
+cache and queues, scale iteratively, defend trade-offs, and cover security and monitoring.
+
+177
+00:16:46,340 --> 00:16:47,810
+Thanks for watching.

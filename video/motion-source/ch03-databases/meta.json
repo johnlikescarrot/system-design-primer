@@ -1,0 +1,9 @@
+{
+  "id": "ch03-databases",
+  "name": "Databases: SQL, Scaling & NoSQL",
+  "description": "ACID properties, master-slave & master-master replication, federation, sharding, denormalization, SQL tuning, BASE, four NoSQL models, and SQL vs NoSQL.",
+  "scenes": 8,
+  "durationSeconds": 107.704,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

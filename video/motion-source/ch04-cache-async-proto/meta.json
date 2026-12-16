@@ -1,0 +1,9 @@
+{
+  "id": "ch04-cache-async-proto",
+  "name": "Caching, Asynchronism & Protocols",
+  "description": "Cache tiers, query vs object caching, 4 cache update patterns, message & task queues, back pressure, HTTP/TCP/UDP, RPC vs REST, security & core distributed patterns.",
+  "scenes": 8,
+  "durationSeconds": 99.951,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

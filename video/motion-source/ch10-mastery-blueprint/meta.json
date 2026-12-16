@@ -1,0 +1,9 @@
+{
+  "id": "ch10-mastery-blueprint",
+  "name": "All 23 Questions & Real-World Systems",
+  "description": "Blueprints for all 23 additional system design questions, 17 foundational papers/systems, 23 company architectures, 40 engineering blogs, and the master interview checklist.",
+  "scenes": 7,
+  "durationSeconds": 101.98,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

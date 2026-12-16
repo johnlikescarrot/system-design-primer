@@ -1,0 +1,9 @@
+{
+  "id": "ch05-numbers-aws",
+  "name": "Numbers & Scaling to Millions on AWS",
+  "description": "Powers of two, QPS shortcuts, latency numbers every programmer should know, and the 6-stage iterative evolution from 1 user to 10M+ users on AWS.",
+  "scenes": 8,
+  "durationSeconds": 102.559,
+  "engine": "open-design-hyperframes",
+  "createdAt": "2026-12-16T00:00:00.000Z"
+}

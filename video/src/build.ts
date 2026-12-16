@@ -1,179 +1,550 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
-import sharp from 'sharp';
-import { scenes } from './scenes.js';
+import zlib from 'node:zlib';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { ALL_CHAPTERS, chapterNarrationText, totalSceneCount } from './data/index.ts';
+import { buildSrt, compileChapterHtml } from './renderer.ts';
+import { CaptionCue, ChapterDef, ChapterTiming, SceneTiming } from './types.ts';
 
-const ROOT = path.resolve(import.meta.dirname, '../..');
-const CACHE = path.join(ROOT, '.hyperframes-cache', 'masterclass');
-const FRAMES = path.join(CACHE, 'frames');
-const PREVIEW = process.argv.includes('--preview');
-const PLAN = PREVIEW ? scenes.slice(0, 4) : scenes;
-const OUT = PREVIEW ? path.join(CACHE, 'preview.mp4') : path.join(ROOT, 'system-design-primer-masterclass.mp4');
-const FFMPEG = path.join(ROOT, 'video', 'node_modules', '@ffmpeg-installer', 'linux-x64', 'ffmpeg');
-const W = 1280, H = 720, FPS = 30;
-const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const VIDEO_ROOT = path.resolve(__dirname, '..');
+const MOTION_ROOT = path.join(VIDEO_ROOT, 'motion-source');
+const AUDIO_ROOT = path.join(VIDEO_ROOT, 'assets', 'audio');
+const OUTPUT_ROOT = path.join(VIDEO_ROOT, 'output');
+const CHAPTER_OUT = path.join(OUTPUT_ROOT, 'chapters');
+const SNAP_OUT = path.join(VIDEO_ROOT, '.tmp', 'snapshots');
 
-function wrap(text: string, max: number): string[] {
-  const words = text.trim().split(/\s+/);
-  const lines: string[] = [];
-  let line = '';
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (next.length > max && line) { lines.push(line); line = word; }
-    else line = next;
+const FPS = 24;
+const CHARS_PER_SEC_EST = 13.8; // ~830 chars/min fallback before TTS audio is generated
+const INTRO_PAD = 0.55;
+const OUTRO_PAD = 0.85;
+
+// Exact OpenDesign HyperFrames scaffold config (nexu-io/open-design apps/daemon/src/media/hyperframes-scaffold.ts)
+const HYPERFRAMES_CONFIG = `${JSON.stringify(
+  {
+    $schema: 'https://hyperframes.heygen.com/schema/hyperframes.json',
+    registry: 'https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry',
+    paths: {
+      blocks: 'compositions',
+      components: 'compositions/components',
+      assets: 'assets',
+    },
+    media: { autoProxy: false },
+  },
+  null,
+  2,
+)}\n`;
+
+interface FontSpec {
+  pkg: string;
+  file: string;
+  family: string;
+  weight: number;
+  style: 'normal' | 'italic';
+}
+
+const FONTS: FontSpec[] = [
+  { pkg: '@fontsource/newsreader', file: 'newsreader-latin-500-italic.woff2', family: 'Newsreader', weight: 500, style: 'italic' },
+  { pkg: '@fontsource/newsreader', file: 'newsreader-latin-600-normal.woff2', family: 'Newsreader', weight: 600, style: 'normal' },
+  { pkg: '@fontsource/newsreader', file: 'newsreader-latin-700-normal.woff2', family: 'Newsreader', weight: 700, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-sans', file: 'ibm-plex-sans-latin-300-normal.woff2', family: 'IBM Plex Sans', weight: 300, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-sans', file: 'ibm-plex-sans-latin-400-normal.woff2', family: 'IBM Plex Sans', weight: 400, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-sans', file: 'ibm-plex-sans-latin-500-normal.woff2', family: 'IBM Plex Sans', weight: 500, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-sans', file: 'ibm-plex-sans-latin-600-normal.woff2', family: 'IBM Plex Sans', weight: 600, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-mono', file: 'ibm-plex-mono-latin-400-normal.woff2', family: 'IBM Plex Mono', weight: 400, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-mono', file: 'ibm-plex-mono-latin-500-normal.woff2', family: 'IBM Plex Mono', weight: 500, style: 'normal' },
+  { pkg: '@fontsource/ibm-plex-mono', file: 'ibm-plex-mono-latin-600-normal.woff2', family: 'IBM Plex Mono', weight: 600, style: 'normal' },
+];
+
+function getMediaBins(): { ffmpeg: string; ffprobe: string; binDir: string } {
+  const ffmpegPkg = require('@ffmpeg-installer/ffmpeg');
+  const ffprobePkg = require('@ffprobe-installer/ffprobe');
+  // HyperFrames refuses to execute ffmpeg/ffprobe directly from inside the project tree;
+  // symlink into /tmp/od-hf-bin so it runs cleanly on any sandbox without global apt.
+  const binDir = '/tmp/od-hf-bin';
+  fs.mkdirSync(binDir, { recursive: true });
+  const ffLink = path.join(binDir, 'ffmpeg');
+  const fpLink = path.join(binDir, 'ffprobe');
+  try { fs.unlinkSync(ffLink); } catch {}
+  try { fs.unlinkSync(fpLink); } catch {}
+  fs.symlinkSync(ffmpegPkg.path, ffLink);
+  fs.symlinkSync(ffprobePkg.path, fpLink);
+  return { ffmpeg: ffLink, ffprobe: fpLink, binDir };
+}
+
+async function ensureChromium(): Promise<{ executablePath: string; ldLibraryPath: string }> {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return { executablePath: process.env.CHROME_PATH, ldLibraryPath: process.env.LD_LIBRARY_PATH ?? '' };
   }
-  if (line) lines.push(line);
-  return lines;
-}
-function textSvg(lines: string[], x: number, y: number, size: number, color: string, weight = 400, lineHeight = Math.round(size * 1.4)): string {
-  return `<text x="${x}" y="${y}" fill="${color}" font-family="DejaVu Sans,Arial,sans-serif" font-size="${size}" font-weight="${weight}">${lines.map((line, i) => `<tspan x="${x}" dy="${i === 0 ? 0 : lineHeight}">${esc(line)}</tspan>`).join('')}</text>`;
-}
-function flowSvg(flow: string, y: number): string {
-  const parts = flow.split(/\s*(?:→|\||·)\s*/).map(s => s.trim()).filter(Boolean).slice(0, 5);
-  if (!parts.length) return '';
-  const gap = 20, left = 80, totalW = 1120;
-  const itemW = Math.min(250, (totalW - gap * (parts.length - 1)) / parts.length);
-  const used = itemW * parts.length + gap * (parts.length - 1);
-  const start = left + (totalW - used) / 2;
-  return parts.map((part, i) => {
-    const x = start + i * (itemW + gap);
-    const label = part.length > 26 ? `${part.slice(0, 24)}…` : part;
-    const connector = i < parts.length - 1 ? `<path d="M ${x + itemW + 4} ${y + 24} L ${x + itemW + gap - 6} ${y + 24}" stroke="#4edcca" stroke-width="2"/><path d="M ${x + itemW + gap - 12} ${y + 19} L ${x + itemW + gap - 6} ${y + 24} L ${x + itemW + gap - 12} ${y + 29}" fill="none" stroke="#4edcca" stroke-width="2"/>` : '';
-    return `<rect x="${x}" y="${y}" width="${itemW}" height="48" rx="12" fill="#11262e" stroke="#25515a"/><text x="${x + itemW / 2}" y="${y + 30}" fill="#d6e7e7" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" text-anchor="middle">${esc(label)}</text>${connector}`;
-  }).join('');
-}
-function sceneSvg(i: number, total: number, chapter: string, title: string, body: string, takeaway: string | undefined, flow: string | undefined, progress: number): string {
-  const titleLines = wrap(title, 36).slice(0, 2);
-  const bodyLines = wrap(body, 76).slice(0, 5);
-  const titleSize = title.length > 48 ? 43 : 50;
-  const titleBlock = textSvg(titleLines, 82, 208, titleSize, '#f3f5f3', 650, 62);
-  const bodyY = 292 + (titleLines.length - 1) * 58;
-  const bodyBlock = textSvg(bodyLines, 84, bodyY, 26, '#c4d0d0', 400, 43);
-  const diagramY = Math.min(542, bodyY + bodyLines.length * 43 + 30);
-  const flowBlock = flow ? flowSvg(flow, diagramY) : '';
-  const takeawayY = flow ? 635 : Math.min(623, bodyY + bodyLines.length * 43 + 58);
-  const takeawayBlock = takeaway ? `<rect x="80" y="${takeawayY - 31}" width="4" height="40" rx="2" fill="#ffb86d"/>${textSvg(wrap(takeaway, 91).slice(0, 1), 101, takeawayY, 21, '#ffcf9c', 600, 28)}` : '';
-  const barW = Math.round(1120 * progress);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1318"/><stop offset="0.58" stop-color="#101b22"/><stop offset="1" stop-color="#101522"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#153b3a" stop-opacity=".36"/><stop offset="1" stop-color="#153b3a" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1280" height="720" fill="url(#bg)"/><circle cx="1120" cy="115" r="390" fill="url(#glow)"/>
-    <path d="M 980 0 L 1280 0 L 1280 420 Z" fill="#17252b" opacity=".55"/><path d="M 0 645 L 335 720 L 0 720 Z" fill="#142128" opacity=".5"/>
-    <g opacity=".12" stroke="#7c9b9c" stroke-width="1"><path d="M0 120H1280M0 600H1280"/><path d="M80 0V720M1200 0V720"/></g>
-    <rect x="82" y="76" width="36" height="3" rx="2" fill="#4edcca"/><text x="132" y="84" fill="#80aaa7" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="2.2">SYSTEM DESIGN · FIELD GUIDE</text>
-    <text x="1196" y="82" fill="#90a5a7" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" text-anchor="end">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</text>
-    <text x="83" y="153" fill="#4edcca" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1.6">${esc(chapter)}</text>
-    ${titleBlock}${bodyBlock}${flowBlock}${takeawayBlock}
-    <text x="84" y="687" fill="#788b90" font-family="DejaVu Sans,Arial,sans-serif" font-size="14">A practical masterclass · requirements → architecture → trade-offs</text>
-    <text x="1196" y="687" fill="#788b90" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" text-anchor="end">${Math.round(progress * 100)}%</text>
-    <rect x="80" y="704" width="1120" height="3" rx="1.5" fill="#29383d"/><rect x="80" y="704" width="${barW}" height="3" rx="1.5" fill="#4edcca"/>
-  </svg>`;
-}
-function durationFor(words: number): number { return Math.max(8, Math.min(15, 5.5 + words / 3.05)); }
-
-async function writeAmbientWav(file: string, seconds: number): Promise<void> {
-  const sampleRate = 22050;
-  const samples = Math.ceil(seconds * sampleRate);
-  const header = Buffer.alloc(44);
-  header.write('RIFF', 0); header.writeUInt32LE(36 + samples * 2, 4); header.write('WAVE', 8);
-  header.write('fmt ', 12); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22);
-  header.writeUInt32LE(sampleRate, 24); header.writeUInt32LE(sampleRate * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34);
-  header.write('data', 36); header.writeUInt32LE(samples * 2, 40);
-  const fs = await import('node:fs');
-  const out = fs.createWriteStream(file); out.write(header);
-  const blockSamples = 8192;
-  const progression = [[110,164.81,220,261.63],[87.31,130.81,174.61,220],[98,146.83,196,246.94],[73.42,110,146.83,196]];
-  for (let start = 0; start < samples; start += blockSamples) {
-    const count = Math.min(blockSamples, samples - start), block = Buffer.alloc(count * 2);
-    for (let j = 0; j < count; j++) {
-      const t = (start + j) / sampleRate;
-      const chord = progression[Math.floor(t / 16) % progression.length];
-      const phase = (t % 16) / 16;
-      const swell = 0.48 + 0.52 * Math.sin(Math.PI * phase) ** 2;
-      const fadeIn = Math.min(1, t / 5), fadeOut = Math.min(1, (seconds - t) / 7);
-      let sample = 0;
-      for (let n = 0; n < chord.length; n++) {
-        const f = chord[n];
-        sample += Math.sin(2 * Math.PI * f * t + n * 0.32) * (0.42 / (n + 1));
-        sample += Math.sin(2 * Math.PI * f * 2 * t + n * 0.19) * (0.09 / (n + 1));
-      }
-      // A restrained, slowly swelling pad: no vocals, no abrupt transients.
-      sample = Math.max(-1, Math.min(1, sample * 0.075 * swell * fadeIn * fadeOut));
-      block.writeInt16LE(Math.round(sample * 32767), j * 2);
+  const chromium = (await import('@sparticuz/chromium')).default;
+  const execPath = await chromium.executablePath();
+  const alDir = '/tmp/od-hf-al2023';
+  const libDir = path.join(alDir, 'lib');
+  if (!fs.existsSync(libDir)) {
+    const pkgDir = path.dirname(require.resolve('@sparticuz/chromium/package.json'));
+    const brPath = path.join(pkgDir, 'bin', 'al2023.tar.br');
+    if (fs.existsSync(brPath)) {
+      fs.mkdirSync(alDir, { recursive: true });
+      const tarPath = '/tmp/od-hf-al2023.tar';
+      fs.writeFileSync(tarPath, zlib.brotliDecompressSync(fs.readFileSync(brPath)));
+      execFileSync('tar', ['-xf', tarPath, '-C', alDir]);
+      fs.unlinkSync(tarPath);
     }
-    if (!out.write(block)) await new Promise<void>(resolve => out.once('drain', resolve));
   }
-  await new Promise<void>((resolve, reject) => { out.once('error', reject); out.end(resolve); });
+  const existing = process.env.LD_LIBRARY_PATH ? `:${process.env.LD_LIBRARY_PATH}` : '';
+  return { executablePath: execPath, ldLibraryPath: `${libDir}${existing}` };
 }
-function run(command: string, args: string[]): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: ['ignore', 'inherit', 'inherit'] });
-    child.on('error', reject);
-    child.on('close', code => code === 0 ? resolve() : reject(new Error(`${path.basename(command)} exited ${code}`)));
+
+function probeDuration(ffprobe: string, filePath: string): number {
+  const out = execFileSync(ffprobe, [
+    '-v', 'error',
+    '-show_entries', 'format=duration',
+    '-of', 'default=noprint_wrappers=1:nokey=1',
+    filePath,
+  ]).toString().trim();
+  const val = parseFloat(out);
+  if (!Number.isFinite(val) || val <= 0) throw new Error(`Invalid duration for ${filePath}: ${out}`);
+  return val;
+}
+
+function detectSilences(ffmpeg: string, audioPath: string): number[] {
+  const res = spawnSync(ffmpeg, [
+    '-i', audioPath,
+    '-af', 'silencedetect=noise=-34dB:d=0.22',
+    '-f', 'null', '-',
+  ], { encoding: 'utf8' });
+  const text = `${res.stdout ?? ''}\n${res.stderr ?? ''}`;
+  const midpoints: number[] = [];
+  let lastStart: number | null = null;
+  for (const line of text.split('\n')) {
+    const ms = line.match(/silence_start:\s*([0-9.]+)/);
+    if (ms) lastStart = parseFloat(ms[1]!);
+    const me = line.match(/silence_end:\s*([0-9.]+)/);
+    if (me && lastStart !== null) {
+      const end = parseFloat(me[1]!);
+      midpoints.push((lastStart + end) / 2);
+      lastStart = null;
+    }
+  }
+  return midpoints;
+}
+
+function splitCaptionChunks(text: string, maxChars = 112): string[] {
+  const sentences = text
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const chunks: string[] = [];
+  for (const s of sentences) {
+    if (s.length <= maxChars) {
+      chunks.push(s);
+      continue;
+    }
+    const words = s.split(/\s+/);
+    let cur = '';
+    for (const w of words) {
+      if ((cur + ' ' + w).trim().length > maxChars && cur) {
+        chunks.push(cur.trim());
+        cur = w;
+      } else {
+        cur = (cur + ' ' + w).trim();
+      }
+    }
+    if (cur) chunks.push(cur.trim());
+  }
+  return chunks;
+}
+
+function snapToSilence(target: number, silences: number[], minBound: number, maxBound: number): number {
+  let best = target;
+  let bestDist = 1.15; // snap within ±1.15s to a real spoken pause
+  for (const s of silences) {
+    if (s <= minBound + 2.2 || s >= maxBound - 2.2) continue;
+    const d = Math.abs(s - target);
+    if (d < bestDist) {
+      bestDist = d;
+      best = s;
+    }
+  }
+  return best;
+}
+
+function computeChapterTiming(ch: ChapterDef, ffmpeg: string, ffprobe: string): { timing: ChapterTiming; audioPath?: string } {
+  const audioPath = path.join(AUDIO_ROOT, `${ch.slug}.mp3`);
+  const hasAudio = fs.existsSync(audioPath) && fs.statSync(audioPath).size > 1000;
+  const weights = ch.scenes.map((s) => {
+    const base = s.narration.trim().length;
+    const punct = (s.narration.match(/[.!?]/g) ?? []).length * 6 + (s.narration.match(/[,;:—]/g) ?? []).length * 3;
+    return Math.max(40, base + punct);
   });
+  const totalWeight = weights.reduce((a, b) => a + b, 0);
+  const audioDuration = hasAudio ? probeDuration(ffprobe, audioPath) : Math.max(25, chapterNarrationText(ch).length / CHARS_PER_SEC_EST);
+  const silences = hasAudio ? detectSilences(ffmpeg, audioPath) : [];
+
+  // Compute raw boundary timestamps inside [0, audioDuration]
+  const rawBounds: number[] = [0];
+  let acc = 0;
+  for (let i = 0; i < ch.scenes.length - 1; i++) {
+    acc += weights[i]!;
+    rawBounds.push((acc / totalWeight) * audioDuration);
+  }
+  rawBounds.push(audioDuration);
+
+  // Snap internal boundaries to nearest spoken silence
+  const snapped: number[] = [0];
+  for (let i = 1; i < rawBounds.length - 1; i++) {
+    const prev = snapped[i - 1]!;
+    const next = rawBounds[i + 1]!;
+    snapped.push(snapToSilence(rawBounds[i]!, silences, prev, next));
+  }
+  snapped.push(audioDuration);
+
+  const totalDuration = INTRO_PAD + audioDuration + OUTRO_PAD;
+  const scenes: SceneTiming[] = ch.scenes.map((scene, i) => {
+    const speechStart = INTRO_PAD + snapped[i]!;
+    const speechEnd = INTRO_PAD + snapped[i + 1]!;
+    const start = i === 0 ? 0 : speechStart;
+    const end = i === ch.scenes.length - 1 ? totalDuration : speechEnd;
+    const duration = Math.max(1.5, end - start);
+
+    const chunks = splitCaptionChunks(scene.narration);
+    const cWeights = chunks.map((c) => Math.max(12, c.length));
+    const cSum = cWeights.reduce((a, b) => a + b, 0) || 1;
+    const speechLen = Math.max(0.5, speechEnd - speechStart);
+    const captions: CaptionCue[] = [];
+    let ct = speechStart;
+    chunks.forEach((txt, ci) => {
+      const cd = (cWeights[ci]! / cSum) * speechLen;
+      captions.push({ sceneId: scene.id, index: ci, start: ct, end: ct + cd - 0.05, text: txt });
+      ct += cd;
+    });
+    return { sceneId: scene.id, start, duration, captions };
+  });
+
+  return {
+    audioPath: hasAudio ? audioPath : undefined,
+    timing: {
+      chapterSlug: ch.slug,
+      audioDuration,
+      audioOffset: INTRO_PAD,
+      totalDuration,
+      scenes,
+    },
+  };
 }
 
-async function main(): Promise<void> {
-  if (!FFMPEG) throw new Error('FFmpeg executable is missing. Run npm ci in video/.');
-  await mkdir(FRAMES, { recursive: true });
-  const durations: number[] = [];
-  const clipImages: string[] = [];
-  const imageHtml: string[] = [];
-  let cursor = 0;
-  for (let i = 0; i < PLAN.length; i++) {
-    const s = PLAN[i];
-    const words = `${s.title} ${s.body} ${s.takeaway ?? ''}`.trim().split(/\s+/).length;
-    const duration = durationFor(words); durations.push(duration);
-    const rel = `frames/scene-${String(i + 1).padStart(3, '0')}.png`;
-    const imagePath = path.join(CACHE, rel); clipImages.push(imagePath);
-    const svg = sceneSvg(i, PLAN.length, s.chapter, s.title, s.body, s.takeaway, s.flow, (i + 1) / PLAN.length);
-    await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(imagePath);
-    imageHtml.push(`<img class="clip" alt="${esc(s.title)}" src="${rel}" data-start="${cursor.toFixed(2)}" data-duration="${duration.toFixed(2)}" data-track-index="0" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;opacity:0"/>`);
-    cursor += duration;
+function buildFontFacesAndCopy(targetFontsDir: string): string {
+  fs.mkdirSync(targetFontsDir, { recursive: true });
+  const rules: string[] = [];
+  for (const f of FONTS) {
+    const pkgDir = path.dirname(require.resolve(`${f.pkg}/package.json`));
+    const src = path.join(pkgDir, 'files', f.file);
+    const dst = path.join(targetFontsDir, f.file);
+    if (!fs.existsSync(dst)) fs.copyFileSync(src, dst);
+    rules.push(
+      `@font-face { font-family: '${f.family}'; font-style: ${f.style}; font-weight: ${f.weight}; font-display: block; src: url('./fonts/${f.file}') format('woff2'); }`,
+    );
   }
-  const totalSeconds = cursor;
-  let transcriptTime = 0;
-  const transcript = ['# System Design Masterclass — transcript', '', 'On-screen lesson text; original ambient instrumental score; no spoken narration.', ''] as string[];
-  for (const scene of scenes) {
-    const words = `${scene.title} ${scene.body} ${scene.takeaway ?? ''}`.trim().split(/\s+/).length;
-    const duration = durationFor(words);
-    const stamp = (seconds: number) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-    transcript.push(`## ${stamp(transcriptTime)} · ${scene.chapter} — ${scene.title}`, '', scene.body);
-    if (scene.takeaway) transcript.push('', `**Key idea:** ${scene.takeaway}`);
-    transcript.push('');
-    transcriptTime += duration;
-  }
-  await writeFile(path.join(ROOT, 'video', 'masterclass-transcript.md'), transcript.join('\n'));
-  const timeline = imageHtml.map((img, i) => {
-    const start = durations.slice(0, i).reduce((a, b) => a + b, 0);
-    const selector = `".clip:nth-of-type(${i + 1})"`;
-    const exit = start + durations[i] - 0.34;
-    return `tl.fromTo(${selector}, { opacity: 0, scale: 1.015 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, ${start.toFixed(2)});tl.to(${selector}, { opacity: 0, duration: 0.34, ease: "none" }, ${exit.toFixed(2)});`;
-  }).join('\n');
-  const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1280,height=720"/><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0b1318}#root{width:1280px;height:720px;position:relative}.clip{transform-origin:center}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="${totalSeconds.toFixed(3)}" data-width="1280" data-height="720">${imageHtml.join('\n')}</div><script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});${timeline}window.__timelines["main"]=tl;tl.seek(0);</script></body></html>`;
-  await writeFile(path.join(CACHE, 'index.html'), html);
-  await writeFile(path.join(CACHE, 'meta.json'), JSON.stringify({ title: 'System Design Masterclass', durationSeconds: totalSeconds, width: W, height: H, fps: FPS, source: 'TypeScript scene script; HyperFrames-compatible HTML timeline' }, null, 2));
-  await writeFile(path.join(CACHE, 'hyperframes.json'), JSON.stringify({ version: 1, composition: 'main', width: W, height: H, fps: FPS, durationSeconds: Number(totalSeconds.toFixed(3)), render: { format: 'mp4', videoCodec: 'h264', audioCodec: 'aac' }, assets: clipImages.map(p => path.relative(CACHE, p)) }, null, 2));
-  const wav = path.join(CACHE, 'ambient.wav');
-  const roundedDuration = Math.round(totalSeconds);
-  console.log(`Rendered ${PLAN.length} original SVG lesson cards; ${Math.floor(roundedDuration / 60)} min ${roundedDuration % 60} sec.`);
-  await writeAmbientWav(wav, totalSeconds);
-
-  const filters: string[] = [];
-  const labels: string[] = [];
-  for (let i = 0; i < PLAN.length; i++) {
-    const frames = Math.round(durations[i] * FPS);
-    const lab = `v${i}`; labels.push(`[${lab}]`);
-    const outFadeStart = Math.max(0, durations[i] - 0.38);
-    filters.push(`[${i}:v]scale=${W}:${H},zoompan=z='min(1.025,1+on*0.000025)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},trim=end_frame=${frames},setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.32,fade=t=out:st=${outFadeStart.toFixed(2)}:d=0.32,format=yuv420p[${lab}]`);
-  }
-  filters.push(`${labels.join('')}concat=n=${PLAN.length}:v=1:a=0[vout]`);
-  const args: string[] = ['-hide_banner', '-loglevel', 'error', '-nostats', '-y'];
-  for (let i = 0; i < clipImages.length; i++) args.push('-loop', '1', '-framerate', String(FPS), '-t', durations[i].toFixed(3), '-i', clipImages[i]);
-  args.push('-i', wav, '-filter_complex', filters.join(';'), '-map', '[vout]', '-map', `${PLAN.length}:a:0`, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', OUT);
-  console.log('Encoding MP4 (subtle motion, gentle original ambient score)...');
-  await run(FFMPEG, args);
-  console.log(`Finished: ${OUT} (${(totalSeconds / 60).toFixed(1)} min, ${PLAN.length} scenes).`);
+  return rules.join('\n');
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+function checkScripts(): boolean {
+  let ok = true;
+  let totalChars = 0;
+  console.log(`\nChecking narration scripts across ${ALL_CHAPTERS.length} chapters (${totalSceneCount()} scenes):`);
+  for (const ch of ALL_CHAPTERS) {
+    const text = chapterNarrationText(ch);
+    const len = text.length;
+    totalChars += len;
+    const status = len <= 1500 ? 'OK' : 'TOO LONG (>1500)';
+    if (len > 1500) ok = false;
+    const estSec = Math.round(len / CHARS_PER_SEC_EST);
+    const words = text.split(/\s+/).length;
+    console.log(`  ${ch.slug.padEnd(24)} ${String(ch.scenes.length).padStart(2)} scenes | ${String(words).padStart(3)} words | ${String(len).padStart(4)} chars | ~${String(estSec).padStart(3)}s | ${status}`);
+  }
+  console.log(`  TOTAL: ${totalChars} chars (~${(totalChars / CHARS_PER_SEC_EST / 60).toFixed(1)} min estimated)\n`);
+  return ok;
+}
+
+function compileAll(): ChapterTiming[] {
+  const { ffmpeg, ffprobe } = getMediaBins();
+  fs.mkdirSync(MOTION_ROOT, { recursive: true });
+  fs.mkdirSync(CHAPTER_OUT, { recursive: true });
+  const gsapSrc = require.resolve('gsap/dist/gsap.min.js');
+  const totalAll = totalSceneCount();
+  const timings: ChapterTiming[] = [];
+  let scenesBefore = 0;
+
+  for (const ch of ALL_CHAPTERS) {
+    const { timing, audioPath } = computeChapterTiming(ch, ffmpeg, ffprobe);
+    timings.push(timing);
+    const compDir = path.join(MOTION_ROOT, ch.slug);
+    fs.mkdirSync(compDir, { recursive: true });
+
+    const fontFacesCss = buildFontFacesAndCopy(path.join(compDir, 'fonts'));
+    fs.copyFileSync(gsapSrc, path.join(compDir, 'gsap.min.js'));
+
+    let audioFilename: string | undefined;
+    if (audioPath) {
+      audioFilename = 'narration.mp3';
+      fs.copyFileSync(audioPath, path.join(compDir, audioFilename));
+    }
+
+    const html = compileChapterHtml({
+      chapter: ch,
+      timing,
+      totalChapters: ALL_CHAPTERS.length,
+      totalScenesBefore: scenesBefore,
+      totalScenesAll: totalAll,
+      fontFacesCss,
+      audioFilename,
+      fps: FPS,
+    });
+
+    fs.writeFileSync(path.join(compDir, 'hyperframes.json'), HYPERFRAMES_CONFIG, 'utf8');
+    fs.writeFileSync(
+      path.join(compDir, 'meta.json'),
+      `${JSON.stringify({ id: ch.slug, name: ch.title, description: ch.description, scenes: ch.scenes.length, durationSeconds: Number(timing.totalDuration.toFixed(3)), engine: 'open-design-hyperframes', createdAt: '2026-12-16T00:00:00.000Z' }, null, 2)}\n`,
+      'utf8',
+    );
+    fs.writeFileSync(path.join(compDir, 'index.html'), html, 'utf8');
+
+    // Per-chapter SRT subtitles
+    fs.writeFileSync(path.join(CHAPTER_OUT, `${ch.slug}.srt`), buildSrt([{ offset: 0, timing }]), 'utf8');
+
+    scenesBefore += ch.scenes.length;
+    console.log(`  compiled motion-source/${ch.slug}/ (${ch.scenes.length} scenes, ${timing.totalDuration.toFixed(1)}s, audio=${Boolean(audioPath)})`);
+  }
+
+  // Master SRT + manifest
+  let offset = 0;
+  const masterEntries = timings.map((t) => {
+    const e = { offset, timing: t };
+    offset += t.totalDuration;
+    return e;
+  });
+  fs.writeFileSync(path.join(OUTPUT_ROOT, 'system-design-primer-complete.srt'), buildSrt(masterEntries), 'utf8');
+  fs.writeFileSync(path.join(OUTPUT_ROOT, 'timings.json'), JSON.stringify(timings, null, 2), 'utf8');
+  console.log(`\nTotal compiled duration: ${offset.toFixed(1)}s (${(offset / 60).toFixed(2)} min)`);
+  return timings;
+}
+
+function runLint(filterSlugs?: string[]) {
+  const hfBin = path.join(VIDEO_ROOT, 'node_modules', '.bin', 'hyperframes');
+  let errors = 0;
+  for (const ch of ALL_CHAPTERS) {
+    if (filterSlugs && !filterSlugs.includes(ch.slug) && !filterSlugs.includes(String(ch.index).padStart(2, '0'))) continue;
+    const compDir = path.join(MOTION_ROOT, ch.slug);
+    const res = spawnSync(hfBin, ['lint', compDir], {
+      cwd: VIDEO_ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, HYPERFRAMES_TELEMETRY: '0' },
+    });
+    const out = `${res.stdout ?? ''}${res.stderr ?? ''}`.trim();
+    const first = out.split('\n').slice(0, 6).join(' | ');
+    console.log(`  lint ${ch.slug}: exit=${res.status} :: ${first}`);
+    if (res.status !== 0) errors += 1;
+  }
+  if (errors > 0) process.exitCode = 1;
+}
+
+async function renderChapters(filterSlugs?: string[]) {
+  const { binDir, ffprobe } = getMediaBins();
+  const { executablePath, ldLibraryPath } = await ensureChromium();
+  const hfBin = path.join(VIDEO_ROOT, 'node_modules', '.bin', 'hyperframes');
+  fs.mkdirSync(CHAPTER_OUT, { recursive: true });
+
+  const env = {
+    ...process.env,
+    HYPERFRAMES_TELEMETRY: '0',
+    PATH: `${binDir}:${process.env.PATH ?? ''}`,
+    LD_LIBRARY_PATH: ldLibraryPath,
+    PUPPETEER_EXECUTABLE_PATH: executablePath,
+    CHROME_PATH: executablePath,
+  };
+
+  for (const ch of ALL_CHAPTERS) {
+    if (filterSlugs && !filterSlugs.includes(ch.slug) && !filterSlugs.includes(String(ch.index).padStart(2, '0'))) continue;
+    const compDir = path.join(MOTION_ROOT, ch.slug);
+    const outMp4 = path.join(CHAPTER_OUT, `${ch.slug}.mp4`);
+    console.log(`\n▶ Rendering ${ch.slug} → ${path.relative(VIDEO_ROOT, outMp4)}`);
+    const t0 = Date.now();
+    const res = spawnSync(
+      hfBin,
+      [
+        'render',
+        compDir,
+        '-o', outMp4,
+        '-f', String(FPS),
+        '-q', 'standard',
+        '--no-browser-gpu',
+        '--low-memory-mode',
+        '--frames-cache-dir', 'off',
+      ],
+      { cwd: VIDEO_ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' },
+    );
+    const combined = `${res.stdout ?? ''}\n${res.stderr ?? ''}`;
+    if (res.status !== 0 || !fs.existsSync(outMp4)) {
+      console.error(combined.slice(-3000));
+      throw new Error(`Render failed for ${ch.slug} (exit ${res.status})`);
+    }
+    const stat = fs.statSync(outMp4);
+    const dur = probeDuration(ffprobe, outMp4);
+    const dedup = combined.match(/\[static-dedup\][^\n]*/)?.[0] ?? '';
+    console.log(`  ✓ ${ch.slug}.mp4 — ${(stat.size / 1024 / 1024).toFixed(2)} MB · ${dur.toFixed(2)}s · elapsed ${((Date.now() - t0) / 1000).toFixed(1)}s ${dedup}`);
+  }
+}
+
+function assembleMaster() {
+  const { ffmpeg, ffprobe } = getMediaBins();
+  fs.mkdirSync(path.join(VIDEO_ROOT, '.tmp'), { recursive: true });
+  const listPath = path.join(VIDEO_ROOT, '.tmp', 'concat.txt');
+  const metaPath = path.join(VIDEO_ROOT, '.tmp', 'ffmetadata.txt');
+  const masterMp4 = path.join(OUTPUT_ROOT, 'system-design-primer-complete.mp4');
+  const masterSrt = path.join(OUTPUT_ROOT, 'system-design-primer-complete.srt');
+
+  const lines: string[] = [];
+  const meta: string[] = [
+    ';FFMETADATA1',
+    'title=The System Design Primer — Complete Tutorial',
+    'artist=Based on Donne Martin (CC BY 4.0) · OpenDesign HyperFrames',
+    'comment=10 Chapters · 73 Scenes · 1920x1080 24fps H.264/AAC',
+  ];
+
+  let cursorMs = 0;
+  const chapterInfos: { slug: string; title: string; file: string; bytes: number; mb: number; durationSec: number; startSec: number; scenes: number }[] = [];
+
+  for (const ch of ALL_CHAPTERS) {
+    const p = path.join(CHAPTER_OUT, `${ch.slug}.mp4`);
+    if (!fs.existsSync(p)) throw new Error(`Missing rendered chapter: ${p}`);
+    const dur = probeDuration(ffprobe, p);
+    const bytes = fs.statSync(p).size;
+    const durMs = Math.round(dur * 1000);
+    lines.push(`file '${p.replace(/'/g, "'\\''")}'`);
+    meta.push('[CHAPTER]');
+    meta.push('TIMEBASE=1/1000');
+    meta.push(`START=${cursorMs}`);
+    meta.push(`END=${cursorMs + durMs}`);
+    meta.push(`title=Ch ${String(ch.index).padStart(2, '0')}: ${ch.title}`);
+    chapterInfos.push({
+      slug: ch.slug,
+      title: ch.title,
+      file: `video/output/chapters/${ch.slug}.mp4`,
+      bytes,
+      mb: Number((bytes / 1024 / 1024).toFixed(3)),
+      durationSec: Number(dur.toFixed(3)),
+      startSec: Number((cursorMs / 1000).toFixed(3)),
+      scenes: ch.scenes.length,
+    });
+    cursorMs += durMs;
+  }
+
+  fs.writeFileSync(listPath, lines.join('\n') + '\n', 'utf8');
+  fs.writeFileSync(metaPath, meta.join('\n') + '\n', 'utf8');
+
+  const args = [
+    '-y',
+    '-f', 'concat', '-safe', '0', '-i', listPath,
+    '-i', metaPath,
+  ];
+  if (fs.existsSync(masterSrt)) {
+    args.push('-i', masterSrt);
+    args.push('-map', '0:v:0', '-map', '0:a?', '-map', '2:s:0', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');
+  } else {
+    args.push('-map', '0:v:0', '-map', '0:a?');
+  }
+  args.push(
+    '-map_metadata', '1',
+    '-map_chapters', '1',
+    '-c:v', 'copy',
+    '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '48000',
+    '-movflags', '+faststart',
+    masterMp4,
+  );
+  execFileSync(ffmpeg, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+
+  const mBytes = fs.statSync(masterMp4).size;
+  const mDur = probeDuration(ffprobe, masterMp4);
+  const allVideos = [
+    { file: 'video/output/system-design-primer-complete.mp4', bytes: mBytes, mb: Number((mBytes / 1024 / 1024).toFixed(3)), durationSec: Number(mDur.toFixed(3)) },
+    ...chapterInfos.map((c) => ({ file: c.file, bytes: c.bytes, mb: c.mb, durationSec: c.durationSec })),
+  ].sort((a, b) => b.bytes - a.bytes);
+
+  const manifest = {
+    title: 'The System Design Primer — Complete Tutorial',
+    engine: 'TypeScript + OpenDesign HyperFrames (nexu-io/open-design)',
+    resolution: '1920x1080',
+    fps: FPS,
+    totalScenes: totalSceneCount(),
+    totalDurationSec: Number(mDur.toFixed(3)),
+    master: { file: 'video/output/system-design-primer-complete.mp4', bytes: mBytes, mb: Number((mBytes / 1024 / 1024).toFixed(3)) },
+    chapters: chapterInfos,
+    videosSortedBySizeDesc: allVideos,
+  };
+  fs.writeFileSync(path.join(OUTPUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+  console.log(`\n✓ Master assembled: ${masterMp4}`);
+  console.log(`  Size: ${(mBytes / 1024 / 1024).toFixed(2)} MB · Duration: ${mDur.toFixed(2)}s (${(mDur / 60).toFixed(2)} min)`);
+  console.log('\nAll MP4 files sorted largest → smallest:');
+  for (const v of allVideos) {
+    console.log(`  ${v.mb.toFixed(2).padStart(6)} MB  (${v.durationSec.toFixed(1).padStart(6)}s)  ${v.file}`);
+  }
+}
+
+function captureSnapshots(filterSlugs?: string[]) {
+  const { ffmpeg } = getMediaBins();
+  fs.mkdirSync(SNAP_OUT, { recursive: true });
+  const timings: ChapterTiming[] = JSON.parse(fs.readFileSync(path.join(OUTPUT_ROOT, 'timings.json'), 'utf8'));
+  for (const ch of ALL_CHAPTERS) {
+    if (filterSlugs && !filterSlugs.includes(ch.slug) && !filterSlugs.includes(String(ch.index).padStart(2, '0'))) continue;
+    const mp4 = path.join(CHAPTER_OUT, `${ch.slug}.mp4`);
+    const t = timings.find((x) => x.chapterSlug === ch.slug);
+    if (!fs.existsSync(mp4) || !t) continue;
+    // Capture mid-point of every scene (and create a 3x3 contact sheet per chapter)
+    const picks = t.scenes.map((s) => (s.start + s.duration * 0.55).toFixed(2));
+    const singleDir = path.join(SNAP_OUT, ch.slug);
+    fs.mkdirSync(singleDir, { recursive: true });
+    picks.forEach((sec, i) => {
+      const out = path.join(singleDir, `s${String(i + 1).padStart(2, '0')}.png`);
+      spawnSync(ffmpeg, ['-y', '-ss', sec, '-i', mp4, '-frames:v', '1', '-vf', 'scale=640:-1', out], { stdio: 'ignore' });
+    });
+    const sheet = path.join(SNAP_OUT, `${ch.slug}-sheet.png`);
+    spawnSync(ffmpeg, ['-y', '-i', path.join(singleDir, 's%02d.png'), '-vf', 'tile=3x3:padding=8:margin=8:color=#05080d', '-frames:v', '1', sheet], { stdio: 'ignore' });
+    console.log(`  snapshot sheet: ${sheet}`);
+  }
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const onlyArg = args.find((a) => a.startsWith('--only='));
+  const filter = onlyArg ? onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean) : undefined;
+
+  if (args.includes('--check-scripts') || args.length === 0) {
+    const ok = checkScripts();
+    if (!ok && args.length === 1) process.exit(1);
+  }
+  if (args.includes('--compile')) {
+    compileAll();
+  }
+  if (args.includes('--lint')) {
+    runLint(filter);
+  }
+  if (args.includes('--render')) {
+    await renderChapters(filter);
+  }
+  if (args.includes('--assemble')) {
+    assembleMaster();
+  }
+  if (args.includes('--snapshots')) {
+    captureSnapshots(filter);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
