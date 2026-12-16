@@ -1,14 +1,16 @@
 {
-  "name": "video",
+  "name": "system-design-masterclass",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Reproducible chaptered masterclass with OpenDesign-compatible HTML and offline MP4 export",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsx build.ts",
+    "test": "tsx --test tests.ts",
+    "typecheck": "tsc --noEmit",
+    "coverage": "tsx coverage.ts"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "CC-BY-4.0",
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.6.12",
@@ -16,5 +18,7 @@
     "gsap": "3.15.1",
     "tsx": "4.23.16",
     "typescript": "7.0.2"
-  }
+  },
+  "private": true,
+  "type": "module"
 }
