@@ -7313,2745 +7313,2745 @@ This decomposition turns a vague messaging problem into explicit state
 transitions that can be observed, tested, and repaired.
 
 1829
-01:53:32.133 --> 01:53:37.666
+01:53:32.133 --> 01:53:36.899
 A file or media service has a control plane for metadata and authorization
 
 1830
-01:53:37.666 --> 01:53:40.133
+01:53:36.899 --> 01:53:39.024
 and a data plane for large bytes.
 
 1831
-01:53:40.253 --> 01:53:44.458
+01:53:39.144 --> 01:53:43.830
 The application can authorize a bounded direct upload to object storage,
 
 1832
-01:53:44.458 --> 01:53:48.253
+01:53:43.830 --> 01:53:48.061
 then validate completion before publishing a visible file record.
 
 1833
-01:53:48.373 --> 01:53:53.516
+01:53:48.181 --> 01:53:52.661
 Do not proxy every gigabyte through a small API fleet unless the product
 
 1834
-01:53:53.516 --> 01:53:54.373
+01:53:52.661 --> 01:53:53.408
 requires it.
 
 1835
-01:53:54.493 --> 01:53:58.863
+01:53:53.528 --> 01:53:58.693
 Bind upload authority to the intended object, size, content policy, and
 
 1836
-01:53:58.863 --> 01:53:59.293
+01:53:58.693 --> 01:53:59.203
 expiry.
 
 1837
-01:53:59.413 --> 01:54:03.413
+01:53:59.323 --> 01:54:03.248
 A failed client may leave incomplete uploads, so define cleanup.
 
 1838
-01:54:03.533 --> 01:54:08.724
+01:54:03.368 --> 01:54:08.298
 Keep a versioned object identity distinct from the human filename, which can
 
 1839
-01:54:08.724 --> 01:54:11.933
+01:54:08.298 --> 01:54:11.347
 change and is not a safe storage ownership key.
 
 1840
-01:54:13.550 --> 01:54:18.516
+01:54:12.967 --> 01:54:17.769
 A sync client compares local state with a server-side change log using a
 
 1841
-01:54:18.516 --> 01:54:19.550
+01:54:17.769 --> 01:54:18.769
 durable cursor.
 
 1842
-01:54:19.670 --> 01:54:23.311
+01:54:18.889 --> 01:54:23.674
 Metadata includes file identity, parent, version, content reference, and
 
 1843
-01:54:23.311 --> 01:54:24.070
+01:54:23.674 --> 01:54:24.671
 deletion state.
 
 1844
-01:54:24.190 --> 01:54:28.211
+01:54:24.791 --> 01:54:29.574
 Conditional writes against an expected version prevent silently overwriting
 
 1845
-01:54:28.211 --> 01:54:29.390
+01:54:29.574 --> 01:54:30.977
 a newer remote change.
 
 1846
-01:54:29.510 --> 01:54:33.920
+01:54:31.097 --> 01:54:35.914
 If two offline clients edit the same file, choose a documented conflict
 
 1847
-01:54:33.920 --> 01:54:38.516
+01:54:35.914 --> 01:54:40.935
 behavior: keep both versions, prompt for merge, or apply a format-specific
 
 1848
-01:54:38.516 --> 01:54:39.510
+01:54:40.935 --> 01:54:42.020
 merge algorithm.
 
 1849
-01:54:39.630 --> 01:54:44.141
+01:54:42.140 --> 01:54:46.396
 Deletion tombstones must remain long enough for offline clients to learn
 
 1850
-01:54:44.141 --> 01:54:44.830
+01:54:46.396 --> 01:54:47.047
 about them.
 
 1851
-01:54:44.950 --> 01:54:48.550
+01:54:47.167 --> 01:54:50.943
 A full rescan provides recovery when a cursor expires.
 
 1852
-01:54:48.670 --> 01:54:52.635
+01:54:51.063 --> 01:54:56.091
 File synchronization is not solved by uploading bytes; the difficult part is
 
 1853
-01:54:52.635 --> 01:54:55.870
+01:54:56.091 --> 01:55:00.193
 reconciling histories across intermittently connected devices.
 
 1854
-01:54:57.508 --> 01:55:02.323
+01:55:01.800 --> 01:55:06.738
 Chunking lets a client resume uploads and reuse unchanged portions of large
 
 1855
-01:55:02.323 --> 01:55:02.708
+01:55:06.738 --> 01:55:07.133
 files.
 
 1856
-01:55:02.828 --> 01:55:06.670
+01:55:07.253 --> 01:55:11.939
 Fixed-size chunks are simple, while content-defined chunking can preserve
 
 1857
-01:55:06.670 --> 01:55:08.828
+01:55:11.939 --> 01:55:14.571
 reuse after inserted bytes shift offsets.
 
 1858
-01:55:08.948 --> 01:55:12.548
+01:55:14.691 --> 01:55:18.083
 A manifest lists ordered chunks and their integrity hashes.
 
 1859
-01:55:12.668 --> 01:55:15.868
+01:55:18.203 --> 01:55:22.043
 Verify uploaded data before trusting a client-supplied hash.
 
 1860
-01:55:15.988 --> 01:55:19.774
+01:55:22.163 --> 01:55:26.806
 Deduplication saves space but introduces reference counting, garbage
 
 1861
-01:55:19.774 --> 01:55:24.005
+01:55:26.806 --> 01:55:31.996
 collection, privacy concerns, and side channels if one user's upload reveals
 
 1862
-01:55:24.005 --> 01:55:26.788
+01:55:31.996 --> 01:55:35.411
 that another user already stored the same content.
 
 1863
-01:55:26.908 --> 01:55:29.708
+01:55:35.531 --> 01:55:38.560
 Define the deduplication scope and ownership checks.
 
 1864
-01:55:29.828 --> 01:55:34.659
+01:55:38.680 --> 01:55:43.317
 Garbage collection must not delete a chunk still referenced by a valid file
 
 1865
-01:55:34.659 --> 01:55:37.428
+01:55:43.317 --> 01:55:45.976
 version or an in-progress committed upload.
 
 1866
-01:55:39.050 --> 01:55:42.805
+01:55:47.592 --> 01:55:52.742
 Photos and videos need processing after upload: metadata extraction, content
 
 1867
-01:55:42.805 --> 01:55:46.116
+01:55:52.742 --> 01:55:57.282
 validation, malware or policy checks where appropriate, thumbnails,
 
 1868
-01:55:46.116 --> 01:55:47.450
+01:55:57.282 --> 01:55:59.112
 transcoding, and packaging.
 
 1869
-01:55:47.570 --> 01:55:52.331
+01:55:59.232 --> 01:56:04.276
 Model this as a durable workflow or directed acyclic graph with versioned
 
 1870
-01:55:52.331 --> 01:55:53.570
+01:56:04.276 --> 01:56:05.589
 inputs and outputs.
 
 1871
-01:55:53.690 --> 01:55:57.813
+01:56:05.709 --> 01:56:10.216
 A rendition identifier should include the source version and processing
 
 1872
-01:55:57.813 --> 01:56:00.890
+01:56:10.216 --> 01:56:13.581
 recipe so retries do not overwrite unrelated results.
 
 1873
-01:56:01.010 --> 01:56:05.410
+01:56:13.701 --> 01:56:17.242
 Publish only the states that are ready under the product policy.
 
 1874
-01:56:05.530 --> 01:56:09.130
+01:56:17.362 --> 01:56:21.330
 Keep failed or suspicious assets quarantined from public serving.
 
 1875
-01:56:09.250 --> 01:56:13.059
+01:56:21.450 --> 01:56:26.292
 CPU-intensive processing scales differently from metadata requests; bound
 
 1876
-01:56:13.059 --> 01:56:14.050
+01:56:26.292 --> 01:56:27.552
 its queue and cost.
 
 1877
-01:56:14.170 --> 01:56:19.273
+01:56:27.672 --> 01:56:32.374
 Reprocessing after a codec or policy update should be a planned operation
 
 1878
-01:56:19.273 --> 01:56:21.370
+01:56:32.374 --> 01:56:34.306
 rather than an ad hoc rewrite.
 
 1879
-01:56:23.008 --> 01:56:26.756
+01:56:35.925 --> 01:56:40.616
 On-demand video commonly uses a manifest and segmented adaptive-bitrate
 
 1880
-01:56:26.756 --> 01:56:30.608
+01:56:40.616 --> 01:56:45.440
 renditions so clients can switch quality according to network conditions.
 
 1881
-01:56:30.728 --> 01:56:34.388
+01:56:45.560 --> 01:56:50.035
 The exact codec and packaging choices depend on supported devices,
 
 1882
-01:56:34.388 --> 01:56:36.328
+01:56:50.035 --> 01:56:52.408
 licensing, and product constraints.
 
 1883
-01:56:36.448 --> 01:56:40.620
+01:56:52.528 --> 01:56:57.439
 Estimate egress from concurrent viewers or total watch time multiplied by
 
 1884
-01:56:40.620 --> 01:56:41.648
+01:56:57.439 --> 01:56:58.650
 delivered bitrate.
 
 1885
-01:56:41.768 --> 01:56:46.168
+01:56:58.770 --> 01:57:03.378
 A small number of popular uploads can generate enormous delivery traffic.
 
 1886
-01:56:46.288 --> 01:56:50.762
+01:57:03.498 --> 01:57:08.172
 Cache immutable segments at the edge, protect origin access, and use signed
 
 1887
-01:56:50.762 --> 01:56:53.088
+01:57:08.172 --> 01:57:10.602
 authorization where content is private.
 
 1888
-01:56:53.208 --> 01:56:56.777
+01:57:10.722 --> 01:57:15.688
 Live streaming adds ingest, packaging latency, regional distribution, and
 
 1889
-01:56:56.777 --> 01:56:57.608
+01:57:15.688 --> 01:57:16.845
 failure recovery.
 
 1890
-01:56:57.728 --> 01:57:01.662
+01:57:16.965 --> 01:57:21.753
 Do not confuse object-storage durability with the end-to-end availability of
 
 1891
-01:57:01.662 --> 01:57:02.128
+01:57:21.753 --> 01:57:22.320
 playback.
 
 1892
-01:57:03.758 --> 01:57:08.558
+01:57:23.925 --> 01:57:27.914
 A user deletes a private file that was shared with three collaborators.
 
 1893
-01:57:08.678 --> 01:57:13.255
+01:57:28.034 --> 01:57:32.672
 Define whether the action deletes only their reference, revokes a share, or
 
 1894
-01:57:13.255 --> 01:57:15.878
+01:57:32.672 --> 01:57:35.330
 removes the underlying object for everyone.
 
 1895
-01:57:15.998 --> 01:57:20.341
+01:57:35.450 --> 01:57:40.448
 Update metadata and authorization, propagate tombstones to sync clients, and
 
 1896
-01:57:20.341 --> 01:57:23.598
+01:57:40.448 --> 01:57:44.197
 expire or revoke serving paths according to the contract.
 
 1897
-01:57:23.718 --> 01:57:27.738
+01:57:44.317 --> 01:57:49.348
 Existing signed URLs may remain usable until expiry unless the design
 
 1898
-01:57:27.738 --> 01:57:29.718
+01:57:49.348 --> 01:57:51.826
 includes another revocation check.
 
 1899
-01:57:29.838 --> 01:57:34.287
+01:57:51.946 --> 01:57:56.711
 Offline recipients may already possess bytes that the server cannot remotely
 
 1900
-01:57:34.287 --> 01:57:34.638
+01:57:56.711 --> 01:57:57.088
 erase.
 
 1901
-01:57:34.758 --> 01:57:38.314
+01:57:57.208 --> 01:58:02.005
 Backups and deduplicated chunks require explicit retention and reference
 
 1902
-01:57:38.314 --> 01:57:38.758
+01:58:02.005 --> 01:58:02.605
 policies.
 
 1903
-01:57:38.878 --> 01:57:42.355
+01:58:02.725 --> 01:58:07.328
 Honest lifecycle guarantees are more valuable than promising instant
 
 1904
-01:57:42.355 --> 01:57:45.678
+01:58:07.328 --> 01:58:11.728
 universal deletion that the architecture cannot actually enforce.
 
 1905
-01:57:47.300 --> 01:57:51.064
+01:58:13.342 --> 01:58:17.992
 A payment system combines an internal ledger with workflows involving
 
 1906
-01:57:51.064 --> 01:57:52.100
+01:58:17.992 --> 01:58:19.272
 external providers.
 
 1907
-01:57:52.220 --> 01:57:55.641
+01:58:19.392 --> 01:58:23.352
 The ledger records balanced, immutable entries under strong local
 
 1908
-01:57:55.641 --> 01:57:56.220
+01:58:23.352 --> 01:58:24.022
 invariants.
 
 1909
-01:57:56.340 --> 01:58:00.654
+01:58:24.142 --> 01:58:29.104
 The workflow records intents and state transitions such as created, pending,
 
 1910
-01:58:00.654 --> 01:58:04.740
+01:58:29.104 --> 01:58:33.806
 authorized, captured, reversed, or failed as appropriate to the product.
 
 1911
-01:58:04.860 --> 01:58:09.441
+01:58:33.926 --> 01:58:38.399
 A provider timeout does not prove failure; the external operation may have
 
 1912
-01:58:09.441 --> 01:58:10.060
+01:58:38.399 --> 01:58:39.003
 completed.
 
 1913
-01:58:10.180 --> 01:58:13.401
+01:58:39.123 --> 01:58:43.469
 Use a stable operation identity, durable state, callbacks, and
 
 1914
-01:58:13.401 --> 01:58:14.180
+01:58:43.469 --> 01:58:44.520
 reconciliation.
 
 1915
-01:58:14.300 --> 01:58:19.100
+01:58:44.640 --> 01:58:49.035
 Never create a second charge merely because the first response was lost.
 
 1916
-01:58:19.220 --> 01:58:23.604
+01:58:49.155 --> 01:58:53.841
 This is an extension beyond the Primer's brief security and consistency
 
 1917
-01:58:23.604 --> 01:58:27.988
+01:58:53.841 --> 01:58:58.528
 sections and is not a substitute for specialist financial or regulatory
 
 1918
-01:58:27.988 --> 01:58:28.420
+01:58:58.528 --> 01:58:58.990
 review.
 
 1919
-01:58:30.050 --> 01:58:34.300
+01:59:00.592 --> 01:59:05.177
 For a money-moving operation, persist the caller-scoped idempotency key
 
 1920
-01:58:34.300 --> 01:58:38.850
+01:59:05.177 --> 01:59:10.085
 together with a fingerprint of the intended request and its result or state.
 
 1921
-01:58:38.970 --> 01:58:43.069
+01:59:10.205 --> 01:59:14.577
 Concurrent requests with the same key must converge through an atomic
 
 1922
-01:58:43.069 --> 01:58:44.970
+01:59:14.577 --> 01:59:16.605
 uniqueness or locking mechanism.
 
 1923
-01:58:45.090 --> 01:58:50.090
+01:59:16.725 --> 01:59:21.492
 Reusing the key for a different amount or recipient should fail, not return
 
 1924
-01:58:50.090 --> 01:58:51.490
+01:59:21.492 --> 01:59:22.826
 an unrelated success.
 
 1925
-01:58:51.610 --> 01:58:55.153
+01:59:22.946 --> 01:59:27.135
 Define expiry and retention according to the maximum retry and
 
 1926
-01:58:55.153 --> 01:58:56.410
+01:59:27.135 --> 01:59:28.621
 reconciliation window.
 
 1927
-01:58:56.530 --> 01:59:00.130
+01:59:28.741 --> 01:59:32.666
 An in-memory map is insufficient across restarts and replicas.
 
 1928
-01:59:00.250 --> 01:59:04.735
+01:59:32.786 --> 01:59:37.398
 Carry a stable identity through the external provider where supported, and
 
 1929
-01:59:04.735 --> 01:59:09.159
+01:59:37.398 --> 01:59:41.947
 distinguish an operation still in progress from one that has definitively
 
 1930
-01:59:09.159 --> 01:59:10.250
+01:59:41.947 --> 01:59:43.069
 failed or settled.
 
 1931
-01:59:11.883 --> 01:59:16.369
+01:59:44.675 --> 01:59:49.233
 For a simple internal transfer, debit and credit entries must balance within
 
 1932
-01:59:16.369 --> 01:59:19.083
+01:59:49.233 --> 01:59:51.992
 the correct currency and transaction boundary.
 
 1933
-01:59:19.203 --> 01:59:23.246
+01:59:52.112 --> 01:59:56.833
 Store exact amounts, enforce account and policy constraints, and commit the
 
 1934
-01:59:23.246 --> 01:59:26.803
+01:59:56.833 --> 02:00:00.987
 authoritative state atomically under the required isolation level.
 
 1935
-01:59:26.923 --> 01:59:30.675
+02:00:01.107 --> 02:00:04.959
 A cached balance can accelerate display but should not independently
 
 1936
-01:59:30.675 --> 01:59:31.723
+02:00:04.959 --> 02:00:06.035
 authorize spending.
 
 1937
-01:59:31.843 --> 01:59:35.994
+02:00:06.155 --> 02:00:10.890
 If accounts live on different shards, the invariant becomes more complex:
 
 1938
-01:59:35.994 --> 01:59:39.916
+02:00:10.890 --> 02:00:15.366
 choose a coordinated transaction, a constrained ownership model, or a
 
 1939
-01:59:39.916 --> 01:59:43.043
+02:00:15.366 --> 02:00:18.934
 workflow with explicit reservations and pending states.
 
 1940
-01:59:43.163 --> 01:59:47.563
+02:00:19.054 --> 02:00:23.363
 A saga's compensating action is not the same as erasing history.
 
 1941
-01:59:47.683 --> 01:59:51.630
+02:00:23.483 --> 02:00:27.918
 The ledger should preserve what happened, including reversals, rather than
 
 1942
-01:59:51.630 --> 01:59:53.283
+02:00:27.918 --> 02:00:29.776
 rewriting an inconvenient past.
 
 1943
-01:59:54.883 --> 01:59:58.702
+02:00:31.383 --> 02:00:35.677
 Ticketing and inventory systems often reserve a resource briefly while
 
 1944
-01:59:58.702 --> 01:59:59.683
+02:00:35.677 --> 02:00:36.781
 payment completes.
 
 1945
-01:59:59.803 --> 02:00:04.203
+02:00:36.901 --> 02:00:41.637
 A hold needs an owner, version, expiry, and atomic transition rules.
 
 1946
-02:00:04.323 --> 02:00:08.782
+02:00:41.757 --> 02:00:45.800
 Prevent two buyers from acquiring the same seat with a constraint or
 
 1947
-02:00:08.782 --> 02:00:12.323
+02:00:45.800 --> 02:00:49.010
 serialized ownership decision, not a stale cache read.
 
 1948
-02:00:12.443 --> 02:00:17.478
+02:00:49.130 --> 02:00:54.159
 The hold's expiry and an external payment callback can race, so define which
 
 1949
-02:00:17.478 --> 02:00:22.115
+02:00:54.159 --> 02:00:58.791
 transitions are legal and how a late successful payment is refunded or
 
 1950
-02:00:22.115 --> 02:00:22.843
+02:00:58.791 --> 02:00:59.519
 reconciled.
 
 1951
-02:00:22.963 --> 02:00:27.810
+02:00:59.639 --> 02:01:04.621
 A distributed lock alone is not a complete solution if an expired holder can
 
 1952
-02:00:27.810 --> 02:00:31.763
+02:01:04.621 --> 02:01:08.685
 still commit; use authoritative conditional writes or fencing.
 
 1953
-02:00:31.883 --> 02:00:35.483
+02:01:08.805 --> 02:01:12.410
 Separate high-volume browsing from the much stricter purchase path.
 
 1954
-02:00:37.092 --> 02:00:40.943
+02:01:14.050 --> 02:01:18.380
 A saga coordinates a workflow through local transactions and explicit
 
 1955
-02:00:40.943 --> 02:00:41.892
+02:01:18.380 --> 02:01:19.447
 subsequent steps.
 
 1956
-02:00:42.012 --> 02:00:45.790
+02:01:19.567 --> 02:01:24.186
 For example, reserve inventory, authorize payment, confirm the order, then
 
 1957
-02:00:45.790 --> 02:00:46.812
+02:01:24.186 --> 02:01:25.434
 request fulfillment.
 
 1958
-02:00:46.932 --> 02:00:52.430
+02:01:25.554 --> 02:01:30.401
 If a later step fails, compensate where the business permits: release a hold
 
 1959
-02:00:52.430 --> 02:00:53.732
+02:01:30.401 --> 02:01:31.549
 or issue a refund.
 
 1960
-02:00:53.852 --> 02:00:57.585
+02:01:31.669 --> 02:01:36.066
 Not every action is perfectly reversible, especially after shipping or
 
 1961
-02:00:57.585 --> 02:00:58.652
+02:01:36.066 --> 02:01:37.322
 external settlement.
 
 1962
-02:00:58.772 --> 02:01:02.846
+02:01:37.442 --> 02:01:41.933
 Store progress durably, make handlers idempotent, and define ownership of
 
 1963
-02:01:02.846 --> 02:01:03.572
+02:01:41.933 --> 02:01:42.733
 stuck states.
 
 1964
-02:01:03.692 --> 02:01:07.016
+02:01:42.853 --> 02:01:47.495
 A timeout creates uncertainty; reconcile the external outcome before
 
 1965
-02:01:07.016 --> 02:01:08.092
+02:01:47.495 --> 02:01:48.997
 choosing compensation.
 
 1966
-02:01:08.212 --> 02:01:11.812
+02:01:49.117 --> 02:01:54.098
 Choreography and orchestration are both possible, but either must make state
 
 1967
-02:01:11.812 --> 02:01:15.412
+02:01:54.098 --> 02:01:59.079
 transitions, retries, observability, and manual intervention understandable.
 
 1968
-02:01:17.050 --> 02:01:21.078
+02:02:00.717 --> 02:02:05.677
 A simplified exchange matching engine receives validated orders, sequences
 
 1969
-02:01:21.078 --> 02:01:24.943
+02:02:05.677 --> 02:02:10.436
 them, and applies deterministic price-time priority for each instrument
 
 1970
-02:01:24.943 --> 02:01:26.250
+02:02:10.436 --> 02:02:12.045
 under a stated rule set.
 
 1971
-02:01:26.370 --> 02:01:30.647
+02:02:12.165 --> 02:02:16.408
 Persist a journal sufficient for recovery and replay, and produce market
 
 1972
-02:01:30.647 --> 02:01:32.370
+02:02:16.408 --> 02:02:18.117
 data from committed outcomes.
 
 1973
-02:01:32.490 --> 02:01:35.615
+02:02:18.237 --> 02:02:22.639
 Risk checks, cancellation races, account limits, and cross-instrument
 
 1974
-02:01:35.615 --> 02:01:37.290
+02:02:22.639 --> 02:02:24.999
 operations require careful ownership.
 
 1975
-02:01:37.410 --> 02:01:41.228
+02:02:25.119 --> 02:02:29.735
 A single-writer engine per instrument can simplify ordering, while hot
 
 1976
-02:01:41.228 --> 02:01:44.610
+02:02:29.735 --> 02:02:33.823
 instruments and failover require tested capacity and recovery.
 
 1977
-02:01:44.730 --> 02:01:48.330
+02:02:33.943 --> 02:02:37.997
 Separate the low-latency matching path from reporting and analytics.
 
 1978
-02:01:48.450 --> 02:01:52.024
+02:02:38.117 --> 02:02:42.922
 This is a conceptual interview design, not a production trading-system
 
 1979
-02:01:52.024 --> 02:01:55.497
+02:02:42.922 --> 02:02:47.591
 specification; real exchanges have extensive domain, regulatory, and
 
 1980
-02:01:55.497 --> 02:01:58.050
+02:02:47.591 --> 02:02:51.023
 failure-mode requirements beyond a general course.
 
 1981
-02:01:59.675 --> 02:02:03.675
+02:02:52.633 --> 02:02:56.409
 A payment provider times out after receiving a capture request.
 
 1982
-02:02:03.795 --> 02:02:05.795
+02:02:56.529 --> 02:02:58.193
 The user presses pay again.
 
 1983
-02:02:05.915 --> 02:02:10.517
+02:02:58.313 --> 02:03:03.204
 Your service should find the same durable operation through its idempotency
 
 1984
-02:02:10.517 --> 02:02:14.997
+02:03:03.204 --> 02:03:07.965
 key, return or expose a pending state, and reconcile the provider outcome
 
 1985
-02:02:14.997 --> 02:02:16.715
+02:03:07.965 --> 02:03:09.791
 using its stable identifier.
 
 1986
-02:02:16.835 --> 02:02:21.656
+02:03:09.911 --> 02:03:14.711
 A webhook may arrive before or after a polling result, so state transitions
 
 1987
-02:02:21.656 --> 02:02:24.035
+02:03:14.711 --> 02:03:17.079
 must be idempotent and version-aware.
 
 1988
-02:02:24.155 --> 02:02:28.170
+02:03:17.199 --> 02:03:21.657
 Never let two asynchronous observers independently settle the same ledger
 
 1989
-02:02:28.170 --> 02:02:28.555
+02:03:21.657 --> 02:03:22.084
 effect.
 
 1990
-02:02:28.675 --> 02:02:32.860
+02:03:22.204 --> 02:03:27.009
 If the provider ultimately confirms capture after a reservation expired,
 
 1991
-02:02:32.860 --> 02:02:35.475
+02:03:27.009 --> 02:03:30.012
 follow an explicit refund or recovery policy.
 
 1992
-02:02:35.595 --> 02:02:38.854
+02:03:30.132 --> 02:03:35.274
 This example brings together transactions, messaging, idempotency, leases,
 
 1993
-02:02:38.854 --> 02:02:40.395
+02:03:35.274 --> 02:03:37.705
 and honest user-facing uncertainty.
 
 1994
-02:02:42.008 --> 02:02:46.408
+02:03:39.342 --> 02:03:43.310
 A search engine has an ingestion pipeline and a serving pipeline.
 
 1995
-02:02:46.528 --> 02:02:49.944
+02:03:43.430 --> 02:03:48.376
 Ingestion parses documents, normalizes terms, updates postings, and
 
 1996
-02:02:49.944 --> 02:02:51.728
+02:03:48.376 --> 02:03:50.960
 publishes a coherent index version.
 
 1997
-02:02:51.848 --> 02:02:55.565
+02:03:51.080 --> 02:03:56.220
 Query execution analyzes the query, retrieves candidates, ranks them, and
 
 1998
-02:02:55.565 --> 02:02:57.448
+02:03:56.220 --> 02:03:58.824
 hydrates authorized document details.
 
 1999
-02:02:57.568 --> 02:03:01.439
+02:03:58.944 --> 02:04:03.693
 Decide the corpus, language behavior, freshness target, latency budget, and
 
 2000
-02:03:01.439 --> 02:03:02.368
+02:04:03.693 --> 02:04:04.832
 relevance measure.
 
 2001
-02:03:02.488 --> 02:03:06.488
+02:04:04.952 --> 02:04:08.856
 The index is usually a projection of retained source documents.
 
 2002
-02:03:06.608 --> 02:03:10.263
+02:04:08.976 --> 02:04:13.693
 Handle deletions and access changes deliberately, especially in enterprise
 
 2003
-02:03:10.263 --> 02:03:10.608
+02:04:13.693 --> 02:04:14.139
 search.
 
 2004
-02:03:10.728 --> 02:03:14.728
+02:04:14.259 --> 02:04:18.142
 A search result that is relevant but unauthorized is incorrect.
 
 2005
-02:03:14.848 --> 02:03:18.840
+02:04:18.262 --> 02:04:22.748
 Evaluate quality with representative queries and labels rather than only
 
 2006
-02:03:18.840 --> 02:03:20.448
+02:04:22.748 --> 02:04:24.555
 measuring queries per second.
 
 2007
-02:03:22.050 --> 02:03:26.450
+02:04:26.175 --> 02:04:30.698
 Autocomplete returns a small ranked list for a rapidly changing prefix.
 
 2008
-02:03:26.570 --> 02:03:30.731
+02:04:30.818 --> 02:04:35.555
 A trie or compact finite-state structure can retrieve prefix candidates
 
 2009
-02:03:30.731 --> 02:03:35.184
+02:04:35.555 --> 02:04:40.625
 efficiently; a prefix-indexed store or search engine may be simpler for some
 
 2010
-02:03:35.184 --> 02:03:35.770
+02:04:40.625 --> 02:04:41.292
 workloads.
 
 2011
-02:03:35.890 --> 02:03:39.503
+02:04:41.412 --> 02:04:45.725
 Keep top suggestions bounded and rank using relevance, popularity,
 
 2012
-02:03:39.503 --> 02:03:41.090
+02:04:45.725 --> 02:04:47.620
 freshness, and product rules.
 
 2013
-02:03:41.210 --> 02:03:44.560
+02:04:47.740 --> 02:04:52.322
 Cache common prefixes, debounce clients where appropriate, and protect
 
 2014
-02:03:44.560 --> 02:03:46.810
+02:04:52.322 --> 02:04:55.399
 against enumeration or sensitive-query leakage.
 
 2015
-02:03:46.930 --> 02:03:49.730
+02:04:55.519 --> 02:04:59.380
 Personalization changes cache scope and privacy requirements.
 
 2016
-02:03:49.850 --> 02:03:53.863
+02:04:59.500 --> 02:05:04.008
 Build a new index generation and switch atomically when publishing batch
 
 2017
-02:03:53.863 --> 02:03:56.650
+02:05:04.008 --> 02:05:07.138
 updates, or define versioned incremental behavior.
 
 2018
-02:03:56.770 --> 02:04:01.132
+02:05:07.258 --> 02:05:12.077
 The right structure depends on vocabulary size, update rate, language, and
 
 2019
-02:04:01.132 --> 02:04:02.370
+02:05:12.077 --> 02:05:13.444
 the ranking contract.
 
 2020
-02:04:04.008 --> 02:04:07.608
+02:05:15.050 --> 02:05:19.957
 A recommendation system usually separates candidate generation from ranking.
 
 2021
-02:04:07.728 --> 02:04:11.132
+02:05:20.077 --> 02:05:24.852
 Candidates can come from item similarity, collaborative signals, content
 
 2022
-02:04:11.132 --> 02:04:12.928
+02:05:24.852 --> 02:05:27.373
 features, popularity, and exploration.
 
 2023
-02:04:13.048 --> 02:04:17.229
+02:05:27.493 --> 02:05:32.306
 A ranker combines features to score the bounded set, followed by diversity,
 
 2024
-02:04:17.229 --> 02:04:19.848
+02:05:32.306 --> 02:05:35.322
 safety, availability, and business constraints.
 
 2025
-02:04:19.968 --> 02:04:23.614
+02:05:35.442 --> 02:05:40.361
 Offline training and evaluation need leakage controls and representative
 
 2026
-02:04:23.614 --> 02:04:23.968
+02:05:40.361 --> 02:05:40.839
 splits.
 
 2027
-02:04:24.088 --> 02:04:27.003
+02:05:40.959 --> 02:05:45.402
 Online serving needs low-latency feature access, freshness, fallback
 
 2028
-02:04:27.003 --> 02:04:28.888
+02:05:45.402 --> 02:05:48.277
 candidates, and model-version compatibility.
 
 2029
-02:04:29.008 --> 02:04:33.736
+02:05:48.397 --> 02:05:53.528
 A model registry or feature store is useful only if its operational value
 
 2030
-02:04:33.736 --> 02:04:35.808
+02:05:53.528 --> 02:05:55.778
 justifies the additional system.
 
 2031
-02:04:35.928 --> 02:04:39.528
+02:05:55.898 --> 02:05:59.823
 Discuss cold-start users and items, feedback loops, and consent.
 
 2032
-02:04:39.648 --> 02:04:44.023
+02:05:59.943 --> 02:06:04.921
 Optimizing clicks alone may not optimize user value or long-term product
 
 2033
-02:04:44.023 --> 02:04:44.448
+02:06:04.921 --> 02:06:05.405
 health.
 
 2034
-02:04:46.050 --> 02:04:50.945
+02:06:07.008 --> 02:06:12.298
 A trending topic is often one growing unusually fast relative to a baseline,
 
 2035
-02:04:50.945 --> 02:04:53.650
+02:06:12.298 --> 02:06:15.222
 not simply the largest cumulative counter.
 
 2036
-02:04:53.770 --> 02:04:57.770
+02:06:15.342 --> 02:06:20.312
 Define the event, time window, geography, language, and anti-abuse policy.
 
 2037
-02:04:57.890 --> 02:05:01.900
+02:06:20.432 --> 02:06:24.982
 Aggregate by event time with late-data handling and deduplicate replayed
 
 2038
-02:05:01.900 --> 02:05:02.290
+02:06:24.982 --> 02:06:25.424
 events.
 
 2039
-02:05:02.410 --> 02:05:06.444
+02:06:25.544 --> 02:06:30.227
 Exact counters may be appropriate at modest scale; sketches can reduce
 
 2040
-02:05:06.444 --> 02:05:09.210
+02:06:30.227 --> 02:06:33.438
 memory when bounded approximation is acceptable.
 
 2041
-02:05:09.330 --> 02:05:13.330
+02:06:33.558 --> 02:06:37.824
 State error guarantees and which operations the chosen sketch supports.
 
 2042
-02:05:13.450 --> 02:05:17.997
+02:06:37.944 --> 02:06:42.714
 Popular topics can create hot keys, so use partial aggregation and merge
 
 2043
-02:05:17.997 --> 02:05:20.650
+02:06:42.714 --> 02:06:45.496
 rules that preserve the desired statistic.
 
 2044
-02:05:20.770 --> 02:05:25.437
+02:06:45.616 --> 02:06:50.318
 Keep a batch reconciliation path and do not let bot traffic dominate a
 
 2045
-02:05:25.437 --> 02:05:27.970
+02:06:50.318 --> 02:06:52.870
 feature described as organic interest.
 
 2046
-02:05:29.592 --> 02:05:33.896
+02:06:54.508 --> 02:06:58.763
 Designing a key-value store requires a storage engine as well as a
 
 2047
-02:05:33.896 --> 02:05:35.592
+02:06:58.763 --> 02:07:00.439
 distributed routing layer.
 
 2048
-02:05:35.712 --> 02:05:40.169
+02:07:00.559 --> 02:07:05.405
 A write-ahead log can make accepted mutations recoverable under a stated
 
 2049
-02:05:40.169 --> 02:05:40.912
+02:07:05.405 --> 02:07:06.212
 sync policy.
 
 2050
-02:05:41.032 --> 02:05:45.246
+02:07:06.332 --> 02:07:11.325
 An LSM-style design writes memory tables, flushes immutable sorted files,
 
 2051
-02:05:45.246 --> 02:05:46.632
+02:07:11.325 --> 02:07:12.967
 and compacts them later.
 
 2052
-02:05:46.752 --> 02:05:50.497
+02:07:13.087 --> 02:07:17.664
 This improves sequential write behavior but introduces write, read, and
 
 2053
-02:05:50.497 --> 02:05:51.552
+02:07:17.664 --> 02:07:18.954
 space amplification.
 
 2054
-02:05:51.672 --> 02:05:57.004
+02:07:19.074 --> 02:07:23.976
 Bloom filters can avoid some unnecessary reads for absent keys but do not
 
 2055
-02:05:57.004 --> 02:06:00.072
+02:07:23.976 --> 02:07:26.796
 prove presence and do not solve all scans.
 
 2056
-02:06:00.192 --> 02:06:02.192
+02:07:26.916 --> 02:07:29.327
 B-tree designs make different trade-offs.
 
 2057
-02:06:02.312 --> 02:06:06.025
+02:07:29.447 --> 02:07:34.719
 Add replication and partitioning only after defining local durability, crash
 
 2058
-02:06:06.025 --> 02:06:08.712
+02:07:34.719 --> 02:07:38.535
 recovery, deletion tombstones, and compaction behavior.
 
 2059
-02:06:10.342 --> 02:06:14.389
+02:07:40.175 --> 02:07:45.248
 A recommendation model meets the latency target but repeatedly recommends
 
 2060
-02:06:14.389 --> 02:06:15.942
+02:07:45.248 --> 02:07:47.194
 unavailable or unsafe items.
 
 2061
-02:06:16.062 --> 02:06:18.462
+02:07:47.314 --> 02:07:49.234
 This is not a successful system.
 
 2062
-02:06:18.582 --> 02:06:22.605
+02:07:49.354 --> 02:07:54.166
 Separate candidate generation, ranking, and policy enforcement so each can
 
 2063
-02:06:22.605 --> 02:06:24.182
+02:07:54.166 --> 02:07:56.052
 be evaluated and constrained.
 
 2064
-02:06:24.302 --> 02:06:27.494
+02:07:56.172 --> 02:08:00.676
 Check training-serving skew, stale inventory features, feedback loops, and
 
 2065
-02:06:27.494 --> 02:06:28.702
+02:08:00.676 --> 02:08:02.380
 model-version compatibility.
 
 2066
-02:06:28.822 --> 02:06:33.470
+02:08:02.500 --> 02:08:06.823
 Use a controlled rollout with quality and safety gates in addition to
 
 2067
-02:06:33.470 --> 02:06:35.222
+02:08:06.823 --> 02:08:08.452
 latency and error metrics.
 
 2068
-02:06:35.342 --> 02:06:40.542
+02:08:08.572 --> 02:08:12.476
 Keep a fallback and rollback path that can read the current feature schema.
 
 2069
-02:06:40.662 --> 02:06:45.328
+02:08:12.596 --> 02:08:17.093
 The broader lesson applies to search and trends too: a scalable pipeline
 
 2070
-02:06:45.328 --> 02:06:50.253
+02:08:17.093 --> 02:08:21.839
 must produce an answer that is meaningful, permitted, and useful, not merely
 
 2071
-02:06:50.253 --> 02:06:52.262
+02:08:21.839 --> 02:08:23.775
 an answer that arrives quickly.
 
 2072
-02:06:53.883 --> 02:06:58.263
+02:08:25.383 --> 02:08:29.977
 A collaborative editor must say what happens when multiple users edit the
 
 2073
-02:06:58.263 --> 02:06:59.883
+02:08:29.977 --> 02:08:31.677
 same document concurrently.
 
 2074
-02:07:00.003 --> 02:07:03.603
+02:08:31.797 --> 02:08:34.933
 Is the document plain text or structured rich text?
 
 2075
-02:07:03.723 --> 02:07:05.323
+02:08:35.053 --> 02:08:36.674
 Must users edit offline?
 
 2076
-02:07:05.443 --> 02:07:08.643
+02:08:36.794 --> 02:08:40.783
 Are comments, cursors, suggestions, and version history required?
 
 2077
-02:07:08.763 --> 02:07:12.300
+02:08:40.903 --> 02:08:44.910
 Convergence means replicas eventually agree under the protocol's
 
 2078
-02:07:12.300 --> 02:07:16.390
+02:08:44.910 --> 02:08:49.542
 assumptions; it does not automatically mean the merged text reflects every
 
 2079
-02:07:16.390 --> 02:07:17.163
+02:08:49.542 --> 02:08:50.418
 user's intent.
 
 2080
-02:07:17.283 --> 02:07:20.883
+02:08:50.538 --> 02:08:54.719
 Separate durable edits from ephemeral cursor and presence messages.
 
 2081
-02:07:21.003 --> 02:07:25.386
+02:08:54.839 --> 02:08:59.648
 Define access revocation and the behavior of an offline client returning
 
 2082
-02:07:25.386 --> 02:07:26.603
+02:08:59.648 --> 02:09:00.983
 with old operations.
 
 2083
-02:07:26.723 --> 02:07:31.035
+02:09:01.103 --> 02:09:05.577
 The data model and merge strategy should follow those requirements rather
 
 2084
-02:07:31.035 --> 02:07:35.110
+02:09:05.577 --> 02:09:09.805
 than starting with a WebSocket server and assuming synchronization is
 
 2085
-02:07:35.110 --> 02:07:35.523
+02:09:09.805 --> 02:09:10.234
 solved.
 
 2086
-02:07:37.133 --> 02:07:42.009
+02:09:11.842 --> 02:09:17.256
 For an online-first editor, a document owner or sequencer can order accepted
 
 2087
-02:07:42.009 --> 02:07:43.933
+02:09:17.256 --> 02:09:19.394
 operations into a durable log.
 
 2088
-02:07:44.053 --> 02:07:47.303
+02:09:19.514 --> 02:09:23.611
 Clients optimistically apply local edits, then reconcile with the
 
 2089
-02:07:47.303 --> 02:07:48.453
+02:09:23.611 --> 02:09:25.060
 authoritative sequence.
 
 2090
-02:07:48.573 --> 02:07:52.881
+02:09:25.180 --> 02:09:29.526
 Persist snapshots periodically so new clients do not replay the entire
 
 2091
-02:07:52.881 --> 02:07:53.373
+02:09:29.526 --> 02:09:30.023
 history.
 
 2092
-02:07:53.493 --> 02:07:57.538
+02:09:30.143 --> 02:09:34.961
 Sequence by document rather than globally unless a cross-document invariant
 
 2093
-02:07:57.538 --> 02:07:58.293
+02:09:34.961 --> 02:09:35.860
 requires more.
 
 2094
-02:07:58.413 --> 02:08:02.259
+02:09:35.980 --> 02:09:40.155
 The owner must fail over without admitting conflicting histories, and
 
 2095
-02:08:02.259 --> 02:08:05.213
+02:09:40.155 --> 02:09:43.362
 clients need stable operation identities for retries.
 
 2096
-02:08:05.333 --> 02:08:09.676
+02:09:43.482 --> 02:09:48.268
 A sequencer simplifies ordering but does not by itself define how concurrent
 
 2097
-02:08:09.676 --> 02:08:12.533
+02:09:48.268 --> 02:09:51.418
 position-based edits transform against each other.
 
 2098
-02:08:12.653 --> 02:08:16.352
+02:09:51.538 --> 02:09:56.257
 That is where an operational transformation or another explicit merge
 
 2099
-02:08:16.352 --> 02:08:17.853
+02:09:56.257 --> 02:09:58.172
 algorithm becomes necessary.
 
 2100
-02:08:19.467 --> 02:08:23.051
+02:09:59.800 --> 02:10:04.800
 Operational transformation adjusts operations to account for concurrent
 
 2101
-02:08:23.051 --> 02:08:24.667
+02:10:04.800 --> 02:10:07.053
 changes in the document context.
 
 2102
-02:08:24.787 --> 02:08:29.610
+02:10:07.173 --> 02:10:11.757
 If another user inserts text before your intended position, your operation
 
 2103
-02:08:29.610 --> 02:08:33.587
+02:10:11.757 --> 02:10:15.536
 may need a new position when applied to the updated document.
 
 2104
-02:08:33.707 --> 02:08:36.866
+02:10:15.656 --> 02:10:20.157
 Real algorithms must handle deletion, overlapping edits, rich-text
 
 2105
-02:08:36.866 --> 02:08:39.307
+02:10:20.157 --> 02:10:23.635
 structure, undo, and operation histories correctly.
 
 2106
-02:08:39.427 --> 02:08:43.427
+02:10:23.755 --> 02:10:27.488
 A few hand-written offset adjustments are not a production editor.
 
 2107
-02:08:43.547 --> 02:08:47.171
+02:10:27.608 --> 02:10:32.098
 Use a proven algorithm and implementation, and test properties across
 
 2108
-02:08:47.171 --> 02:08:48.747
+02:10:32.098 --> 02:10:34.051
 generated operation sequences.
 
 2109
-02:08:48.867 --> 02:08:52.493
+02:10:34.171 --> 02:10:38.637
 Explain the assumptions about central ordering, client acknowledgement, and
 
 2110
-02:08:52.493 --> 02:08:53.267
+02:10:38.637 --> 02:10:39.589
 reconnect state.
 
 2111
-02:08:53.387 --> 02:08:57.331
+02:10:39.709 --> 02:10:43.908
 The interview goal is to identify the consistency problem and the
 
 2112
-02:08:57.331 --> 02:09:01.701
+02:10:43.908 --> 02:10:48.558
 algorithmic contract, not improvise an entire correct editor protocol in
 
 2113
-02:09:01.701 --> 02:09:02.187
+02:10:48.558 --> 02:10:49.075
 minutes.
 
 2114
-02:09:03.800 --> 02:09:07.566
+02:10:50.675 --> 02:10:55.366
 A conflict-free replicated data type is designed so specified concurrent
 
 2115
-02:09:07.566 --> 02:09:10.600
+02:10:55.366 --> 02:10:59.144
 updates can merge deterministically under its assumptions.
 
 2116
-02:09:10.720 --> 02:09:15.242
+02:10:59.264 --> 02:11:04.276
 For a text sequence, stable element identifiers and ordering rules can avoid
 
 2117
-02:09:15.242 --> 02:09:17.920
+02:11:04.276 --> 02:11:07.243
 relying only on shifting character positions.
 
 2118
-02:09:18.040 --> 02:09:22.505
+02:11:07.363 --> 02:11:11.780
 This can support offline and peer-like editing patterns, but it is not a
 
 2119
-02:09:22.505 --> 02:09:26.040
+02:11:11.780 --> 02:11:15.278
 universal replacement for every invariant or transaction.
 
 2120
-02:09:26.160 --> 02:09:29.674
+02:11:15.398 --> 02:11:20.443
 Rich-text semantics, tombstone growth, compaction, undo, and access control
 
 2121
-02:09:29.674 --> 02:09:31.360
+02:11:20.443 --> 02:11:22.864
 remain substantial engineering work.
 
 2122
-02:09:31.480 --> 02:09:34.280
+02:11:22.984 --> 02:11:26.654
 Different CRDTs have different capabilities and costs.
 
 2123
-02:09:34.400 --> 02:09:38.551
+02:11:26.774 --> 02:11:31.594
 State the chosen data type, communication assumptions, and what convergence
 
 2124
-02:09:38.551 --> 02:09:42.702
+02:11:31.594 --> 02:11:36.414
 guarantees, then separately discuss whether the merged result is acceptable
 
 2125
-02:09:42.702 --> 02:09:43.200
+02:11:36.414 --> 02:11:36.992
 to users.
 
 2126
-02:09:44.800 --> 02:09:48.729
+02:11:38.633 --> 02:11:43.662
 Snapshots reduce replay cost, while compaction removes obsolete history and
 
 2127
-02:09:48.729 --> 02:09:49.200
+02:11:43.662 --> 02:11:44.265
 metadata.
 
 2128
-02:09:49.320 --> 02:09:54.206
+02:11:44.385 --> 02:11:48.783
 In a collaborative system, an offline client may return with operations
 
 2129
-02:09:54.206 --> 02:09:55.720
+02:11:48.783 --> 02:11:50.145
 based on an old state.
 
 2130
-02:09:55.840 --> 02:10:00.098
+02:11:50.265 --> 02:11:55.218
 The server must either understand and transform those operations against a
 
 2131
-02:10:00.098 --> 02:10:04.240
+02:11:55.218 --> 02:12:00.036
 retained boundary or require a safe resynchronization and conflict flow.
 
 2132
-02:10:04.360 --> 02:10:08.829
+02:12:00.156 --> 02:12:04.780
 Do not delete tombstones or identifier mappings merely because the active
 
 2133
-02:10:08.829 --> 02:10:10.360
+02:12:04.780 --> 02:12:06.364
 clients appear caught up.
 
 2134
-02:10:10.480 --> 02:10:14.080
+02:12:06.484 --> 02:12:10.751
 Track supported history windows and make expiration behavior explicit.
 
 2135
-02:10:14.200 --> 02:10:18.432
+02:12:10.871 --> 02:12:15.065
 Snapshot creation and publication should be atomic with a known log
 
 2136
-02:10:18.432 --> 02:10:19.000
+02:12:15.065 --> 02:12:15.628
 position.
 
 2137
-02:10:19.120 --> 02:10:23.612
+02:12:15.748 --> 02:12:20.525
 Backups, exports, and access changes need the same document identity and
 
 2138
-02:10:23.612 --> 02:10:25.920
+02:12:20.525 --> 02:12:22.980
 version semantics as the live editor.
 
 2139
-02:10:27.550 --> 02:10:32.483
+02:12:24.592 --> 02:12:29.147
 A collaborator loses access while their laptop is offline, then reconnects
 
 2140
-02:10:32.483 --> 02:10:33.950
+02:12:29.147 --> 02:12:30.501
 with a batch of edits.
 
 2141
-02:10:34.070 --> 02:10:38.473
+02:12:30.621 --> 02:12:35.258
 The server must reauthorize the current identity and document permission
 
 2142
-02:10:38.473 --> 02:10:43.120
+02:12:35.258 --> 02:12:40.153
 before accepting operations, even if the client has an old session or cached
 
 2143
-02:10:43.120 --> 02:10:43.670
+02:12:40.153 --> 02:12:40.733
 document.
 
 2144
-02:10:43.790 --> 02:10:48.488
+02:12:40.853 --> 02:12:45.791
 Decide whether rejected local edits can be exported privately by the user or
 
 2145
-02:10:48.488 --> 02:10:50.590
+02:12:45.791 --> 02:12:48.000
 require another recovery workflow.
 
 2146
-02:10:50.710 --> 02:10:54.753
+02:12:48.120 --> 02:12:53.101
 Revocation cannot erase bytes already downloaded to an uncontrolled device,
 
 2147
-02:10:54.753 --> 02:10:58.310
+02:12:53.101 --> 02:12:57.485
 so distinguish stopping future access from remote deletion claims.
 
 2148
-02:10:58.430 --> 02:11:01.987
+02:12:57.605 --> 02:13:02.986
 Audit accepted and rejected operation identities without logging unnecessary
 
 2149
-02:11:01.987 --> 02:11:02.830
+02:13:02.986 --> 02:13:04.261
 document contents.
 
 2150
-02:11:02.950 --> 02:11:07.202
+02:13:04.381 --> 02:13:08.962
 This case shows why convergence algorithms do not replace the surrounding
 
 2151
-02:11:07.202 --> 02:11:08.950
+02:13:08.962 --> 02:13:10.845
 security and lifecycle design.
 
 2152
-02:11:10.550 --> 02:11:14.893
+02:13:12.467 --> 02:13:16.810
 A nearby-driver or nearby-place service maps locations into spatial cells or
 
 2153
-02:11:14.893 --> 02:11:16.150
+02:13:16.810 --> 02:13:18.067
 another spatial index.
 
 2154
-02:11:16.270 --> 02:11:21.004
+02:13:18.187 --> 02:13:22.921
 Query the relevant cell and neighbors, then calculate exact distance for
 
 2155
-02:11:21.004 --> 02:11:25.870
+02:13:22.921 --> 02:13:27.787
 candidates; sharing a cell is not the same as meeting a radius constraint.
 
 2156
-02:11:25.990 --> 02:11:29.990
+02:13:27.907 --> 02:13:31.907
 Choose resolution according to density, update rate, and query cost.
 
 2157
-02:11:30.110 --> 02:11:35.310
+02:13:32.027 --> 02:13:37.227
 Dense city centers can be hot even when geographic area is evenly divided.
 
 2158
-02:11:35.430 --> 02:11:39.674
+02:13:37.347 --> 02:13:41.591
 Mobile entities cross boundaries, so updates need versions and expiry to
 
 2159
-02:11:39.674 --> 02:11:41.030
+02:13:41.591 --> 02:13:42.947
 avoid stale duplicates.
 
 2160
-02:11:41.150 --> 02:11:45.020
+02:13:43.067 --> 02:13:46.937
 Separate approximate discovery from an authoritative assignment decision,
 
 2161
-02:11:45.020 --> 02:11:48.837
+02:13:46.937 --> 02:13:50.753
 and define location privacy, retention, precision, and who is allowed to
 
 2162
-02:11:48.837 --> 02:11:49.950
+02:13:50.753 --> 02:13:51.867
 query whose position.
 
 2163
-02:11:51.550 --> 02:11:55.950
+02:13:53.467 --> 02:13:57.867
 Finding nearby drivers or couriers can tolerate some stale location data.
 
 2164
-02:11:56.070 --> 02:12:00.070
+02:13:57.987 --> 02:14:01.987
 Assigning the same driver to two simultaneous jobs may not.
 
 2165
-02:12:00.190 --> 02:12:03.546
+02:14:02.107 --> 02:14:05.463
 Separate the candidate-search projection from an authoritative assignment
 
 2166
-02:12:03.546 --> 02:12:04.190
+02:14:05.463 --> 02:14:06.107
 state machine.
 
 2167
-02:12:04.310 --> 02:12:07.910
+02:14:06.227 --> 02:14:09.827
 An offer has an identity, version, recipient, and expiry.
 
 2168
-02:12:08.030 --> 02:12:11.152
+02:14:09.947 --> 02:14:13.069
 Acceptance conditionally transitions the eligible state, preventing
 
 2169
-02:12:11.152 --> 02:12:12.830
+02:14:13.069 --> 02:14:14.747
 competing accepts from both winning.
 
 2170
-02:12:12.950 --> 02:12:16.550
+02:14:14.867 --> 02:14:18.467
 Timeouts, client disconnects, and late responses require explicit handling.
 
 2171
-02:12:16.670 --> 02:12:21.371
+02:14:18.587 --> 02:14:23.288
 If a lease expires, an old holder must not complete a conflicting assignment
 
 2172
-02:12:21.371 --> 02:12:22.670
+02:14:23.288 --> 02:14:24.587
 without revalidation.
 
 2173
-02:12:22.790 --> 02:12:27.149
+02:14:24.707 --> 02:14:29.066
 This is the same reasoning used for ticket holds and resource reservations,
 
 2174
-02:12:27.149 --> 02:12:29.590
+02:14:29.066 --> 02:14:31.507
 transferred into a location-based product.
 
 2175
-02:12:31.217 --> 02:12:35.555
+02:14:33.133 --> 02:14:37.471
 In many multiplayer games, clients send inputs and an authoritative server
 
 2176
-02:12:35.555 --> 02:12:38.017
+02:14:37.471 --> 02:14:39.933
 validates actions and advances game state.
 
 2177
-02:12:38.137 --> 02:12:41.743
+02:14:40.053 --> 02:14:43.660
 Client prediction and reconciliation improve responsiveness without trusting
 
 2178
-02:12:41.743 --> 02:12:43.737
+02:14:43.660 --> 02:14:45.653
 a client to decide authoritative outcomes.
 
 2179
-02:12:43.857 --> 02:12:47.502
+02:14:45.773 --> 02:14:49.419
 Snapshots or deltas distribute state, while interpolation smooths remote
 
 2180
-02:12:47.502 --> 02:12:47.857
+02:14:49.419 --> 02:14:49.773
 motion.
 
 2181
-02:12:47.977 --> 02:12:51.460
+02:14:49.893 --> 02:14:53.376
 Tick rate, bandwidth, connection count, simulation cost, and acceptable
 
 2182
-02:12:51.460 --> 02:12:53.177
+02:14:53.376 --> 02:14:55.093
 latency determine the architecture.
 
 2183
-02:12:53.297 --> 02:12:57.444
+02:14:55.213 --> 02:14:59.361
 Some state updates can tolerate loss because a newer snapshot supersedes
 
 2184
-02:12:57.444 --> 02:13:00.497
+02:14:59.361 --> 02:15:02.413
 them; critical actions may require reliable handling.
 
 2185
-02:13:00.617 --> 02:13:05.017
+02:15:02.533 --> 02:15:06.933
 Do not choose UDP solely because a game is real time.
 
 2186
-02:13:05.137 --> 02:13:09.179
+02:15:07.053 --> 02:15:11.096
 Choose delivery semantics per message class and include congestion control,
 
 2187
-02:13:09.179 --> 02:13:12.737
+02:15:11.096 --> 02:15:14.653
 security, and anti-cheat boundaries in the actual protocol design.
 
 2188
-02:13:14.342 --> 02:13:19.142
+02:15:16.258 --> 02:15:21.058
 A turn-based card game is very different from a high-frequency action game.
 
 2189
-02:13:19.262 --> 02:13:23.637
+02:15:21.178 --> 02:15:25.553
 Persist the game state or ordered actions, authorize whose turn it is,
 
 2190
-02:13:23.637 --> 02:13:27.262
+02:15:25.553 --> 02:15:29.178
 validate legal moves, and conditionally advance a version.
 
 2191
-02:13:27.382 --> 02:13:31.382
+02:15:29.298 --> 02:15:33.298
 Clients reconnect by fetching the latest state and missing actions.
 
 2192
-02:13:31.502 --> 02:13:35.813
+02:15:33.418 --> 02:15:37.730
 The server should control shuffling and hidden information; a client must
 
 2193
-02:13:35.813 --> 02:13:40.006
+02:15:37.730 --> 02:15:41.923
 not receive opponents' private cards merely because the interface hides
 
 2194
-02:13:40.006 --> 02:13:40.302
+02:15:41.923 --> 02:15:42.218
 them.
 
 2195
-02:13:40.422 --> 02:13:44.914
+02:15:42.338 --> 02:15:46.831
 Use an appropriate randomness source and audit strategy for the product's
 
 2196
-02:13:44.914 --> 02:13:45.222
+02:15:46.831 --> 02:15:47.138
 risk.
 
 2197
-02:13:45.342 --> 02:13:49.742
+02:15:47.258 --> 02:15:51.658
 Stable request identities prevent a retry from playing a card twice.
 
 2198
-02:13:49.862 --> 02:13:54.435
+02:15:51.778 --> 02:15:56.352
 A simple durable state machine may be better than a specialized real-time
 
 2199
-02:13:54.435 --> 02:13:55.062
+02:15:56.352 --> 02:15:56.978
 transport.
 
 2200
-02:13:56.675 --> 02:13:59.901
+02:15:58.592 --> 02:16:01.818
 The repository includes garbage collection among additional interview
 
 2201
-02:13:59.901 --> 02:14:00.275
+02:16:01.818 --> 02:16:02.192
 prompts.
 
 2202
-02:14:00.395 --> 02:14:04.027
+02:16:02.312 --> 02:16:05.943
 Locally, tracing collection finds objects reachable from roots, while
 
 2203
-02:14:04.027 --> 02:14:08.027
+02:16:05.943 --> 02:16:09.943
 reference counting tracks ownership counts but needs additional handling for
 
 2204
-02:14:08.027 --> 02:14:08.395
+02:16:09.943 --> 02:16:10.312
 cycles.
 
 2205
-02:14:08.515 --> 02:14:12.442
+02:16:10.432 --> 02:16:14.359
 Concurrent collectors must coordinate with mutations and may trade pause
 
 2206
-02:14:12.442 --> 02:14:14.515
+02:16:14.359 --> 02:16:16.432
 time, throughput, and memory overhead.
 
 2207
-02:14:14.635 --> 02:14:18.841
+02:16:16.552 --> 02:16:20.757
 Distributed object reclamation is harder because an unreachable participant
 
 2208
-02:14:18.841 --> 02:14:20.635
+02:16:20.757 --> 02:16:22.552
 may still hold a live reference.
 
 2209
-02:14:20.755 --> 02:14:24.305
+02:16:22.672 --> 02:16:26.222
 Leases, epochs, explicit ownership, and conservative retention can help
 
 2210
-02:14:24.305 --> 02:14:25.555
+02:16:26.222 --> 02:16:27.472
 under stated assumptions.
 
 2211
-02:14:25.675 --> 02:14:30.984
+02:16:27.592 --> 02:16:32.901
 Do not delete an object merely because one replica has not recently heard
 
 2212
-02:14:30.984 --> 02:14:32.075
+02:16:32.901 --> 02:16:33.992
 from its owner.
 
 2213
-02:14:32.195 --> 02:14:36.464
+02:16:34.112 --> 02:16:38.381
 The same safety issue appears in file-chunk garbage collection and removal
 
 2214
-02:14:36.464 --> 02:14:38.195
+02:16:38.381 --> 02:16:40.112
 of old collaboration metadata.
 
 2215
-02:14:39.800 --> 02:14:43.993
+02:16:41.717 --> 02:16:45.910
 Compare a nearby-driver system, an online card game, and distributed garbage
 
 2216
-02:14:43.993 --> 02:14:44.600
+02:16:45.910 --> 02:16:46.517
 collection.
 
 2217
-02:14:44.720 --> 02:14:48.802
+02:16:46.637 --> 02:16:50.719
 Their surface features differ, but each needs clear ownership, versioned
 
 2218
-02:14:48.802 --> 02:14:51.920
+02:16:50.719 --> 02:16:53.837
 state transitions, and a response to stale information.
 
 2219
-02:14:52.040 --> 02:14:55.640
+02:16:53.957 --> 02:16:57.557
 Location discovery may be approximate while assignment is exclusive.
 
 2220
-02:14:55.760 --> 02:15:00.160
+02:16:57.677 --> 02:17:02.077
 A game client may predict motion while the server validates outcomes.
 
 2221
-02:15:00.280 --> 02:15:05.280
+02:17:02.197 --> 02:17:07.197
 A collector may suspect an object is unused while retaining it until safety
 
 2222
-02:15:05.280 --> 02:15:06.280
+02:17:07.197 --> 02:17:08.197
 is established.
 
 2223
-02:15:06.400 --> 02:15:10.824
+02:17:08.317 --> 02:17:12.741
 This is how you approach unfamiliar interview domains: identify what must
 
 2224
-02:15:10.824 --> 02:15:15.430
+02:17:12.741 --> 02:17:17.347
 never happen, isolate the authoritative decision, bound the cost, and define
 
 2225
-02:15:15.430 --> 02:15:18.400
+02:17:17.347 --> 02:17:20.317
 how the system repairs or rejects uncertain work.
 
 2226
-02:15:18.520 --> 02:15:22.489
+02:17:20.437 --> 02:17:24.406
 Specialized knowledge deepens the answer, but disciplined reasoning gives
 
 2227
-02:15:22.489 --> 02:15:24.120
+02:17:24.406 --> 02:17:26.037
 you a reliable starting point.
 
 2228
-02:15:25.758 --> 02:15:29.842
+02:17:27.675 --> 02:17:31.759
 The hash-map notebook assumes integer keys, in-memory storage, and chaining,
 
 2229
-02:15:29.842 --> 02:15:32.958
+02:17:31.759 --> 02:17:34.875
 and explicitly leaves load-factor management out of scope.
 
 2230
-02:15:33.078 --> 02:15:37.678
+02:17:34.995 --> 02:17:39.595
 Each bucket contains entries, so two keys with the same bucket remain
 
 2231
-02:15:37.678 --> 02:15:39.078
+02:17:39.595 --> 02:17:40.995
 distinct by equality.
 
 2232
-02:15:39.198 --> 02:15:43.732
+02:17:41.115 --> 02:17:45.648
 Updating an existing key must replace its value rather than append a
 
 2233
-02:15:43.732 --> 02:15:44.398
+02:17:45.648 --> 02:17:46.315
 duplicate.
 
 2234
-02:15:44.518 --> 02:15:47.718
+02:17:46.435 --> 02:17:49.635
 Missing-key behavior should be part of the interface.
 
 2235
-02:15:47.838 --> 02:15:51.531
+02:17:49.755 --> 02:17:53.447
 A production extension needs resizing, a load-factor policy, and protection
 
 2236
-02:15:51.531 --> 02:15:54.238
+02:17:53.447 --> 02:17:56.155
 against pathological collision patterns where relevant.
 
 2237
-02:15:54.358 --> 02:15:57.558
+02:17:56.275 --> 02:17:59.475
 Expected constant-time access is not a worst-case guarantee.
 
 2238
-02:15:57.678 --> 02:16:02.763
+02:17:59.595 --> 02:18:04.680
 Test collisions deliberately with a tiny bucket count, then test removal at
 
 2239
-02:16:02.763 --> 02:16:05.678
+02:18:04.680 --> 02:18:07.595
 the beginning, middle, and end of a bucket.
 
 2240
-02:16:07.300 --> 02:16:10.900
+02:18:09.217 --> 02:18:12.817
 The repository's LRU skeleton motivates a useful object-design exercise.
 
 2241
-02:16:11.020 --> 02:16:15.455
+02:18:12.937 --> 02:18:17.372
 Write the invariants first: every map entry points to exactly one
 
 2242
-02:16:15.455 --> 02:16:20.436
+02:18:17.372 --> 02:18:22.353
 linked-list node, head and tail links agree, the head is most recent, and
 
 2243
-02:16:20.436 --> 02:16:22.620
+02:18:22.353 --> 02:18:24.537
 the size never exceeds capacity.
 
 2244
-02:16:22.740 --> 02:16:27.924
+02:18:24.657 --> 02:18:29.841
 A hit moves the node; an update does not increase size; eviction removes
 
 2245
-02:16:27.924 --> 02:16:29.940
+02:18:29.841 --> 02:18:31.857
 both list and map ownership.
 
 2246
-02:16:30.060 --> 02:16:34.860
+02:18:31.977 --> 02:18:36.777
 Capacity zero should be a defined no-storage cache, not a null-tail crash.
 
 2247
-02:16:34.980 --> 02:16:39.187
+02:18:36.897 --> 02:18:41.103
 Our TypeScript implementation exposes key presence separately so a stored
 
 2248
-02:16:39.187 --> 02:16:41.780
+02:18:41.103 --> 02:18:43.697
 undefined value is not confused with absence.
 
 2249
-02:16:41.900 --> 02:16:45.838
+02:18:43.817 --> 02:18:47.754
 A simple reference model and randomized operation sequences can reveal
 
 2250
-02:16:45.838 --> 02:16:49.100
+02:18:47.754 --> 02:18:51.017
 pointer bugs more effectively than one happy-path example.
 
 2251
-02:16:50.717 --> 02:16:55.259
+02:18:52.633 --> 02:18:57.176
 A token bucket stores capacity, refill rate, current tokens, and the last
 
 2252
-02:16:55.259 --> 02:16:56.317
+02:18:57.176 --> 02:18:58.233
 observation time.
 
 2253
-02:16:56.437 --> 02:17:01.080
+02:18:58.353 --> 02:19:02.996
 Before consuming, add elapsed time multiplied by the refill rate, capped at
 
 2254
-02:17:01.080 --> 02:17:01.637
+02:19:02.996 --> 02:19:03.553
 capacity.
 
 2255
-02:17:01.757 --> 02:17:04.157
+02:19:03.673 --> 02:19:06.073
 Accept only when enough tokens remain.
 
 2256
-02:17:04.277 --> 02:17:08.690
+02:19:06.193 --> 02:19:10.606
 Inject a monotonic clock so tests can advance time deterministically and
 
 2257
-02:17:08.690 --> 02:17:11.877
+02:19:10.606 --> 02:19:13.793
 production code does not depend on wall-clock jumps.
 
 2258
-02:17:11.997 --> 02:17:15.597
+02:19:13.913 --> 02:19:17.513
 Validate negative rates, invalid costs, and time moving backward.
 
 2259
-02:17:15.717 --> 02:17:19.526
+02:19:17.633 --> 02:19:21.443
 This local object is not automatically a distributed limiter: multiple
 
 2260
-02:17:19.526 --> 02:17:23.281
+02:19:21.443 --> 02:19:25.198
 replicas need shared atomic state or explicitly allocated approximate
 
 2261
-02:17:23.281 --> 02:17:23.717
+02:19:25.198 --> 02:19:25.633
 budgets.
 
 2262
-02:17:23.837 --> 02:17:28.204
+02:19:25.753 --> 02:19:30.121
 Distinguish algorithm correctness within one owner from consistency across
 
 2263
-02:17:28.204 --> 02:17:31.037
+02:19:30.121 --> 02:19:32.953
 owners, just as we did for inventory and caches.
 
 2264
-02:17:32.675 --> 02:17:36.275
+02:19:34.592 --> 02:19:38.192
 A base-sixty-two encoder is a good small implementation exercise.
 
 2265
-02:17:36.395 --> 02:17:40.662
+02:19:38.312 --> 02:19:42.578
 Handle zero, reject negative input, and use integers large enough for the
 
 2266
-02:17:40.662 --> 02:17:44.987
+02:19:42.578 --> 02:19:46.903
 required range; JavaScript numbers stop representing every integer exactly
 
 2267
-02:17:44.987 --> 02:17:49.195
+02:19:46.903 --> 02:19:51.112
 beyond their safe limit, so bigint is appropriate for large identifiers.
 
 2268
-02:17:49.315 --> 02:17:53.357
+02:19:51.232 --> 02:19:55.273
 Time-based distributed identifiers can combine a timestamp, worker identity,
 
 2269
-02:17:53.357 --> 02:17:57.239
+02:19:55.273 --> 02:19:59.155
 and local sequence, but require rules for clock regression, worker reuse,
 
 2270
-02:17:57.239 --> 02:17:58.515
+02:19:59.155 --> 02:20:00.432
 and sequence exhaustion.
 
 2271
-02:17:58.635 --> 02:18:02.235
+02:20:00.552 --> 02:20:04.152
 Random identifiers need enough entropy and atomic collision handling.
 
 2272
-02:18:02.355 --> 02:18:06.355
+02:20:04.272 --> 02:20:08.272
 Never imply that a monotonic or encoded identifier is secret.
 
 2273
-02:18:06.475 --> 02:18:10.573
+02:20:08.392 --> 02:20:12.489
 The implementation should expose the assumptions that the architecture
 
 2274
-02:18:10.573 --> 02:18:13.675
+02:20:12.489 --> 02:20:15.592
 relies on rather than burying them in bit operations.
 
 2275
-02:18:15.300 --> 02:18:18.673
+02:20:17.217 --> 02:20:20.590
 The social-graph code highlights a broader object-design principle:
 
 2276
-02:18:18.673 --> 02:18:22.198
+02:20:20.590 --> 02:20:24.115
 request-specific traversal state should not live permanently on shared
 
 2277
-02:18:22.198 --> 02:18:22.500
+02:20:24.115 --> 02:20:24.417
 nodes.
 
 2278
-02:18:22.620 --> 02:18:25.820
+02:20:24.537 --> 02:20:27.737
 Otherwise one query changes the result of another.
 
 2279
-02:18:25.940 --> 02:18:29.950
+02:20:27.857 --> 02:20:31.867
 Likewise, inject clocks into expiry logic and storage interfaces into
 
 2280
-02:18:29.950 --> 02:18:32.740
+02:20:31.867 --> 02:20:34.657
 business workflows so tests can control failure.
 
 2281
-02:18:32.860 --> 02:18:37.404
+02:20:34.777 --> 02:20:39.321
 Separate a pure decision, such as whether a hold may transition to
 
 2282
-02:18:37.404 --> 02:18:41.260
+02:20:39.321 --> 02:20:43.177
 confirmed, from the external effect that sends an email.
 
 2283
-02:18:41.380 --> 02:18:44.745
+02:20:43.297 --> 02:20:46.661
 Prefer small explicit interfaces over a deep inheritance tree when
 
 2284
-02:18:44.745 --> 02:18:46.580
+02:20:46.661 --> 02:20:48.497
 responsibilities vary independently.
 
 2285
-02:18:46.700 --> 02:18:50.523
+02:20:48.617 --> 02:20:52.440
 Correct object design and distributed design share the same foundation:
 
 2286
-02:18:50.523 --> 02:18:54.615
+02:20:52.440 --> 02:20:56.532
 clear ownership of state, explicit invariants, and controlled boundaries for
 
 2287
-02:18:54.615 --> 02:18:55.100
+02:20:56.532 --> 02:20:57.017
 mutation.
 
 2288
-02:18:56.717 --> 02:19:00.799
+02:20:58.633 --> 02:21:02.716
 For data structures, test invariant preservation after every operation and
 
 2289
-02:19:00.799 --> 02:19:03.117
+02:21:02.716 --> 02:21:05.033
 compare against a simple slower reference.
 
 2290
-02:19:03.237 --> 02:19:07.049
+02:21:05.153 --> 02:21:08.965
 For workflows, test crashes before and after the acknowledgement boundary,
 
 2291
-02:19:07.049 --> 02:19:10.037
+02:21:08.965 --> 02:21:11.953
 duplicate events, reordered versions, and partial failure.
 
 2292
-02:19:10.157 --> 02:19:14.557
+02:21:12.073 --> 02:21:16.473
 For capacity arithmetic, test units and explicit examples from the lesson.
 
 2293
-02:19:14.677 --> 02:19:17.077
+02:21:16.593 --> 02:21:18.993
 Deterministic seeds make randomized tests reproducible.
 
 2294
-02:19:17.197 --> 02:19:21.439
+02:21:19.113 --> 02:21:23.356
 A green unit test suite does not establish production performance, but it
 
 2295
-02:19:21.439 --> 02:19:23.997
+02:21:23.356 --> 02:21:25.913
 prevents teaching obviously broken examples.
 
 2296
-02:19:24.117 --> 02:19:27.976
+02:21:26.033 --> 02:21:29.893
 The accompanying TypeScript tests cover the core reference algorithms and
 
 2297
-02:19:27.976 --> 02:19:31.836
+02:21:29.893 --> 02:21:33.753
 course structure; media verification separately checks the actual render,
 
 2298
-02:19:31.836 --> 02:19:33.317
+02:21:33.753 --> 02:21:35.233
 timing, captions, and audio.
 
 2299
-02:19:33.437 --> 02:19:37.904
+02:21:35.353 --> 02:21:39.821
 Treat educational code as code that deserves validation, not decorative
 
 2300
-02:19:37.904 --> 02:19:39.037
+02:21:39.821 --> 02:21:40.953
 syntax on a slide.
 
 2301
-02:19:40.675 --> 02:19:44.507
+02:21:42.592 --> 02:21:46.423
 The call-center notebook defines operators, supervisors, and directors,
 
 2302
-02:19:44.507 --> 02:19:47.475
+02:21:46.423 --> 02:21:49.392
 escalating when no eligible employee can handle a call.
 
 2303
-02:19:47.595 --> 02:19:51.052
+02:21:49.512 --> 02:21:52.968
 Model call state, required capability, assignment, and queue ownership
 
 2304
-02:19:51.052 --> 02:19:51.595
+02:21:52.968 --> 02:21:53.512
 explicitly.
 
 2305
-02:19:51.715 --> 02:19:56.377
+02:21:53.632 --> 02:21:58.294
 Completion must release the employee and trigger a bounded dispatch policy;
 
 2306
-02:19:56.377 --> 02:20:00.915
+02:21:58.294 --> 02:22:02.832
 escalation must clear the old assignment before a new one is established.
 
 2307
-02:20:01.035 --> 02:20:05.032
+02:22:02.952 --> 02:22:06.949
 The source leaves several methods unfinished and contains constructor
 
 2308
-02:20:05.032 --> 02:20:08.972
+02:22:06.949 --> 02:22:10.888
 inconsistencies, so it is a design prompt rather than a ready-to-run
 
 2309
-02:20:08.972 --> 02:20:09.435
+02:22:10.888 --> 02:22:11.352
 library.
 
 2310
-02:20:09.555 --> 02:20:13.783
+02:22:11.472 --> 02:22:15.699
 A capability field and dispatch strategy may be simpler than duplicating
 
 2311
-02:20:13.783 --> 02:20:15.955
+02:22:15.699 --> 02:22:17.872
 routing logic across many subclasses.
 
 2312
-02:20:16.075 --> 02:20:19.779
+02:22:17.992 --> 02:22:21.696
 Test all-busy queues, repeated completion, escalation, and one employee
 
 2313
-02:20:19.779 --> 02:20:20.875
+02:22:21.696 --> 02:22:22.792
 being assigned twice.
 
 2314
-02:20:22.508 --> 02:20:27.217
+02:22:24.425 --> 02:22:29.134
 The deck notebook starts with a generic fifty-two-card deck and extends it
 
 2315
-02:20:27.217 --> 02:20:28.108
+02:22:29.134 --> 02:22:30.025
 for blackjack.
 
 2316
-02:20:28.228 --> 02:20:33.016
+02:22:30.145 --> 02:22:34.933
 Keep rank and suit as stable card properties while a scoring strategy
 
 2317
-02:20:33.016 --> 02:20:35.028
+02:22:34.933 --> 02:22:36.945
 interprets them for the game.
 
 2318
-02:20:35.148 --> 02:20:40.435
+02:22:37.065 --> 02:22:42.352
 A blackjack ace can count as one or eleven; a hand algorithm must choose the
 
 2319
-02:20:40.435 --> 02:20:43.148
+02:22:42.352 --> 02:22:45.065
 highest nonbusting total when possible.
 
 2320
-02:20:43.268 --> 02:20:47.316
+02:22:45.185 --> 02:22:49.233
 Dealing advances ownership without duplicating cards, and shuffling should
 
 2321
-02:20:47.316 --> 02:20:49.668
+02:22:49.233 --> 02:22:51.585
 be unbiased under the chosen random source.
 
 2322
-02:20:49.788 --> 02:20:54.588
+02:22:51.705 --> 02:22:56.505
 Test empty decks, every card dealt once, multiple aces, and a bust.
 
 2323
-02:20:54.708 --> 02:20:58.745
+02:22:56.625 --> 02:23:00.661
 The source's unfinished shuffle and possible-score methods are invitations
 
 2324
-02:20:58.745 --> 02:21:02.781
+02:23:00.661 --> 02:23:04.698
 to complete the design, not evidence that inheritance alone implements the
 
 2325
-02:21:02.781 --> 02:21:03.108
+02:23:04.698 --> 02:23:05.025
 rules.
 
 2326
-02:21:04.717 --> 02:21:07.917
+02:23:06.633 --> 02:23:09.833
 The parking-lot exercise distinguishes motorcycles, cars, and buses.
 
 2327
-02:21:08.037 --> 02:21:11.950
+02:23:09.953 --> 02:23:13.866
 A bus requiring five consecutive large spots is a multi-resource allocation
 
 2328
-02:21:11.950 --> 02:21:15.237
+02:23:13.866 --> 02:23:17.153
 problem, not five unrelated successful single-spot allocations.
 
 2329
-02:21:15.357 --> 02:21:19.439
+02:23:17.273 --> 02:23:21.356
 Search within a row, validate compatibility and availability, then reserve
 
 2330
-02:21:19.439 --> 02:21:23.357
+02:23:21.356 --> 02:23:25.273
 the full set atomically within the object model's concurrency boundary.
 
 2331
-02:21:23.477 --> 02:21:28.348
+02:23:25.393 --> 02:23:30.264
 Releasing a vehicle must update every spot and the available count exactly
 
 2332
-02:21:28.348 --> 02:21:28.677
+02:23:30.264 --> 02:23:30.593
 once.
 
 2333
-02:21:28.797 --> 02:21:33.011
+02:23:30.713 --> 02:23:34.927
 Prefer explicit interfaces and state over a large inheritance hierarchy with
 
 2334
-02:21:33.011 --> 02:21:34.397
+02:23:34.927 --> 02:23:36.313
 inconsistent field names.
 
 2335
-02:21:34.517 --> 02:21:38.008
+02:23:36.433 --> 02:23:39.924
 Test row boundaries, fragmentation, partial allocation failure, repeated
 
 2336
-02:21:38.008 --> 02:21:40.917
+02:23:39.924 --> 02:23:42.833
 release, and two simultaneous requests for overlapping sets.
 
 2337
-02:21:41.037 --> 02:21:45.111
+02:23:42.953 --> 02:23:47.027
 These local invariants mirror distributed reservation problems at a smaller
 
 2338
-02:21:45.111 --> 02:21:45.437
+02:23:47.027 --> 02:23:47.353
 scale.
 
 2339
-02:21:47.050 --> 02:21:49.972
+02:23:48.967 --> 02:23:51.888
 The online-chat notebook models users, friend requests, private
 
 2340
-02:21:49.972 --> 02:21:53.450
+02:23:51.888 --> 02:23:55.367
 conversations, group conversations, and messages without scaling initially.
 
 2341
-02:21:53.570 --> 02:21:58.307
+02:23:55.487 --> 02:24:00.224
 Improve the design by making allowed transitions explicit: a request cannot
 
 2342
-02:21:58.307 --> 02:22:02.665
+02:24:00.224 --> 02:24:04.581
 be accepted twice or accepted after rejection unless a new request is
 
 2343
-02:22:02.665 --> 02:22:03.170
+02:24:04.581 --> 02:24:05.087
 created.
 
 2344
-02:22:03.290 --> 02:22:07.271
+02:24:05.207 --> 02:24:09.188
 Group membership controls sending and reading, and message identity and
 
 2345
-02:22:07.271 --> 02:22:09.290
+02:24:09.188 --> 02:24:11.207
 timestamp are distinct from content.
 
 2346
-02:22:09.410 --> 02:22:13.010
+02:24:11.327 --> 02:24:14.927
 Decide who owns conversation creation and user removal cleanup.
 
 2347
-02:22:13.130 --> 02:22:17.790
+02:24:15.047 --> 02:24:19.707
 Avoid putting all business behavior into a giant user object simply because
 
 2348
-02:22:17.790 --> 02:22:19.530
+02:24:19.707 --> 02:24:21.447
 it references many entities.
 
 2349
-02:22:19.650 --> 02:22:22.868
+02:24:21.567 --> 02:24:24.785
 Once the local contract is clear, the distributed extension adds
 
 2350
-02:22:22.868 --> 02:22:26.640
+02:24:24.785 --> 02:24:28.556
 persistence, ordering, retries, and device synchronization without changing
 
 2351
-02:22:26.640 --> 02:22:28.450
+02:24:28.556 --> 02:24:30.367
 the fundamental authorization rules.
 
 2352
-02:22:30.050 --> 02:22:34.050
+02:24:31.967 --> 02:24:35.967
 The Primer lists a circular array as an unfinished exercise.
 
 2353
-02:22:34.170 --> 02:22:38.970
+02:24:36.087 --> 02:24:40.887
 A useful implementation keeps a backing array and a logical start offset.
 
 2354
-02:22:39.090 --> 02:22:43.662
+02:24:41.007 --> 02:24:45.579
 Map logical index i to the physical position given by offset plus i modulo
 
 2355
-02:22:43.662 --> 02:22:46.690
+02:24:45.579 --> 02:24:48.607
 length, normalizing negative rotations carefully.
 
 2356
-02:22:46.810 --> 02:22:50.344
+02:24:48.727 --> 02:24:52.261
 Define behavior for an empty array, out-of-range access, insertion,
 
 2357
-02:22:50.344 --> 02:22:51.610
+02:24:52.261 --> 02:24:53.527
 deletion, and iteration.
 
 2358
-02:22:51.730 --> 02:22:56.044
+02:24:53.647 --> 02:24:57.961
 If the abstraction is instead a bounded ring buffer, define head, tail,
 
 2359
-02:22:56.044 --> 02:23:00.176
+02:24:57.961 --> 02:25:02.092
 full-versus-empty state, and overwrite policy; that is a related but
 
 2360
-02:23:00.176 --> 02:23:01.330
+02:25:02.092 --> 02:25:03.247
 different contract.
 
 2361
-02:23:01.450 --> 02:23:06.060
+02:25:03.367 --> 02:25:07.977
 The interview skill is to clarify the abstraction before coding an elegant
 
 2362
-02:23:06.060 --> 02:23:09.050
+02:25:07.977 --> 02:25:10.967
 modulo expression that solves the wrong problem.
 
 2363
-02:23:10.675 --> 02:23:15.044
+02:25:12.592 --> 02:25:16.961
 Take any of the six object-oriented exercises and introduce a realistic
 
 2364
-02:23:15.044 --> 02:23:15.475
+02:25:16.961 --> 02:25:17.392
 change.
 
 2365
-02:23:15.595 --> 02:23:17.995
+02:25:17.512 --> 02:25:19.912
 A call center adds language skills.
 
 2366
-02:23:18.115 --> 02:23:21.315
+02:25:20.032 --> 02:25:23.232
 A card game adds a new scoring rule.
 
 2367
-02:23:21.435 --> 02:23:23.835
+02:25:23.352 --> 02:25:25.752
 A parking lot adds charging requirements.
 
 2368
-02:23:23.955 --> 02:23:26.355
+02:25:25.872 --> 02:25:28.272
 A chat service adds temporary membership.
 
 2369
-02:23:26.475 --> 02:23:30.519
+02:25:28.392 --> 02:25:32.436
 Identify which responsibility varies and isolate it behind an explicit
 
 2370
-02:23:30.519 --> 02:23:31.675
+02:25:32.436 --> 02:25:33.592
 policy or interface.
 
 2371
-02:23:31.795 --> 02:23:36.455
+02:25:33.712 --> 02:25:38.371
 Explain the invariants that remain unchanged and the tests that prove old
 
 2372
-02:23:36.455 --> 02:23:37.795
+02:25:38.371 --> 02:25:39.712
 behavior still works.
 
 2373
-02:23:37.915 --> 02:23:41.993
+02:25:39.832 --> 02:25:43.909
 Avoid both extremes: one enormous conditional method and a speculative
 
 2374
-02:23:41.993 --> 02:23:43.915
+02:25:43.909 --> 02:25:45.832
 framework with dozens of classes.
 
 2375
-02:23:44.035 --> 02:23:49.317
+02:25:45.952 --> 02:25:51.233
 The purpose of object design is to make behavior understandable and safe to
 
 2376
-02:23:49.317 --> 02:23:54.035
+02:25:51.233 --> 02:25:55.952
 change, not to maximize the number of patterns named in the answer.
 
 2377
-02:23:55.675 --> 02:23:58.475
+02:25:57.592 --> 02:26:00.392
 Let us run a compact mock interview.
 
 2378
-02:23:58.595 --> 02:24:02.195
+02:26:00.512 --> 02:26:04.112
 The prompt is to design a high-demand ticket sale.
 
 2379
-02:24:02.315 --> 02:24:06.052
+02:26:04.232 --> 02:26:07.969
 I would first clarify assigned seats versus general admission, fairness,
 
 2380
-02:24:06.052 --> 02:24:09.115
+02:26:07.969 --> 02:26:11.032
 geographic scope, payment integration, and expected bursts.
 
 2381
-02:24:09.235 --> 02:24:13.635
+02:26:11.152 --> 02:26:15.552
 We will support browsing, a short seat hold, payment, and confirmation.
 
 2382
-02:24:13.755 --> 02:24:19.818
+02:26:15.672 --> 02:26:21.734
 Our central invariant is that a seat is confirmed to at most one order for
 
 2383
-02:24:19.818 --> 02:24:20.555
+02:26:21.734 --> 02:26:22.472
 an event.
 
 2384
-02:24:20.675 --> 02:24:25.475
+02:26:22.592 --> 02:26:27.392
 We can place users in a waiting room and show pending states.
 
 2385
-02:24:25.595 --> 02:24:28.795
+02:26:27.512 --> 02:26:30.712
 Search recommendations and resale are out of scope.
 
 2386
-02:24:28.915 --> 02:24:34.046
+02:26:30.832 --> 02:26:35.962
 A payment success after a hold expires needs an explicit reconciliation or
 
 2387
-02:24:34.046 --> 02:24:39.315
+02:26:35.962 --> 02:26:41.232
 refund policy, so I will not hide that case behind a generic error response.
 
 2388
-02:24:40.925 --> 02:24:45.635
+02:26:42.842 --> 02:26:47.551
 For this mock, assume one hundred thousand event-page reads per second at
 
 2389
-02:24:45.635 --> 02:24:48.925
+02:26:47.551 --> 02:26:50.842
 peak and two thousand purchase attempts per second.
 
 2390
-02:24:49.045 --> 02:24:52.245
+02:26:50.962 --> 02:26:54.162
 These are stated workload assumptions, not vendor benchmarks.
 
 2391
-02:24:52.365 --> 02:24:55.965
+02:26:54.282 --> 02:26:57.882
 Cache static event details and media at the edge.
 
 2392
-02:24:56.085 --> 02:25:00.078
+02:26:58.002 --> 02:27:01.995
 Seat availability can be a slightly delayed display projection, but final
 
 2393
-02:25:00.078 --> 02:25:02.485
+02:27:01.995 --> 02:27:04.402
 allocation must consult authoritative state.
 
 2394
-02:25:02.605 --> 02:25:07.158
+02:27:04.522 --> 02:27:09.074
 One extremely popular event may dominate traffic, so hashing only event
 
 2395
-02:25:07.158 --> 02:25:11.005
+02:27:09.074 --> 02:27:12.922
 identifier might leave the allocation path on one hot owner.
 
 2396
-02:25:11.125 --> 02:25:15.569
+02:27:13.042 --> 02:27:17.486
 I would estimate the number of seats, transaction cost, hold churn, payment
 
 2397
-02:25:15.569 --> 02:25:20.014
+02:27:17.486 --> 02:27:21.931
 latency, and provider limits before deciding whether to partition by event,
 
 2398
-02:25:20.014 --> 02:25:22.325
+02:27:21.931 --> 02:27:24.242
 section, or another ownership boundary.
 
 2399
-02:25:23.925 --> 02:25:28.222
+02:27:25.842 --> 02:27:30.139
 The baseline has an edge and waiting room, a browse API and cache, an
 
 2400
-02:25:28.222 --> 02:25:32.457
+02:27:30.139 --> 02:27:34.373
 inventory-and-order owner backed by a transactional database, and an
 
 2401
-02:25:32.457 --> 02:25:34.325
+02:27:34.373 --> 02:27:36.242
 asynchronous payment workflow.
 
 2402
-02:25:34.445 --> 02:25:38.845
+02:27:36.362 --> 02:27:40.762
 The hold API takes event, seat set, and an idempotency identity.
 
 2403
-02:25:38.965 --> 02:25:43.221
+02:27:40.882 --> 02:27:45.138
 It authorizes the user and conditionally reserves the requested seats in one
 
 2404
-02:25:43.221 --> 02:25:44.565
+02:27:45.138 --> 02:27:46.482
 appropriate transaction.
 
 2405
-02:25:44.685 --> 02:25:48.685
+02:27:46.602 --> 02:27:50.602
 Checkout references the hold and creates a durable payment intent.
 
 2406
-02:25:48.805 --> 02:25:52.805
+02:27:50.722 --> 02:27:54.722
 A status API exposes pending, confirmed, expired, and recovery states.
 
 2407
-02:25:52.925 --> 02:25:58.414
+02:27:54.842 --> 02:28:00.330
 I would draw the authoritative write path in a different color from cached
 
 2408
-02:25:58.414 --> 02:26:03.680
+02:28:00.330 --> 02:28:05.597
 discovery so it is impossible to mistake the seat map for the source of
 
 2409
-02:26:03.680 --> 02:26:04.125
+02:28:05.597 --> 02:28:06.042
 truth.
 
 2410
-02:26:05.758 --> 02:26:10.958
+02:28:07.675 --> 02:28:12.875
 The deep dive is the transition from held inventory to a confirmed order.
 
 2411
-02:26:11.078 --> 02:26:15.487
+02:28:12.995 --> 02:28:17.404
 I would specify a state machine and conditional transaction that validates
 
 2412
-02:26:15.487 --> 02:26:19.478
+02:28:17.404 --> 02:28:21.395
 the hold owner and version and prevents a conflicting confirmation.
 
 2413
-02:26:19.598 --> 02:26:24.398
+02:28:21.515 --> 02:28:26.315
 Payment is external, so it cannot be assumed atomic with our database.
 
 2414
-02:26:24.518 --> 02:26:26.918
+02:28:26.435 --> 02:28:28.835
 Persist intent and process callbacks idempotently.
 
 2415
-02:26:27.038 --> 02:26:31.038
+02:28:28.955 --> 02:28:32.955
 A late callback after expiry follows a documented recovery path.
 
 2416
-02:26:31.158 --> 02:26:35.058
+02:28:33.075 --> 02:28:36.975
 Use an outbox to publish committed order events to fulfillment and
 
 2417
-02:26:35.058 --> 02:26:36.358
+02:28:36.975 --> 02:28:38.275
 notification services.
 
 2418
-02:26:36.478 --> 02:26:40.395
+02:28:38.395 --> 02:28:42.312
 I would test concurrent checkout, duplicate requests, process crashes,
 
 2419
-02:26:40.395 --> 02:26:44.201
+02:28:42.312 --> 02:28:46.117
 delayed callbacks, and database failover rather than claiming that a
 
 2420
-02:26:44.201 --> 02:26:47.278
+02:28:46.117 --> 02:28:49.195
 distributed lock makes the whole purchase exactly once.
 
 2421
-02:26:48.883 --> 02:26:54.000
+02:28:50.800 --> 02:28:55.916
 For overload, keep browsing mostly at the edge and admit purchase work at a
 
 2422
-02:26:54.000 --> 02:26:57.683
+02:28:55.916 --> 02:28:59.600
 rate the allocation database and provider can sustain.
 
 2423
-02:26:57.803 --> 02:27:02.539
+02:28:59.720 --> 02:29:04.456
 A waiting room can improve fairness and prevent a thundering herd, but its
 
 2424
-02:27:02.539 --> 02:27:05.803
+02:29:04.456 --> 02:29:07.720
 admission tokens need expiry and replay protection.
 
 2425
-02:27:05.923 --> 02:27:07.923
+02:29:07.840 --> 02:29:09.840
 Bound queues and in-flight transactions.
 
 2426
-02:27:08.043 --> 02:27:12.010
+02:29:09.960 --> 02:29:13.927
 During a payment-provider outage, retain pending intents or stop new
 
 2427
-02:27:12.010 --> 02:27:15.977
+02:29:13.927 --> 02:29:17.893
 checkout according to policy rather than exhausting all workers with
 
 2428
-02:27:15.977 --> 02:27:16.443
+02:29:17.893 --> 02:29:18.360
 retries.
 
 2429
-02:27:16.563 --> 02:27:20.373
+02:29:18.480 --> 02:29:22.290
 During inventory-owner failure, fail over with fencing and the required
 
 2430
-02:27:20.373 --> 02:27:20.963
+02:29:22.290 --> 02:29:22.880
 durability.
 
 2431
-02:27:21.083 --> 02:27:24.849
+02:29:23.000 --> 02:29:26.766
 Serve stale event descriptions if permitted, but never bypass the
 
 2432
-02:27:24.849 --> 02:27:29.020
+02:29:26.766 --> 02:29:30.937
 authoritative seat decision just to keep the purchase endpoint returning
 
 2433
-02:27:29.020 --> 02:27:29.483
+02:29:30.937 --> 02:29:31.400
 success.
 
 2434
-02:27:31.092 --> 02:27:34.692
+02:29:33.008 --> 02:29:36.608
 I would finish by summarizing the guarantees and costs.
 
 2435
-02:27:34.812 --> 02:27:37.612
+02:29:36.728 --> 02:29:39.528
 Cached browsing scales separately from authoritative allocation.
 
 2436
-02:27:37.732 --> 02:27:40.532
+02:29:39.648 --> 02:29:42.448
 A transactional ownership boundary prevents double confirmation.
 
 2437
-02:27:40.652 --> 02:27:44.856
+02:29:42.568 --> 02:29:46.773
 Durable idempotency and a payment state machine handle retries and uncertain
 
 2438
-02:27:44.856 --> 02:27:45.852
+02:29:46.773 --> 02:29:47.768
 provider outcomes.
 
 2439
-02:27:45.972 --> 02:27:49.972
+02:29:47.888 --> 02:29:51.888
 Admission control trades immediate access for a sustainable and fairer
 
 2440
-02:27:49.972 --> 02:27:50.772
+02:29:51.888 --> 02:29:52.688
 purchase path.
 
 2441
-02:27:50.892 --> 02:27:55.063
+02:29:52.808 --> 02:29:56.980
 The main risks are a hot event owner, payment reconciliation, hold-expiry
 
 2442
-02:27:55.063 --> 02:27:56.892
+02:29:56.980 --> 02:29:58.808
 races, and failover correctness.
 
 2443
-02:27:57.012 --> 02:28:00.865
+02:29:58.928 --> 02:30:02.782
 My next steps would be load testing the allocation transaction with
 
 2444
-02:28:00.865 --> 02:28:04.949
+02:30:02.782 --> 02:30:06.866
 realistic contention, testing recovery during a live hold, and auditing
 
 2445
-02:28:04.949 --> 02:28:05.812
+02:30:06.866 --> 02:30:07.728
 reconciliation.
 
 2446
-02:28:05.932 --> 02:28:10.158
+02:30:07.848 --> 02:30:12.075
 That is a coherent design argument: requirements, mechanisms, trade-offs,
 
 2447
-02:28:10.158 --> 02:28:14.326
+02:30:12.075 --> 02:30:16.243
 and evidence still needed, not just a final diagram full of recognizable
 
 2448
-02:28:14.326 --> 02:28:14.732
+02:30:16.243 --> 02:30:16.648
 brands.
 
 2449
-02:28:16.342 --> 02:28:20.342
+02:30:18.258 --> 02:30:22.258
 Adapt the study plan to your time and target role.
 
 2450
-02:28:20.462 --> 02:28:24.334
+02:30:22.378 --> 02:30:26.251
 With a short timeline, learn the four-step method, capacity arithmetic,
 
 2451
-02:28:24.334 --> 02:28:27.662
+02:30:26.251 --> 02:30:29.578
 consistency, storage, caching, queues, and one complete case.
 
 2452
-02:28:27.782 --> 02:28:32.582
+02:30:29.698 --> 02:30:34.498
 With more time, work all eight Primer cases and revisit weak mechanisms.
 
 2453
-02:28:32.702 --> 02:28:37.334
+02:30:34.618 --> 02:30:39.251
 With a longer runway, implement small components, inspect real query plans,
 
 2454
-02:28:37.334 --> 02:28:41.102
+02:30:39.251 --> 02:30:43.018
 run load tests, and study failure reports and primary papers.
 
 2455
-02:28:41.222 --> 02:28:44.307
+02:30:43.138 --> 02:30:46.223
 Senior candidates should practice ownership boundaries, migrations,
 
 2456
-02:28:44.307 --> 02:28:47.622
+02:30:46.223 --> 02:30:49.538
 reliability, cost, and organizational constraints as well as throughput.
 
 2457
-02:28:47.742 --> 02:28:53.207
+02:30:49.658 --> 02:30:55.124
 The source explicitly says you do not need to know everything to prepare for
 
 2458
-02:28:53.207 --> 02:28:54.142
+02:30:55.124 --> 02:30:56.058
 an interview.
 
 2459
-02:28:54.262 --> 02:28:57.903
+02:30:56.178 --> 02:30:59.820
 Use that advice to prioritize understanding rather than chasing an
 
 2460
-02:28:57.903 --> 02:28:59.062
+02:30:59.820 --> 02:31:00.978
 impossible checklist.
 
 2461
-02:29:00.675 --> 02:29:04.157
+02:31:02.592 --> 02:31:06.073
 The three original Anki decks contain forty-two concept notes, eight
 
 2462
-02:29:04.157 --> 02:29:07.075
+02:31:06.073 --> 02:31:08.992
 system-design exercises, and six object-design exercises.
 
 2463
-02:29:07.195 --> 02:29:12.068
+02:31:09.112 --> 02:31:13.985
 They are useful prompts for active recall, but memorizing a flashcard answer
 
 2464
-02:29:12.068 --> 02:29:15.595
+02:31:13.985 --> 02:31:17.512
 is not the same as reasoning under changed constraints.
 
 2465
-02:29:15.715 --> 02:29:20.995
+02:31:17.632 --> 02:31:22.912
 Explain why a cache can serve stale data, write a tiny counterexample to an
 
 2466
-02:29:20.995 --> 02:29:24.515
+02:31:22.912 --> 02:31:26.432
 unsafe algorithm, and redraw a design from memory.
 
 2467
-02:29:24.635 --> 02:29:28.235
+02:31:26.552 --> 02:31:30.152
 Add your own cards for decisions you repeatedly miss.
 
 2468
-02:29:28.355 --> 02:29:32.833
+02:31:30.272 --> 02:31:34.749
 After each practice session, record one incorrect assumption, one trade-off
 
 2469
-02:29:32.833 --> 02:29:36.355
+02:31:34.749 --> 02:31:38.272
 you could not explain, and one failure mode you overlooked.
 
 2470
-02:29:36.475 --> 02:29:41.101
+02:31:38.392 --> 02:31:43.018
 Review those items on a spaced schedule rather than repeatedly rereading the
 
 2471
-02:29:41.101 --> 02:29:42.075
+02:31:43.018 --> 02:31:43.992
 easiest chapter.
 
 2472
-02:29:43.675 --> 02:29:46.075
+02:31:45.592 --> 02:31:47.992
 Use a rubric after every mock.
 
 2473
-02:29:46.195 --> 02:29:50.195
+02:31:48.112 --> 02:31:52.112
 Did you clarify the product and define the main invariant?
 
 2474
-02:29:50.315 --> 02:29:52.715
+02:31:52.232 --> 02:31:54.632
 Were estimates connected to actual decisions?
 
 2475
-02:29:52.835 --> 02:29:57.384
+02:31:54.752 --> 02:31:59.301
 Did you trace one read and one write completely, including APIs, data
 
 2476
-02:29:57.384 --> 02:29:58.835
+02:31:59.301 --> 02:32:00.752
 layout, and ownership?
 
 2477
-02:29:58.955 --> 02:30:02.155
+02:32:00.872 --> 02:32:04.072
 Did you justify consistency and freshness per workflow?
 
 2478
-02:30:02.275 --> 02:30:06.551
+02:32:04.192 --> 02:32:08.467
 Did you identify the dominant bottleneck and handle overload, retries, and
 
 2479
-02:30:06.551 --> 02:30:07.475
+02:32:08.467 --> 02:32:09.392
 partial failure?
 
 2480
-02:30:07.595 --> 02:30:11.595
+02:32:09.512 --> 02:32:13.512
 Did you cover security, recovery, observability, and an evolution path?
 
 2481
-02:30:11.715 --> 02:30:15.315
+02:32:13.632 --> 02:32:17.232
 Finally, was the explanation structured and responsive to feedback?
 
 2482
-02:30:15.435 --> 02:30:20.235
+02:32:17.352 --> 02:32:22.152
 Score each area and choose one targeted drill for the next session.
 
 2483
-02:30:20.355 --> 02:30:24.066
+02:32:22.272 --> 02:32:25.983
 A detailed rubric produces more improvement than judging whether your
 
 2484
-02:30:24.066 --> 02:30:26.755
+02:32:25.983 --> 02:32:28.672
 diagram resembles a famous company's architecture.
 
 2485
-02:30:28.383 --> 02:30:32.216
+02:32:30.300 --> 02:32:34.133
 The Primer links to company architectures, engineering blogs, and systems
 
 2486
-02:30:32.216 --> 02:30:35.733
+02:32:34.133 --> 02:32:37.650
 such as MapReduce, Bigtable, Dynamo, Spanner, Kafka, ZooKeeper, and
 
 2487
-02:30:35.733 --> 02:30:36.783
+02:32:37.650 --> 02:32:38.700
 distributed tracing.
 
 2488
-02:30:36.903 --> 02:30:39.703
+02:32:38.820 --> 02:32:41.620
 Use these as paths to deeper study.
 
 2489
-02:30:39.823 --> 02:30:44.205
+02:32:41.740 --> 02:32:46.122
 Ask which workload and organizational constraint motivated each choice, what
 
 2490
-02:30:44.205 --> 02:30:46.223
+02:32:46.122 --> 02:32:48.140
 changed over time, and what failed.
 
 2491
-02:30:46.343 --> 02:30:49.315
+02:32:48.260 --> 02:32:51.232
 Historic architecture articles are snapshots, not current authoritative
 
 2492
-02:30:49.315 --> 02:30:49.943
+02:32:51.232 --> 02:32:51.860
 specifications.
 
 2493
-02:30:50.063 --> 02:30:54.213
+02:32:51.980 --> 02:32:56.130
 The Dynamo paper and the DynamoDB service are related historically but are
 
 2494
-02:30:54.213 --> 02:30:56.063
+02:32:56.130 --> 02:32:57.980
 not interchangeable descriptions.
 
 2495
-02:30:56.183 --> 02:30:59.783
+02:32:58.100 --> 02:33:01.700
 Verify current vendor behavior and prices before production use.
 
 2496
-02:30:59.903 --> 02:31:04.091
+02:33:01.820 --> 02:33:06.008
 The transferable lesson is the relationship between constraints and
 
 2497
-02:31:04.091 --> 02:31:08.716
+02:33:06.008 --> 02:33:10.633
 mechanisms, not the exact set of technologies a company happened to use in
 
 2498
-02:31:08.716 --> 02:31:09.903
+02:33:10.633 --> 02:33:11.820
 one published year.
 
 2499
-02:31:11.508 --> 02:31:15.188
+02:33:13.425 --> 02:33:17.105
 You now have a method that transfers across feeds, crawlers, finance,
 
 2500
-02:31:15.188 --> 02:31:18.975
+02:33:17.105 --> 02:33:20.892
 graphs, caches, rankings, media, chat, collaboration, and transactional
 
 2501
-02:31:18.975 --> 02:31:19.508
+02:33:20.892 --> 02:33:21.425
 workflows.
 
 2502
-02:31:19.628 --> 02:31:21.228
+02:33:21.545 --> 02:33:23.145
 Start with the contract.
 
 2503
-02:31:21.348 --> 02:31:24.148
+02:33:23.265 --> 02:33:26.065
 Estimate the workload with units and uncertainty.
 
 2504
-02:31:24.268 --> 02:31:27.468
+02:33:26.185 --> 02:33:29.385
 Draw the simplest viable read and write paths.
 
 2505
-02:31:27.588 --> 02:31:30.388
+02:33:29.505 --> 02:33:32.305
 Deep-dive the core invariant and access pattern.
 
 2506
-02:31:30.508 --> 02:31:33.308
+02:33:32.425 --> 02:33:35.225
 Add scale where measured limits demand it.
 
 2507
-02:31:33.428 --> 02:31:36.958
+02:33:35.345 --> 02:33:38.874
 Walk through failure, retries, recovery, security, observability, cost, and
 
 2508
-02:31:36.958 --> 02:31:37.428
+02:33:38.874 --> 02:33:39.345
 migration.
 
 2509
-02:31:37.548 --> 02:31:41.247
+02:33:39.465 --> 02:33:43.164
 Then summarize what the system guarantees, what it deliberately
 
 2510
-02:31:41.247 --> 02:31:43.948
+02:33:43.164 --> 02:33:45.865
 approximates, and what must be validated next.
 
 2511
-02:31:44.068 --> 02:31:48.360
+02:33:45.985 --> 02:33:50.277
 This course adapts the System Design Primer by Donne Martin and contributors
 
 2512
-02:31:48.360 --> 02:31:52.031
+02:33:50.277 --> 02:33:53.947
 under Creative Commons Attribution four point zero, with original
 
 2513
-02:31:52.031 --> 02:31:53.668
+02:33:53.947 --> 02:33:55.585
 explanations and corrections.
 
 2514
-02:31:53.788 --> 02:31:56.988
+02:33:55.705 --> 02:33:58.905
 Keep testing your assumptions: everything is a trade-off.

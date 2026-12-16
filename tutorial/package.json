@@ -10,6 +10,7 @@
     "narrate": "tsx src/narrate.ts",
     "render": "tsx src/render.ts",
     "verify": "tsx src/verify.ts",
+    "verify:browser": "tsx src/playback.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:helpers": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "release:stage": "tsx src/stage-release.ts",

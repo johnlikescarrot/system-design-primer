@@ -10,7 +10,8 @@ export async function stageRelease(){
  const report=JSON.parse(await readFile('output/verification.json','utf8'));
  const course=JSON.parse(await readFile('output/course.json','utf8'));
  assert.equal(report.status,'passed');assert.equal(course.ready,true);
- const review=JSON.parse(await readFile('content/source-review.json','utf8'));assert.equal(review.status,'complete');
+ const browser=JSON.parse(await readFile('output/browser-verification.json','utf8'));assert.equal(browser.status,'passed');assert.equal(browser.videoSha256,report.video.sha256);
+ const review=JSON.parse(await readFile('content/source-review.json','utf8'));assert.equal(review.status,'complete');assert.deepEqual(review.pendingFiles,[]);
  const repo=(await run('gh',['repo','view','--json','nameWithOwner','--jq','.nameWithOwner'])).trim();assert.match(repo,/^[\w.-]+\/[\w.-]+$/);
  const cache:Record<string,string>=await readFile('.cache/release-staging.json','utf8').then(JSON.parse).catch(()=>({}));
  const parts:{sha:string;bytes:number}[]=[],digest=createHash('sha256'),file=await open('output/system-design-masterclass.mp4','r');let total=0;

@@ -53,6 +53,7 @@ class PublisherTests(unittest.TestCase):
         (self.root / 'output/verification.json').write_text(json.dumps(verification))
         (self.root / 'output/course.json').write_text(json.dumps({'ready': True, 'duration': 10}))
         (self.root / 'content/source-review.json').write_text(json.dumps({'status': 'complete', 'pendingFiles': []}))
+        (self.root / 'output/browser-verification.json').write_text(json.dumps({'status': 'passed', 'videoSha256': self.sha256}))
         (self.root / 'output/RELEASE-NOTES.md').write_text('Measured film notes.')
 
     def test_valid_probe_does_not_authorize_publication(self):
@@ -87,6 +88,13 @@ class PublisherTests(unittest.TestCase):
         self.run_gate()
         self.assertEqual((self.root / 'system-design-masterclass.mp4').read_bytes(), self.body)
         self.assertEqual((self.root / 'environment').read_text(), 'PUBLISH_COURSE=true\n')
+
+    def test_browser_verification_must_match_the_film(self):
+        self.final_reports()
+        (self.root / 'output/browser-verification.json').write_text(json.dumps({'status': 'passed', 'videoSha256': '0' * 64}))
+        with self.assertRaisesRegex(ValueError, 'browser playback'):
+            self.run_gate()
+        self.assertFalse((self.root / 'environment').exists())
 
     def test_unverified_film_cannot_be_published(self):
         self.final_reports(status='pending')

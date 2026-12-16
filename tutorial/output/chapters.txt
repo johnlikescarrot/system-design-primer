@@ -25,11 +25,11 @@ PROVISIONAL · SOME TIMINGS STILL ESTIMATED
 01:43:34  Case study · Scale from one user to millions
 01:49:02  Extension · Messaging and notifications
 01:53:31  Extension · File sync, photos, and video
-01:57:46  Extension · Payments, reservations, and exchanges
-02:02:41  Extension · Search, recommendations, and trends
-02:06:53  Extension · Collaborative documents
-02:11:09  Extension · Location, games, and memory reclamation
-02:15:24  Object design · Data structures that survive edge cases
-02:19:39  Object design · Model behavior and lifecycle
-02:23:54  Mock interview · A high-demand ticket sale
-02:28:15  A practice system that keeps improving
+01:58:12  Extension · Payments, reservations, and exchanges
+02:03:38  Extension · Search, recommendations, and trends
+02:08:24  Extension · Collaborative documents
+02:13:11  Extension · Location, games, and memory reclamation
+02:17:26  Object design · Data structures that survive edge cases
+02:21:41  Object design · Model behavior and lifecycle
+02:25:56  Mock interview · A high-demand ticket sale
+02:30:17  A practice system that keeps improving

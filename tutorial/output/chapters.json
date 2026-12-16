@@ -171,62 +171,62 @@
     "id": "25",
     "title": "Extension · File sync, photos, and video",
     "start": 6811.333333333333,
-    "duration": 255.16666666666697,
-    "timing": "estimated"
+    "duration": 281.20833333333394,
+    "timing": "measured"
   },
   {
     "id": "26",
     "title": "Extension · Payments, reservations, and exchanges",
-    "start": 7066.5,
-    "duration": 294.70833333333303,
-    "timing": "estimated"
+    "start": 7092.541666666667,
+    "duration": 326,
+    "timing": "measured"
   },
   {
     "id": "27",
     "title": "Extension · Search, recommendations, and trends",
-    "start": 7361.208333333333,
-    "duration": 251.875,
-    "timing": "estimated"
+    "start": 7418.541666666667,
+    "duration": 286.04166666666606,
+    "timing": "measured"
   },
   {
     "id": "28",
     "title": "Extension · Collaborative documents",
-    "start": 7613.083333333333,
-    "duration": 256.66666666666697,
-    "timing": "estimated"
+    "start": 7704.583333333333,
+    "duration": 287.08333333333394,
+    "timing": "measured"
   },
   {
     "id": "29",
     "title": "Extension · Location, games, and memory reclamation",
-    "start": 7869.75,
+    "start": 7991.666666666667,
     "duration": 255.20833333333303,
     "timing": "estimated"
   },
   {
     "id": "30",
     "title": "Object design · Data structures that survive edge cases",
-    "start": 8124.958333333333,
-    "duration": 254.91666666666697,
+    "start": 8246.875,
+    "duration": 254.91666666666606,
     "timing": "estimated"
   },
   {
     "id": "31",
     "title": "Object design · Model behavior and lifecycle",
-    "start": 8379.875,
+    "start": 8501.791666666666,
     "duration": 255,
     "timing": "estimated"
   },
   {
     "id": "32",
     "title": "Mock interview · A high-demand ticket sale",
-    "start": 8634.875,
-    "duration": 260.66666666666606,
+    "start": 8756.791666666666,
+    "duration": 260.6666666666679,
     "timing": "estimated"
   },
   {
     "id": "33",
     "title": "A practice system that keeps improving",
-    "start": 8895.541666666666,
+    "start": 9017.458333333334,
     "duration": 222.25,
     "timing": "estimated"
   }

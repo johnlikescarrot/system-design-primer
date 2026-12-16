@@ -81,6 +81,9 @@ def main():
                 and verification['durationSeconds'] == course['duration']
                 and review['status'] == 'complete' and not review['pendingFiles']):
             raise ValueError('Only the completed, verified course can be published')
+        browser = json.loads((ROOT / 'output/browser-verification.json').read_text())
+        if not (browser.get('status') == 'passed' and browser.get('videoSha256') == expected):
+            raise ValueError('Final browser playback verification is required')
         if not (ROOT / 'output/RELEASE-NOTES.md').is_file():
             raise ValueError('Measured release notes are required')
         with open(os.environ['GITHUB_ENV'], 'a') as env:

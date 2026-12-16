@@ -2123,8 +2123,8 @@
       ],
       "extension": true,
       "start": 6811.333333333333,
-      "duration": 255.16666666666697,
-      "ready": false
+      "duration": 281.20833333333394,
+      "ready": true
     },
     {
       "id": "26",
@@ -2214,9 +2214,9 @@
         }
       ],
       "extension": true,
-      "start": 7066.5,
-      "duration": 294.70833333333303,
-      "ready": false
+      "start": 7092.541666666667,
+      "duration": 326,
+      "ready": true
     },
     {
       "id": "27",
@@ -2295,9 +2295,9 @@
         }
       ],
       "extension": true,
-      "start": 7361.208333333333,
-      "duration": 251.875,
-      "ready": false
+      "start": 7418.541666666667,
+      "duration": 286.04166666666606,
+      "ready": true
     },
     {
       "id": "28",
@@ -2375,9 +2375,9 @@
         }
       ],
       "extension": true,
-      "start": 7613.083333333333,
-      "duration": 256.66666666666697,
-      "ready": false
+      "start": 7704.583333333333,
+      "duration": 287.08333333333394,
+      "ready": true
     },
     {
       "id": "29",
@@ -2456,7 +2456,7 @@
         }
       ],
       "extension": true,
-      "start": 7869.75,
+      "start": 7991.666666666667,
       "duration": 255.20833333333303,
       "ready": false
     },
@@ -2542,8 +2542,8 @@
         }
       ],
       "extension": false,
-      "start": 8124.958333333333,
-      "duration": 254.91666666666697,
+      "start": 8246.875,
+      "duration": 254.91666666666606,
       "ready": false
     },
     {
@@ -2627,7 +2627,7 @@
         }
       ],
       "extension": false,
-      "start": 8379.875,
+      "start": 8501.791666666666,
       "duration": 255,
       "ready": false
     },
@@ -2709,8 +2709,8 @@
         }
       ],
       "extension": true,
-      "start": 8634.875,
-      "duration": 260.66666666666606,
+      "start": 8756.791666666666,
+      "duration": 260.6666666666679,
       "ready": false
     },
     {
@@ -2785,7 +2785,7 @@
         }
       ],
       "extension": false,
-      "start": 8895.541666666666,
+      "start": 9017.458333333334,
       "duration": 222.25,
       "ready": false
     }
@@ -13533,43 +13533,49 @@
       ],
       "extension": true,
       "start": 6811.333333333333,
-      "duration": 41.416666666666664,
+      "duration": 40.833333333333336,
       "sentences": [
         {
           "text": "A file or media service has a control plane for metadata and authorization and a data plane for large bytes.",
           "spoken": "A file or media service has a control plane for metadata and authorization and a data plane for large bytes.",
           "start": 0.8,
-          "duration": 8
+          "duration": 6.890666666666666,
+          "path": ".cache/speech/e71b930ecac6ba922b4feb58.wav"
         },
         {
           "text": "The application can authorize a bounded direct upload to object storage, then validate completion before publishing a visible file record.",
           "spoken": "The application can authorize a bounded direct upload to object storage, then validate completion before publishing a visible file record.",
-          "start": 8.92,
-          "duration": 8
+          "start": 7.810666666666667,
+          "duration": 8.917333333333334,
+          "path": ".cache/speech/a935b3acd2222990cf78235c.wav"
         },
         {
           "text": "Do not proxy every gigabyte through a small API fleet unless the product requires it.",
           "spoken": "Do not proxy every gigabyte through a small A P I fleet unless the product requires it.",
-          "start": 17.04,
-          "duration": 6
+          "start": 16.848,
+          "duration": 5.226666666666667,
+          "path": ".cache/speech/8a9fd21b93defece9e7d720f.wav"
         },
         {
           "text": "Bind upload authority to the intended object, size, content policy, and expiry.",
           "spoken": "Bind upload authority to the intended object, size, content policy, and expiry.",
-          "start": 23.16,
-          "duration": 4.8
+          "start": 22.194666666666667,
+          "duration": 5.674666666666667,
+          "path": ".cache/speech/1e3041ce5f2b4df7f484cd1e.wav"
         },
         {
           "text": "A failed client may leave incomplete uploads, so define cleanup.",
           "spoken": "A failed client may leave incomplete uploads, so define cleanup.",
-          "start": 28.08,
-          "duration": 4
+          "start": 27.989333333333335,
+          "duration": 3.925333333333333,
+          "path": ".cache/speech/00e0cf4a2caf9fb774679f53.wav"
         },
         {
           "text": "Keep a versioned object identity distinct from the human filename, which can change and is not a safe storage ownership key.",
           "spoken": "Keep a versioned object identity distinct from the human filename, which can change and is not a safe storage ownership key.",
-          "start": 32.2,
-          "duration": 8.4
+          "start": 32.034666666666666,
+          "duration": 7.978666666666666,
+          "path": ".cache/speech/ab1e6ef073c91a6a31b5021c.wav"
         }
       ]
     },
@@ -13592,50 +13598,57 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6852.75,
-      "duration": 43.958333333333336,
+      "start": 6852.166666666667,
+      "duration": 48.833333333333336,
       "sentences": [
         {
           "text": "A sync client compares local state with a server-side change log using a durable cursor.",
           "spoken": "A sync client compares local state with a server-side change log using a durable cursor.",
           "start": 0.8,
-          "duration": 6
+          "duration": 5.802666666666667,
+          "path": ".cache/speech/03ac36dd42f930404d677c9d.wav"
         },
         {
           "text": "Metadata includes file identity, parent, version, content reference, and deletion state.",
           "spoken": "Metadata includes file identity, parent, version, content reference, and deletion state.",
-          "start": 6.92,
-          "duration": 4.4
+          "start": 6.722666666666667,
+          "duration": 5.781333333333333,
+          "path": ".cache/speech/9558ebb39614f6bba6450028.wav"
         },
         {
           "text": "Conditional writes against an expected version prevent silently overwriting a newer remote change.",
           "spoken": "Conditional writes against an expected version prevent silently overwriting a newer remote change.",
-          "start": 11.44,
-          "duration": 5.2
+          "start": 12.624,
+          "duration": 6.1866666666666665,
+          "path": ".cache/speech/abf10acf0b69d8942e2288a4.wav"
         },
         {
           "text": "If two offline clients edit the same file, choose a documented conflict behavior: keep both versions, prompt for merge, or apply a format-specific merge algorithm.",
           "spoken": "If two offline clients edit the same file, choose a documented conflict behavior: keep both versions, prompt for merge, or apply a format-specific merge algorithm.",
-          "start": 16.76,
-          "duration": 10
+          "start": 18.930666666666667,
+          "duration": 10.922666666666666,
+          "path": ".cache/speech/001647d881c33755ec23f0f7.wav"
         },
         {
           "text": "Deletion tombstones must remain long enough for offline clients to learn about them.",
           "spoken": "Deletion tombstones must remain long enough for offline clients to learn about them.",
-          "start": 26.88,
-          "duration": 5.2
+          "start": 29.973333333333333,
+          "duration": 4.906666666666666,
+          "path": ".cache/speech/bcef2f3bf6957e582c273c95.wav"
         },
         {
           "text": "A full rescan provides recovery when a cursor expires.",
           "spoken": "A full rescan provides recovery when a cursor expires.",
-          "start": 32.2,
-          "duration": 3.6
+          "start": 35,
+          "duration": 3.776,
+          "path": ".cache/speech/6699fc281efdf1ad9dbb425e.wav"
         },
         {
           "text": "File synchronization is not solved by uploading bytes; the difficult part is reconciling histories across intermittently connected devices.",
           "spoken": "File synchronization is not solved by uploading bytes; the difficult part is reconciling histories across intermittently connected devices.",
-          "start": 35.92,
-          "duration": 7.2
+          "start": 38.896,
+          "duration": 9.130666666666666,
+          "path": ".cache/speech/9b1d61c21e6afc07793f1f4e.wav"
         }
       ]
     },
@@ -13658,50 +13671,57 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6896.708333333333,
-      "duration": 41.541666666666664,
+      "start": 6901,
+      "duration": 45.791666666666664,
       "sentences": [
         {
           "text": "Chunking lets a client resume uploads and reuse unchanged portions of large files.",
           "spoken": "Chunking lets a client resume uploads and reuse unchanged portions of large files.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 5.333333333333333,
+          "path": ".cache/speech/01ccfaee36653e0e60851e53.wav"
         },
         {
           "text": "Fixed-size chunks are simple, while content-defined chunking can preserve reuse after inserted bytes shift offsets.",
           "spoken": "Fixed-size chunks are simple, while content-defined chunking can preserve reuse after inserted bytes shift offsets.",
-          "start": 6.12,
-          "duration": 6
+          "start": 6.253333333333333,
+          "duration": 7.317333333333333,
+          "path": ".cache/speech/0ed0ab4c6f7f92952bffa5ac.wav"
         },
         {
           "text": "A manifest lists ordered chunks and their integrity hashes.",
           "spoken": "A manifest lists ordered chunks and their integrity hashes.",
-          "start": 12.24,
-          "duration": 3.6
+          "start": 13.690666666666667,
+          "duration": 3.392,
+          "path": ".cache/speech/10c48a7d7e4139f7eff978f9.wav"
         },
         {
           "text": "Verify uploaded data before trusting a client-supplied hash.",
           "spoken": "Verify uploaded data before trusting a client-supplied hash.",
-          "start": 15.96,
-          "duration": 3.2
+          "start": 17.202666666666666,
+          "duration": 3.84,
+          "path": ".cache/speech/c157deeb90114c43b5c547ee.wav"
         },
         {
           "text": "Deduplication saves space but introduces reference counting, garbage collection, privacy concerns, and side channels if one user's upload reveals that another user already stored the same content.",
           "spoken": "Deduplication saves space but introduces reference counting, garbage collection, privacy concerns, and side channels if one user's upload reveals that another user already stored the same content.",
-          "start": 19.28,
-          "duration": 10.8
+          "start": 21.162666666666667,
+          "duration": 13.248,
+          "path": ".cache/speech/740c677a0beffc638cc60f28.wav"
         },
         {
           "text": "Define the deduplication scope and ownership checks.",
           "spoken": "Define the deduplication scope and ownership checks.",
-          "start": 30.2,
-          "duration": 2.8
+          "start": 34.53066666666667,
+          "duration": 3.029333333333333,
+          "path": ".cache/speech/b493ca07e9bcce9b5dc9a550.wav"
         },
         {
           "text": "Garbage collection must not delete a chunk still referenced by a valid file version or an in-progress committed upload.",
           "spoken": "Garbage collection must not delete a chunk still referenced by a valid file version or an in-progress committed upload.",
-          "start": 33.12,
-          "duration": 7.6
+          "start": 37.68,
+          "duration": 7.296,
+          "path": ".cache/speech/c47ed59bc183efe7c7d3cf6d.wav"
         }
       ]
     },
@@ -13724,50 +13744,57 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6938.25,
-      "duration": 43.958333333333336,
+      "start": 6946.791666666667,
+      "duration": 48.333333333333336,
       "sentences": [
         {
           "text": "Photos and videos need processing after upload: metadata extraction, content validation, malware or policy checks where appropriate, thumbnails, transcoding, and packaging.",
           "spoken": "Photos and videos need processing after upload: metadata extraction, content validation, malware or policy checks where appropriate, thumbnails, transcoding, and packaging.",
           "start": 0.8,
-          "duration": 8.4
+          "duration": 11.52,
+          "path": ".cache/speech/96bb524e428bcda087186d13.wav"
         },
         {
           "text": "Model this as a durable workflow or directed acyclic graph with versioned inputs and outputs.",
           "spoken": "Model this as a durable workflow or directed acyclic graph with versioned inputs and outputs.",
-          "start": 9.32,
-          "duration": 6
+          "start": 12.44,
+          "duration": 6.357333333333333,
+          "path": ".cache/speech/272cc196836cc874a3d75f8e.wav"
         },
         {
           "text": "A rendition identifier should include the source version and processing recipe so retries do not overwrite unrelated results.",
           "spoken": "A rendition identifier should include the source version and processing recipe so retries do not overwrite unrelated results.",
-          "start": 15.44,
-          "duration": 7.2
+          "start": 18.917333333333332,
+          "duration": 7.872,
+          "path": ".cache/speech/1ffdfb2b4b815401652f26ab.wav"
         },
         {
           "text": "Publish only the states that are ready under the product policy.",
           "spoken": "Publish only the states that are ready under the product policy.",
-          "start": 22.76,
-          "duration": 4.4
+          "start": 26.909333333333333,
+          "duration": 3.541333333333333,
+          "path": ".cache/speech/f2dbe4e7143013f0cb6d042d.wav"
         },
         {
           "text": "Keep failed or suspicious assets quarantined from public serving.",
           "spoken": "Keep failed or suspicious assets quarantined from public serving.",
-          "start": 27.28,
-          "duration": 3.6
+          "start": 30.570666666666668,
+          "duration": 3.968,
+          "path": ".cache/speech/c40079879c31a43b6714e4b6.wav"
         },
         {
           "text": "CPU-intensive processing scales differently from metadata requests; bound its queue and cost.",
           "spoken": "CPU-intensive processing scales differently from metadata requests; bound its queue and cost.",
-          "start": 31,
-          "duration": 4.8
+          "start": 34.65866666666667,
+          "duration": 6.101333333333334,
+          "path": ".cache/speech/bd42c4f7972b03f9004386ea.wav"
         },
         {
           "text": "Reprocessing after a codec or policy update should be a planned operation rather than an ad hoc rewrite.",
           "spoken": "Reprocessing after a codec or policy update should be a planned operation rather than an ad hoc rewrite.",
-          "start": 35.92,
-          "duration": 7.2
+          "start": 40.88,
+          "duration": 6.634666666666667,
+          "path": ".cache/speech/4c5c569b9ea42dc697d45889.wav"
         }
       ]
     },
@@ -13791,50 +13818,57 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 6982.208333333333,
-      "duration": 40.75,
+      "start": 6995.125,
+      "duration": 48,
       "sentences": [
         {
           "text": "On-demand video commonly uses a manifest and segmented adaptive-bitrate renditions so clients can switch quality according to network conditions.",
           "spoken": "On-demand video commonly uses a manifest and segmented adaptive-bitrate renditions so clients can switch quality according to network conditions.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 9.514666666666667,
+          "path": ".cache/speech/2324abb76368281a03377a92.wav"
         },
         {
           "text": "The exact codec and packaging choices depend on supported devices, licensing, and product constraints.",
           "spoken": "The exact codec and packaging choices depend on supported devices, licensing, and product constraints.",
-          "start": 8.52,
-          "duration": 5.6
+          "start": 10.434666666666667,
+          "duration": 6.848,
+          "path": ".cache/speech/2bc5301dd6916f87cc9542f5.wav"
         },
         {
           "text": "Estimate egress from concurrent viewers or total watch time multiplied by delivered bitrate.",
           "spoken": "Estimate egress from concurrent viewers or total watch time multiplied by delivered bitrate.",
-          "start": 14.24,
-          "duration": 5.2
+          "start": 17.402666666666665,
+          "duration": 6.1226666666666665,
+          "path": ".cache/speech/49a9773b44e5c2d91d84874a.wav"
         },
         {
           "text": "A small number of popular uploads can generate enormous delivery traffic.",
           "spoken": "A small number of popular uploads can generate enormous delivery traffic.",
-          "start": 19.56,
-          "duration": 4.4
+          "start": 23.645333333333333,
+          "duration": 4.608,
+          "path": ".cache/speech/f22d909c641067d553bf3666.wav"
         },
         {
           "text": "Cache immutable segments at the edge, protect origin access, and use signed authorization where content is private.",
           "spoken": "Cache immutable segments at the edge, protect origin access, and use signed authorization where content is private.",
-          "start": 24.08,
-          "duration": 6.8
+          "start": 28.373333333333335,
+          "duration": 7.104,
+          "path": ".cache/speech/c54a137fc4d3572c194e610d.wav"
         },
         {
           "text": "Live streaming adds ingest, packaging latency, regional distribution, and failure recovery.",
           "spoken": "Live streaming adds ingest, packaging latency, regional distribution, and failure recovery.",
-          "start": 31,
-          "duration": 4.4
+          "start": 35.59733333333333,
+          "duration": 6.1226666666666665,
+          "path": ".cache/speech/4b59a0ae039c8fce284d1e72.wav"
         },
         {
           "text": "Do not confuse object-storage durability with the end-to-end availability of playback.",
           "spoken": "Do not confuse object-storage durability with the end-to-end availability of playback.",
-          "start": 35.52,
-          "duration": 4.4
+          "start": 41.84,
+          "duration": 5.354666666666667,
+          "path": ".cache/speech/307c4a62487cf2f9ec5aaa32.wav"
         }
       ]
     },
@@ -13857,50 +13891,57 @@
         "README.md#content-delivery-network"
       ],
       "extension": true,
-      "start": 7022.958333333333,
-      "duration": 43.541666666666664,
+      "start": 7043.125,
+      "duration": 49.416666666666664,
       "sentences": [
         {
           "text": "A user deletes a private file that was shared with three collaborators.",
           "spoken": "A user deletes a private file that was shared with three collaborators.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 3.989333333333333,
+          "path": ".cache/speech/0847c75df7945666696b5978.wav"
         },
         {
           "text": "Define whether the action deletes only their reference, revokes a share, or removes the underlying object for everyone.",
           "spoken": "Define whether the action deletes only their reference, revokes a share, or removes the underlying object for everyone.",
-          "start": 5.72,
-          "duration": 7.2
+          "start": 4.9093333333333335,
+          "duration": 7.296,
+          "path": ".cache/speech/de9fe070e4d79f751add19bd.wav"
         },
         {
           "text": "Update metadata and authorization, propagate tombstones to sync clients, and expire or revoke serving paths according to the contract.",
           "spoken": "Update metadata and authorization, propagate tombstones to sync clients, and expire or revoke serving paths according to the contract.",
-          "start": 13.04,
-          "duration": 7.6
+          "start": 12.325333333333333,
+          "duration": 8.746666666666666,
+          "path": ".cache/speech/c85c6ba55e2bd247dee50a67.wav"
         },
         {
           "text": "Existing signed URLs may remain usable until expiry unless the design includes another revocation check.",
           "spoken": "Existing signed URLs may remain usable until expiry unless the design includes another revocation check.",
-          "start": 20.76,
-          "duration": 6
+          "start": 21.192,
+          "duration": 7.509333333333333,
+          "path": ".cache/speech/27e98538b5eb546f647998bf.wav"
         },
         {
           "text": "Offline recipients may already possess bytes that the server cannot remotely erase.",
           "spoken": "Offline recipients may already possess bytes that the server cannot remotely erase.",
-          "start": 26.88,
-          "duration": 4.8
+          "start": 28.82133333333333,
+          "duration": 5.141333333333334,
+          "path": ".cache/speech/83a71cd6d3267fcb12be6b13.wav"
         },
         {
           "text": "Backups and deduplicated chunks require explicit retention and reference policies.",
           "spoken": "Backups and deduplicated chunks require explicit retention and reference policies.",
-          "start": 31.8,
-          "duration": 4
+          "start": 34.08266666666667,
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/acbb368945c14c0b05e37e1b.wav"
         },
         {
           "text": "Honest lifecycle guarantees are more valuable than promising instant universal deletion that the architecture cannot actually enforce.",
           "spoken": "Honest lifecycle guarantees are more valuable than promising instant universal deletion that the architecture cannot actually enforce.",
-          "start": 35.92,
-          "duration": 6.8
+          "start": 39.6,
+          "duration": 9.002666666666666,
+          "path": ".cache/speech/f4d14a412283fffbad40acd0.wav"
         }
       ]
     },
@@ -13923,50 +13964,57 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7066.5,
-      "duration": 42.75,
+      "start": 7092.541666666667,
+      "duration": 47.25,
       "sentences": [
         {
           "text": "A payment system combines an internal ledger with workflows involving external providers.",
           "spoken": "A payment system combines an internal ledger with workflows involving external providers.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.930666666666666,
+          "path": ".cache/speech/06a48dfa62d9ab1844fd7710.wav"
         },
         {
           "text": "The ledger records balanced, immutable entries under strong local invariants.",
           "spoken": "The ledger records balanced, immutable entries under strong local invariants.",
-          "start": 5.72,
-          "duration": 4
+          "start": 6.850666666666666,
+          "duration": 4.629333333333333,
+          "path": ".cache/speech/1244a48078ebd6ffa46f17cc.wav"
         },
         {
           "text": "The workflow records intents and state transitions such as created, pending, authorized, captured, reversed, or failed as appropriate to the product.",
           "spoken": "The workflow records intents and state transitions such as created, pending, authorized, captured, reversed, or failed as appropriate to the product.",
-          "start": 9.84,
-          "duration": 8.4
+          "start": 11.6,
+          "duration": 9.664,
+          "path": ".cache/speech/71ed07a6a2191f8723b6c41b.wav"
         },
         {
           "text": "A provider timeout does not prove failure; the external operation may have completed.",
           "spoken": "A provider timeout does not prove failure; the external operation may have completed.",
-          "start": 18.36,
-          "duration": 5.2
+          "start": 21.384,
+          "duration": 5.077333333333334,
+          "path": ".cache/speech/aa3f989d225d4a3c117c24e6.wav"
         },
         {
           "text": "Use a stable operation identity, durable state, callbacks, and reconciliation.",
           "spoken": "Use a stable operation identity, durable state, callbacks, and reconciliation.",
-          "start": 23.68,
-          "duration": 4
+          "start": 26.581333333333333,
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/bf81322ac7a146e27409956b.wav"
         },
         {
           "text": "Never create a second charge merely because the first response was lost.",
           "spoken": "Never create a second charge merely because the first response was lost.",
-          "start": 27.8,
-          "duration": 4.8
+          "start": 32.09866666666667,
+          "duration": 4.394666666666667,
+          "path": ".cache/speech/c89fa6bc777ecf45412f0f93.wav"
         },
         {
           "text": "This is an extension beyond the Primer's brief security and consistency sections and is not a substitute for specialist financial or regulatory review.",
           "spoken": "This is an extension beyond the Primer's brief security and consistency sections and is not a substitute for specialist financial or regulatory review.",
-          "start": 32.72,
-          "duration": 9.2
+          "start": 36.61333333333334,
+          "duration": 9.834666666666667,
+          "path": ".cache/speech/4fa26bb40972b76238a7efc7.wav"
         }
       ]
     },
@@ -13989,44 +14037,50 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7109.25,
-      "duration": 41.833333333333336,
+      "start": 7139.791666666667,
+      "duration": 44.083333333333336,
       "sentences": [
         {
           "text": "For a money-moving operation, persist the caller-scoped idempotency key together with a fingerprint of the intended request and its result or state.",
           "spoken": "For a money-moving operation, persist the caller-scoped idempotency key together with a fingerprint of the intended request and its result or state.",
           "start": 0.8,
-          "duration": 8.8
+          "duration": 9.493333333333334,
+          "path": ".cache/speech/7cd4ee5fd4715830ec0a34e6.wav"
         },
         {
           "text": "Concurrent requests with the same key must converge through an atomic uniqueness or locking mechanism.",
           "spoken": "Concurrent requests with the same key must converge through an atomic uniqueness or locking mechanism.",
-          "start": 9.72,
-          "duration": 6
+          "start": 10.413333333333334,
+          "duration": 6.4,
+          "path": ".cache/speech/cb261eb2ac946cc901e8b03e.wav"
         },
         {
           "text": "Reusing the key for a different amount or recipient should fail, not return an unrelated success.",
           "spoken": "Reusing the key for a different amount or recipient should fail, not return an unrelated success.",
-          "start": 15.84,
-          "duration": 6.4
+          "start": 16.933333333333334,
+          "duration": 6.101333333333334,
+          "path": ".cache/speech/b6103ab85bd28094f0a8627a.wav"
         },
         {
           "text": "Define expiry and retention according to the maximum retry and reconciliation window.",
           "spoken": "Define expiry and retention according to the maximum retry and reconciliation window.",
-          "start": 22.36,
-          "duration": 4.8
+          "start": 23.154666666666667,
+          "duration": 5.674666666666667,
+          "path": ".cache/speech/fe9698864b480e083743b4c6.wav"
         },
         {
           "text": "An in-memory map is insufficient across restarts and replicas.",
           "spoken": "An in-memory map is insufficient across restarts and replicas.",
-          "start": 27.28,
-          "duration": 3.6
+          "start": 28.949333333333332,
+          "duration": 3.925333333333333,
+          "path": ".cache/speech/77d53f24d6a8f9a8e16c9268.wav"
         },
         {
           "text": "Carry a stable identity through the external provider where supported, and distinguish an operation still in progress from one that has definitively failed or settled.",
           "spoken": "Carry a stable identity through the external provider where supported, and distinguish an operation still in progress from one that has definitively failed or settled.",
-          "start": 31,
-          "duration": 10
+          "start": 32.99466666666667,
+          "duration": 10.282666666666668,
+          "path": ".cache/speech/34d43fb74b8577cf59265629.wav"
         }
       ]
     },
@@ -14049,44 +14103,50 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7151.083333333333,
-      "duration": 43,
+      "start": 7183.875,
+      "duration": 46.708333333333336,
       "sentences": [
         {
           "text": "For a simple internal transfer, debit and credit entries must balance within the correct currency and transaction boundary.",
           "spoken": "For a simple internal transfer, debit and credit entries must balance within the correct currency and transaction boundary.",
           "start": 0.8,
-          "duration": 7.2
+          "duration": 7.317333333333333,
+          "path": ".cache/speech/b1bde1fd7d239839f8c443a8.wav"
         },
         {
           "text": "Store exact amounts, enforce account and policy constraints, and commit the authoritative state atomically under the required isolation level.",
           "spoken": "Store exact amounts, enforce account and policy constraints, and commit the authoritative state atomically under the required isolation level.",
-          "start": 8.12,
-          "duration": 7.6
+          "start": 8.237333333333334,
+          "duration": 8.874666666666666,
+          "path": ".cache/speech/f152b8fe64a9601cd03e52ec.wav"
         },
         {
           "text": "A cached balance can accelerate display but should not independently authorize spending.",
           "spoken": "A cached balance can accelerate display but should not independently authorize spending.",
-          "start": 15.84,
-          "duration": 4.8
+          "start": 17.232,
+          "duration": 4.928,
+          "path": ".cache/speech/61b50b4ba2507bf34ee15870.wav"
         },
         {
           "text": "If accounts live on different shards, the invariant becomes more complex: choose a coordinated transaction, a constrained ownership model, or a workflow with explicit reservations and pending states.",
           "spoken": "If accounts live on different shards, the invariant becomes more complex: choose a coordinated transaction, a constrained ownership model, or a workflow with explicit reservations and pending states.",
-          "start": 20.76,
-          "duration": 11.2
+          "start": 22.28,
+          "duration": 12.778666666666666,
+          "path": ".cache/speech/e7718592542d51d84bf1eb44.wav"
         },
         {
           "text": "A saga's compensating action is not the same as erasing history.",
           "spoken": "A saga's compensating action is not the same as erasing history.",
-          "start": 32.08,
-          "duration": 4.4
+          "start": 35.178666666666665,
+          "duration": 4.309333333333333,
+          "path": ".cache/speech/4e179dd02aecaa42da6b0f02.wav"
         },
         {
           "text": "The ledger should preserve what happened, including reversals, rather than rewriting an inconvenient past.",
           "spoken": "The ledger should preserve what happened, including reversals, rather than rewriting an inconvenient past.",
-          "start": 36.6,
-          "duration": 5.6
+          "start": 39.608,
+          "duration": 6.293333333333333,
+          "path": ".cache/speech/f410071637c109055aa08ec2.wav"
         }
       ]
     },
@@ -14109,44 +14169,50 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7194.083333333333,
-      "duration": 42.208333333333336,
+      "start": 7230.583333333333,
+      "duration": 42.666666666666664,
       "sentences": [
         {
           "text": "Ticketing and inventory systems often reserve a resource briefly while payment completes.",
           "spoken": "Ticketing and inventory systems often reserve a resource briefly while payment completes.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/e2917c89f5bf296a9c87a5b7.wav"
         },
         {
           "text": "A hold needs an owner, version, expiry, and atomic transition rules.",
           "spoken": "A hold needs an owner, version, expiry, and atomic transition rules.",
-          "start": 5.72,
-          "duration": 4.4
+          "start": 6.317333333333333,
+          "duration": 4.736,
+          "path": ".cache/speech/711f300f75ab0986e48ece0f.wav"
         },
         {
           "text": "Prevent two buyers from acquiring the same seat with a constraint or serialized ownership decision, not a stale cache read.",
           "spoken": "Prevent two buyers from acquiring the same seat with a constraint or serialized ownership decision, not a stale cache read.",
-          "start": 10.24,
-          "duration": 8
+          "start": 11.173333333333334,
+          "duration": 7.253333333333333,
+          "path": ".cache/speech/7efa8b69fe0770868fb4f9b2.wav"
         },
         {
           "text": "The hold's expiry and an external payment callback can race, so define which transitions are legal and how a late successful payment is refunded or reconciled.",
           "spoken": "The hold's expiry and an external payment callback can race, so define which transitions are legal and how a late successful payment is refunded or reconciled.",
-          "start": 18.36,
-          "duration": 10.4
+          "start": 18.546666666666667,
+          "duration": 10.389333333333333,
+          "path": ".cache/speech/9be1820f6a098404d4ad5e54.wav"
         },
         {
           "text": "A distributed lock alone is not a complete solution if an expired holder can still commit; use authoritative conditional writes or fencing.",
           "spoken": "A distributed lock alone is not a complete solution if an expired holder can still commit; use authoritative conditional writes or fencing.",
-          "start": 28.88,
-          "duration": 8.8
+          "start": 29.056,
+          "duration": 9.045333333333334,
+          "path": ".cache/speech/bd4391d2c2b5b0afcd33c84c.wav"
         },
         {
           "text": "Separate high-volume browsing from the much stricter purchase path.",
           "spoken": "Separate high-volume browsing from the much stricter purchase path.",
-          "start": 37.8,
-          "duration": 3.6
+          "start": 38.221333333333334,
+          "duration": 3.6053333333333333,
+          "path": ".cache/speech/35b52a356ca162030c2c1b51.wav"
         }
       ]
     },
@@ -14169,50 +14235,57 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7236.291666666667,
-      "duration": 39.958333333333336,
+      "start": 7273.25,
+      "duration": 46.666666666666664,
       "sentences": [
         {
           "text": "A saga coordinates a workflow through local transactions and explicit subsequent steps.",
           "spoken": "A saga coordinates a workflow through local transactions and explicit subsequent steps.",
           "start": 0.8,
-          "duration": 4.8
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/e2f339627fd6d9a9d83e9590.wav"
         },
         {
           "text": "For example, reserve inventory, authorize payment, confirm the order, then request fulfillment.",
           "spoken": "For example, reserve inventory, authorize payment, confirm the order, then request fulfillment.",
-          "start": 5.72,
-          "duration": 4.8
+          "start": 6.317333333333333,
+          "duration": 5.866666666666666,
+          "path": ".cache/speech/590166c8676de704817a2d02.wav"
         },
         {
           "text": "If a later step fails, compensate where the business permits: release a hold or issue a refund.",
           "spoken": "If a later step fails, compensate where the business permits: release a hold or issue a refund.",
-          "start": 10.64,
-          "duration": 6.8
+          "start": 12.304,
+          "duration": 5.994666666666666,
+          "path": ".cache/speech/dcebeff8976fe82c888c0039.wav"
         },
         {
           "text": "Not every action is perfectly reversible, especially after shipping or external settlement.",
           "spoken": "Not every action is perfectly reversible, especially after shipping or external settlement.",
-          "start": 17.56,
-          "duration": 4.8
+          "start": 18.418666666666667,
+          "duration": 5.653333333333333,
+          "path": ".cache/speech/912c038227132edb427f0519.wav"
         },
         {
           "text": "Store progress durably, make handlers idempotent, and define ownership of stuck states.",
           "spoken": "Store progress durably, make handlers idempotent, and define ownership of stuck states.",
-          "start": 22.48,
-          "duration": 4.8
+          "start": 24.192,
+          "duration": 5.290666666666667,
+          "path": ".cache/speech/fa876bce92e24f60996f74c6.wav"
         },
         {
           "text": "A timeout creates uncertainty; reconcile the external outcome before choosing compensation.",
           "spoken": "A timeout creates uncertainty; reconcile the external outcome before choosing compensation.",
-          "start": 27.4,
-          "duration": 4.4
+          "start": 29.602666666666668,
+          "duration": 6.144,
+          "path": ".cache/speech/4cbe98bf0412a11eaa48a758.wav"
         },
         {
           "text": "Choreography and orchestration are both possible, but either must make state transitions, retries, observability, and manual intervention understandable.",
           "spoken": "Choreography and orchestration are both possible, but either must make state transitions, retries, observability, and manual intervention understandable.",
-          "start": 31.92,
-          "duration": 7.2
+          "start": 35.86666666666667,
+          "duration": 9.962666666666667,
+          "path": ".cache/speech/f1350cc9dfaeb1bb73faa1bb.wav"
         }
       ]
     },
@@ -14235,44 +14308,50 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7276.25,
-      "duration": 42.625,
+      "start": 7319.916666666667,
+      "duration": 51.916666666666664,
       "sentences": [
         {
           "text": "A simplified exchange matching engine receives validated orders, sequences them, and applies deterministic price-time priority for each instrument under a stated rule set.",
           "spoken": "A simplified exchange matching engine receives validated orders, sequences them, and applies deterministic price-time priority for each instrument under a stated rule set.",
           "start": 0.8,
-          "duration": 9.2
+          "duration": 11.328,
+          "path": ".cache/speech/60ee4d0eb2ee5958ee64dd90.wav"
         },
         {
           "text": "Persist a journal sufficient for recovery and replay, and produce market data from committed outcomes.",
           "spoken": "Persist a journal sufficient for recovery and replay, and produce market data from committed outcomes.",
-          "start": 10.12,
-          "duration": 6
+          "start": 12.248,
+          "duration": 5.952,
+          "path": ".cache/speech/6ac36c2ceaa3ff0c7f97c284.wav"
         },
         {
           "text": "Risk checks, cancellation races, account limits, and cross-instrument operations require careful ownership.",
           "spoken": "Risk checks, cancellation races, account limits, and cross-instrument operations require careful ownership.",
-          "start": 16.24,
-          "duration": 4.8
+          "start": 18.32,
+          "duration": 6.762666666666667,
+          "path": ".cache/speech/ace96d6be29f181be13b8dd3.wav"
         },
         {
           "text": "A single-writer engine per instrument can simplify ordering, while hot instruments and failover require tested capacity and recovery.",
           "spoken": "A single-writer engine per instrument can simplify ordering, while hot instruments and failover require tested capacity and recovery.",
-          "start": 21.16,
-          "duration": 7.2
+          "start": 25.202666666666666,
+          "duration": 8.704,
+          "path": ".cache/speech/5d1b8d89a0bfd98bc3c8966c.wav"
         },
         {
           "text": "Separate the low-latency matching path from reporting and analytics.",
           "spoken": "Separate the low-latency matching path from reporting and analytics.",
-          "start": 28.48,
-          "duration": 3.6
+          "start": 34.026666666666664,
+          "duration": 4.053333333333334,
+          "path": ".cache/speech/9392948e36e6e0cce3b50f86.wav"
         },
         {
           "text": "This is a conceptual interview design, not a production trading-system specification; real exchanges have extensive domain, regulatory, and failure-mode requirements beyond a general course.",
           "spoken": "This is a conceptual interview design, not a production trading-system specification; real exchanges have extensive domain, regulatory, and failure-mode requirements beyond a general course.",
-          "start": 32.2,
-          "duration": 9.6
+          "start": 38.2,
+          "duration": 12.906666666666666,
+          "path": ".cache/speech/c2ddb88b9c854d8063a67fec.wav"
         }
       ]
     },
@@ -14295,50 +14374,57 @@
         "README.md#consistency-patterns"
       ],
       "extension": true,
-      "start": 7318.875,
-      "duration": 42.333333333333336,
+      "start": 7371.833333333333,
+      "duration": 46.708333333333336,
       "sentences": [
         {
           "text": "A payment provider times out after receiving a capture request.",
           "spoken": "A payment provider times out after receiving a capture request.",
           "start": 0.8,
-          "duration": 4
+          "duration": 3.776,
+          "path": ".cache/speech/c93eb806f54fbdee571ceea8.wav"
         },
         {
           "text": "The user presses pay again.",
           "spoken": "The user presses pay again.",
-          "start": 4.92,
-          "duration": 2
+          "start": 4.696,
+          "duration": 1.664,
+          "path": ".cache/speech/8364fa3b12a915fdd9d4b853.wav"
         },
         {
           "text": "Your service should find the same durable operation through its idempotency key, return or expose a pending state, and reconcile the provider outcome using its stable identifier.",
           "spoken": "Your service should find the same durable operation through its idempotency key, return or expose a pending state, and reconcile the provider outcome using its stable identifier.",
-          "start": 7.04,
-          "duration": 10.8
+          "start": 6.48,
+          "duration": 11.477333333333334,
+          "path": ".cache/speech/2019b714e62c395eee98b410.wav"
         },
         {
           "text": "A webhook may arrive before or after a polling result, so state transitions must be idempotent and version-aware.",
           "spoken": "A webhook may arrive before or after a polling result, so state transitions must be idempotent and version-aware.",
-          "start": 17.96,
-          "duration": 7.2
+          "start": 18.077333333333332,
+          "duration": 7.168,
+          "path": ".cache/speech/ee684fc4d2d621bd9d505a4c.wav"
         },
         {
           "text": "Never let two asynchronous observers independently settle the same ledger effect.",
           "spoken": "Never let two asynchronous observers independently settle the same ledger effect.",
-          "start": 25.28,
-          "duration": 4.4
+          "start": 25.365333333333332,
+          "duration": 4.8853333333333335,
+          "path": ".cache/speech/62ba1530ac98bf98dad5638a.wav"
         },
         {
           "text": "If the provider ultimately confirms capture after a reservation expired, follow an explicit refund or recovery policy.",
           "spoken": "If the provider ultimately confirms capture after a reservation expired, follow an explicit refund or recovery policy.",
-          "start": 29.8,
-          "duration": 6.8
+          "start": 30.370666666666665,
+          "duration": 7.808,
+          "path": ".cache/speech/46774e8b609ceb4bc04869ab.wav"
         },
         {
           "text": "This example brings together transactions, messaging, idempotency, leases, and honest user-facing uncertainty.",
           "spoken": "This example brings together transactions, messaging, idempotency, leases, and honest user-facing uncertainty.",
-          "start": 36.72,
-          "duration": 4.8
+          "start": 38.29866666666667,
+          "duration": 7.573333333333333,
+          "path": ".cache/speech/f05e551f0e2ba9785ebf3614.wav"
         }
       ]
     },
@@ -14361,56 +14447,64 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7361.208333333333,
-      "duration": 40.041666666666664,
+      "start": 7418.541666666667,
+      "duration": 46.833333333333336,
       "sentences": [
         {
           "text": "A search engine has an ingestion pipeline and a serving pipeline.",
           "spoken": "A search engine has an ingestion pipeline and a serving pipeline.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 3.968,
+          "path": ".cache/speech/dad58539d4f65aeda72b3a72.wav"
         },
         {
           "text": "Ingestion parses documents, normalizes terms, updates postings, and publishes a coherent index version.",
           "spoken": "Ingestion parses documents, normalizes terms, updates postings, and publishes a coherent index version.",
-          "start": 5.32,
-          "duration": 5.2
+          "start": 4.888,
+          "duration": 7.530666666666667,
+          "path": ".cache/speech/ae3c8c294ffd3c5680d83fe9.wav"
         },
         {
           "text": "Query execution analyzes the query, retrieves candidates, ranks them, and hydrates authorized document details.",
           "spoken": "Query execution analyzes the query, retrieves candidates, ranks them, and hydrates authorized document details.",
-          "start": 10.64,
-          "duration": 5.6
+          "start": 12.538666666666666,
+          "duration": 7.744,
+          "path": ".cache/speech/ee26f03e613bc46e6f4c4a90.wav"
         },
         {
           "text": "Decide the corpus, language behavior, freshness target, latency budget, and relevance measure.",
           "spoken": "Decide the corpus, language behavior, freshness target, latency budget, and relevance measure.",
-          "start": 16.36,
-          "duration": 4.8
+          "start": 20.402666666666665,
+          "duration": 5.888,
+          "path": ".cache/speech/3e3dfd7131fe499e6baeb335.wav"
         },
         {
           "text": "The index is usually a projection of retained source documents.",
           "spoken": "The index is usually a projection of retained source documents.",
-          "start": 21.28,
-          "duration": 4
+          "start": 26.410666666666668,
+          "duration": 3.904,
+          "path": ".cache/speech/0d7ec196ca4277f2f46c1dfa.wav"
         },
         {
           "text": "Handle deletions and access changes deliberately, especially in enterprise search.",
           "spoken": "Handle deletions and access changes deliberately, especially in enterprise search.",
-          "start": 25.4,
-          "duration": 4
+          "start": 30.434666666666665,
+          "duration": 5.1626666666666665,
+          "path": ".cache/speech/0f556537201b7d9193b5a5bf.wav"
         },
         {
           "text": "A search result that is relevant but unauthorized is incorrect.",
           "spoken": "A search result that is relevant but unauthorized is incorrect.",
-          "start": 29.52,
-          "duration": 4
+          "start": 35.717333333333336,
+          "duration": 3.8826666666666667,
+          "path": ".cache/speech/a29f537d509ce4ce9d71bc3d.wav"
         },
         {
           "text": "Evaluate quality with representative queries and labels rather than only measuring queries per second.",
           "spoken": "Evaluate quality with representative queries and labels rather than only measuring queries per second.",
-          "start": 33.64,
-          "duration": 5.6
+          "start": 39.72,
+          "duration": 6.293333333333333,
+          "path": ".cache/speech/463671b714a9681001de0384.wav"
         }
       ]
     },
@@ -14433,50 +14527,57 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7401.25,
-      "duration": 41.958333333333336,
+      "start": 7465.375,
+      "duration": 48.875,
       "sentences": [
         {
           "text": "Autocomplete returns a small ranked list for a rapidly changing prefix.",
           "spoken": "Autocomplete returns a small ranked list for a rapidly changing prefix.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 4.522666666666667,
+          "path": ".cache/speech/6c3d2a6016085a5ed27498c3.wav"
         },
         {
           "text": "A trie or compact finite-state structure can retrieve prefix candidates efficiently; a prefix-indexed store or search engine may be simpler for some workloads.",
           "spoken": "A trie or compact finite-state structure can retrieve prefix candidates efficiently; a prefix-indexed store or search engine may be simpler for some workloads.",
-          "start": 5.32,
-          "duration": 9.2
+          "start": 5.442666666666667,
+          "duration": 10.474666666666666,
+          "path": ".cache/speech/d3573e3ba588258ba0e71895.wav"
         },
         {
           "text": "Keep top suggestions bounded and rank using relevance, popularity, freshness, and product rules.",
           "spoken": "Keep top suggestions bounded and rank using relevance, popularity, freshness, and product rules.",
-          "start": 14.64,
-          "duration": 5.2
+          "start": 16.037333333333333,
+          "duration": 6.208,
+          "path": ".cache/speech/582503794316dad20b2596e1.wav"
         },
         {
           "text": "Cache common prefixes, debounce clients where appropriate, and protect against enumeration or sensitive-query leakage.",
           "spoken": "Cache common prefixes, debounce clients where appropriate, and protect against enumeration or sensitive-query leakage.",
-          "start": 19.96,
-          "duration": 5.6
+          "start": 22.365333333333332,
+          "duration": 7.658666666666667,
+          "path": ".cache/speech/801d5712db6701c82d5f6fa0.wav"
         },
         {
           "text": "Personalization changes cache scope and privacy requirements.",
           "spoken": "Personalization changes cache scope and privacy requirements.",
-          "start": 25.68,
-          "duration": 2.8
+          "start": 30.144,
+          "duration": 3.8613333333333335,
+          "path": ".cache/speech/1f9a59bb2d27af8f7f41e445.wav"
         },
         {
           "text": "Build a new index generation and switch atomically when publishing batch updates, or define versioned incremental behavior.",
           "spoken": "Build a new index generation and switch atomically when publishing batch updates, or define versioned incremental behavior.",
-          "start": 28.6,
-          "duration": 6.8
+          "start": 34.12533333333333,
+          "duration": 7.637333333333333,
+          "path": ".cache/speech/3792bf1f396664e6a70b1082.wav"
         },
         {
           "text": "The right structure depends on vocabulary size, update rate, language, and the ranking contract.",
           "spoken": "The right structure depends on vocabulary size, update rate, language, and the ranking contract.",
-          "start": 35.52,
-          "duration": 5.6
+          "start": 41.882666666666665,
+          "duration": 6.1866666666666665,
+          "path": ".cache/speech/84c1807ac852e8d289e1fca5.wav"
         }
       ]
     },
@@ -14499,56 +14600,64 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7443.208333333333,
-      "duration": 42.041666666666664,
+      "start": 7514.25,
+      "duration": 51.958333333333336,
       "sentences": [
         {
           "text": "A recommendation system usually separates candidate generation from ranking.",
           "spoken": "A recommendation system usually separates candidate generation from ranking.",
           "start": 0.8,
-          "duration": 3.6
+          "duration": 4.906666666666666,
+          "path": ".cache/speech/247cf78114b99759935ce0c0.wav"
         },
         {
           "text": "Candidates can come from item similarity, collaborative signals, content features, popularity, and exploration.",
           "spoken": "Candidates can come from item similarity, collaborative signals, content features, popularity, and exploration.",
-          "start": 4.52,
-          "duration": 5.2
+          "start": 5.826666666666667,
+          "duration": 7.296,
+          "path": ".cache/speech/0ee1673533ce130be04f636d.wav"
         },
         {
           "text": "A ranker combines features to score the bounded set, followed by diversity, safety, availability, and business constraints.",
           "spoken": "A ranker combines features to score the bounded set, followed by diversity, safety, availability, and business constraints.",
-          "start": 9.84,
-          "duration": 6.8
+          "start": 13.242666666666667,
+          "duration": 7.8293333333333335,
+          "path": ".cache/speech/7463c7e1b638a1ba30055b21.wav"
         },
         {
           "text": "Offline training and evaluation need leakage controls and representative splits.",
           "spoken": "Offline training and evaluation need leakage controls and representative splits.",
-          "start": 16.76,
-          "duration": 4
+          "start": 21.192,
+          "duration": 5.397333333333333,
+          "path": ".cache/speech/6b83d9cc075dc32fb60c0056.wav"
         },
         {
           "text": "Online serving needs low-latency feature access, freshness, fallback candidates, and model-version compatibility.",
           "spoken": "Online serving needs low-latency feature access, freshness, fallback candidates, and model-version compatibility.",
-          "start": 20.88,
-          "duration": 4.8
+          "start": 26.709333333333333,
+          "duration": 7.317333333333333,
+          "path": ".cache/speech/49b29138cba8e1f31ca74482.wav"
         },
         {
           "text": "A model registry or feature store is useful only if its operational value justifies the additional system.",
           "spoken": "A model registry or feature store is useful only if its operational value justifies the additional system.",
-          "start": 25.8,
-          "duration": 6.8
+          "start": 34.14666666666667,
+          "duration": 7.381333333333333,
+          "path": ".cache/speech/7ccb89d979c17f713ccfc74c.wav"
         },
         {
           "text": "Discuss cold-start users and items, feedback loops, and consent.",
           "spoken": "Discuss cold-start users and items, feedback loops, and consent.",
-          "start": 32.72,
-          "duration": 3.6
+          "start": 41.648,
+          "duration": 3.925333333333333,
+          "path": ".cache/speech/072f2d4a061e08f4e8c350e3.wav"
         },
         {
           "text": "Optimizing clicks alone may not optimize user value or long-term product health.",
           "spoken": "Optimizing clicks alone may not optimize user value or long-term product health.",
-          "start": 36.44,
-          "duration": 4.8
+          "start": 45.693333333333335,
+          "duration": 5.461333333333333,
+          "path": ".cache/speech/2c85c9903dc20622a0b6f6c2.wav"
         }
       ]
     },
@@ -14571,50 +14680,57 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7485.25,
-      "duration": 43.541666666666664,
+      "start": 7566.208333333333,
+      "duration": 47.5,
       "sentences": [
         {
           "text": "A trending topic is often one growing unusually fast relative to a baseline, not simply the largest cumulative counter.",
           "spoken": "A trending topic is often one growing unusually fast relative to a baseline, not simply the largest cumulative counter.",
           "start": 0.8,
-          "duration": 7.6
+          "duration": 8.213333333333333,
+          "path": ".cache/speech/47ef2a9788a54a89268bc158.wav"
         },
         {
           "text": "Define the event, time window, geography, language, and anti-abuse policy.",
           "spoken": "Define the event, time window, geography, language, and anti-abuse policy.",
-          "start": 8.52,
-          "duration": 4
+          "start": 9.133333333333333,
+          "duration": 4.970666666666666,
+          "path": ".cache/speech/0887330407c7534e852d48c3.wav"
         },
         {
           "text": "Aggregate by event time with late-data handling and deduplicate replayed events.",
           "spoken": "Aggregate by event time with late-data handling and deduplicate replayed events.",
-          "start": 12.64,
-          "duration": 4.4
+          "start": 14.224,
+          "duration": 4.992,
+          "path": ".cache/speech/cb21b5e2ebeb588da8e8ada4.wav"
         },
         {
           "text": "Exact counters may be appropriate at modest scale; sketches can reduce memory when bounded approximation is acceptable.",
           "spoken": "Exact counters may be appropriate at modest scale; sketches can reduce memory when bounded approximation is acceptable.",
-          "start": 17.16,
-          "duration": 6.8
+          "start": 19.336,
+          "duration": 7.8933333333333335,
+          "path": ".cache/speech/f3471fa577acf3aca092b2ba.wav"
         },
         {
           "text": "State error guarantees and which operations the chosen sketch supports.",
           "spoken": "State error guarantees and which operations the chosen sketch supports.",
-          "start": 24.08,
-          "duration": 4
+          "start": 27.349333333333334,
+          "duration": 4.266666666666667,
+          "path": ".cache/speech/5ad144ae952465f1d926e963.wav"
         },
         {
           "text": "Popular topics can create hot keys, so use partial aggregation and merge rules that preserve the desired statistic.",
           "spoken": "Popular topics can create hot keys, so use partial aggregation and merge rules that preserve the desired statistic.",
-          "start": 28.2,
-          "duration": 7.2
+          "start": 31.736,
+          "duration": 7.552,
+          "path": ".cache/speech/9842944bc44f4fcbefb9874f.wav"
         },
         {
           "text": "Keep a batch reconciliation path and do not let bot traffic dominate a feature described as organic interest.",
           "spoken": "Keep a batch reconciliation path and do not let bot traffic dominate a feature described as organic interest.",
-          "start": 35.52,
-          "duration": 7.2
+          "start": 39.408,
+          "duration": 7.253333333333333,
+          "path": ".cache/speech/3374c87b004fd6518a36ac98.wav"
         }
       ]
     },
@@ -14637,50 +14753,57 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7528.791666666667,
-      "duration": 40.75,
+      "start": 7613.708333333333,
+      "duration": 45.666666666666664,
       "sentences": [
         {
           "text": "Designing a key-value store requires a storage engine as well as a distributed routing layer.",
           "spoken": "Designing a key-value store requires a storage engine as well as a distributed routing layer.",
           "start": 0.8,
-          "duration": 6
+          "duration": 5.930666666666666,
+          "path": ".cache/speech/e554e99fc8983c075f3ae99d.wav"
         },
         {
           "text": "A write-ahead log can make accepted mutations recoverable under a stated sync policy.",
           "spoken": "A write-ahead log can make accepted mutations recoverable under a stated sync policy.",
-          "start": 6.92,
-          "duration": 5.2
+          "start": 6.850666666666666,
+          "duration": 5.653333333333333,
+          "path": ".cache/speech/da53c2723743aebcb880e0ba.wav"
         },
         {
           "text": "An LSM-style design writes memory tables, flushes immutable sorted files, and compacts them later.",
           "spoken": "An LSM-style design writes memory tables, flushes immutable sorted files, and compacts them later.",
-          "start": 12.24,
-          "duration": 5.6
+          "start": 12.624,
+          "duration": 6.634666666666667,
+          "path": ".cache/speech/db27e444c4382fc7a7d0fc46.wav"
         },
         {
           "text": "This improves sequential write behavior but introduces write, read, and space amplification.",
           "spoken": "This improves sequential write behavior but introduces write, read, and space amplification.",
-          "start": 17.96,
-          "duration": 4.8
+          "start": 19.378666666666668,
+          "duration": 5.866666666666666,
+          "path": ".cache/speech/59d382e9a60810e2eaefe630.wav"
         },
         {
           "text": "Bloom filters can avoid some unnecessary reads for absent keys but do not prove presence and do not solve all scans.",
           "spoken": "Bloom filters can avoid some unnecessary reads for absent keys but do not prove presence and do not solve all scans.",
-          "start": 22.88,
-          "duration": 8.4
+          "start": 25.365333333333332,
+          "duration": 7.722666666666667,
+          "path": ".cache/speech/1236c6c8126afbda8c28f413.wav"
         },
         {
           "text": "B-tree designs make different trade-offs.",
           "spoken": "B-tree designs make different trade-offs.",
-          "start": 31.4,
-          "duration": 2
+          "start": 33.208,
+          "duration": 2.4106666666666667,
+          "path": ".cache/speech/5d22d66ded4fc6f7e3396ee4.wav"
         },
         {
           "text": "Add replication and partitioning only after defining local durability, crash recovery, deletion tombstones, and compaction behavior.",
           "spoken": "Add replication and partitioning only after defining local durability, crash recovery, deletion tombstones, and compaction behavior.",
-          "start": 33.52,
-          "duration": 6.4
+          "start": 35.73866666666667,
+          "duration": 9.088,
+          "path": ".cache/speech/e7aebc23586a28b06c3dc83d.wav"
         }
       ]
     },
@@ -14703,50 +14826,57 @@
         "README.md#real-world-architectures"
       ],
       "extension": true,
-      "start": 7569.541666666667,
-      "duration": 43.541666666666664,
+      "start": 7659.375,
+      "duration": 45.208333333333336,
       "sentences": [
         {
           "text": "A recommendation model meets the latency target but repeatedly recommends unavailable or unsafe items.",
           "spoken": "A recommendation model meets the latency target but repeatedly recommends unavailable or unsafe items.",
           "start": 0.8,
-          "duration": 5.6
+          "duration": 7.018666666666666,
+          "path": ".cache/speech/a3d17bb2f0db11ff89bf488e.wav"
         },
         {
           "text": "This is not a successful system.",
           "spoken": "This is not a successful system.",
-          "start": 6.52,
-          "duration": 2.4
+          "start": 7.938666666666666,
+          "duration": 1.92,
+          "path": ".cache/speech/e7d926711d062b958eca201c.wav"
         },
         {
           "text": "Separate candidate generation, ranking, and policy enforcement so each can be evaluated and constrained.",
           "spoken": "Separate candidate generation, ranking, and policy enforcement so each can be evaluated and constrained.",
-          "start": 9.04,
-          "duration": 5.6
+          "start": 9.978666666666667,
+          "duration": 6.698666666666667,
+          "path": ".cache/speech/792cc868dd095d79e1bf0417.wav"
         },
         {
           "text": "Check training-serving skew, stale inventory features, feedback loops, and model-version compatibility.",
           "spoken": "Check training-serving skew, stale inventory features, feedback loops, and model-version compatibility.",
-          "start": 14.76,
-          "duration": 4.4
+          "start": 16.797333333333334,
+          "duration": 6.208,
+          "path": ".cache/speech/ff0f428eb32bcc06f4ba6188.wav"
         },
         {
           "text": "Use a controlled rollout with quality and safety gates in addition to latency and error metrics.",
           "spoken": "Use a controlled rollout with quality and safety gates in addition to latency and error metrics.",
-          "start": 19.28,
-          "duration": 6.4
+          "start": 23.125333333333334,
+          "duration": 5.952,
+          "path": ".cache/speech/bb6e04e8dade6922b8bbf3aa.wav"
         },
         {
           "text": "Keep a fallback and rollback path that can read the current feature schema.",
           "spoken": "Keep a fallback and rollback path that can read the current feature schema.",
-          "start": 25.8,
-          "duration": 5.2
+          "start": 29.197333333333333,
+          "duration": 3.904,
+          "path": ".cache/speech/31ef6028951e61f47160552f.wav"
         },
         {
           "text": "The broader lesson applies to search and trends too: a scalable pipeline must produce an answer that is meaningful, permitted, and useful, not merely an answer that arrives quickly.",
           "spoken": "The broader lesson applies to search and trends too: a scalable pipeline must produce an answer that is meaningful, permitted, and useful, not merely an answer that arrives quickly.",
-          "start": 31.12,
-          "duration": 11.6
+          "start": 33.221333333333334,
+          "duration": 11.178666666666667,
+          "path": ".cache/speech/d779f68f16d1969bdf0045d1.wav"
         }
       ]
     },
@@ -14768,56 +14898,64 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7613.083333333333,
-      "duration": 43.25,
+      "start": 7704.583333333333,
+      "duration": 46.458333333333336,
       "sentences": [
         {
           "text": "A collaborative editor must say what happens when multiple users edit the same document concurrently.",
           "spoken": "A collaborative editor must say what happens when multiple users edit the same document concurrently.",
           "start": 0.8,
-          "duration": 6
+          "duration": 6.293333333333333,
+          "path": ".cache/speech/12f66449ef711e64732e28d3.wav"
         },
         {
           "text": "Is the document plain text or structured rich text?",
           "spoken": "Is the document plain text or structured rich text?",
-          "start": 6.92,
-          "duration": 3.6
+          "start": 7.213333333333333,
+          "duration": 3.136,
+          "path": ".cache/speech/66513717b5d5f7f5f5a0cd37.wav"
         },
         {
           "text": "Must users edit offline?",
           "spoken": "Must users edit offline?",
-          "start": 10.64,
-          "duration": 1.6
+          "start": 10.469333333333333,
+          "duration": 1.6213333333333333,
+          "path": ".cache/speech/82a0545aa64c57883e0913b2.wav"
         },
         {
           "text": "Are comments, cursors, suggestions, and version history required?",
           "spoken": "Are comments, cursors, suggestions, and version history required?",
-          "start": 12.36,
-          "duration": 3.2
+          "start": 12.210666666666667,
+          "duration": 3.989333333333333,
+          "path": ".cache/speech/08699ad78b773462ae1c5a95.wav"
         },
         {
           "text": "Convergence means replicas eventually agree under the protocol's assumptions; it does not automatically mean the merged text reflects every user's intent.",
           "spoken": "Convergence means replicas eventually agree under the protocol's assumptions; it does not automatically mean the merged text reflects every user's intent.",
-          "start": 15.68,
-          "duration": 8.4
+          "start": 16.32,
+          "duration": 9.514666666666667,
+          "path": ".cache/speech/5f33b7abc24a66a3ebfec99e.wav"
         },
         {
           "text": "Separate durable edits from ephemeral cursor and presence messages.",
           "spoken": "Separate durable edits from ephemeral cursor and presence messages.",
-          "start": 24.2,
-          "duration": 3.6
+          "start": 25.954666666666668,
+          "duration": 4.181333333333333,
+          "path": ".cache/speech/86df55b1da6ec85fc13566a4.wav"
         },
         {
           "text": "Define access revocation and the behavior of an offline client returning with old operations.",
           "spoken": "Define access revocation and the behavior of an offline client returning with old operations.",
-          "start": 27.92,
-          "duration": 5.6
+          "start": 30.256,
+          "duration": 6.144,
+          "path": ".cache/speech/f9185a962b396cf353f8dd9b.wav"
         },
         {
           "text": "The data model and merge strategy should follow those requirements rather than starting with a WebSocket server and assuming synchronization is solved.",
           "spoken": "The data model and merge strategy should follow those requirements rather than starting with a WebSocket server and assuming synchronization is solved.",
-          "start": 33.64,
-          "duration": 8.8
+          "start": 36.52,
+          "duration": 9.130666666666666,
+          "path": ".cache/speech/613de79966756cea2f5a8005.wav"
         }
       ]
     },
@@ -14839,50 +14977,57 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7656.333333333333,
-      "duration": 42.333333333333336,
+      "start": 7751.041666666667,
+      "duration": 47.958333333333336,
       "sentences": [
         {
           "text": "For an online-first editor, a document owner or sequencer can order accepted operations into a durable log.",
           "spoken": "For an online-first editor, a document owner or sequencer can order accepted operations into a durable log.",
           "start": 0.8,
-          "duration": 6.8
+          "duration": 7.552,
+          "path": ".cache/speech/d15678d6f431969201221bc3.wav"
         },
         {
           "text": "Clients optimistically apply local edits, then reconcile with the authoritative sequence.",
           "spoken": "Clients optimistically apply local edits, then reconcile with the authoritative sequence.",
-          "start": 7.72,
-          "duration": 4.4
+          "start": 8.472,
+          "duration": 5.546666666666667,
+          "path": ".cache/speech/23cc41a21a595f0a295e23f2.wav"
         },
         {
           "text": "Persist snapshots periodically so new clients do not replay the entire history.",
           "spoken": "Persist snapshots periodically so new clients do not replay the entire history.",
-          "start": 12.24,
-          "duration": 4.8
+          "start": 14.138666666666667,
+          "duration": 4.842666666666666,
+          "path": ".cache/speech/3b829f8f732380eabba55484.wav"
         },
         {
           "text": "Sequence by document rather than globally unless a cross-document invariant requires more.",
           "spoken": "Sequence by document rather than globally unless a cross-document invariant requires more.",
-          "start": 17.16,
-          "duration": 4.8
+          "start": 19.101333333333333,
+          "duration": 5.717333333333333,
+          "path": ".cache/speech/53bcdd891a965cf8478f862b.wav"
         },
         {
           "text": "The owner must fail over without admitting conflicting histories, and clients need stable operation identities for retries.",
           "spoken": "The owner must fail over without admitting conflicting histories, and clients need stable operation identities for retries.",
-          "start": 22.08,
-          "duration": 6.8
+          "start": 24.938666666666666,
+          "duration": 7.381333333333333,
+          "path": ".cache/speech/e32ff5f2ce047874caa82cc4.wav"
         },
         {
           "text": "A sequencer simplifies ordering but does not by itself define how concurrent position-based edits transform against each other.",
           "spoken": "A sequencer simplifies ordering but does not by itself define how concurrent position-based edits transform against each other.",
-          "start": 29,
-          "duration": 7.2
+          "start": 32.44,
+          "duration": 7.936,
+          "path": ".cache/speech/4ab34529f1e26d73df075fa8.wav"
         },
         {
           "text": "That is where an operational transformation or another explicit merge algorithm becomes necessary.",
           "spoken": "That is where an operational transformation or another explicit merge algorithm becomes necessary.",
-          "start": 36.32,
-          "duration": 5.2
+          "start": 40.496,
+          "duration": 6.634666666666667,
+          "path": ".cache/speech/c84a93167af5b15dbe24d00a.wav"
         }
       ]
     },
@@ -14904,50 +15049,57 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7698.666666666667,
-      "duration": 44.333333333333336,
+      "start": 7799,
+      "duration": 50.875,
       "sentences": [
         {
           "text": "Operational transformation adjusts operations to account for concurrent changes in the document context.",
           "spoken": "Operational transformation adjusts operations to account for concurrent changes in the document context.",
           "start": 0.8,
-          "duration": 5.2
+          "duration": 7.253333333333333,
+          "path": ".cache/speech/bd1f527e337a1095774a7bfd.wav"
         },
         {
           "text": "If another user inserts text before your intended position, your operation may need a new position when applied to the updated document.",
           "spoken": "If another user inserts text before your intended position, your operation may need a new position when applied to the updated document.",
-          "start": 6.12,
-          "duration": 8.8
+          "start": 8.173333333333334,
+          "duration": 8.362666666666666,
+          "path": ".cache/speech/e2b801004fe1916761703136.wav"
         },
         {
           "text": "Real algorithms must handle deletion, overlapping edits, rich-text structure, undo, and operation histories correctly.",
           "spoken": "Real algorithms must handle deletion, overlapping edits, rich-text structure, undo, and operation histories correctly.",
-          "start": 15.04,
-          "duration": 5.6
+          "start": 16.656,
+          "duration": 7.978666666666666,
+          "path": ".cache/speech/50e4e223c82d402174941fef.wav"
         },
         {
           "text": "A few hand-written offset adjustments are not a production editor.",
           "spoken": "A few hand-written offset adjustments are not a production editor.",
-          "start": 20.76,
-          "duration": 4
+          "start": 24.754666666666665,
+          "duration": 3.7333333333333334,
+          "path": ".cache/speech/dc5cf3859d184ad179c00e84.wav"
         },
         {
           "text": "Use a proven algorithm and implementation, and test properties across generated operation sequences.",
           "spoken": "Use a proven algorithm and implementation, and test properties across generated operation sequences.",
-          "start": 24.88,
-          "duration": 5.2
+          "start": 28.608,
+          "duration": 6.442666666666667,
+          "path": ".cache/speech/3ca926995ff066da5914708e.wav"
         },
         {
           "text": "Explain the assumptions about central ordering, client acknowledgement, and reconnect state.",
           "spoken": "Explain the assumptions about central ordering, client acknowledgement, and reconnect state.",
-          "start": 30.2,
-          "duration": 4.4
+          "start": 35.17066666666667,
+          "duration": 5.418666666666667,
+          "path": ".cache/speech/976061fedc8736a3aa2bd468.wav"
         },
         {
           "text": "The interview goal is to identify the consistency problem and the algorithmic contract, not improvise an entire correct editor protocol in minutes.",
           "spoken": "The interview goal is to identify the consistency problem and the algorithmic contract, not improvise an entire correct editor protocol in minutes.",
-          "start": 34.72,
-          "duration": 8.8
+          "start": 40.70933333333333,
+          "duration": 9.365333333333334,
+          "path": ".cache/speech/902fed24aa412b6a9198e9b3.wav"
         }
       ]
     },
@@ -14969,44 +15121,50 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7743,
-      "duration": 41,
+      "start": 7849.875,
+      "duration": 47.958333333333336,
       "sentences": [
         {
           "text": "A conflict-free replicated data type is designed so specified concurrent updates can merge deterministically under its assumptions.",
           "spoken": "A conflict-free replicated data type is designed so specified concurrent updates can merge deterministically under its assumptions.",
           "start": 0.8,
-          "duration": 6.8
+          "duration": 8.469333333333333,
+          "path": ".cache/speech/0a38881942b6bd8780b4bc29.wav"
         },
         {
           "text": "For a text sequence, stable element identifiers and ordering rules can avoid relying only on shifting character positions.",
           "spoken": "For a text sequence, stable element identifiers and ordering rules can avoid relying only on shifting character positions.",
-          "start": 7.72,
-          "duration": 7.2
+          "start": 9.389333333333333,
+          "duration": 7.978666666666666,
+          "path": ".cache/speech/52b66c404319bbf4eb132cdd.wav"
         },
         {
           "text": "This can support offline and peer-like editing patterns, but it is not a universal replacement for every invariant or transaction.",
           "spoken": "This can support offline and peer-like editing patterns, but it is not a universal replacement for every invariant or transaction.",
-          "start": 15.04,
-          "duration": 8
+          "start": 17.488,
+          "duration": 7.914666666666666,
+          "path": ".cache/speech/05df404ebf060968ce3567e7.wav"
         },
         {
           "text": "Rich-text semantics, tombstone growth, compaction, undo, and access control remain substantial engineering work.",
           "spoken": "Rich-text semantics, tombstone growth, compaction, undo, and access control remain substantial engineering work.",
-          "start": 23.16,
-          "duration": 5.2
+          "start": 25.522666666666666,
+          "duration": 7.466666666666667,
+          "path": ".cache/speech/11392be60f262195946a6dcf.wav"
         },
         {
           "text": "Different CRDTs have different capabilities and costs.",
           "spoken": "Different C R D T have different capabilities and costs.",
-          "start": 28.48,
-          "duration": 2.8
+          "start": 33.10933333333333,
+          "duration": 3.6693333333333333,
+          "path": ".cache/speech/db534a4db73372886c62cdac.wav"
         },
         {
           "text": "State the chosen data type, communication assumptions, and what convergence guarantees, then separately discuss whether the merged result is acceptable to users.",
           "spoken": "State the chosen data type, communication assumptions, and what convergence guarantees, then separately discuss whether the merged result is acceptable to users.",
-          "start": 31.4,
-          "duration": 8.8
+          "start": 36.898666666666664,
+          "duration": 10.218666666666667,
+          "path": ".cache/speech/569b27a4d412a3cf97f8309e.wav"
         }
       ]
     },
@@ -15028,50 +15186,57 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7784,
-      "duration": 42.75,
+      "start": 7897.833333333333,
+      "duration": 45.958333333333336,
       "sentences": [
         {
           "text": "Snapshots reduce replay cost, while compaction removes obsolete history and metadata.",
           "spoken": "Snapshots reduce replay cost, while compaction removes obsolete history and metadata.",
           "start": 0.8,
-          "duration": 4.4
+          "duration": 5.632,
+          "path": ".cache/speech/7f2a1ee8deaf9619120f7013.wav"
         },
         {
           "text": "In a collaborative system, an offline client may return with operations based on an old state.",
           "spoken": "In a collaborative system, an offline client may return with operations based on an old state.",
-          "start": 5.32,
-          "duration": 6.4
+          "start": 6.552,
+          "duration": 5.76,
+          "path": ".cache/speech/0d403508ba95cd95c2ee3d66.wav"
         },
         {
           "text": "The server must either understand and transform those operations against a retained boundary or require a safe resynchronization and conflict flow.",
           "spoken": "The server must either understand and transform those operations against a retained boundary or require a safe resynchronization and conflict flow.",
-          "start": 11.84,
-          "duration": 8.4
+          "start": 12.432,
+          "duration": 9.770666666666667,
+          "path": ".cache/speech/aa407fff16651305ec0b8232.wav"
         },
         {
           "text": "Do not delete tombstones or identifier mappings merely because the active clients appear caught up.",
           "spoken": "Do not delete tombstones or identifier mappings merely because the active clients appear caught up.",
-          "start": 20.36,
-          "duration": 6
+          "start": 22.322666666666667,
+          "duration": 6.208,
+          "path": ".cache/speech/663ae2ba324894dbbd56ab2a.wav"
         },
         {
           "text": "Track supported history windows and make expiration behavior explicit.",
           "spoken": "Track supported history windows and make expiration behavior explicit.",
-          "start": 26.48,
-          "duration": 3.6
+          "start": 28.650666666666666,
+          "duration": 4.266666666666667,
+          "path": ".cache/speech/e44c40c53f9f9120a1a290f9.wav"
         },
         {
           "text": "Snapshot creation and publication should be atomic with a known log position.",
           "spoken": "Snapshot creation and publication should be atomic with a known log position.",
-          "start": 30.2,
-          "duration": 4.8
+          "start": 33.037333333333336,
+          "duration": 4.757333333333333,
+          "path": ".cache/speech/9635696b90158cf59a843e08.wav"
         },
         {
           "text": "Backups, exports, and access changes need the same document identity and version semantics as the live editor.",
           "spoken": "Backups, exports, and access changes need the same document identity and version semantics as the live editor.",
-          "start": 35.12,
-          "duration": 6.8
+          "start": 37.91466666666667,
+          "duration": 7.232,
+          "path": ".cache/speech/7d94d2b65b34c98b3d863e53.wav"
         }
       ]
     },
@@ -15093,44 +15258,50 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 7826.75,
-      "duration": 43,
+      "start": 7943.791666666667,
+      "duration": 47.875,
       "sentences": [
         {
           "text": "A collaborator loses access while their laptop is offline, then reconnects with a batch of edits.",
           "spoken": "A collaborator loses access while their laptop is offline, then reconnects with a batch of edits.",
           "start": 0.8,
-          "duration": 6.4
+          "duration": 5.9093333333333335,
+          "path": ".cache/speech/227a62c8b6815eff3e3d3ba3.wav"
         },
         {
           "text": "The server must reauthorize the current identity and document permission before accepting operations, even if the client has an old session or cached document.",
           "spoken": "The server must reauthorize the current identity and document permission before accepting operations, even if the client has an old session or cached document.",
-          "start": 7.32,
-          "duration": 9.6
+          "start": 6.8293333333333335,
+          "duration": 10.112,
+          "path": ".cache/speech/7d22d345e91e69334d1676d7.wav"
         },
         {
           "text": "Decide whether rejected local edits can be exported privately by the user or require another recovery workflow.",
           "spoken": "Decide whether rejected local edits can be exported privately by the user or require another recovery workflow.",
-          "start": 17.04,
-          "duration": 6.8
+          "start": 17.061333333333334,
+          "duration": 7.1466666666666665,
+          "path": ".cache/speech/ca3b1cd20fdf11613c63656c.wav"
         },
         {
           "text": "Revocation cannot erase bytes already downloaded to an uncontrolled device, so distinguish stopping future access from remote deletion claims.",
           "spoken": "Revocation cannot erase bytes already downloaded to an uncontrolled device, so distinguish stopping future access from remote deletion claims.",
-          "start": 23.96,
-          "duration": 7.6
+          "start": 24.328,
+          "duration": 9.365333333333334,
+          "path": ".cache/speech/4a00afd37668d793d05ebaf1.wav"
         },
         {
           "text": "Audit accepted and rejected operation identities without logging unnecessary document contents.",
           "spoken": "Audit accepted and rejected operation identities without logging unnecessary document contents.",
-          "start": 31.68,
-          "duration": 4.4
+          "start": 33.81333333333333,
+          "duration": 6.656,
+          "path": ".cache/speech/a8453374e27feffb759ee549.wav"
         },
         {
           "text": "This case shows why convergence algorithms do not replace the surrounding security and lifecycle design.",
           "spoken": "This case shows why convergence algorithms do not replace the surrounding security and lifecycle design.",
-          "start": 36.2,
-          "duration": 6
+          "start": 40.589333333333336,
+          "duration": 6.464,
+          "path": ".cache/speech/7f461ee66035bd2602da460f.wav"
         }
       ]
     },
@@ -15153,7 +15324,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7869.75,
+      "start": 7991.666666666667,
       "duration": 41,
       "sentences": [
         {
@@ -15213,7 +15384,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7910.75,
+      "start": 8032.666666666667,
       "duration": 39.666666666666664,
       "sentences": [
         {
@@ -15285,7 +15456,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7950.416666666667,
+      "start": 8072.333333333333,
       "duration": 43.125,
       "sentences": [
         {
@@ -15351,7 +15522,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 7993.541666666667,
+      "start": 8115.458333333333,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -15417,7 +15588,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8035.875,
+      "start": 8157.791666666667,
       "duration": 43.125,
       "sentences": [
         {
@@ -15483,7 +15654,7 @@
         "README.md#communication"
       ],
       "extension": true,
-      "start": 8079,
+      "start": 8200.916666666666,
       "duration": 45.958333333333336,
       "sentences": [
         {
@@ -15552,7 +15723,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8124.958333333333,
+      "start": 8246.875,
       "duration": 41.541666666666664,
       "sentences": [
         {
@@ -15620,7 +15791,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8166.5,
+      "start": 8288.416666666666,
       "duration": 43.416666666666664,
       "sentences": [
         {
@@ -15683,7 +15854,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8209.916666666666,
+      "start": 8331.833333333334,
       "duration": 41.958333333333336,
       "sentences": [
         {
@@ -15752,7 +15923,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8251.875,
+      "start": 8373.791666666666,
       "duration": 42.625,
       "sentences": [
         {
@@ -15814,7 +15985,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8294.5,
+      "start": 8416.416666666666,
       "duration": 41.416666666666664,
       "sentences": [
         {
@@ -15876,7 +16047,7 @@
         "solutions/object_oriented_design/lru_cache/lru_cache.py"
       ],
       "extension": false,
-      "start": 8335.916666666666,
+      "start": 8457.833333333334,
       "duration": 43.958333333333336,
       "sentences": [
         {
@@ -15945,7 +16116,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8379.875,
+      "start": 8501.791666666666,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16008,7 +16179,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8421.708333333334,
+      "start": 8543.625,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16071,7 +16242,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8463.916666666666,
+      "start": 8585.833333333334,
       "duration": 42.333333333333336,
       "sentences": [
         {
@@ -16140,7 +16311,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8506.25,
+      "start": 8628.166666666666,
       "duration": 43,
       "sentences": [
         {
@@ -16204,7 +16375,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8549.25,
+      "start": 8671.166666666666,
       "duration": 40.625,
       "sentences": [
         {
@@ -16267,7 +16438,7 @@
         "README.md#object-oriented-design-interview-questions-with-solutions"
       ],
       "extension": false,
-      "start": 8589.875,
+      "start": 8711.791666666666,
       "duration": 45,
       "sentences": [
         {
@@ -16345,7 +16516,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8634.875,
+      "start": 8756.791666666666,
       "duration": 45.25,
       "sentences": [
         {
@@ -16418,7 +16589,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8680.125,
+      "start": 8802.041666666666,
       "duration": 43,
       "sentences": [
         {
@@ -16478,7 +16649,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8723.125,
+      "start": 8845.041666666666,
       "duration": 41.833333333333336,
       "sentences": [
         {
@@ -16538,7 +16709,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8764.958333333334,
+      "start": 8886.875,
       "duration": 43.125,
       "sentences": [
         {
@@ -16604,7 +16775,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8808.083333333334,
+      "start": 8930,
       "duration": 42.208333333333336,
       "sentences": [
         {
@@ -16664,7 +16835,7 @@
         "README.md#additional-system-design-interview-questions"
       ],
       "extension": true,
-      "start": 8850.291666666666,
+      "start": 8972.208333333334,
       "duration": 45.25,
       "sentences": [
         {
@@ -16741,7 +16912,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8895.541666666666,
+      "start": 9017.458333333334,
       "duration": 44.333333333333336,
       "sentences": [
         {
@@ -16813,7 +16984,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8939.875,
+      "start": 9061.791666666666,
       "duration": 43,
       "sentences": [
         {
@@ -16878,7 +17049,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 8982.875,
+      "start": 9104.791666666666,
       "duration": 44.708333333333336,
       "sentences": [
         {
@@ -16967,7 +17138,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9027.583333333334,
+      "start": 9149.5,
       "duration": 43.125,
       "sentences": [
         {
@@ -17038,7 +17209,7 @@
         "LICENSE.txt"
       ],
       "extension": false,
-      "start": 9070.708333333334,
+      "start": 9192.625,
       "duration": 47.083333333333336,
       "sentences": [
         {
@@ -17104,7 +17275,7 @@
       ]
     }
   ],
-  "duration": 9117.791666666666,
+  "duration": 9239.708333333334,
   "ready": false,
   "narrationWords": 20328
 }

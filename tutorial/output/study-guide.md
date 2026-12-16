@@ -369,7 +369,7 @@ Watch from 01:49:02 (measured).
 
 ## 25 · Extension · File sync, photos, and video
 
-Watch from 01:53:31 (estimated).
+Watch from 01:53:31 (measured).
 
 - **Separate metadata from large-object transfer** — Control plane: ownership, versions, and permissions; Data plane: resumable object transfer; Publish only validated completed objects.
 - **File sync is version reconciliation** — Track a change log and per-client cursor; Use conditional writes against a known version; Concurrent edits require a conflict policy.
@@ -384,7 +384,7 @@ Watch from 01:53:31 (estimated).
 
 ## 26 · Extension · Payments, reservations, and exchanges
 
-Watch from 01:57:46 (estimated).
+Watch from 01:58:12 (measured).
 
 - **Separate the ledger from a payment workflow** — A ledger records authoritative balanced facts; A workflow coordinates external uncertain outcomes; Use explicit pending, settled, and failed states.
 - **Idempotency keys need a durable contract** — Scope key to caller and operation; Bind it to a request fingerprint and stored result; Reject mismatched reuse; retain through the retry window.
@@ -400,7 +400,7 @@ Watch from 01:57:46 (estimated).
 
 ## 27 · Extension · Search, recommendations, and trends
 
-Watch from 02:02:41 (estimated).
+Watch from 02:03:38 (measured).
 
 - **Search is ingestion plus query execution** — Documents → parsing → inverted index; Query → candidates → rank → hydrate; Relevance and freshness are separate objectives.
 - **Autocomplete optimizes prefix retrieval** — Trie, finite-state structure, or prefix-indexed candidates; Bound top suggestions per prefix; Apply safety, locale, and update policies.
@@ -415,7 +415,7 @@ Watch from 02:02:41 (estimated).
 
 ## 28 · Extension · Collaborative documents
 
-Watch from 02:06:53 (estimated).
+Watch from 02:08:24 (measured).
 
 - **Define collaboration semantics first** — Concurrent edits and offline work are different requirements; Convergence is not the same as preserving intent; Specify rich text, comments, permissions, and history.
 - **A sequencer provides one ordered history** — Authorize and validate operations; Assign document-local sequence numbers; Persist operations and periodic snapshots.
@@ -430,7 +430,7 @@ Watch from 02:06:53 (estimated).
 
 ## 29 · Extension · Location, games, and memory reclamation
 
-Watch from 02:11:09 (estimated).
+Watch from 02:13:11 (estimated).
 
 - **Nearby search starts with a spatial index** — Partition space using cells or a hierarchical index; Query neighboring cells, then filter exact distance; Cell boundaries and dense hotspots need care.
 - **Assignment is a reservation problem** — Discovery can be approximate and stale; Accepting an assignment needs atomic ownership; Expire offers and reject stale acceptance versions.
@@ -445,7 +445,7 @@ Watch from 02:11:09 (estimated).
 
 ## 30 · Object design · Data structures that survive edge cases
 
-Watch from 02:15:24 (estimated).
+Watch from 02:17:26 (estimated).
 
 - **A hash map needs a collision policy** — Bucket by a stable hash; Chaining or probing resolves collisions; Expected O(1) assumes controlled load and hashing.
 - **Complete the LRU invariants** — Every map entry appears once in the list; Head is newest; tail is oldest; Size never exceeds nonnegative capacity.
@@ -460,7 +460,7 @@ Watch from 02:15:24 (estimated).
 
 ## 31 · Object design · Model behavior and lifecycle
 
-Watch from 02:19:39 (estimated).
+Watch from 02:21:41 (estimated).
 
 - **Call center: route capability and state** — Call: queued → assigned → completed or escalated; Employee has capability and at most one active call; Completion releases ownership and dispatches queued work.
 - **Deck of cards: separate rank from game score** — A card has stable identity, suit, and rank; A hand’s score depends on game rules; Shuffle and dealing preserve uniqueness and count.
@@ -475,7 +475,7 @@ Watch from 02:19:39 (estimated).
 
 ## 32 · Mock interview · A high-demand ticket sale
 
-Watch from 02:23:54 (estimated).
+Watch from 02:25:56 (estimated).
 
 - **Minute 0–5: establish the contract** — Browse an event, hold a seat, pay, and confirm; Never sell one seat twice; Queueing is acceptable; a paid-but-unconfirmed state needs recovery.
 - **Minute 5–10: estimate and isolate the hot path** — Assume 100,000 browse RPS and 2,000 purchase attempts/s; Cache event pages separately from seat authority; One event may dominate the entire load.
@@ -490,7 +490,7 @@ Watch from 02:23:54 (estimated).
 
 ## 33 · A practice system that keeps improving
 
-Watch from 02:28:15 (estimated).
+Watch from 02:30:17 (estimated).
 
 - **Use breadth first, then deliberate depth** — Short timeline: method and core trade-offs; Medium timeline: eight cases and targeted deep dives; Long timeline: implementation, failure drills, and primary sources.
 - **Practice active recall, not passive familiarity** — Explain a mechanism without looking; Draw a design before comparing solutions; Use the 56 source flashcards and your own counterexamples.

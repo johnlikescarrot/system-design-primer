@@ -33,17 +33,23 @@ python3 -m pip install -r scripts/requirements.txt
 npm run audit
 npm run typecheck
 npm test
+npm run test:helpers
 npm run build
 npm run narrate
-npm run build
+npm run build -- --final
 npm run render
 npm run verify -- --layout
+npm run verify:browser
 npm run preview -- --port 3000
 ```
 
 Production targets Linux x64 with Node 22+ and Python 3.11+. `imageio-ffmpeg` supplies the modern FFmpeg used by the sparse VFR encoder; set `FFMPEG_PATH` and `FFPROBE_PATH` to compatible local executables to override them.
 
-Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request.
+Large generated media and model weights are excluded from Git. The completed MP4 will be delivered separately and linked from this document and the pull request. For strict reproduction, use this release's source commit in a normal Git clone: the original-file integrity check intentionally compares the supplied 139 files with their pinned input, not unrelated modifications subsequently merged from other PRs.
+
+### Release publication
+
+A release maintainer with an authenticated `gh` CLI can run `npm run release:stage` **after both media and browser verification pass**. The TypeScript stager uploads checksummed binary parts through the Git Data API without putting them in a commit or branch; it writes `output/publish-request.json`. Pushing that request on the current branch starts `.github/workflows/publish-system-design-course.yml`. Its GitHub-hosted runner reconstructs the exact MP4, checks every part and the full SHA-256 against the final reports, and uploads the release assets through GitHub's separate upload service. The binary's durable home is the published release, not temporary unreferenced staging objects. After success, set the request state to `published` so subsequent merges do not re-upload it. No token is embedded in the request or sent to the course viewer.
 
 ## Production checkpoint
 
