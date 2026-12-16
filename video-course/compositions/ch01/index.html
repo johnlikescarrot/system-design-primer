@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ch01 — System Design Primer</title>
+    <script src="gsap.min.js"></script>
+    <style>
+:root {
+  --bg: #0b0d14; --surface: #141a28; --surface2: #1a2233;
+  --line: #27324a; --fg: #e9edf7; --muted: #97a3bd; --dim: #66738f;
+  --warm: #ffb76b; --cool: #7da4ff; --good: #5eead4; --bad: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- fonts ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400;
+  src: url("fonts/inter-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600;
+  src: url("fonts/inter-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700;
+  src: url("fonts/inter-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800;
+  src: url("fonts/inter-800.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+  src: url("fonts/jbm-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+  src: url("fonts/jbm-700.woff2") format("woff2"); font-display: block; }
+
+/* ---------- scenes ---------- */
+.scene {
+  position: absolute; inset: 0; width: 1920px; height: 1080px;
+  overflow: hidden; background: var(--bg);
+  padding: 104px 140px 150px;
+  display: flex; flex-direction: column;
+}
+.scene .eyebrow {
+  font-size: 25px; font-weight: 700; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--warm); margin-bottom: 26px;
+}
+.scene h2 {
+  font-size: 66px; line-height: 1.08; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 46px;
+}
+.scene h2 .thin { color: var(--muted); font-weight: 600; }
+.scene .lead { font-size: 32px; line-height: 1.5; color: var(--muted); max-width: 1360px; }
+.scene .note {
+  margin-top: auto; font-size: 25px; color: var(--muted);
+  border-left: 4px solid var(--warm); padding-left: 22px; font-weight: 600;
+}
+
+/* ---------- decor ---------- */
+.decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.glow {
+  position: absolute; width: 1100px; height: 1100px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,164,255,0.13) 0%, rgba(125,164,255,0) 62%);
+  top: -380px; right: -320px;
+}
+.glow.warm { background: radial-gradient(circle, rgba(255,183,107,0.11) 0%, rgba(255,183,107,0) 62%);
+  left: -340px; top: auto; bottom: -420px; right: auto; }
+.grid-lines {
+  position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(rgba(125,164,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,164,255,0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+.ghost {
+  position: absolute; right: -30px; bottom: 96px;
+  font-size: 300px; font-weight: 800; letter-spacing: -0.04em;
+  color: rgba(233,237,247,0.035); white-space: nowrap; line-height: 1;
+}
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; z-index: 90;
+  display: flex; align-items: center; padding: 0 60px; pointer-events: none; }
+#hud .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--dim); }
+#hud .chapter { margin-left: auto; font-size: 21px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+#hud .chapter b { color: var(--warm); font-weight: 800; }
+#hud-track { position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: rgba(39,50,74,0.6); }
+#hud-progress { position: absolute; inset: 0; transform-origin: left center;
+  background: linear-gradient(90deg, var(--warm), var(--cool)); }
+
+/* ---------- title scene ---------- */
+.title-wrap { margin: auto 0; max-width: 1560px; }
+.title-wrap h1 {
+  font-size: 108px; line-height: 1.03; font-weight: 800; letter-spacing: -0.03em;
+  margin: 18px 0 34px;
+}
+.title-wrap h1 em { font-style: normal; color: var(--warm); }
+.title-wrap .lead { font-size: 36px; }
+.chips { display: flex; gap: 18px; margin-top: 46px; flex-wrap: wrap; }
+.chip {
+  font-size: 25px; font-weight: 700; color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--surface);
+  padding: 14px 28px; border-radius: 999px;
+}
+.chip.hot { color: var(--warm); border-color: rgba(255,183,107,0.45); background: var(--warmSoft); }
+.chip.cold { color: var(--cool); border-color: rgba(125,164,255,0.45); background: var(--coolSoft); }
+
+/* ---------- bullets ---------- */
+.bullets { display: flex; flex-direction: column; gap: 30px; max-width: 1560px; }
+.bullet { display: flex; gap: 30px; align-items: flex-start; }
+.bullet .num {
+  flex: none; width: 62px; height: 62px; border-radius: 16px;
+  background: var(--surface2); border: 1.5px solid var(--line);
+  color: var(--warm); font-weight: 800; font-size: 27px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.bullet .txt { font-size: 34px; line-height: 1.35; font-weight: 600; padding-top: 8px; }
+.bullet .txt .sub { display: block; font-size: 25px; font-weight: 400;
+  color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+/* ---------- cards ---------- */
+.cards { display: grid; gap: 30px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.c4 { grid-template-columns: 1fr 1fr; }
+.card {
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 38px 40px; position: relative; overflow: hidden;
+}
+.card .tag {
+  position: absolute; top: 30px; right: 32px; font-size: 20px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 16px;
+  border-radius: 999px; background: var(--surface2); color: var(--muted);
+}
+.card h3 { font-size: 35px; font-weight: 800; letter-spacing: -0.01em;
+  margin-bottom: 18px; padding-right: 150px; }
+.card p { font-size: 26px; line-height: 1.48; color: var(--muted); font-weight: 400; }
+.card .tag.warm { background: var(--warmSoft); color: var(--warm); }
+.card .tag.cool { background: var(--coolSoft); color: var(--cool); }
+.card .tag.good { background: var(--goodSoft); color: var(--good); }
+.card .tag.bad { background: var(--badSoft); color: var(--bad); }
+.card.hot { border-color: rgba(255,183,107,0.5); }
+.card.cold { border-color: rgba(125,164,255,0.5); }
+
+/* ---------- split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.panel { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 40px 44px; }
+.panel.hot { border-color: rgba(255,183,107,0.5); }
+.panel.cold { border-color: rgba(125,164,255,0.5); }
+.panel h3 { font-size: 37px; font-weight: 800; margin-bottom: 26px; }
+.panel.hot h3 { color: var(--warm); }
+.panel.cold h3 { color: var(--cool); }
+.panel ul { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.panel li { font-size: 27px; line-height: 1.4; color: var(--muted);
+  padding-left: 34px; position: relative; font-weight: 500; }
+.panel li::before { content: ""; position: absolute; left: 0; top: 13px;
+  width: 14px; height: 14px; border-radius: 4px; background: var(--line); }
+.panel.hot li::before { background: var(--warm); }
+.panel.cold li::before { background: var(--cool); }
+.panel li b { color: var(--fg); font-weight: 700; }
+
+/* ---------- diagram ---------- */
+/* fixed box matching the SVG viewBox 1640x640 so user units == CSS pixels */
+.diagram { position: relative; flex: none; width: 1640px; height: 640px; margin-top: 6px; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dnode {
+  position: absolute; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 18px; padding: 18px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.dnode .l { font-size: 27px; font-weight: 800; line-height: 1.15; }
+.dnode .s { font-size: 20px; color: var(--muted); margin-top: 7px; font-weight: 500; }
+.dnode.client { border-color: rgba(125,164,255,0.65); background: rgba(125,164,255,0.08); }
+.dnode.lb { border-color: rgba(255,183,107,0.7); background: rgba(255,183,107,0.09); }
+.dnode.cache { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.07); }
+.dnode.queue { border-style: dashed; border-color: rgba(94,234,212,0.6); background: rgba(94,234,212,0.06); }
+.dnode.db { border-color: rgba(125,164,255,0.5); background: var(--surface2); }
+.dnode.hl { border-color: rgba(94,234,212,0.7); background: rgba(94,234,212,0.08); }
+.dnode.service { border-color: var(--line); }
+.dedge { fill: none; stroke-width: 3.5; }
+.dedge.solid { stroke: #97a3bd; }
+.dedge.dashed { stroke: #97a3bd; stroke-dasharray: 12 10; }
+.dedge.warm { stroke: #ffb76b; }
+.dedge.cool { stroke: #7da4ff; }
+.dedge.muted { stroke: #66738f; }
+.dlabel { font-family: Inter, sans-serif; font-size: 22px; font-weight: 700; fill: #97a3bd; }
+
+/* ---------- code ---------- */
+.code-win { background: #0d1119; border: 1.5px solid var(--line);
+  border-radius: 20px; overflow: hidden; max-width: 1500px; }
+.code-bar { display: flex; align-items: center; gap: 14px; padding: 20px 28px;
+  background: var(--surface); border-bottom: 1.5px solid var(--line); }
+.code-bar i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+.code-bar i:nth-child(1) { background: #f87171; }
+.code-bar i:nth-child(2) { background: #fbbf24; }
+.code-bar i:nth-child(3) { background: #34d399; }
+.code-bar .fn { margin-left: 16px; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--muted); }
+.code-body { padding: 30px 36px; font-family: 'JetBrains Mono', monospace; font-size: 27px;
+  line-height: 1.62; white-space: pre; }
+.code-body .ln { display: block; }
+.kw { color: #c792ea; } .str { color: #c3e88d; } .num { color: #f78c6c; }
+.com { color: #546e7a; font-style: italic; } .fn { color: #82aaff; }
+.op { color: #89ddff; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; gap: 32px; }
+.stats.s3 { grid-template-columns: 1fr 1fr 1fr; }
+.stats.s4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.stat { background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 44px 38px; text-align: center; }
+.stat .v { font-size: 74px; font-weight: 800; letter-spacing: -0.03em; color: var(--warm);
+  font-family: Inter, sans-serif; line-height: 1.05; }
+.stat.cool .v { color: var(--cool); }
+.stat.good .v { color: var(--good); }
+.stat .l { font-size: 26px; font-weight: 700; margin-top: 18px; }
+.stat .s { font-size: 22px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+
+/* ---------- steps ---------- */
+.steps { display: flex; gap: 26px; align-items: stretch; }
+.step { flex: 1; background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 36px 32px; position: relative; }
+.step .n { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700;
+  color: var(--warm); letter-spacing: 0.18em; }
+.step h3 { font-size: 33px; font-weight: 800; margin: 16px 0 14px; line-height: 1.15; }
+.step p { font-size: 24px; line-height: 1.45; color: var(--muted); }
+.step.hot { border-color: rgba(255,183,107,0.55); background: rgba(255,183,107,0.06); }
+.arrow { align-self: center; color: var(--dim); font-size: 44px; font-weight: 800; }
+
+/* ---------- bars ---------- */
+.bars { display: flex; flex-direction: column; gap: 26px; max-width: 1620px; }
+.bar-row { display: grid; grid-template-columns: 470px 1fr 250px; gap: 28px; align-items: center; }
+.bar-row .bl { font-size: 27px; font-weight: 600; text-align: right; color: var(--fg); }
+.bar-track { height: 40px; background: var(--surface2); border-radius: 12px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 12px;
+  background: linear-gradient(90deg, var(--cool), var(--warm)); }
+.bar-fill.muted { background: var(--dim); }
+.bar-fill.warm { background: var(--warm); }
+.bar-fill.cool { background: var(--cool); }
+.bar-row .bv { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700; color: var(--muted); }
+
+/* ---------- quote ---------- */
+.quote-wrap { margin: auto 0; max-width: 1560px; }
+.quote-mark { font-size: 150px; line-height: 0.6; color: var(--warm); font-weight: 800; }
+.quote-text { font-size: 74px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 26px; }
+.quote-by { margin-top: 40px; font-size: 28px; color: var(--muted); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- outro ---------- */
+.outro-wrap { margin: auto 0; max-width: 1500px; }
+.outro-wrap h2 { font-size: 78px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 44px; }
+.recap { display: flex; flex-direction: column; gap: 24px; margin-bottom: 52px; }
+.recap .r { display: flex; gap: 24px; align-items: center; font-size: 32px; font-weight: 600; }
+.recap .r i { flex: none; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--goodSoft); color: var(--good); font-style: normal;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; }
+.next-chip { display: inline-flex; align-items: center; gap: 20px;
+  background: var(--surface); border: 1.5px solid rgba(255,183,107,0.5);
+  border-radius: 18px; padding: 26px 38px; font-size: 30px; font-weight: 700; }
+.next-chip .k { color: var(--warm); font-size: 23px; letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 800; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="65">
+<div id="s0" class="scene" data-layout-allow-occlusion style="z-index:1">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        <div class="ghost" data-layout-ignore>SYSTEM DESIGN</div>
+      </div>
+      
+      <div class="title-wrap">
+        <div class="eyebrow a0">The System Design Primer · Video Course</div>
+        <h1 class="a1">Design <em>any</em> large-scale system.<br>Ace <em>every</em> system design interview.</h1>
+        <div class="lead a2">A complete, visual course built from the open-source System Design Primer — fundamentals, worked examples, and the interview playbook.</div>
+        <div class="chips">
+        <span class="chip hot a3">10 chapters</span>
+        <span class="chip cold a4">Fundamentals → Worked examples → Playbook</span>
+        <span class="chip a5">Everything is a trade-off</span>
+      </div>
+      </div>
+    </div>
+<div id="s1" class="scene" data-layout-allow-occlusion style="z-index:2">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Why this course</div>
+      <h2 class="a1">Three goals. One resource.</h2>
+      <div class="cards c3">
+        <div class="card hot a2">
+            <span class="tag warm">Design</span>
+            <h3>Learn to design large-scale systems</h3>
+            <p>Understand the building blocks — scaling, databases, caching, messaging, networking — and how they fit together.</p>
+          </div>
+        <div class="card cold a3">
+            <span class="tag cool">Open source</span>
+            <h3>Learn from the open source community</h3>
+            <p>Built on the System Design Primer: 100k+ stars of curated knowledge, diagrams, and interview solutions.</p>
+          </div>
+        <div class="card  a4">
+            <span class="tag good">Interview</span>
+            <h3>Prep for the interview</h3>
+            <p>A repeatable 4-step method, back-of-the-envelope math, and worked solutions to the most-asked questions.</p>
+          </div>
+      </div>
+      <div class="note a5">Every section ends with links to go deeper. This course is your map.</div>
+    </div>
+<div id="s2" class="scene" data-layout-allow-occlusion style="z-index:3">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">The method</div>
+      <h2 class="a1">How to approach any system design question</h2>
+      <div class="steps">
+        <div class="step hot a2">
+            <div class="n">STEP 1</div>
+            <h3>Outline use cases, constraints, assumptions</h3><p>Ask clarifying questions. Who uses it? How much traffic? Read vs write ratio?</p>
+          </div>
+        <div class="arrow a3">&#8594;</div><div class="step a4">
+            <div class="n">STEP 2</div>
+            <h3>Create a high level design</h3><p>Sketch the main components and their connections. Justify each choice out loud.</p>
+          </div>
+        <div class="arrow a5">&#8594;</div><div class="step a6">
+            <div class="n">STEP 3</div>
+            <h3>Design core components</h3><p>Dive into the pieces that carry the problem: hashes, schemas, APIs, queues.</p>
+          </div>
+        <div class="arrow a7">&#8594;</div><div class="step a8">
+            <div class="n">STEP 4</div>
+            <h3>Scale the design</h3><p>Find bottlenecks. Add load balancers, caches, horizontal scaling, sharding — and name the trade-offs.</p>
+          </div>
+      </div>
+      <div class="note a9">The interview is an open-ended conversation — you are expected to lead it.</div>
+    </div>
+<div id="s3" class="scene" data-layout-allow-occlusion style="z-index:4">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Step 1 in practice</div>
+      <h2 class="a1">Questions you should ask first</h2>
+      <div class="bullets">
+        <div class="bullet a2">
+          <div class="num">01</div>
+          <div class="txt">Who is going to use it, and how?<span class="sub">Clients, browsers, mobile, internal services</span></div>
+        </div>
+        <div class="bullet a3">
+          <div class="num">02</div>
+          <div class="txt">How many users? How many requests per second?<span class="sub">Drives every capacity decision downstream</span></div>
+        </div>
+        <div class="bullet a4">
+          <div class="num">03</div>
+          <div class="txt">What are the inputs and outputs?<span class="sub">Defines your APIs and data model</span></div>
+        </div>
+        <div class="bullet a5">
+          <div class="num">04</div>
+          <div class="txt">How much data do we expect to handle?<span class="sub">Storage size, growth rate, retention</span></div>
+        </div>
+        <div class="bullet a6">
+          <div class="num">05</div>
+          <div class="txt">What is the expected read-to-write ratio?<span class="sub">Read-heavy? Write-heavy? Balanced?</span></div>
+        </div>
+      </div>
+      <div class="note a7">Spend the first 3–5 minutes here. Wrong assumptions sink the whole design.</div>
+    </div>
+<div id="s4" class="scene" data-layout-allow-occlusion style="z-index:5">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow"></div>
+        
+      </div>
+      
+      <div class="eyebrow a0">Study guide</div>
+      <h2 class="a1">Plan your prep around your timeline</h2>
+      <div class="split">
+        <div class="panel hot a2">
+          <h3>Short timeline → breadth</h3>
+          <ul><li>Read the topics to get a <b>broad understanding</b> of how systems work</li><li>Review the 4-step interview approach</li><li>Work through <b>some</b> interview questions with solutions</li><li>Skim real-world architectures and a few engineering blogs</li></ul>
+        </div>
+        <div class="panel cold a3">
+          <h3>Medium & long → depth</h3>
+          <ul><li>Medium: breadth plus <b>some depth</b> — solve <b>many</b> questions</li><li>Long: breadth plus <b>more depth</b> — solve <b>most</b> questions</li><li>Adjust for your experience, role, and target companies</li><li>Start broad, then go deeper in a few areas</li></ul>
+        </div>
+      </div>
+      <div class="note a4">You don't need to know everything — you need a little about a lot, and a lot about a few.</div>
+    </div>
+<div id="s5" class="scene" data-layout-allow-occlusion style="z-index:6">
+      <div class="decor">
+        <div class="grid-lines"></div>
+        <div class="glow warm"></div>
+        <div class="ghost" data-layout-ignore>KEEP BUILDING</div>
+      </div>
+      
+      <div class="outro-wrap">
+        <div class="eyebrow a0">Chapter 01 recap</div>
+        <h2 class="a1">What this course covers</h2>
+        <div class="recap">
+          <div class="r a2"><i>&#10003;</i><span>Core concepts: performance, availability, consistency, CAP</span></div>
+          <div class="r a3"><i>&#10003;</i><span>The toolbox: scaling, databases, caching, messaging, networking</span></div>
+          <div class="r a4"><i>&#10003;</i><span>Worked examples: URL shortener, timeline, web crawler</span></div>
+          <div class="r a5"><i>&#10003;</i><span>Interview day playbook + latency numbers cheat sheet</span></div>
+        </div>
+        <div class="next-chip a6"><span class="k">Next</span><span>Chapter 02 · Core Concepts: Performance, Availability, Consistency</span></div>
+      </div>
+    </div>
+      <div id="hud">
+        <div class="brand">System Design Primer</div>
+        <div class="chapter"><b>CH 01</b> &nbsp;·&nbsp; Orientation</div>
+        <div id="hud-track"><div id="hud-progress"></div></div>
+      </div>
+    </div>
+    <script>
+  var tl = gsap.timeline({ paused: true });
+  tl.from("#s0 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 0.3);
+  tl.from("#s0 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 0.46);
+  tl.from("#s0 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 0.62);
+  tl.to("#s0 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+  tl.to("#s0 .ghost", { x: -70, duration: 8, ease: "none" }, 0);
+  tl.from("#s1 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 8.45);
+  tl.from("#s1 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 8.61);
+  tl.from("#s1 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 8.77);
+  tl.from("#s1 .a3", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "circ.out" }), 8.93);
+  tl.from("#s1 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 9.09);
+  tl.from("#s1 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 9.25);
+  tl.to("#s1 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 8);
+  tl.from("#s2 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 19.45);
+  tl.from("#s2 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 19.61);
+  tl.from("#s2 .a2", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 19.77);
+  tl.from("#s2 .a3", Object.assign({ opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 19.93);
+  tl.from("#s2 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 20.09);
+  tl.from("#s2 .a5", Object.assign({ opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 20.25);
+  tl.from("#s2 .a6", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 20.41);
+  tl.from("#s2 .a7", Object.assign({ opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 20.57);
+  tl.from("#s2 .a8", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 20.73);
+  tl.from("#s2 .a9", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 20.89);
+  tl.to("#s2 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 19);
+  tl.from("#s3 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 32.45);
+  tl.from("#s3 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 32.61);
+  tl.from("#s3 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 32.77);
+  tl.from("#s3 .a3", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 32.93);
+  tl.from("#s3 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 33.09);
+  tl.from("#s3 .a5", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 33.25);
+  tl.from("#s3 .a6", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 33.41);
+  tl.from("#s3 .a7", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 33.57);
+  tl.to("#s3 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 32);
+  tl.from("#s4 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 44.45);
+  tl.from("#s4 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 44.61);
+  tl.from("#s4 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 44.77);
+  tl.from("#s4 .a3", Object.assign({ x: 80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 44.93);
+  tl.from("#s4 .a4", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 45.09);
+  tl.to("#s4 .glow", { scale: 1.07, x: 30, duration: 3.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 44);
+  tl.from("#s5 .a0", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 56.45);
+  tl.from("#s5 .a1", Object.assign({ y: 64, opacity: 0 }, { duration: 0.62, ease: "expo.out" }), 56.61);
+  tl.from("#s5 .a2", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "back.out(1.15)" }), 56.77);
+  tl.from("#s5 .a3", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power2.out" }), 56.93);
+  tl.from("#s5 .a4", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "circ.out" }), 57.09);
+  tl.from("#s5 .a5", Object.assign({ x: -80, opacity: 0 }, { duration: 0.62, ease: "power3.out" }), 57.25);
+  tl.from("#s5 .a6", Object.assign({ scale: 0.84, opacity: 0, transformOrigin: 'center center' }, { duration: 0.62, ease: "expo.out" }), 57.41);
+  tl.to("#s5 .glow", { scale: 1.07, x: -30, duration: 3.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 56);
+  tl.to("#s5 .ghost", { x: -70, duration: 9, ease: "none" }, 56);
+  tl.to("#s0", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 8);
+  tl.fromTo("#s1", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 8);
+  tl.set("#s0", { display: "none" }, 8.52);
+  tl.to("#s1", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 19);
+  tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 19);
+  tl.set("#s1", { display: "none" }, 19.52);
+  tl.fromTo("#s3", { y: 1080, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 32);
+  tl.set("#s2", { display: "none" }, 32.52);
+  tl.to("#s3", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 44);
+  tl.fromTo("#s4", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 44);
+  tl.set("#s3", { display: "none" }, 44.52);
+  tl.to("#s4", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 56);
+  tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 56);
+  tl.set("#s4", { display: "none" }, 56.52);
+  tl.fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+  tl.fromTo("#hud-progress", { scaleX: 0 }, { scaleX: 1, duration: 65, ease: "none" }, 0);
+  tl.to("#s5", { opacity: 0, duration: 0.4, ease: "power2.in" }, 64.55);
+  tl.to("#hud", { opacity: 0, duration: 0.4, ease: "power2.in" }, 64.55);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
