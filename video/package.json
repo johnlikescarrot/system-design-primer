@@ -1,0 +1,1 @@
+{"name":"system-design-masterclass-video","private":true,"type":"module","scripts":{"build":"tsx src/render.ts"},"dependencies":{"@ffmpeg-installer/linux-x64":"^4.1.0","sharp":"^0.34.0","tsx":"^4.19.0","typescript":"^5.7.0"}}
