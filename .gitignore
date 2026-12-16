@@ -60,5 +60,8 @@ target/
 # Repo scratch directory
 scratch/
 
+# Generated HyperFrames assets and offline raster frames
+.hyperframes-cache/
+
 # IPython Notebook templates
 template.ipynb
