@@ -1,8 +1,36 @@
 {
-  "state": "probe",
+  "state": "publish",
   "format": "github-git-blobs-v1",
-  "sha256": "43d02e071361676d2acc1b7ead9e021b21f2d0f8a4b14da948003423e42edaed",
+  "sha256": "84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad",
+  "bytes": 243451055,
   "parts": [
-    {"sha": "609ee87886d8dd9e7a297dfb3c9a9a30fd67fa12", "bytes": 52}
+    {
+      "sha": "62683843b582bdcb9715714e45cc43ffe7414d45",
+      "bytes": 40000000
+    },
+    {
+      "sha": "1850d46b3622fbe6db7827ae2205d58154d0c88c",
+      "bytes": 40000000
+    },
+    {
+      "sha": "d7af5d17569dbfe1c983009ad364ba190634157e",
+      "bytes": 40000000
+    },
+    {
+      "sha": "bd52fd6d78d1418e613a17e039d2a6e1852afcdf",
+      "bytes": 40000000
+    },
+    {
+      "sha": "9241571182ce63678a4d9713b884ddd1ba73ee48",
+      "bytes": 40000000
+    },
+    {
+      "sha": "56baa6c4b11b5be263544b6e5bdd884eda21b79f",
+      "bytes": 40000000
+    },
+    {
+      "sha": "4f52e3bcda085268ddf4e37d74b6ed9d5ad7576c",
+      "bytes": 3451055
+    }
   ]
 }
