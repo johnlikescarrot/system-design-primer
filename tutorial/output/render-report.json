@@ -4,6 +4,14 @@
   "staticHolds": "Intentional variable-frame-rate holds between explanatory changes",
   "width": 1920,
   "height": 1080,
+  "finalVideoEncoding": {
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "range": "limited",
+    "matrix": "BT.709",
+    "crf": 18,
+    "reason": "Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709."
+  },
   "chapters": [
     {
       "chapter": "01",
@@ -831,5 +839,5 @@
       "browserErrors": []
     }
   ],
-  "bytes": 174953143
+  "bytes": 222788345
 }

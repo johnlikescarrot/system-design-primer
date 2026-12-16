@@ -1,4 +1,4 @@
-import { readFile,writeFile,mkdir,stat,rm } from 'node:fs/promises';
+import { readFile,writeFile,mkdir,stat,rm,rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -16,6 +16,7 @@ export function frameSchedule(scenes:TimedScene[],duration:number):number[]{
  add(duration-1/24);return [...values].sort((a,b)=>a-b).map(f=>f/24);
 }
 export const RENDER_PROFILE='sparse-v6-medium';
+export const normalizationHash=(chapterHashes:string[],duration:number)=>createHash('sha256').update(JSON.stringify([chapterHashes,duration,'limited-bt709-crf18-v1'])).digest('hex');
 const follow=process.argv.includes('--follow'),only=process.argv.find(x=>x.startsWith('--chapter='))?.split('=')[1];
 export async function renderCourse(){
  process.chdir(ROOT);await mkdir('.cache/render',{recursive:true});
@@ -70,9 +71,18 @@ export async function renderCourse(){
  if(only){console.log('Requested chapter render complete.');return;}
  const course=await buildCourse({requireAudio:true});
  const list=resolve('.cache/render/chapters.txt');await writeFile(list,chapters.map(c=>`file '${resolve('.cache/render','chapter-'+c.id+'.mp4')}'\nduration ${course.chapters.find(x=>x.id===c.id)!.duration.toFixed(8)}`).join('\n')+'\n');
- const destination=resolve('output/system-design-masterclass.mp4');
- await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0','-map','1:a:0','-map','3:0','-map_metadata','2','-map_chapters','2','-vf','scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','18','-bf','0','-tune','stillimage','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-enc_time_base','1:24','-fps_mode','vfr','-video_track_timescale','24000','-c:a','aac','-b:a','48k','-ac','1','-ar','24000','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',destination]);
- await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,staticHolds:'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},chapters:await Promise.all(chapters.map(c=>readFile(resolve('.cache/render','chapter-'+c.id+'.json'),'utf8').then(JSON.parse))),bytes:(await stat(destination)).size},null,2)+'\n');
+ const chapterReports=await Promise.all(chapters.map(c=>readFile(resolve('.cache/render','chapter-'+c.id+'.json'),'utf8').then(JSON.parse)));
+ const normalized=resolve('.cache/render/normalized-video.mp4'),normalizedMeta=resolve('.cache/render/normalized-video.json'),normalizedHash=normalizationHash(chapterReports.map(c=>c.hash),course.duration);
+ if(!await exists(normalized)||!await readFile(normalizedMeta,'utf8').then(JSON.parse).then(j=>j.hash===normalizedHash).catch(()=>false)){
+  console.log('Normalizing sparse video to limited-range BT.709…');
+  await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-map','0:v:0','-an','-vf','scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','18','-bf','0','-tune','stillimage','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-enc_time_base','1:24','-fps_mode','vfr','-video_track_timescale','24000','-t',course.duration.toFixed(8),'-movflags','+faststart',normalized]);
+  await writeFile(normalizedMeta,JSON.stringify({hash:normalizedHash},null,2)+'\n');
+ }else console.log('Normalized BT.709 video cached.');
+ const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4');
+ console.log('Muxing narration with AAC headroom, captions, and chapters…');
+ await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0','-map','1:a:0','-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','64k','-ac','1','-ar','24000','-af','loudnorm=I=-16:TP=-3.5:LRA=11','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
+ await rename(temporary,destination);
+ await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,staticHolds:'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:64,targetIntegratedLufs:-16,limiterTruePeakDb:-3.5},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
  console.log(`FINAL MP4 READY: ${destination} (${((await stat(destination)).size/1e6).toFixed(2)} MB)`);
 }
 async function seek(page:any,t:number){await page.evaluate(async(time:number)=>{const w=window as any;w.__player.pause();w.__player.seek(time);w.__courseSeek(time);},t);}
