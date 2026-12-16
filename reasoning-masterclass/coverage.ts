@@ -57,7 +57,7 @@ const map:Record<string,string>={
 'License':'Opening/closing, README and THIRD_PARTY_NOTICES.md — CC BY 4.0 attribution',
 };
 const readme=inventory.find(f=>f.path==='README.md')!;
-const original=readFileSync(resolve(root,'README.md'),'utf8');
+const original=execFileSync('git',['show',`${base}:README.md`],{cwd:root,encoding:'utf8'});
 const h2=[...original.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
 for(const h of h2) if(!map[h]) throw new Error('Missing source section classification: '+h);
 const links=new Set([...original.matchAll(/https?:\/\/[^\s)>"\]]+/g)].map(m=>m[0]));
