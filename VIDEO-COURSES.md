@@ -15,4 +15,4 @@ PR #10 at `37e9306f280c0d0d9c56477a5d55e66e0a094714` (`video/`) and PR #11 at `0
 
 Many other task PRs were merged earlier by other sessions. This reconciliation does not claim retroactive control over that historical order.
 
-Source-reconciliation checks: PR #10 TypeScript typecheck and 73-scene script check passed; PR #11 TypeScript typecheck passed; the preserved legacy visual package typecheck passed. These checks do not claim their unfinished films were rendered. Additive `.gitignore` merges use Git's built-in union driver so neither source-only PR discards another pipeline's ignore rules.
+Source-reconciliation checks: PR #10 TypeScript typecheck and 73-scene script check passed; PR #11 TypeScript typecheck passed; the preserved legacy visual package typecheck passed. These checks do not claim their unfinished films were rendered. Ignore patterns are preserved additively. GitHub's server-side mergeability still reported the shared-EOF conflict after the first source-only merge, so a source-only follow-up normalizes duplicate-rule placement without deleting any effective rule before the final PR is merged.
