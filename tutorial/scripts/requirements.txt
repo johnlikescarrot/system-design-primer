@@ -1,0 +1,6 @@
+# Helpers: original-format binary audit and local neural speech only.
+kokoro-onnx==0.6.1
+espeakng-loader==0.2.4
+soundfile==0.14.0
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2
