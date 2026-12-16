@@ -1,0 +1,2 @@
+# Provides a platform-specific FFmpeg binary without committing executables.
+imageio-ffmpeg==0.6.0

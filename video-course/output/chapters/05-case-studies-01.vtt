@@ -1,0 +1,258 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:08.298
+The Pastebin exercise supports anonymous users who create a paste, receive a
+randomly generated link, and read it later.
+
+00:00:08.598 --> 00:00:14.183
+Expiration is optional; analytics are monthly, and expired pastes must be
+removed.
+
+00:00:14.483 --> 00:00:19.672
+Accounts, editing, visibility controls, and custom links are out of scope.
+
+00:00:19.972 --> 00:00:26.671
+The primer assumes ten million writes and one hundred million reads per month,
+a ten-to-one read/write ratio.
+
+00:00:26.971 --> 00:00:31.695
+At about one point two seven kilobytes per paste, that is about twelve point
+seven
+
+00:00:31.695 --> 00:00:36.074
+gigabytes per month and roughly four hundred fifty gigabytes in three years.
+
+00:00:36.374 --> 00:00:41.528
+The average is four writes and forty reads per second, though peaks must be
+considered.
+
+00:00:41.828 --> 00:00:46.693
+Bitly is similar but stores a target URL instead of paste contents.
+
+00:00:46.993 --> 00:00:54.133
+The important interview move is to scope the problem before selecting storage
+and to separate average traffic from peak traffic.
+
+00:00:55.333 --> 00:01:00.476
+The primer maps a short link to metadata in SQL and paste contents in an
+object store.
+
+00:01:00.776 --> 00:01:09.600
+It discusses hashing an input with MD5 and encoding it in Base62, which uses
+letters and digits and avoids URL escaping.
+
+00:01:09.900 --> 00:01:16.320
+Seven Base62 characters provide about three and a half trillion possibilities,
+comfortably above the assumed
+
+00:01:16.320 --> 00:01:22.741
+three hundred sixty million links in three years, but collisions still require
+a uniqueness check and retry.
+
+00:01:23.041 --> 00:01:32.271
+For a new implementation, prefer a cryptographically secure random ID or a
+dedicated generator; MD5 is not a security recommendation.
+
+00:01:32.571 --> 00:01:38.120
+The read path checks metadata, then fetches content, with a cache for popular
+items.
+
+00:01:38.420 --> 00:01:42.263
+Monthly analytics can be computed asynchronously from logs.
+
+00:01:42.563 --> 00:01:47.741
+Expiration must account for metadata, object deletion, and cached copies.
+
+00:01:48.041 --> 00:01:52.314
+The write primary and read replicas can evolve as measured load demands.
+
+00:01:53.514 --> 00:01:59.922
+The Twitter exercise covers posting, home timelines, user timelines, and
+keyword search.
+
+00:02:00.222 --> 00:02:08.721
+The primer assumes one hundred million active users, five hundred million
+tweets per day, and an average fanout of ten deliveries per tweet.
+
+00:02:09.021 --> 00:02:14.884
+That produces about six thousand tweets per second and sixty thousand fanout
+deliveries per second.
+
+00:02:15.184 --> 00:02:20.052
+It also assumes two hundred fifty billion reads per month, about one hundred
+thousand
+
+00:02:20.052 --> 00:02:24.576
+per second, and ten billion searches per month, about four thousand per
+second.
+
+00:02:24.876 --> 00:02:30.844
+At roughly ten kilobytes per tweet, the example reaches one hundred fifty
+terabytes per month.
+
+00:02:31.144 --> 00:02:36.357
+These are historical exercise assumptions, not claims about Twitter today.
+
+00:02:36.657 --> 00:02:40.771
+The key design tension is that posting should be fast while the service may
+
+00:02:40.771 --> 00:02:44.830
+need to deliver a tweet to many followers and serve a read-heavy timeline.
+
+00:02:46.030 --> 00:02:52.509
+The primer stores a user’s own tweets in SQL and uses a fast store or memory
+cache for follower timelines.
+
+00:02:52.809 --> 00:03:01.899
+The fanout service finds followers, inserts tweet identifiers into their home
+timelines, updates search indexing, and queues notifications.
+
+00:03:02.199 --> 00:03:08.759
+The home timeline can fetch identifiers quickly, then hydrate tweet and user
+details with batched reads.
+
+00:03:09.059 --> 00:03:14.991
+Fanout on write is efficient for ordinary accounts but expensive for
+celebrities with millions of followers.
+
+00:03:15.291 --> 00:03:21.584
+A hybrid design can push for ordinary users and pull recent posts from very
+popular accounts at read time.
+
+00:03:21.884 --> 00:03:27.944
+Keep only recent timelines for active users in cache, and define eviction and
+rebuild behavior.
+
+00:03:28.244 --> 00:03:31.913
+Search should use an inverted index rather than scanning tweets.
+
+00:03:32.213 --> 00:03:39.458
+The critical trade-off is write amplification versus read-time aggregation,
+with a clear strategy for hot accounts.
+
+00:03:40.658 --> 00:03:47.821
+The crawler exercise starts with one billion links, refreshed about weekly,
+yielding four billion crawls per month.
+
+00:03:48.121 --> 00:03:54.623
+At five hundred kilobytes per page, that is about two petabytes per month if
+each crawl is counted as new content.
+
+00:03:54.923 --> 00:03:59.033
+Average crawl writes are about sixteen hundred per second, and one hundred
+
+00:03:59.033 --> 00:04:03.143
+billion searches per month imply about forty thousand searches per second.
+
+00:04:03.443 --> 00:04:08.326
+The exercise excludes analytics, personalization, and PageRank, and asks
+
+00:04:08.326 --> 00:04:13.346
+for a traditional design rather than relying on an existing search engine.
+
+00:04:13.646 --> 00:04:19.648
+The challenge is to avoid cycles, detect duplicates, and decide when pages
+need refreshing.
+
+00:04:19.948 --> 00:04:25.266
+Popular sites may need more frequent crawling, while unchanged or low-priority
+pages can wait.
+
+00:04:25.566 --> 00:04:32.079
+Treat these estimates as assumptions to validate, not a requirement to store
+every historical version forever.
+
+00:04:33.279 --> 00:04:39.386
+The crawler maintains a priority frontier of links to crawl and a store of
+already crawled links and signatures.
+
+00:04:39.686 --> 00:04:47.604
+It selects the highest-priority URL, checks for a similar page, and lowers
+priority when it detects a duplicate or cycle.
+
+00:04:47.904 --> 00:04:54.649
+For new pages it extracts child links, queues reverse-index work, and queues
+title and snippet generation.
+
+00:04:54.949 --> 00:05:00.801
+The primer uses a key-value store and discusses Redis sorted sets for ranked
+URLs.
+
+00:05:01.100 --> 00:05:07.730
+A MapReduce job can identify duplicate URLs, while a signature helps detect
+similar content.
+
+00:05:08.030 --> 00:05:14.392
+Search then queries the reverse index for document IDs and a document service
+for titles and snippets.
+
+00:05:14.692 --> 00:05:21.600
+In production, also respect robots rules and per-host rate limits, and avoid
+overwhelming any single site.
+
+00:05:21.900 --> 00:05:26.103
+DNS and index sharding are likely bottlenecks at the stated scale.
+
+00:05:27.303 --> 00:05:34.559
+Mint connects financial accounts, extracts transactions, categorizes spending,
+and recommends budgets.
+
+00:05:34.859 --> 00:05:41.767
+The example assumes ten million users, thirty million accounts, and five
+billion transactions per month.
+
+00:05:42.067 --> 00:05:49.416
+At fifty bytes per transaction, that is about two hundred fifty gigabytes per
+month, or nine terabytes in three years.
+
+00:05:49.716 --> 00:05:56.763
+The average is two thousand transactions per second and two hundred reads per
+second, a ten-to-one write-heavy ratio.
+
+00:05:57.063 --> 00:06:04.389
+Automatic refresh applies only to users active in the past thirty days, and
+budget notifications need not be instant.
+
+00:06:04.689 --> 00:06:11.400
+The exercise explicitly allows manual category overrides but excludes
+automatic recategorization.
+
+00:06:11.700 --> 00:06:18.085
+The most important constraints are reliable ingestion, correct aggregation,
+and sensitive data handling.
+
+00:06:18.385 --> 00:06:24.086
+Do not confuse the service’s write-heavy ingestion with the much smaller
+number of dashboard reads.
+
+00:06:25.286 --> 00:06:33.169
+The Mint design stores account metadata in SQL and queues extraction jobs so
+slow financial institutions do not block requests.
+
+00:06:33.469 --> 00:06:40.412
+Workers fetch transactions, persist raw logs, categorize each transaction, and
+update monthly spending.
+
+00:06:40.712 --> 00:06:46.819
+The category service can map sellers to categories, while user overrides must
+remain authoritative.
+
+00:06:47.119 --> 00:06:52.761
+The budget service aggregates spending and notifies users when they approach
+or exceed a budget.
+
+00:06:53.061 --> 00:06:58.657
+The primer uses MapReduce to aggregate monthly totals and suggests caching
+dashboard reads.
+
+00:06:58.957 --> 00:07:03.480
+The service must be resilient to retries and partial failures: a transaction
+
+00:07:03.480 --> 00:07:07.943
+should not be counted twice, and a failed extraction should be recoverable.
+
+00:07:08.243 --> 00:07:12.539
+In a modern design, credentials should be tokenized or stored in a secrets
+
+00:07:12.539 --> 00:07:17.067
+system, and access to financial data should be tightly controlled and audited.

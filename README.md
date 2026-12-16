@@ -4,6 +4,16 @@
 
 # The System Design Primer
 
+## Video tutorial
+
+A concise visual edition of the scaling concepts, design interview method, and worked architectures is available as [`system-design-masterclass.mp4`](system-design-masterclass.mp4), with its on-screen text in [`video/TRANSCRIPT.md`](video/TRANSCRIPT.md). For a deeper, approximately 28-minute, 112-scene course across the Primer's core topics and worked design families, see [`system-design-primer-masterclass.mp4`](system-design-primer-masterclass.mp4) and its [`companion transcript`](video/masterclass-transcript.md). Both are text-led visual tutorials; the longer edition adds an original ambient score but no spoken narration. Build notes and TypeScript sources are in [`video/README.md`](video/README.md).
+
+For a **75-minute narrated edition** with 23 chapters, all eight worked designs, six object-oriented exercises, captions, and tested TypeScript sources, see the [Reasoning-First Masterclass](reasoning-masterclass/README.md). It uses synthetic English narration and an OpenDesign-compatible HyperFrames source with offline MP4 export.
+
+A separate [13-minute workload-first visual companion](short-masterclass/system-design-masterclass.mp4) includes selectable captions, an original ambient bed, and a detailed [study guide and editable TypeScript/HyperFrames source](short-masterclass/README.md). It is a compact overview (no spoken narration), alongside the longer lessons above.
+
+The [System Design / Field Manual](video-course/README.md) is a separate approximately 65-minute English-narrated MP4 course with 73 scenes, eight chapters, burned-in and selectable English captions, and a transcript. It covers all eight worked systems, six object-oriented exercises, and additional interview drills. The TypeScript sources use OpenDesign/HyperFrames and GSAP; the [complete MP4](video-course/output/system-design-field-manual.mp4) and [chapter files](video-course/output/chapters) are included.
+
 <p align="center">
   <img src="images/jj3A5N8.png">
   <br/>
@@ -14,6 +24,8 @@
 > Learn how to design large-scale systems.
 >
 > Prep for the system design interview.
+
+**New:** [Watch the 14-minute System Design visual read-along (MP4)](video/readalong/system-design-masterclass.mp4) · [read the presenter transcript](video/readalong/transcript.md) · [chapter markers](video/readalong/chapters.vtt) · [inspect the TypeScript/HyperFrames source](video/readalong/README.md). It synthesizes the guide and worked examples into 84 scenes across 18 chapters.
 
 ### Learn how to design large-scale systems
 

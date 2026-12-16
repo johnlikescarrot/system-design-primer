@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.721
+Performance and scalability sound similar, but they diagnose different
+problems.
+
+00:00:06.021 --> 00:00:10.259
+A performance problem means the system is slow for a single user.
+
+00:00:10.559 --> 00:00:15.911
+A scalability problem means it is fast for one user but slows as load
+increases.
+
+00:00:16.211 --> 00:00:23.839
+A scalable system gains performance roughly in proportion to the resources
+added, although real systems have diminishing returns.
+
+00:00:24.139 --> 00:00:30.141
+Latency is the time to perform an action; throughput is the number of actions
+completed per unit of time.
+
+00:00:30.441 --> 00:00:38.649
+Aim for high throughput with acceptable latency, and measure percentiles such
+as p95 and p99 rather than only averages.
+
+00:00:38.949 --> 00:00:42.862
+Averages hide the slow requests that damage user experience.
+
+00:00:43.162 --> 00:00:49.369
+The primer’s first learning resources introduce vertical scaling, horizontal
+scaling, caching, load
+
+00:00:49.369 --> 00:00:56.014
+balancing, replication, and partitioning; those are the mechanisms we will
+evaluate throughout the course.
+
+00:00:57.214 --> 00:01:05.608
+The CAP theorem says that during a network partition, a distributed system
+must choose between consistency and availability for an operation.
+
+00:01:05.908 --> 00:01:10.614
+Here consistency means a read sees the latest completed write or returns an
+
+00:01:10.614 --> 00:01:15.695
+error; availability means every request receives a response, even if it is
+stale.
+
+00:01:15.995 --> 00:01:21.255
+Networks are unreliable, so partition tolerance is not a feature you can
+simply turn off.
+
+00:01:21.555 --> 00:01:26.234
+A CP choice may wait or return an error rather than expose stale data.
+
+00:01:26.534 --> 00:01:30.585
+An AP choice may return the available copy and reconcile later.
+
+00:01:30.885 --> 00:01:38.211
+CAP is not a permanent label for an entire product, and it does not say you
+must sacrifice consistency when there is no partition.
+
+00:01:38.511 --> 00:01:44.549
+Also, the C in CAP is different from the C in ACID, which refers to database
+invariants.
+
+00:01:45.749 --> 00:01:50.996
+Consistency patterns describe what clients observe when there are multiple
+copies of data.
+
+00:01:51.296 --> 00:01:56.474
+Weak consistency is best effort: after a write, reads may or may not see it.
+
+00:01:56.774 --> 00:02:03.067
+This is acceptable for real-time voice or games where a missed update is less
+useful than the next live update.
+
+00:02:03.367 --> 00:02:10.588
+Eventual consistency means replicas converge if writes stop; DNS and email are
+familiar examples.
+
+00:02:10.888 --> 00:02:17.227
+Strong consistency means a read sees a completed write, generally through
+synchronous coordination or a quorum.
+
+00:02:17.527 --> 00:02:25.364
+It is useful for transactions and invariants, but increases coordination cost
+and can reduce availability during a partition.
+
+00:02:25.664 --> 00:02:32.200
+Many products combine these models: a payment ledger may require strong
+guarantees while recommendations can lag.
+
+00:02:32.501 --> 00:02:38.387
+State the guarantee at the operation level, and describe how clients detect or
+tolerate staleness.
+
+00:02:39.587 --> 00:02:44.811
+Availability is often expressed as a percentage of time the service is usable.
+
+00:02:45.111 --> 00:02:51.764
+Three nines, or ninety-nine point nine percent, allows about eight hours and
+forty-six minutes of downtime a year.
+
+00:02:52.064 --> 00:02:56.011
+Four nines allows about fifty-two minutes and thirty-six seconds.
+
+00:02:56.311 --> 00:03:01.658
+When components are in sequence, their availability multiplies, so two
+independent ninety-nine
+
+00:03:01.658 --> 00:03:06.493
+point nine percent components provide about ninety-nine point eight percent
+together.
+
+00:03:06.793 --> 00:03:11.857
+In parallel, the probability that both fail is the product of their failure
+probabilities,
+
+00:03:11.857 --> 00:03:16.696
+so two independent components can yield ninety-nine point nine nine nine nine
+percent.
+
+00:03:16.996 --> 00:03:23.742
+The independence assumption matters: shared power, networking, or a bad
+deployment can fail both together.
+
+00:03:24.042 --> 00:03:29.963
+Active-passive failover keeps a standby; active-active spreads traffic across
+both.
+
+00:03:30.263 --> 00:03:35.534
+Failover adds hardware and complexity and may lose writes if replication lags.
+
+00:03:36.734 --> 00:03:40.310
+The domain name system translates names into addresses.
+
+00:03:40.610 --> 00:03:47.576
+A browser or operating system may cache the result; otherwise a recursive
+resolver asks authoritative servers.
+
+00:03:47.876 --> 00:03:54.723
+The A record points a name to an IPv4 address, AAAA points to IPv6, CNAME
+aliases
+
+00:03:54.723 --> 00:04:01.401
+one name to another, NS identifies nameservers, and MX identifies mail
+servers.
+
+00:04:01.701 --> 00:04:07.495
+Time to live controls how long a result can be cached and therefore how
+quickly a routing change propagates.
+
+00:04:07.795 --> 00:04:14.610
+Managed DNS services can route traffic using weighted round robin, latency, or
+geography.
+
+00:04:14.910 --> 00:04:21.446
+This helps with maintenance, experiments, and regional routing, but DNS is
+still a dependency.
+
+00:04:21.746 --> 00:04:27.400
+DNS attacks or misconfiguration can make an otherwise healthy service
+unreachable.
+
+00:04:27.700 --> 00:04:33.308
+Caching mitigates lookup latency, but it can also delay recovery after an
+address change.
+
+00:04:34.508 --> 00:04:43.076
+A content delivery network is a globally distributed set of proxy servers that
+serves content close to users and reduces work at the origin.
+
+00:04:43.376 --> 00:04:47.814
+Push CDNs receive new content when you upload it and give you control over
+
+00:04:47.814 --> 00:04:52.432
+expiration and updates; they suit smaller or infrequently changing libraries.
+
+00:04:52.732 --> 00:04:56.993
+Pull CDNs fetch content from the origin when a user first requests it.
+
+00:04:57.293 --> 00:05:03.028
+The first request is slower, but hot content stays near users and storage is
+used more efficiently.
+
+00:05:03.328 --> 00:05:07.078
+Both approaches need a cache key and invalidation strategy.
+
+00:05:07.378 --> 00:05:12.928
+If content changes before its TTL expires, users may see stale data.
+
+00:05:13.228 --> 00:05:19.590
+CDN costs must be weighed against origin bandwidth, latency, and operational
+complexity.
+
+00:05:19.890 --> 00:05:29.433
+Modern CDNs can also cache some dynamic responses, but only when headers, user
+identity, and authorization rules are handled correctly.
+
+00:05:30.633 --> 00:05:35.881
+Load balancers distribute requests across healthy resources and help prevent
+overload.
+
+00:05:36.181 --> 00:05:41.452
+Layer four balancing uses transport information such as IP addresses and
+ports.
+
+00:05:41.752 --> 00:05:49.809
+Layer seven can inspect application data such as paths, headers, and cookies,
+allowing routing by service or customer class.
+
+00:05:50.109 --> 00:05:55.508
+Algorithms include random, round robin, weighted round robin, and
+least-loaded.
+
+00:05:55.808 --> 00:06:04.330
+TLS termination and session persistence can be useful, but sticky sessions are
+not a substitute for stateless application servers.
+
+00:06:04.630 --> 00:06:10.314
+Horizontal scaling adds commodity machines instead of buying a larger machine;
+it improves
+
+00:06:10.314 --> 00:06:16.251
+resilience and can lower cost, but introduces coordination and downstream
+connection pressure.
+
+00:06:16.551 --> 00:06:24.005
+The load balancer itself can become a bottleneck or a single point of failure,
+so production designs usually require redundancy.
+
+00:06:25.205 --> 00:06:31.811
+A reverse proxy centralizes access to internal services and presents a unified
+public interface.
+
+00:06:32.111 --> 00:06:41.283
+It can hide backend details, restrict connections, terminate TLS, compress
+responses, cache results, and serve static content.
+
+00:06:41.583 --> 00:06:48.618
+Unlike a load balancer, a reverse proxy can provide value even when there is
+only one application server.
+
+00:06:48.918 --> 00:06:53.481
+Products such as NGINX and HAProxy can perform both roles.
+
+00:06:53.781 --> 00:06:57.984
+The trade-off is added complexity and another potential failure point.
+
+00:06:58.284 --> 00:07:03.909
+In a design interview, explain why the proxy exists: perhaps it handles
+authentication
+
+00:07:03.909 --> 00:07:09.012
+at the edge, centralizes rate limits, or shields a changing internal topology.
+
+00:07:09.312 --> 00:07:13.526
+Do not add it merely because architecture diagrams often contain it.
+
+00:07:13.826 --> 00:07:18.168
+If it is critical, discuss redundancy and how failures are detected.
+
+00:07:19.368 --> 00:07:25.324
+Separating the web and application layers allows them to scale and be
+configured independently.
+
+00:07:25.624 --> 00:07:33.670
+The web tier can proxy requests while application services implement business
+logic; workers can perform asynchronous tasks.
+
+00:07:33.970 --> 00:07:40.100
+Microservices are independently deployable modules with clear interfaces and a
+business purpose.
+
+00:07:40.400 --> 00:07:47.586
+They can help autonomous teams move quickly, but add operational, deployment,
+and observability complexity.
+
+00:07:47.886 --> 00:07:56.594
+Service discovery tools such as Consul, etcd, and ZooKeeper track registered
+names, addresses, ports, and health.
+
+00:07:56.894 --> 00:08:01.073
+In an interview, do not assume microservices are mandatory.
+
+00:08:01.373 --> 00:08:07.527
+A modular monolith can be simpler until clear boundaries and operational needs
+justify extraction.
+
+00:08:07.827 --> 00:08:13.992
+Explain which service owns data and how callers discover it, retry it, and
+observe failures.
