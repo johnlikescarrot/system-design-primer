@@ -4,6 +4,7 @@ import { lintHyperframeHtml } from '@hyperframes/core/lint';
 import { modules, scenes, sceneModule } from './course/index.js';
 import { sceneHtml } from './design.js';
 import { assetsDir, compositionsDir, templatesDir, workDir } from './paths.js';
+import './sources.js';
 
 await mkdir(compositionsDir, { recursive: true });
 await mkdir(templatesDir, { recursive: true });

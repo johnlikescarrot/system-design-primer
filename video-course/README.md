@@ -10,6 +10,7 @@ An independent, English-language, 1920×1080 MP4 course based on [The System Des
 | `output/chapters/*.mp4` | Independently playable chapter MP4s, with English subtitles |
 | `output/captions.srt` / `output/captions.vtt` | English subtitles for the full course |
 | `output/transcript.md` | Full narration and per-scene source references |
+| `output/source-index.md` / `output/source-inventory.json` | Preserved links, headings and file inventory from the primer |
 | `output/chapters.txt` / `output/chapters.json` | Human-readable and machine-readable chapter markers |
 | `output/scenes.csv` | Per-scene start/end times and module IDs |
 | `output/manifest.json` | Exact file sizes, SHA-256 hashes, probe data and descending chapter sizes |
