@@ -23,6 +23,8 @@ A separate [13-minute workload-first visual companion](short-masterclass/system-
 >
 > Prep for the system design interview.
 
+**New:** [Watch the 14-minute System Design visual read-along (MP4)](video/readalong/system-design-masterclass.mp4) · [read the presenter transcript](video/readalong/transcript.md) · [chapter markers](video/readalong/chapters.vtt) · [inspect the TypeScript/HyperFrames source](video/readalong/README.md). It synthesizes the guide and worked examples into 84 scenes across 18 chapters.
+
 ### Learn how to design large-scale systems
 
 Learning how to design scalable systems will help you become a better engineer.

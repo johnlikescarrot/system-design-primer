@@ -79,3 +79,8 @@ template.ipynb
 reasoning-masterclass/node_modules/
 reasoning-masterclass/output/
 reasoning-masterclass/.hyperframes-cache/
+video/readalong/renders/
+
+# Local render intermediates
+video/renders/
+video/readalong/renders/
