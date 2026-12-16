@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { brotliDecompressSync } from 'node:zlib';
@@ -75,6 +75,8 @@ await writeFile(path.join(workDir, 'visuals.ffconcat'), visuals.join('\n') + '\n
 await writeFile(path.join(workDir, 'audio.ffconcat'), audio.join('\n') + '\n');
 const keyframes = meta.chapters.map(chapter => chapter.start.toFixed(3)).join(',');
 const ass = path.join(workDir, 'captions.ass').replace(/:/g, '\\:');
+const temporary = path.join(workDir, 'system-design-field-manual.mp4');
 const output = path.join(outputDir, 'system-design-field-manual.mp4');
-await run(ffmpeg, ['-hide_banner', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(workDir, 'visuals.ffconcat'), '-f', 'concat', '-safe', '0', '-i', path.join(workDir, 'audio.ffconcat'), '-i', path.join(outputDir, 'captions.srt'), '-f', 'ffmetadata', '-i', path.join(workDir, 'chapters.ffmeta'), '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0', '-map_metadata', '3', '-vf', `fps=24,subtitles=${ass}:force_style='FontName=DejaVu Sans,FontSize=34,PrimaryColour=&H00F2F5F8,OutlineColour=&H0020120B,BackColour=&H900B1220,BorderStyle=3,Outline=2,Shadow=0,MarginV=45,Alignment=2'`, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-r', '24', '-g', '240', '-keyint_min', '48', '-sc_threshold', '0', '-force_key_frames', keyframes, '-c:a', 'aac', '-b:a', '64k', '-ar', '48000', '-ac', '1', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:a:0', 'language=eng', '-movflags', '+faststart', '-t', meta.duration.toFixed(6), output], 'encode course');
+await run(ffmpeg, ['-hide_banner', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(workDir, 'visuals.ffconcat'), '-f', 'concat', '-safe', '0', '-i', path.join(workDir, 'audio.ffconcat'), '-i', path.join(outputDir, 'captions.srt'), '-f', 'ffmetadata', '-i', path.join(workDir, 'chapters.ffmeta'), '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0', '-map_metadata', '3', '-vf', `fps=24,subtitles=${ass}:force_style='FontName=DejaVu Sans,FontSize=34,PrimaryColour=&H00F2F5F8,OutlineColour=&H0020120B,BackColour=&H900B1220,BorderStyle=3,Outline=2,Shadow=0,MarginV=45,Alignment=2'`, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-r', '24', '-g', '240', '-keyint_min', '48', '-sc_threshold', '0', '-force_key_frames', keyframes, '-c:a', 'aac', '-b:a', '64k', '-ar', '48000', '-ac', '1', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:a:0', 'language=eng', '-movflags', '+faststart', '-t', meta.duration.toFixed(6), temporary], 'encode course');
+await rename(temporary, output);
 console.log(`Rendered ${output}`);
