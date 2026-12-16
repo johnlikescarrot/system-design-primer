@@ -60,5 +60,10 @@ target/
 # Repo scratch directory
 scratch/
 
+# Tutorial video build cache and dependencies
+.hyperframes-cache/
+video/node_modules/
+video/.build/
+
 # IPython Notebook templates
 template.ipynb
