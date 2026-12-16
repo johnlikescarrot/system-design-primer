@@ -9,7 +9,7 @@ const CACHE = path.join(ROOT, '.hyperframes-cache', 'masterclass');
 const FRAMES = path.join(CACHE, 'frames');
 const PREVIEW = process.argv.includes('--preview');
 const PLAN = PREVIEW ? scenes.slice(0, 4) : scenes;
-const OUT = PREVIEW ? path.join(CACHE, 'preview.mp4') : path.join(ROOT, 'system-design-masterclass.mp4');
+const OUT = PREVIEW ? path.join(CACHE, 'preview.mp4') : path.join(ROOT, 'system-design-primer-masterclass.mp4');
 const FFMPEG = path.join(ROOT, 'video', 'node_modules', '@ffmpeg-installer', 'linux-x64', 'ffmpeg');
 const W = 1280, H = 720, FPS = 30;
 const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
@@ -143,7 +143,7 @@ async function main(): Promise<void> {
     transcript.push('');
     transcriptTime += duration;
   }
-  await writeFile(path.join(ROOT, 'video', 'transcript.md'), transcript.join('\n'));
+  await writeFile(path.join(ROOT, 'video', 'masterclass-transcript.md'), transcript.join('\n'));
   const timeline = imageHtml.map((img, i) => {
     const start = durations.slice(0, i).reduce((a, b) => a + b, 0);
     const selector = `".clip:nth-of-type(${i + 1})"`;
