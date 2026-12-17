@@ -130,10 +130,10 @@ jobs:
         if: env.PUBLISH_DEFINITIVE == 'true'
         run: |
           set -euo pipefail
-          base="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets"
           for name in render-report.json layout-verification.json visual-review.json browser-verification.json SOURCE-REVIEW-NOTES.md; do
-            id=$(gh api "$base" --jq --arg n "$name" '[.[] | select(.name==$n)][0].id // empty')
-            if [ -n "$id" ]; then gh api --method DELETE "$base/$id"; fi
+            if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx "$name"; then
+              gh release delete-asset "$TAG" "$name" --yes
+            fi
           done
       - name: Update the release notes
         if: env.PUBLISH_DEFINITIVE == 'true'
