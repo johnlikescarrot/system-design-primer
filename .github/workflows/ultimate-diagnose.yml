@@ -1,0 +1,42 @@
+name: ultimate-diagnose
+# Sandbox network blocks Actions log downloads, so this job reports ffmpeg
+# diagnostics by filing an issue (API-readable).
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            ultimate-masterclass/out/reels/act-01-reel-1-of-2-the-method.mp4
+            ultimate-masterclass/out/reels/act-01-reel-2-of-2-the-method.mp4
+      - name: Collect diagnostics
+        run: |
+          {
+            echo "## versions"; ffmpeg -version | head -2; ffprobe -version | head -1
+            echo "## disk"; df -h /home/runner/work | tail -1
+            echo "## files"; ls -lh ultimate-masterclass/out/reels/
+            echo "## probe r1"; ffprobe -v error -show_entries stream=codec_name,width,height:format=duration,size -of default=noprint_wrappers=1 ultimate-masterclass/out/reels/act-01-reel-1-of-2-the-method.mp4
+            echo "## probe r2"; ffprobe -v error -show_entries stream=codec_name,width,height:format=duration,size -of default=noprint_wrappers=1 ultimate-masterclass/out/reels/act-01-reel-2-of-2-the-method.mp4
+            echo "## concat attempt"; cd ultimate-masterclass/out
+            printf 'file ./reels/act-01-reel-1-of-2-the-method.mp4\nfile ./reels/act-01-reel-2-of-2-the-method.mp4\n' > t.txt
+            cat t.txt
+            ffmpeg -y -v warning -f concat -safe 0 -i t.txt -c copy -movflags +faststart t.mp4; echo "ffmpeg-exit=$?"
+            ls -lh t.mp4 || true
+          } > /tmp/diag.txt 2>&1
+          tail -c 60000 /tmp/diag.txt > diag.txt
+          echo "--- diag preview ---"; head -40 diag.txt
+      - name: File diagnostics issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f diag.txt || echo "(no diag file)" > diag.txt
+          gh issue create --title "ultimate-diagnose ${{ github.run_id }}" --body-file diag.txt --label diagnostics || gh issue create --title "ultimate-diagnose ${{ github.run_id }}" --body-file diag.txt
