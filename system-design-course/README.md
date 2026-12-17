@@ -70,3 +70,7 @@ A release maintainer with an authenticated `gh` CLI can run `npm run release:sta
 The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
+
+### Experimental ambient soundtrack
+
+`npm run render -- --ambient` opts into a quiet, procedurally synthesized ambient bed mixed underneath the narration at the final mux. One continuous source spans the entire film rather than restarting at chapter boundaries. The existing published release is unchanged. The short automated test exercises the mixer with silent narration; it is not a substitute for listening to and measuring a complete new render. This option does **not** add continuous visual animation: the renderer still uses the sparse frame schedule described above. A new full render, audio/visual review, verification and publication are required before claiming either property for a release.
