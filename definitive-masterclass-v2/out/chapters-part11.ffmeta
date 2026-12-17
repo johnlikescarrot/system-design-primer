@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Interview Playbook: Case Studies & OOD
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=27000
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Interview Playbook: Case Studies & OOD
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=27000
+END=57200
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Pastebin.com (or Bit.ly)
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=57200
+END=81100
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Pastebin high-level design
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=81100
+END=104967
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design the Twitter timeline and search
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=104967
+END=131200
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design a web crawler
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=131200
+END=152467
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Mint.com
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=152467
+END=177700
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design the data structures for a social network
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=177700
+END=200800
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design a key-value cache for recent queries
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=200800
+END=222567
+title=PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Amazon's sales rank by category

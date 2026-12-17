@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Interview Mastery & Core Concepts (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=19933
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Interview Mastery & Core Concepts — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=19933
+END=70100
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Latency numbers every programmer should know
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=70100
+END=100133
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Handy throughput metrics
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=100133
+END=130567
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Performance vs scalability
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=130567
+END=156267
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Latency vs throughput
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=156267
+END=178600
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — CAP theorem: you can only pick two
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=178600
+END=209800
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — CP vs AP — what to choose
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=209800
+END=234100
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Three ways to synchronize replicas
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=234100
+END=243100
+title=PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Everything is a trade-off.

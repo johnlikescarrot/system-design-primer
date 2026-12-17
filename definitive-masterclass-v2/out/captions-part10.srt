@@ -1,0 +1,127 @@
+1
+00:00:00,400 --> 00:00:07,484
+Part 05B: Networking, APIs & Security — continued. Remote procedure call: a local
+
+2
+00:00:07,484 --> 00:00:14,568
+call, remotely. Representational state transfer: resources, not procedures. Same operations, two styles. Costs
+
+3
+00:00:14,568 --> 00:00:21,653
+of each style. The security basics every candidate should say. One request, end
+
+4
+00:00:21,653 --> 00:00:22,742
+to end.
+
+5
+00:00:24,333 --> 00:00:31,744
+Remote procedure call: a local call, remotely. Client program calls the stub. Client
+
+6
+00:00:31,744 --> 00:00:39,155
+stub marshals args + proc id. Network (client ↔ server modules). Server stub
+
+7
+00:00:39,155 --> 00:00:46,566
+unmarshals, dispatches. Server procedure executes. Frameworks: Protobuf, Thrift, Avro. RPC exposes BEHAVIORS —
+
+8
+00:00:46,566 --> 00:00:49,416
+often internal, hand-crafted for performance.
+
+9
+00:00:51,000 --> 00:00:57,750
+Representational state transfer: resources, not procedures. Client/server model — the server manages a
+
+10
+00:00:57,750 --> 00:01:04,499
+set of resources. All communication must be STATELESS and CACHEABLE. Identify resources with
+
+11
+00:01:04,499 --> 00:01:11,249
+URIs — same URI for every operation. Change representations with verbs/headers/body · self-descriptive
+
+12
+00:01:11,249 --> 00:01:17,998
+errors (status codes). HATEOAS: the web service fully accessible in a browser. REST
+
+13
+00:01:17,998 --> 00:01:24,229
+exposes DATA — minimal coupling, great for public APIs, horizontal scaling, partitioning
+
+14
+00:01:25,833 --> 00:01:36,971
+Same operations, two styles. RPC = verbs over endpoints (behaviors). REST = CRUD
+
+15
+00:01:36,971 --> 00:01:48,109
+over nouns (data). Public APIs usually prefer REST. Signup, POST /signup, POST /persons.
+
+16
+00:01:48,109 --> 00:01:59,247
+Resign, POST /resign {personid}, DELETE /persons/1234. Read a person, GET /readPerson?personid=1234, GET /persons/1234.
+
+17
+00:01:59,247 --> 00:02:10,385
+Update an item, POST /modifyItem {itemid, key}, PUT /persons/1234/items. Delete an item, POST
+
+18
+00:02:10,385 --> 00:02:13,812
+/removeItem {itemid}, DELETE /persons/1234/items.
+
+19
+00:02:15,400 --> 00:02:21,511
+Costs of each style. RPC drawbacks: Clients tightly coupled to the service. A
+
+20
+00:02:21,511 --> 00:02:27,622
+new API per operation/use case. Hard to debug. Caching needs extra effort (Squid
+
+21
+00:02:27,622 --> 00:02:33,733
+etc.). REST drawbacks: Awkward for non-hierarchical resources (e.g. "all updates in the past
+
+22
+00:02:33,733 --> 00:02:39,844
+hour"). Five verbs may not fit (archive expired docs?). Nested data = multiple
+
+23
+00:02:39,844 --> 00:02:45,015
+round trips per view. API growth over-fetches fields for old clients.
+
+24
+00:02:46,600 --> 00:02:52,319
+The security basics every candidate should say. Encrypt in transit AND at rest.
+
+25
+00:02:52,319 --> 00:02:58,038
+Sanitize all user inputs and exposed parameters. Use parameterized queries to prevent SQL
+
+26
+00:02:58,038 --> 00:03:03,757
+injection. Apply the principle of least privilege. Go deeper with: API security checklist
+
+27
+00:03:03,757 --> 00:03:07,717
+· OWASP top ten · security guide for developers.
+
+28
+00:03:09,300 --> 00:03:14,385
+One request, end to end. The steps are. DNS resolves domain → IP.
+
+29
+00:03:14,385 --> 00:03:19,470
+CDN serves static if cached. Load balancer routes to web tier. Reverse proxy
+
+30
+00:03:19,470 --> 00:03:24,556
+/ app server. Cache lookup → DB only on miss. Every part of
+
+31
+00:03:24,556 --> 00:03:29,641
+this course lives on this path. Interviewers love candidates who can narrate a
+
+32
+00:03:29,641 --> 00:03:31,597
+request across ALL of it.

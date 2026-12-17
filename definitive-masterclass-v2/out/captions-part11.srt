@@ -1,0 +1,155 @@
+1
+00:00:00,400 --> 00:00:07,905
+Part 06: Interview Playbook: Case Studies & OOD. 8 system design case studies.
+
+2
+00:00:07,905 --> 00:00:15,410
+Pastebin & Twitter, deep dives. Web crawler, Mint, social graph. Query cache, sales
+
+3
+00:00:15,410 --> 00:00:22,916
+rank, AWS scaling. Object-oriented design questions. The 24-question practice bank. Real-world architectures &
+
+4
+00:00:22,916 --> 00:00:25,802
+blogs. Your 4-week study plan.
+
+5
+00:00:27,400 --> 00:00:33,031
+Design Pastebin.com (or Bit.ly). Use cases: paste text → get random link ·
+
+6
+00:00:33,031 --> 00:00:38,663
+open link → view contents. Core: generate & store a hash of the
+
+7
+00:00:38,663 --> 00:00:44,294
+full URL — MD5 + Base62. Lookup path: hash → database fetch →
+
+8
+00:00:44,294 --> 00:00:49,926
+return original. Scale: cache hot pastes, expire async via queue, shard by key.
+
+9
+00:00:49,926 --> 00:00:55,557
+Talk track extras: caching · async workers · communications · security · latency
+
+10
+00:00:55,557 --> 00:00:55,990
+numbers.
+
+11
+00:00:57,600 --> 00:01:04,193
+Pastebin high-level design. Client. Load balancer. Web servers. Hash service MD5 → Base62.
+
+12
+00:01:04,193 --> 00:01:10,787
+Cache hot pastes. SQL / NoSQL store + index. Queue → workers analytics,
+
+13
+00:01:10,787 --> 00:01:17,380
+expiry. Follow the 4 steps out loud: requirements → sketch → hash/schema deep
+
+14
+00:01:17,380 --> 00:01:19,916
+dive → bottlenecks & sharding.
+
+15
+00:01:21,500 --> 00:01:27,289
+Design the Twitter timeline and search. User posts tweet. Fanout service push to
+
+16
+00:01:27,289 --> 00:01:33,078
+followers. Timeline service home / user timeline. Timeline cache (Redis). Search index keywords
+
+17
+00:01:33,078 --> 00:01:38,867
+→ tweets. Search queries. Fanout on write for timelines, cache the hot head
+
+18
+00:01:38,867 --> 00:01:43,765
+of the list, index separately for search — discuss read:write ratio.
+
+19
+00:01:45,367 --> 00:01:50,886
+Design a web crawler. Crawl from a list of URLs: fetch → parse
+
+20
+00:01:50,886 --> 00:01:56,406
+→ extract links → enqueue. Handling duplicates: hash table of seen URLs. Determining
+
+21
+00:01:56,406 --> 00:02:01,926
+when to update: priority by page rank / TTL per site. Search use
+
+22
+00:02:01,926 --> 00:02:07,445
+case: input term → list of pages with titles and snippets. Scale: frontier
+
+23
+00:02:07,445 --> 00:02:09,993
+queue, distributed fetchers, storage by domain
+
+24
+00:02:11,600 --> 00:02:18,909
+Design Mint.com. Connect a financial account → aggregate transactions. Service extracts transactions, then
+
+25
+00:02:18,909 --> 00:02:26,219
+recommends a budget. Three use-case flows map directly onto 3 microservices. Scale: caching
+
+26
+00:02:26,219 --> 00:02:31,279
+hot accounts, latency numbers for bank APIs, eventual consistency.
+
+27
+00:02:32,867 --> 00:02:38,660
+Design the data structures for a social network. Core use case: search for
+
+28
+00:02:38,660 --> 00:02:44,454
+a person → shortest path between users. Store: adjacency lists in SQL (friends
+
+29
+00:02:44,454 --> 00:02:50,248
+table) or a graph DB. SQL scaling patterns: index user_id, cache hot profiles,
+
+30
+00:02:50,248 --> 00:02:56,042
+shard by user. Trade-offs: SQL + app-side BFS vs Neo4j traversals — justify
+
+31
+00:02:56,042 --> 00:02:56,487
+either.
+
+32
+00:02:58,100 --> 00:03:04,315
+Design a key-value cache for recent queries. Cache hit → return immediately; miss
+
+33
+00:03:04,315 --> 00:03:10,530
+→ run query, store result. Memory-bound: LRU eviction, bounded entry size, TTL. Expanding
+
+34
+00:03:10,530 --> 00:03:16,744
+to many machines: consistent hashing, replication per node. Track: hit rate, eviction rate
+
+35
+00:03:16,744 --> 00:03:19,613
+— tune cache size vs cost.
+
+36
+00:03:21,200 --> 00:03:27,441
+Design Amazon's sales rank by category. Batch: compute the past week’s most popular
+
+37
+00:03:27,441 --> 00:03:33,681
+products per category. Scheduled workers → denormalized ranking table per category. Serve reads
+
+38
+00:03:33,681 --> 00:03:39,922
+from the precomputed table — cache aggressively. Scale: partition order stream, incremental updates,
+
+39
+00:03:39,922 --> 00:03:41,362
+expire old weeks.

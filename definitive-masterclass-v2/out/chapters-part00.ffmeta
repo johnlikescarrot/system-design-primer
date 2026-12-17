@@ -1,0 +1,40 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Proof Trailer
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=12033
+title=PROOF TRAILER — The Definitive Edition
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=12033
+END=26467
+title=PROOF TRAILER — Built from the audit of all 36 videos
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=26467
+END=38467
+title=PROOF TRAILER — Packets flow along every edge, always
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38467
+END=50467
+title=PROOF TRAILER — A rate limiter that respects its budget
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=50467
+END=61467
+title=PROOF TRAILER — Latency numbers every interviewer expects
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=61467
+END=70300
+title=PROOF TRAILER — Everything is a trade-off.
