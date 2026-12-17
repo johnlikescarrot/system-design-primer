@@ -70,3 +70,17 @@ A release maintainer with an authenticated `gh` CLI can run `npm run release:sta
 The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
+
+### Motion edition of the release master
+
+The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
+
+With FFmpeg (including libass), FFprobe, DejaVu Sans and the root npm dependencies installed:
+
+```sh
+mkdir -p /tmp/master /tmp/motion-edition
+gh release download system-design-masterclass-v1-8bc64717 -p system-design-masterclass.mp4 -D /tmp/master
+npx tsx system-design-course/src/motion-edition.ts /tmp/master/system-design-masterclass.mp4 /tmp/motion-edition
+```
+
+`--preview` renders the first 12 seconds of any local input that has a narration track; it skips the release input checksum and chapter/subtitle parity checks. The full release job checks the input hash, streams, duration, chapter count, file size, full decode and remote asset digest before promoting the candidate. It retains the original MP4 under a separate name. This is a motion and sound finishing pass, not a replacement curriculum or a new set of diagrams.
