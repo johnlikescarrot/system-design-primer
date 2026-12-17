@@ -75,7 +75,8 @@ qualified as *effect*, not delivery.
 `npm run verify` re-probes the shipped file and writes `out/verification.json`:
 
 - H.264 High profile, 1920×1080, 30 fps, yuv420p, BT.709;
-- AAC stereo, 48 kHz, 320 kbit/s, normalised to −16 LUFS with a −1.5 dBTP ceiling;
+- AAC stereo, 48 kHz, driven from the score through a gentle compressor into a −1 dBFS
+  limiter (the sparse ambient bed lands near 129 kbit/s on its own);
 - embedded English `mov_text` subtitle track and 15 chapter markers;
 - duration matches the authored timeline within one second;
 - **no second is silent** (RMS checked per second at 8 kHz);
@@ -84,6 +85,27 @@ qualified as *effect*, not delivery.
 
 The per-second series is shipped as `out/motion.json` so the claim can be re-checked
 without trusting this document.
+
+Result on the shipped master (1,531,180,652 bytes, SHA-256
+`701194732ba24e252d35cc46e252fb47a65a86c5e97bc81e93eef199531af9ed`):
+
+```
+PASS  h264 video stream · 1920x1080 · 30 fps
+PASS  aac stereo audio · 48 kHz
+PASS  embedded English subtitle track · 15 chapter markers
+PASS  duration within 1 s of the authored timeline
+PASS  score audible in every second · motion reported for every second
+PASS  no second without motion
+
+VERIFIED · 3934.0 s · 1531.18 MB · 3.11 Mbit/s
+```
+
+Lowest per-second motion energy across the film is 0.065 against a 0.02 threshold, and
+the quietest second still carries the score above the 0.002 RMS floor.
+
+The release asset itself is uploaded with `scripts/publish.sh`. Uploads go to
+`uploads.github.com`, which a restricted sandbox cannot reach (every request fails with
+`EOF`); run the script from a normal network to replace the asset at the release URL.
 
 ## 5. Relationship to the other video editions
 

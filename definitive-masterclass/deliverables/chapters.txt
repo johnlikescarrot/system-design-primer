@@ -1,0 +1,15 @@
+00:00  01  Orientation & method
+04:30  02  Foundations
+08:12  03  Scaling the edge
+13:24  04  Data at scale
+19:24  05  Caching
+23:46  06  Asynchronism
+28:10  07  Protocols & APIs
+32:04  08  The distributed core
+36:52  09  Storage & analytics
+40:46  10  Reliability
+45:04  11  Security & tenancy
+48:22  12  Worked designs I
+53:10  13  Worked designs II
+58:48  14  Object-oriented design
+62:14  15  Interview playbook
