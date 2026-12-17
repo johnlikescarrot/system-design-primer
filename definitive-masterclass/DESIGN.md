@@ -108,9 +108,18 @@ Measured on a 2 vCPU container:
 |---|---|
 | Ambient background | ~22 ms/frame (after caching: originally 120 ms) |
 | Content + chrome | ~7 ms/frame |
-| x264 `faster`, CRF 17, 1080p30 | ~40 ms/frame |
+| x264 `faster`, CRF 17, 1080p30 | ~66 ms/frame (15.1 fps end to end) |
 | Score synthesis | ~3 min for 65 minutes of audio |
-| Full film | ~2 h |
+| Picture pass, measured | 130.2 min for 118,020 frames |
+| Mux (faststart rewrite of the 1.5 GB master) | ~3 min |
+| Full film | 2 h 10 min + mux |
+
+The container averages 3.11 Mbit/s at CRF 17 with a 3.6 Mbit/s VBV ceiling: flat UI
+fields, large text and slow gradients are cheap in H.264, so the quality-first encode
+still fits comfortably inside a release-sized asset. Raising CRF 17 to 14 increased the
+picture pass by roughly a fifth and grew the file by more than half without a visible
+difference at 1080p playback; CRF 17 is the point where the encode stops being the
+limiting factor.
 
 The single most valuable optimisation was discovering that Skia records drawing commands
 and rasterises lazily on readback: the pixel copy looked like the bottleneck, but the

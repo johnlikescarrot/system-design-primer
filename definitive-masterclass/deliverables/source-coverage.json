@@ -1,0 +1,170 @@
+{
+  "generatedFrom": "src/content/*.ts",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Orientation & method",
+      "scenes": 9,
+      "seconds": 270,
+      "firstScene": "a01-hero"
+    },
+    {
+      "id": "02",
+      "title": "Foundations",
+      "scenes": 8,
+      "seconds": 222,
+      "firstScene": "a02-chapter"
+    },
+    {
+      "id": "03",
+      "title": "Scaling the edge",
+      "scenes": 11,
+      "seconds": 312,
+      "firstScene": "a03-chapter"
+    },
+    {
+      "id": "04",
+      "title": "Data at scale",
+      "scenes": 12,
+      "seconds": 360,
+      "firstScene": "b04-chapter"
+    },
+    {
+      "id": "05",
+      "title": "Caching",
+      "scenes": 9,
+      "seconds": 262,
+      "firstScene": "c05-chapter"
+    },
+    {
+      "id": "06",
+      "title": "Asynchronism",
+      "scenes": 9,
+      "seconds": 264,
+      "firstScene": "d06-chapter"
+    },
+    {
+      "id": "07",
+      "title": "Protocols & APIs",
+      "scenes": 8,
+      "seconds": 234,
+      "firstScene": "e07-chapter"
+    },
+    {
+      "id": "08",
+      "title": "The distributed core",
+      "scenes": 10,
+      "seconds": 288,
+      "firstScene": "f08-chapter"
+    },
+    {
+      "id": "09",
+      "title": "Storage & analytics",
+      "scenes": 8,
+      "seconds": 234,
+      "firstScene": "g09-chapter"
+    },
+    {
+      "id": "10",
+      "title": "Reliability",
+      "scenes": 9,
+      "seconds": 258,
+      "firstScene": "h10-chapter"
+    },
+    {
+      "id": "11",
+      "title": "Security & tenancy",
+      "scenes": 7,
+      "seconds": 198,
+      "firstScene": "i11-chapter"
+    },
+    {
+      "id": "12",
+      "title": "Worked designs I",
+      "scenes": 9,
+      "seconds": 288,
+      "firstScene": "j12-chapter"
+    },
+    {
+      "id": "13",
+      "title": "Worked designs II",
+      "scenes": 11,
+      "seconds": 338,
+      "firstScene": "k13-chapter"
+    },
+    {
+      "id": "14",
+      "title": "Object-oriented design",
+      "scenes": 7,
+      "seconds": 206,
+      "firstScene": "l14-chapter"
+    },
+    {
+      "id": "15",
+      "title": "Interview playbook",
+      "scenes": 7,
+      "seconds": 200,
+      "firstScene": "m15-chapter"
+    }
+  ],
+  "totalScenes": 134,
+  "totalSeconds": 3934,
+  "sources": [
+    {
+      "path": "README.md",
+      "scenes": 118
+    },
+    {
+      "path": "solutions/system_design/twitter/README.md",
+      "scenes": 2
+    },
+    {
+      "path": "solutions/system_design",
+      "scenes": 2
+    },
+    {
+      "path": "solutions/system_design/pastebin/README.md",
+      "scenes": 2
+    },
+    {
+      "path": "solutions/system_design/web_crawler/README.md",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/online_chat",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/system_design/mint/README.md",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/system_design/sales_rank/README.md",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/parking_lot",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/lru_cache",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/call_center",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/deck_of_cards",
+      "scenes": 1
+    },
+    {
+      "path": "solutions/object_oriented_design/hash_table",
+      "scenes": 1
+    }
+  ]
+}
