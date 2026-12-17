@@ -129,12 +129,18 @@ def main():
     notes_path = OUT / "RELEASE-NOTES.md"
     if notes_path.exists():
         body = release.get("body") or ""
-        merged = notes_path.read_text() + "\n\n---\n\n" + body
+        header = "# System Design Masterclass — Definitive Edition (v2)"
+        if body.lstrip().startswith(header):
+            print("Release notes already carry the Definitive Edition section; leaving as-is.")
+            merged = None
+        else:
+            merged = notes_path.read_text() + "\n\n---\n\n" + body
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tf:
             tf.write(merged)
             tmp_notes = tf.name
-        gh(["release", "edit", TAG, "--notes-file", tmp_notes], capture=False)
-        print("Release notes updated.")
+        if merged is not None:
+            gh(["release", "edit", TAG, "--notes-file", tmp_notes], capture=False)
+            print("Release notes updated.")
     print("Publication complete.")
     return 0
 

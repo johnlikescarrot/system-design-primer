@@ -1,6 +1,6 @@
 # System Design Masterclass — Definitive Edition (v2)
 
-**Download:** [system-design-masterclass.mp4](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4) — this asset replaces the v1 film at the same URL; the previous canonical film is preserved as `system-design-masterclass-predefinitive-v2-backup.mp4`.
+**Download:** [system-design-masterclass.mp4](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4) — this asset replaces the earlier canonical film at the same URL (previous canonical SHA-256 `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`, 243,451,055 bytes).
 
 - **Runtime:** 56m29s (3389.15s) · **Size:** 1,152,837,014 bytes (1099.43 MiB) · **SHA-256:** `dc6bcd9478867e8ba388e61dfa64b8ac31fd74a6d0e56f9d86ee7c6c6890a39a`
 - **Picture:** 1920×1080 H.264 High, constant 30 fps, CRF 18 (Part 06 rendered at CRF 20 to stay under Git's file limit; per-part CRF recorded in each manifest; concatenation is a stream copy)
