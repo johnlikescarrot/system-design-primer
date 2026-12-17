@@ -1,0 +1,19 @@
+{
+  "name": "system-design-masterclass-hd",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Continuous-motion, continuously scored system design reference film (TypeScript, OpenDesign-style scene pipeline).",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "render": "tsx src/render.ts",
+    "render:preview": "tsx src/render.ts --preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "type": "module"
+}
