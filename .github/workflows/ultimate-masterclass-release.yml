@@ -1,0 +1,88 @@
+name: ultimate-masterclass-release
+# Assembles the Ultimate Masterclass film from the in-repo reels and publishes
+# it to the release asset (lossless: identical codec settings throughout).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish to
+        default: system-design-masterclass-v1-8bc64717
+        required: true
+      asset:
+        description: Film asset name
+        default: system-design-masterclass.mp4
+        required: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            ultimate-masterclass/out/reels
+            ultimate-masterclass/out/chapters.txt
+            ultimate-masterclass/out/chapters.json
+            ultimate-masterclass/out/captions.srt
+            ultimate-masterclass/out/captions.vtt
+            ultimate-masterclass/out/verification.json
+            ultimate-masterclass/RELEASE-NOTES.md
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -2
+          ffprobe -version | head -1
+      - name: Verify reels present
+        run: |
+          ls -lh ultimate-masterclass/out/reels/
+          test "$(ls ultimate-masterclass/out/reels/*.mp4 | wc -l)" = "17"
+      - name: Build concat list
+        run: |
+          cd ultimate-masterclass/out
+          : > concat-list.txt
+          for f in reels/act-*.mp4; do printf 'file ./%s\n' "$f" >> concat-list.txt; done
+          cat concat-list.txt
+          test "$(wc -l < concat-list.txt)" = "17"
+      - name: Concatenate film (lossless)
+        run: |
+          cd ultimate-masterclass/out
+          ffmpeg -y -v warning -f concat -safe 0 -i concat-list.txt -c copy -movflags +faststart film.mp4
+          ls -lh film.mp4
+          test -s film.mp4
+      - name: Concatenate film via mpegts (fallback)
+        if: failure()
+        run: |
+          cd ultimate-masterclass/out
+          rm -f film.mp4
+          mkdir -p ts
+          i=0
+          for f in reels/act-*.mp4; do
+            i=$((i+1))
+            ffmpeg -y -v warning -i "$f" -c copy -bsf:v h264_mp4toannexb -f mpegts "ts/$(printf '%02d' "$i").ts"
+          done
+          ffmpeg -y -v warning -i "concat:$(echo ts/*.ts | tr ' ' '|')" -c copy -movflags +faststart film.mp4
+          ls -lh film.mp4
+          test -s film.mp4
+      - name: Verify film streams
+        run: |
+          cd ultimate-masterclass/out
+          ffprobe -v error -show_entries stream=codec_name,width,height:format=duration,size -of default=noprint_wrappers=1 film.mp4
+      - name: Publish to release (clobber film + sidecars)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd ultimate-masterclass/out
+          cp film.mp4 "${{ inputs.asset }}"
+          sha256sum "${{ inputs.asset }}" | tee SHA256SUMS.ultimate
+          gh release upload "${{ inputs.tag }}" "${{ inputs.asset }}" --clobber
+          cp chapters.txt ultimate-chapters.txt
+          cp chapters.json ultimate-chapters.json
+          cp captions.srt ultimate-captions.srt
+          cp captions.vtt ultimate-captions.vtt
+          cp verification.json ultimate-verification.json
+          gh release upload "${{ inputs.tag }}" ultimate-chapters.txt ultimate-chapters.json ultimate-captions.srt ultimate-captions.vtt ultimate-verification.json SHA256SUMS.ultimate --clobber
+          gh release view "${{ inputs.tag }}" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort

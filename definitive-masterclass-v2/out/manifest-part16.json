@@ -1,0 +1,129 @@
+{
+  "part": 16,
+  "slug": "interview-lab",
+  "name": "Extended Cases II & The Interview Lab",
+  "filename": "part-16-interview-lab.mp4",
+  "label": "PART 16 · EXTENDED CASES II & THE INTERVIEW LAB",
+  "crf": 18,
+  "motionBoost": 1.4,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 21.23333333333312,
+  "fadeOut": true,
+  "totalFrames": 5987,
+  "totalDuration": 199.56666666666666,
+  "narrationWords": 414,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-16-interview-lab.mp4",
+  "bytes": 76433784,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Recommendations to the mock interview",
+      "start": 0,
+      "duration": 14.433333333333334,
+      "narrationSeconds": 12.81904761904762,
+      "say": "Part sixteen: recommendations, collaborative editing, location dispatch, ads and experimentation, and finally the timed mock-interview lab with object-oriented rapid-fire and your closing checklist."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Recommend: candidates, rank, feedback",
+      "start": 14.433333333333334,
+      "duration": 18.066666666666666,
+      "narrationSeconds": 16.461995464852606,
+      "say": "Recommendation systems have three stages. Generate candidates cheaply from collaborative and content signals, rank dozens carefully with explainable blends, and close the feedback loop with logged impressions, guarding position bias and reserving exploration slots."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "Collaborative editing: order the operations",
+      "start": 32.5,
+      "duration": 19.3,
+      "narrationSeconds": 17.71546485260771,
+      "say": "Collaborative editing means ordering concurrent operations. Operational transformation transforms them against a server sequence. Conflict-free replicated data types merge commutatively without a center. Either way, presence rides a separate channel and snapshots bound the log."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Location and dispatch: index space, match markets",
+      "start": 51.8,
+      "duration": 17.5,
+      "narrationSeconds": 15.912607709750567,
+      "say": "Location systems grid the earth into cells so two-dimensional search becomes key ranges. Dispatch is matching under time pressure, balancing ETA and supply. Location streams are lossy by design, and cold-start markets need liquidity before algorithms."
+    },
+    {
+      "index": 4,
+      "kind": "bullets",
+      "title": "Ads and experiments: auctions meet statistics",
+      "start": 69.3,
+      "duration": 16.866666666666667,
+      "narrationSeconds": 15.268027210884354,
+      "say": "Ad systems rank by bid times quality, so junk winners do not degrade the user experience. Frequency capping and pacing smooth budgets. And experiments need sample-size math plus predeclared guardrail metrics that veto harmful wins."
+    },
+    {
+      "index": 5,
+      "kind": "timeline",
+      "title": "Your 45 minutes, minute by minute",
+      "start": 86.16666666666667,
+      "duration": 17.533333333333335,
+      "narrationSeconds": 15.942947845804989,
+      "say": "Run the forty-five minutes in five acts: clarify invariants, put numbers on the board and sketch, deep-dive the core component, scale the measured bottleneck, and close with failure modes and trade-offs. The clock is a design tool; use it out loud."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "Follow-ups the interviewer is really asking",
+      "start": 103.7,
+      "duration": 17.033333333333335,
+      "narrationSeconds": 15.441043083900226,
+      "say": "Decode the follow-ups. What fails first probes measurement versus guessing. A celebrity breaking the system probes hot partitions and fan-out. How consistent probes whether you can walk the spectrum per data type. Cost probes seniority."
+    },
+    {
+      "index": 7,
+      "kind": "code",
+      "title": "LRU cache: hash map plus doubly linked list",
+      "start": 120.73333333333333,
+      "duration": 14.366666666666667,
+      "narrationSeconds": 12.755011337868481,
+      "say": "For the LRU cache, state the invariant first: a hash map gives O one lookups, and a doubly linked list maintains recency order. Gets and puts move the node to the head; eviction removes the tail."
+    },
+    {
+      "index": 8,
+      "kind": "bullets",
+      "title": "Model behavior first, data second",
+      "start": 135.1,
+      "duration": 17.566666666666666,
+      "narrationSeconds": 15.970430839002267,
+      "say": "In object-oriented design, model behavior first and data second. Enumerate parking spot states, chain call-center escalation by rank, compose decks from cards, and specify hash-map resizing and collision policy as observable behavior."
+    },
+    {
+      "index": 9,
+      "kind": "timeline",
+      "title": "Pick your runway and rehearse accordingly",
+      "start": 152.66666666666666,
+      "duration": 16.8,
+      "narrationSeconds": 15.210839002267575,
+      "say": "Pick your runway. Two weeks is a breadth sprint with one mock. Four weeks adds daily timed deep-dives. Eight weeks specializes into production depth and weekly mocks. Either way, rehearse estimation and failure drills daily, out loud."
+    },
+    {
+      "index": 10,
+      "kind": "bullets",
+      "title": "Your 60-second close, every time",
+      "start": 169.46666666666667,
+      "duration": 15.3,
+      "narrationSeconds": 13.696961451247166,
+      "say": "Close every interview the same way: restate the invariants and their mechanisms, quote the numbers that shaped the design, name the top failure mode and first response, and end with the trade-off you consciously accepted."
+    },
+    {
+      "index": 11,
+      "kind": "quote",
+      "title": "Design is a conversation with constraints.",
+      "start": 184.76666666666668,
+      "duration": 14.8,
+      "narrationSeconds": 13.188027210884353,
+      "say": "Design is a conversation with constraints. Lead it, quantify it, and close it. You now have the complete method, the numbers, the patterns, and the rehearsal plan. Go build, and good luck in the room."
+    }
+  ]
+}

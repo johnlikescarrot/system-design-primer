@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Interview Mastery & Core Concepts
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=25900
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Interview Mastery & Core Concepts
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=25900
+END=36900
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Learn how to design large-scale systems. Prep for the system design interview.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36900
+END=72033
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — One course. Every topic in the primer.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=72033
+END=98800
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Plan by your interview timeline
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=98800
+END=119500
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — What actually determines what you are asked
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=119500
+END=139500
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — How to approach a system design interview question
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=139500
+END=160667
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Outline use cases, constraints, and assumptions
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=160667
+END=186567
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — High-level design → core components → scale
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=186567
+END=240067
+title=PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Powers of two — memorize these

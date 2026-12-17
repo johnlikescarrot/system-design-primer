@@ -1,0 +1,95 @@
+{
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/system-design-masterclass.mp4",
+  "bytes": 1531180652,
+  "megabytes": 1531.18,
+  "duration": 3934,
+  "bitRate": 3113737,
+  "sha256": "701194732ba24e252d35cc46e252fb47a65a86c5e97bc81e93eef199531af9ed",
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "bitRate": 128839
+  },
+  "subtitles": true,
+  "chapters": 15,
+  "chapterTitles": [
+    "01 Orientation & method",
+    "02 Foundations",
+    "03 Scaling the edge",
+    "04 Data at scale",
+    "05 Caching",
+    "06 Asynchronism",
+    "07 Protocols & APIs",
+    "08 The distributed core",
+    "09 Storage & analytics",
+    "10 Reliability",
+    "11 Security & tenancy",
+    "12 Worked designs I",
+    "13 Worked designs II",
+    "14 Object-oriented design",
+    "15 Interview playbook"
+  ],
+  "motion": {
+    "seconds": 3934,
+    "animatedSeconds": 3934,
+    "minEnergy": 0.065,
+    "minCoverage": 0,
+    "threshold": 0.02,
+    "metric": "per-second motion energy: mean absolute 100 ms luminance delta across a 202k-point lattice; a second is animated when any frame in it exceeds the threshold"
+  },
+  "silentSeconds": [],
+  "checks": [
+    {
+      "check": "h264 video stream",
+      "pass": true
+    },
+    {
+      "check": "1920x1080",
+      "pass": true
+    },
+    {
+      "check": "30 fps",
+      "pass": true
+    },
+    {
+      "check": "aac stereo audio",
+      "pass": true
+    },
+    {
+      "check": "48 kHz audio",
+      "pass": true
+    },
+    {
+      "check": "embedded English subtitle track",
+      "pass": true
+    },
+    {
+      "check": "15 chapter markers",
+      "pass": true
+    },
+    {
+      "check": "duration within 1 s of the authored timeline",
+      "pass": true
+    },
+    {
+      "check": "score audible in every second",
+      "pass": true
+    },
+    {
+      "check": "motion reported for every second",
+      "pass": true
+    },
+    {
+      "check": "no second without motion",
+      "pass": true
+    }
+  ],
+  "passed": true
+}

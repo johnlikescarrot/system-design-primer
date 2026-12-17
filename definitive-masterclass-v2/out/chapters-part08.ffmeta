@@ -1,0 +1,52 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Caching & Asynchronism (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=18000
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Caching & Asynchronism — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=18000
+END=46600
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Write-through vs write-behind
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46600
+END=72067
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Refresh-ahead & the invalidation problem
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=72067
+END=92933
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Message queue workflow
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=92933
+END=123133
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Pick your broker carefully
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=123133
+END=146200
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Back pressure keeps queues honest
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=146200
+END=164900
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — When NOT to go async
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=164900
+END=177467
+title=PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Cache invalidation is one of the hard problems — and it is the interviewer’s favorite follow-up.

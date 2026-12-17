@@ -1,0 +1,23 @@
+{
+  "name": "system-design-ultimate-masterclass",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The definitive System Design Masterclass — TypeScript + open-design video-hyperframes workflow. 1920x1080@30fps, animated every second, continuous synthesized soundtrack.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render": "tsx src/render.ts",
+    "soundtrack": "tsx src/soundtrack.ts",
+    "mux": "tsx src/mux.ts",
+    "probe": "tsx src/render.ts --probe",
+    "verify": "tsx src/verify.ts"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

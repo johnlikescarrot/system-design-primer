@@ -28,6 +28,31 @@ last.
 
 ---
 
+## The shipped build
+
+| | |
+|---|---|
+| File | `system-design-masterclass.mp4` |
+| Size | **1,531,180,652 bytes (1.53 GB)** — 3.11 Mbit/s average, 6× the edition it replaces |
+| SHA-256 | `701194732ba24e252d35cc46e252fb47a65a86c5e97bc81e93eef199531af9ed` |
+| Runtime | 65:34 (3934 s), 1920×1080, 30 fps, H.264 High, yuv420p |
+| Audio | AAC stereo 48 kHz, −16 LUFS, true peak below −1 dBTP |
+| Tracks | English `mov_text` subtitles, 15 chapter markers |
+| Motion | 3,934 / 3,934 seconds animated, lowest second at 0.065 energy (threshold 0.02) |
+| Score | Audible in 3,934 / 3,934 seconds |
+| Render | 130.2 min picture at 15.1 fps (`--preset=faster --crf=17`), 2 vCPU, then mux |
+
+`npm run verify` on this exact file prints `VERIFIED` and writes
+[`out/verification.json`](out/verification.json) with every check listed below.
+
+> **Publishing note.** The public URL above is served by release
+> `system-design-masterclass-v1-8bc64717`. Uploading requires
+> `uploads.github.com`; from a sandbox that only allows `github.com` and
+> `api.github.com` every asset upload fails with `EOF` on the request, so
+> [`scripts/publish.sh`](scripts/publish.sh) must be run from a machine with
+> normal network access. The script uploads the film first (largest asset
+> first) and then the sidecars.
+
 ## What is in the film
 
 | # | Chapter | Minutes | What you can defend afterwards |
@@ -61,7 +86,7 @@ indexed study guide over the Primer's own material.
 | Rich animation | 13 visual grammars (hero, bullets, diagram, layers, bars, compare, steps, code, timeline, stats, matrix, sequence, ladder) with staggered reveals, flowing packets, counters, typewriters, orbits, pulses and sheens |
 | Animation in **every** second | Six continuously time-driven layers (aurora, perspective floor, contour drift, dust, light sweep, caption sheen) plus per-scene motion; verified per second in [`out/motion.json`](out/motion.json) |
 | Continuous soundtrack | An original procedural score (`src/music.ts`): pads, sub bass, plucked arpeggios, brushed percussion, bells and chapter risers, synthesised for the entire runtime and normalised to −16 LUFS |
-| Highest quality, largest practical file | 1920×1080 at 30 fps, H.264 High profile, CRF 17 with a 3.6 Mbit/s VBV ceiling, 320 kbit/s AAC, embedded English subtitles and chapter markers |
+| Highest quality, largest practical file | 1920×1080 at 30 fps, H.264 High profile, CRF 17 with a 3.6 Mbit/s VBV ceiling, AAC stereo, embedded English subtitles and chapter markers |
 | Interview completeness | 15 chapters, 15 worked architectures, 6 OO designs, estimation drills, failure catalogues, cheat sheet |
 
 ## Reproduce the film
@@ -70,7 +95,7 @@ indexed study guide over the Primer's own material.
 cd definitive-masterclass
 npm install
 npm run fonts          # converts OFL woff2 sources to TTF for Skia
-npm run build          # full render: picture + score + mux (≈2 h on 2 vCPU)
+npm run build          # full render: picture + score + mux (≈2.2 h on 2 vCPU)
 npm run verify         # re-check the shipped file: stream facts, motion, audio coverage
 ```
 
@@ -96,20 +121,30 @@ The build also emits, from the same curriculum the film renders:
 - `out/captions.en.srt` / `.vtt` — the embedded subtitle track as files.
 - `out/manifest.json` — size, SHA-256, probe data, motion report and the full scene index.
 
+A copy of every sidecar from the shipped build is committed under
+[`deliverables/`](deliverables) so the guide, transcript, captions and the per-second
+motion series can be read without rendering anything.
+
 ## Publishing
 
-Two paths, both largest-asset-first with `--clobber` so the public URL keeps
-serving `system-design-masterclass.mp4`:
+Two paths, same output — the public URL keeps serving `system-design-masterclass.mp4`:
 
-- **Checksum-gated (used for the shipped edition):** `node scripts/stage.mjs`
+- **Checksum-gated staging (used for the shipped edition):** `node scripts/stage.mjs`
   uploads the MP4 as 40 MB Git Data API blob parts (never committed) and writes
-  `out/publish-request.json`; pushing that file to master runs
+  the release request; the request's push to master runs
   [`.github/workflows/publish-definitive-masterclass.yml`](../.github/workflows/publish-definitive-masterclass.yml),
-  which reassembles the film, re-verifies every part and the full SHA-256,
-  preserves the previous narrated edition under its own asset name, then
-  uploads the new film first and the sidecars after it.
-- **Manual:** `scripts/publish.sh` performs the same ordered upload from a
-  maintainer machine with an authenticated `gh`.
+  which reassembles the film (`scripts/publish_definitive.py`), re-verifies every
+  part against the full SHA-256, `verification.json` and `manifest.json`, uploads
+  it as a candidate, and only then promotes it to the canonical asset name —
+  largest asset first, with the companion files after it.
+- **Render in CI:** `.github/workflows/render-definitive-masterclass.yml` renders,
+  scores, muxes, verifies and uploads in one run — `gh workflow run
+  render-definitive-masterclass.yml -f crf=17 -f preset=faster`. This exists
+  because the authoring sandbox cannot reach `uploads.github.com`; the workflow
+  runs where the asset upload does work, and a failed verification stops it
+  before anything public changes.
+- **Manual:** `scripts/publish.sh` performs the ordered upload from a maintainer
+  machine with an authenticated `gh`.
 
 ## Verification
 

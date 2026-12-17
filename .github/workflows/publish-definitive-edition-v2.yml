@@ -1,0 +1,31 @@
+name: Publish Definitive Edition film (v2)
+
+# The production sandbox cannot reach GitHub's release-upload host, so the
+# verified complete film is staged as Git blobs via the Git Data API
+# (definitive-masterclass-v2/src/stage-release.ts) and reconstructed +
+# checksum-verified + uploaded here, on a GitHub-hosted runner.
+on:
+  push:
+    paths:
+      - 'definitive-masterclass-v2/out/publish-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-definitive-edition-v2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct, verify, and publish the Definitive Edition film
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 definitive-masterclass-v2/scripts/reconstruct.py

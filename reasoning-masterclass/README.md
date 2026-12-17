@@ -1,6 +1,6 @@
 # System Design: A Reasoning-First Masterclass
 
-A chaptered video adaptation of the System Design Primer, with original commentary, architecture diagrams, interview drills, captions and editable TypeScript production sources.
+A chaptered video adaptation of the System Design Primer, with original commentary, architecture diagrams, interview drills, captions, an animated network-edge motif, a continuous original ambient soundtrack, and editable TypeScript production sources.
 
 ## Watch and download
 
@@ -20,9 +20,10 @@ The coverage report inventories the entire checked-in source repository at the b
 ## Production
 
 - TypeScript is the production source of truth.
-- OpenDesign integration targets its documented **HyperFrames HTML motion-source format**, derived from the actual OpenDesign scaffold. A locally renderable HTML composition is generated alongside the MP4.
-- OpenDesign's desktop/daemon is not installed in this sandbox. The offline exporter renders the same SVG scene assets to H.264/AAC with FFmpeg; it does not claim a daemon export happened.
-- Offline eSpeak NG provides clearly synthetic English narration. Replace WAV files with human/studio narration and rerun for a polished voice edition. No external voice service, identity imitation or API credentials are required.
+- The TypeScript production source targets OpenDesign's documented **HyperFrames HTML motion-source format**, derived from the actual OpenDesign scaffold.
+- The mastered MP4 is rendered offline with FFmpeg: 24 fps H.264, AAC narration/music, 23 embedded chapters, and preserved English subtitles. A looping, low-contrast network animation keeps the frame in motion without covering lesson text.
+- Its original ambient soundtrack is synthesized procedurally from scratch in TypeScript and mixed continuously beneath the narration. No third-party music, voice service, identity imitation or API credentials are used.
+- OpenDesign's desktop/daemon is not installed in this sandbox. The export does not claim a native daemon render; the HyperFrames source and offline FFmpeg master are both retained/reproducible.
 - Intermediate media and dependencies are excluded from Git. The final MP4 and lightweight companions are versioned in `deliverables/` to satisfy the requested PR synchronization. Reproducible sources, scripts, tests, coverage and attribution are tracked.
 
 ## Rebuild locally
@@ -42,6 +43,8 @@ npm test
 npm run build
 npm run lint:composition
 npm run validate
+npm run remaster:preview  # 45-second smoke test; leaves the master untouched
+npm run remaster          # full animated + soundtrack export
 ```
 
 Set `FFMPEG=/absolute/path/to/ffmpeg` to use an existing FFmpeg build with libx264 and AAC. Set `PYTHON` if the helper Python is elsewhere. `LIMIT=1 npm run build` makes a one-lesson smoke test **and replaces the master output with that preview**; rerun the full build before publishing. The full validator intentionally rejects a preview.
@@ -50,7 +53,7 @@ Builds are resumable: scene fingerprints include narration, visuals, and a rende
 
 ### Outputs
 
-- `output/system-design-masterclass.mp4`: 720p H.264 video, AAC narration, English soft subtitles, 23 embedded chapters and fast-start metadata.
+- `deliverables/system-design-masterclass.mp4`: 720p H.264 at 24 fps, stereo AAC narration + continuous ambient score, English soft subtitles, 23 embedded chapters and fast-start metadata.
 - `output/captions.en.srt` and `.vtt`: approximate English captions.
 - `output/chapters.txt`: timestamps for player/video-description navigation.
 - `output/transcript.md`: complete narration with scene timestamps and source paths.
@@ -65,6 +68,17 @@ See [COVERAGE.md](COVERAGE.md), [DESIGN.md](DESIGN.md), and [VALIDATION.md](VALI
 The source format follows OpenDesign's actual HyperFrames scaffold at the pinned revision in the notices. After building, the generated composition folder includes `index.html`, `meta.json`, `hyperframes.json`, local GSAP, and all referenced assets. Copy that folder into an OpenDesign project's `.hyperframes-cache/masterclass` slot, then use that installation's `od media generate --surface video --model hyperframes-html --composition-dir .hyperframes-cache/masterclass` flow with its project and output options. Consult the installed version's help because daemon command contracts can change.
 
 `npm run lint:composition` invokes the real HyperFrames CLI. It validates attributes, references and timeline structure; it does **not** prove a complete native daemon render. No desktop/daemon, paid model, cloud login or voice API was used for the offline MP4. The offline master and editable composition share scene assets and timing, with minor transition/audio-container differences documented in DESIGN.md.
+
+## Motion + soundtrack remaster
+
+The separate `remaster.ts` mastering pass preserves the existing narration, scene order, subtitles and all 23 chapter titles (timestamps rounded to the nearest second), then produces an animated 24 fps MP4 with a continuous, original 12:26 ambient music cycle. Fine network-route traces and moving packets animate at the frame level around the safe outer edge of the slides; the lesson text stays unobscured. The synthesized score is mixed beneath the narration and looped for the complete program. It is procedural instrumental audio, not a licensed track or a claim of human composition/performance.
+
+```sh
+npm run remaster:preview   # 45-second smoke test; does not replace the deliverable
+npm run remaster           # full encode, full decode check, checksum + validation refresh
+```
+
+The final file is written to `deliverables/system-design-masterclass.mp4`. The source and script are PR-synchronized in this repository. A pull request updates the tracked artifact but cannot by itself replace a GitHub Release asset at a pre-existing download URL; after merge, publish this exact file as the corresponding release asset if that URL must point at the remaster.
 
 ## Studio-voice edition
 

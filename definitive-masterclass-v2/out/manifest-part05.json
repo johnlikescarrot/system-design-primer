@@ -1,0 +1,92 @@
+{
+  "part": 5,
+  "slug": "databases-a",
+  "name": "Databases at Scale",
+  "filename": "part-05-databases-a.mp4",
+  "label": "PART 05 · DATABASES AT SCALE",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 23.73333333333335,
+  "fadeOut": false,
+  "totalFrames": 5421,
+  "totalDuration": 180.7,
+  "narrationWords": 359,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-05-databases-a.mp4",
+  "bytes": 60521673,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Databases at Scale",
+      "start": 0,
+      "duration": 24.866666666666667,
+      "narrationSeconds": 23.25641723356009,
+      "say": "Part 03: Databases at Scale. RDBMS and ACID transactions. Master-slave & master-master replication. Federation (functional partitioning). Sharding & consistent hashing. Denormalization. SQL tuning & indexing. NoSQL: BASE, key-value, document, wide-column, graph. SQL or NoSQL — deciding deliberately."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Relational databases and ACID",
+      "start": 24.866666666666667,
+      "duration": 28.566666666666666,
+      "narrationSeconds": 26.957369614512473,
+      "say": "Relational databases and ACID. Atomicity — each transaction is all or nothing. Consistency — any transaction moves the DB from one valid state to another. Isolation — concurrent transactions behave as if run serially. Durability — once committed, a transaction remains. Six ways to scale: replication · federation · sharding · denormalization · SQL tuning. We cover each in this part — with their costs"
+    },
+    {
+      "index": 2,
+      "kind": "diagram",
+      "title": "Master-slave: one writer, many readers",
+      "start": 53.43333333333333,
+      "duration": 20,
+      "narrationSeconds": 16.16358276643991,
+      "say": "Master-slave: one writer, many readers. Application. Master reads + writes. Slave — reads. Slave — reads. Slave (tree). Master offline → read-only mode until a slave is promoted. Extra logic needed for promotion."
+    },
+    {
+      "index": 3,
+      "kind": "diagram",
+      "title": "Master-master: both nodes take reads and writes",
+      "start": 73.43333333333334,
+      "duration": 19.4,
+      "narrationSeconds": 17.794603174603175,
+      "say": "Master-master: both nodes take reads and writes. Application / LB. Master A reads + writes. Master B reads + writes. Sync both ways. Either node can fail and the system keeps serving reads AND writes — but routing and conflicts get harder."
+    },
+    {
+      "index": 4,
+      "kind": "bullets",
+      "title": "The shared costs of replication",
+      "start": 92.83333333333333,
+      "duration": 24.633333333333333,
+      "narrationSeconds": 23.03904761904762,
+      "say": "The shared costs of replication. Data loss window: master fails before new writes replicate. Write replay can bog down replicas — fewer reads while catching up. More read slaves = more replication = greater replication lag. Masters may write in parallel threads; replicas often apply sequentially. More hardware, more complexity — always."
+    },
+    {
+      "index": 5,
+      "kind": "diagram",
+      "title": "Functional partitioning: split by function, not by row",
+      "start": 117.46666666666667,
+      "duration": 22.2,
+      "narrationSeconds": 20.605079365079366,
+      "say": "Functional partitioning: split by function, not by row. Application. Forums DB. Users DB. Products DB. Hot data fits in memory. Less traffic per DB → less lag, better cache locality, parallel writes. Cross-DB joins need server links — app must know which DB to hit."
+    },
+    {
+      "index": 6,
+      "kind": "diagram",
+      "title": "Sharding: each DB owns a subset of the rows",
+      "start": 139.66666666666666,
+      "duration": 22.566666666666666,
+      "narrationSeconds": 20.963174603174604,
+      "say": "Sharding: each DB owns a subset of the rows. Application. Sharding function hash / geography / range. Shard A users a–f. Shard B users g–m. Shard C users n–z. Add shards as users grow: less traffic, less replication, smaller indexes, parallel writes — one shard dying does not stop the others."
+    },
+    {
+      "index": 7,
+      "kind": "bullets",
+      "title": "Sharding pitfalls",
+      "start": 162.23333333333332,
+      "duration": 18.466666666666665,
+      "narrationSeconds": 16.863492063492064,
+      "say": "Sharding pitfalls. Application logic must understand shards — complex SQL results. Lopsided data: power users overload one shard → rebalancing. Cross-shard joins are painful. Replicate shards too, or a lost shard = lost data."
+    }
+  ]
+}

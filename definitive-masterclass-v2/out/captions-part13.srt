@@ -1,0 +1,155 @@
+1
+00:00:00,400 --> 00:00:07,591
+Part thirteen: production depth. We drill estimation arithmetic, tail latency mathematics, overload protection,
+
+2
+00:00:07,591 --> 00:00:14,783
+and then security, privacy, and abuse resistance as first-class design axes, not afterthoughts.
+
+3
+00:00:16,367 --> 00:00:21,627
+Little's law: concurrency equals throughput times latency. A thousand requests per second at
+
+4
+00:00:21,627 --> 00:00:26,887
+two hundred milliseconds means two hundred requests in flight, so size your connection
+
+5
+00:00:26,887 --> 00:00:32,147
+pools from that arithmetic, and always state whether you sized for average or
+
+6
+00:00:32,147 --> 00:00:32,551
+peak.
+
+7
+00:00:34,167 --> 00:00:38,884
+Split a three hundred millisecond budget across layers before you design: ninety for
+
+8
+00:00:38,884 --> 00:00:43,601
+the client and network, one twenty for edge and API, ninety for data.
+
+9
+00:00:43,601 --> 00:00:46,141
+A budget with owners beats a hope.
+
+10
+00:00:47,733 --> 00:00:52,939
+Fan-out multiplies tails. With a hundred parallel calls and one percent slow, there
+
+11
+00:00:52,939 --> 00:00:58,145
+is a sixty-three percent chance at least one is slow, so your users
+
+12
+00:00:58,145 --> 00:01:02,551
+live at the tail. Defend with deadlines, cancellation, and hedged requests.
+
+13
+00:01:04,167 --> 00:01:09,509
+Under overload, retries amplify the failure. Bound the queues, time out fast, retry
+
+14
+00:01:09,509 --> 00:01:14,851
+with jitter and a strict attempt budget, open circuit breakers per dependency, and
+
+15
+00:01:14,851 --> 00:01:18,550
+shed low-priority work early while protecting the core path.
+
+16
+00:01:20,133 --> 00:01:25,433
+A circuit breaker cycles through three states. Closed means calls flow. Too many
+
+17
+00:01:25,433 --> 00:01:30,732
+errors opens it, and calls fail fast without touching the struggling dependency. After
+
+18
+00:01:30,732 --> 00:01:33,993
+a cooldown, a single probe call tests recovery.
+
+19
+00:01:35,600 --> 00:01:40,370
+Backpressure is a contract. Every queue needs a bound, a policy, and a
+
+20
+00:01:40,370 --> 00:01:45,139
+metric. Producers must feel pressure through rate signals and retry hints, admission control
+
+21
+00:01:45,139 --> 00:01:49,909
+at the edge beats collapse at the core, and you should autoscale on
+
+22
+00:01:49,909 --> 00:01:50,643
+queue age.
+
+23
+00:01:52,233 --> 00:01:58,076
+Authenticate once at the edge, but authorize everywhere. The gateway terminates TLS and
+
+24
+00:01:58,076 --> 00:02:03,919
+verifies tokens, while every service re-checks tenant and object-level permissions before touching data,
+
+25
+00:02:03,919 --> 00:02:07,515
+because a single missing check leaks across tenants.
+
+26
+00:02:09,100 --> 00:02:13,951
+Opaque sessions give instant revocation at the cost of a lookup per request.
+
+27
+00:02:13,951 --> 00:02:18,802
+Signed bearer tokens avoid the lookup but are hard to revoke before expiry,
+
+28
+00:02:18,802 --> 00:02:23,280
+so keep lifetimes short with a refresh flow. Choose by revocation needs.
+
+29
+00:02:24,867 --> 00:02:29,776
+Design for the hostile client. Rate-limit per user, per IP, per tenant, and
+
+30
+00:02:29,776 --> 00:02:34,685
+per endpoint. Defend credential stuffing with slow failures and anomaly signals, and give
+
+31
+00:02:34,685 --> 00:02:38,461
+every public write an abuse case with a cost cap.
+
+32
+00:02:40,067 --> 00:02:45,463
+Present threats as a table: the threat, the primary control, and what it
+
+33
+00:02:45,463 --> 00:02:50,859
+costs. Account takeover wants multi-factor and anomaly checks. Tenant leaks want authorization in
+
+34
+00:02:50,859 --> 00:02:55,009
+the data layer. Every control has a price; name it.
+
+35
+00:02:56,600 --> 00:03:01,935
+Privacy by design: collect the minimum, encrypt in transit and at rest, rotate
+
+36
+00:03:01,935 --> 00:03:07,270
+keys, and design retention and deletion as owned features. Remember that logs and
+
+37
+00:03:07,270 --> 00:03:11,374
+traces are data stores too, and must redact personal data.
+
+38
+00:03:12,967 --> 00:03:18,437
+Hope is not a capacity plan. Estimate with arithmetic, budget latency per layer,
+
+39
+00:03:18,437 --> 00:03:23,907
+shed load deliberately, and measure everything. That discipline is what scale actually means.

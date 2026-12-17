@@ -1,0 +1,52 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Databases at Scale
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=24867
+title=PART 05 · DATABASES AT SCALE — Databases at Scale
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=24867
+END=53433
+title=PART 05 · DATABASES AT SCALE — Relational databases and ACID
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=53433
+END=73433
+title=PART 05 · DATABASES AT SCALE — Master-slave: one writer, many readers
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=73433
+END=92833
+title=PART 05 · DATABASES AT SCALE — Master-master: both nodes take reads and writes
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=92833
+END=117467
+title=PART 05 · DATABASES AT SCALE — The shared costs of replication
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=117467
+END=139667
+title=PART 05 · DATABASES AT SCALE — Functional partitioning: split by function, not by row
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=139667
+END=162233
+title=PART 05 · DATABASES AT SCALE — Sharding: each DB owns a subset of the rows
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=162233
+END=180700
+title=PART 05 · DATABASES AT SCALE — Sharding pitfalls

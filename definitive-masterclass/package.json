@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "verify": "tsx src/verify.ts",
     "preview": "tsx src/render.ts --limit=120 --preset=veryfast --out=out/preview.mp4",
-    "guide": "tsx src/guide.ts"
+    "guide": "tsx src/guide.ts",
+    "release:finalize": "tsx src/finalize-release.ts",
+    "release:stage": "tsx src/stage-release.ts"
   },
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",

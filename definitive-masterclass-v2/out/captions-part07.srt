@@ -1,0 +1,131 @@
+1
+00:00:00,400 --> 00:00:07,811
+Part 04: Caching & Asynchronism. Why caching wins (and when it lies). Cache
+
+2
+00:00:07,811 --> 00:00:15,222
+layers: client to database. Query-level vs object-level caching. Cache-aside, write-through, write-behind. Refresh-ahead &
+
+3
+00:00:15,222 --> 00:00:20,923
+invalidation. Message queues & task queues. Back pressure & retries.
+
+4
+00:00:22,533 --> 00:00:28,585
+Faster pages, lighter databases. Dispatcher checks for a previous result BEFORE executing the
+
+5
+00:00:28,585 --> 00:00:34,637
+work. Absorbs uneven load: popular items skew partitions and cause bottlenecks. Improve page
+
+6
+00:00:34,637 --> 00:00:40,689
+load times AND reduce load on servers and databases. Databases like uniform read/write
+
+7
+00:00:40,689 --> 00:00:46,275
+distribution across partitions — caches keep hot keys off that hot path.
+
+8
+00:00:47,867 --> 00:00:54,391
+Where you can put a cache. The steps are. Client (OS / browser).
+
+9
+00:00:54,391 --> 00:01:00,915
+CDN (static edge). Web server (reverse proxy). Application (Redis / Memcached). Database (built-in).
+
+10
+00:01:00,915 --> 00:01:07,440
+Each layer trades freshness, cost, and invalidation complexity. Avoid file-based caching — it
+
+11
+00:01:07,440 --> 00:01:09,447
+breaks cloning and autoscaling.
+
+12
+00:01:11,033 --> 00:01:16,571
+In-memory stores between app and data. Memcached and Redis hold data in RAM
+
+13
+00:01:16,571 --> 00:01:22,108
+— far faster than disk databases. RAM is scarce: LRU invalidation evicts cold
+
+14
+00:01:22,108 --> 00:01:27,646
+entries, keeps hot data. Redis extras: persistence option + built-in sorted sets, lists.
+
+15
+00:01:27,646 --> 00:01:33,183
+What to cache: user sessions · fully rendered pages · activity streams ·
+
+16
+00:01:33,183 --> 00:01:34,461
+user graph data.
+
+17
+00:01:36,067 --> 00:01:41,263
+Caching at the query level vs the object level. Query level: Hash the
+
+18
+00:01:41,263 --> 00:01:46,459
+query → store the result. Hard to delete one cached result for complex
+
+19
+00:01:46,459 --> 00:01:51,655
+queries. One cell changes → purge every query that touches it. Object level:
+
+20
+00:01:51,655 --> 00:01:56,851
+Treat data as objects your app already builds. Invalidate the object when underlying
+
+21
+00:01:56,851 --> 00:02:02,047
+data changes. Workers can assemble objects from the latest cached object. Object level
+
+22
+00:02:02,047 --> 00:02:07,243
+survives schema churn better — but requires app cooperation on every write path.
+
+23
+00:02:08,833 --> 00:02:14,494
+Cache-aside (lazy loading). Application. Cache 1. get → MISS. Database 2. load entry.
+
+24
+00:02:14,494 --> 00:02:20,156
+3. add to cache → 4. return. The app owns storage reads/writes; the
+
+25
+00:02:20,156 --> 00:02:25,817
+cache never talks to the DB. Memcached works this way. Also called lazy
+
+26
+00:02:25,817 --> 00:02:26,252
+loading.
+
+27
+00:02:29,833 --> 00:02:35,373
+Cache-aside in code. Only requested data is cached. Costs: every miss = 3
+
+28
+00:02:35,373 --> 00:02:40,914
+trips; staleness until TTL or write-through; a new node starts EMPTY (cold start).
+
+29
+00:02:40,914 --> 00:02:45,175
+Follow the highlighted line as it sweeps through the code.
+
+30
+00:02:49,833 --> 00:02:55,065
+Write-through: the cache is the source of truth. Application add / update entry.
+
+31
+00:02:55,065 --> 00:03:00,296
+Cache main data store. Database SYNCHRONOUS write. Slow overall (every write hits disk)
+
+32
+00:03:00,296 --> 00:03:05,528
+but reads of fresh data are instant and never stale. Users tolerate write
+
+33
+00:03:05,528 --> 00:03:07,540
+latency more than read latency.

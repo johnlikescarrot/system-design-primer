@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Interview Mastery & Core Concepts",
+    "file": "part-01-interview-mastery-a.mp4",
+    "bytes": 86004628,
+    "duration": 240.06666666666666,
+    "sha256": "3417072a6128659f13c3e58f0923df27d84199a0e95461704a5ec4e915927039"
+  },
+  {
+    "name": "Interview Mastery & Core Concepts (continued)",
+    "file": "part-02-interview-mastery-b.mp4",
+    "bytes": 82875567,
+    "duration": 243.1,
+    "sha256": "752528a4150cad5aa3c111cf2db72ef1cb3d202bab8c420d481ab019557b6439"
+  },
+  {
+    "name": "High Availability & Core Infrastructure",
+    "file": "part-03-infrastructure-a.mp4",
+    "bytes": 79008766,
+    "duration": 246.46666666666667,
+    "sha256": "9e1eff1ab7d5cffed7cb7350f1c34e8d5cdc73512296cd8c91f0fa027aa38d80"
+  },
+  {
+    "name": "High Availability & Core Infrastructure (continued)",
+    "file": "part-04-infrastructure-b.mp4",
+    "bytes": 91778514,
+    "duration": 254.1,
+    "sha256": "6deb383a55e68f3f500fce3cebf45d8defd263a740d0414ebe1f89251318bde7"
+  },
+  {
+    "name": "Databases at Scale",
+    "file": "part-05-databases-a.mp4",
+    "bytes": 60521673,
+    "duration": 180.7,
+    "sha256": "c3ff6f8b208309d3131edbb5e529f1bfe74dea0fad5cc6e88257a958f64ae4a5"
+  },
+  {
+    "name": "Databases at Scale (continued)",
+    "file": "part-06-databases-b.mp4",
+    "bytes": 75342034,
+    "duration": 255.8,
+    "sha256": "3b3da476cc1a87528206a7ee935c4aac2f53b3f63e26d584d3fbd15727a75e71"
+  },
+  {
+    "name": "Caching & Asynchronism",
+    "file": "part-07-caching-async-a.mp4",
+    "bytes": 61125606,
+    "duration": 188.73333333333332,
+    "sha256": "e3b74c6e295275e400d75c2816e1920cdb58744d7bbe0bead6dbfa77393cce6d"
+  },
+  {
+    "name": "Caching & Asynchronism (continued)",
+    "file": "part-08-caching-async-b.mp4",
+    "bytes": 64358146,
+    "duration": 177.46666666666667,
+    "sha256": "aa717ca169fe0d15e6785c67b474fdb8d490cfca583a04a5cae6325e58abfe39"
+  },
+  {
+    "name": "Networking, APIs & Security",
+    "file": "part-09-networking-apis-a.mp4",
+    "bytes": 58497926,
+    "duration": 161.26666666666668,
+    "sha256": "ee4a173c05ddb77fe31dd4bc7fbd3e33c609c4c00547a4622b7852d5d80d0502"
+  },
+  {
+    "name": "Networking, APIs & Security (continued)",
+    "file": "part-10-networking-apis-b.mp4",
+    "bytes": 70546368,
+    "duration": 212.8,
+    "sha256": "8c2f08fcfeebcb01e886f8f55f5631c6a099d0666da859c8f678a0590ecfff7b"
+  },
+  {
+    "name": "Interview Playbook: Case Studies & OOD",
+    "file": "part-11-interview-playbook-a.mp4",
+    "bytes": 81067368,
+    "duration": 222.56666666666666,
+    "sha256": "9c639c073863efbc3edfe410b8a6f4fcc196c644c973242fd63203e1bfe717bd"
+  },
+  {
+    "name": "Interview Playbook: Case Studies & OOD (continued)",
+    "file": "part-12-interview-playbook-b.mp4",
+    "bytes": 79412306,
+    "duration": 270.43333333333334,
+    "sha256": "0aa69c8c23bd8e5d0d877d89dadc14ba6e5462d929643872dd83e49df4445c02"
+  },
+  {
+    "name": "Production Depth I: Estimates, Tails, Security & Abuse",
+    "file": "part-13-production-depth-1.mp4",
+    "bytes": 70341644,
+    "duration": 205.1,
+    "sha256": "165318e701329d30183e5916a579c5b9bd061b9c1c8bba6f6c6a8b8f3399b011"
+  },
+  {
+    "name": "Production Depth II: Evolution, Correctness, Regions & Cost",
+    "file": "part-14-production-depth-2.mp4",
+    "bytes": 67713353,
+    "duration": 193.53333333333333,
+    "sha256": "7c2d27c6b31dd7db1bbbcc5a41899a496fb7f6a9a885932918382126cc1f0306"
+  },
+  {
+    "name": "Extended Cases I: Chat, Media, Payments & Search",
+    "file": "part-15-extended-cases-1.mp4",
+    "bytes": 47835435,
+    "duration": 137.1,
+    "sha256": "74dc0e008e324775c6159ff158fde98967bf791254f7cd2f667698347451c6a1"
+  },
+  {
+    "name": "Extended Cases II & The Interview Lab",
+    "file": "part-16-interview-lab.mp4",
+    "bytes": 76433784,
+    "duration": 199.56666666666666,
+    "sha256": "ade9d2cc32a239e60626af10980698af4c6ccf4cfee366a0a96088649e69361f"
+  }
+]

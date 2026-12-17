@@ -1,0 +1,12 @@
+node_modules/
+out/*.wav
+out/narration/
+out/soundtrack.wav
+out/concat-list.txt
+out/*.png
+out/debug-*.png
+*.log
+out/system-design-masterclass-definitive.mp4
+out/complete-nosub.mp4
+out/staging-cache.json
+out/.release-part.json

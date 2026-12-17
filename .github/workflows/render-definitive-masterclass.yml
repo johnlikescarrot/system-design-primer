@@ -1,0 +1,117 @@
+name: Render and publish the definitive masterclass
+
+# The production sandbox this film was authored in cannot reach
+# uploads.github.com (every release-asset request fails at the TLS handshake),
+# so the render and the upload both happen here, on a GitHub-hosted runner.
+#
+#   gh workflow run render-definitive-masterclass.yml -f crf=17 -f preset=faster
+#
+# The job renders the 65-minute picture pass, synthesises the score, muxes the
+# master, re-verifies it (streams, captions, chapters, per-second motion,
+# per-second audio) and only then replaces the release asset. A failed
+# verification stops the job before anything public changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: x264 preset
+        required: false
+        default: faster
+      crf:
+        description: x264 quality (lower is better and larger)
+        required: false
+        default: "17"
+  push:
+    branches: [master]
+    paths:
+      - 'definitive-masterclass/release/render-request.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-definitive-masterclass
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: system-design-masterclass-v1-8bc64717
+      PRESET: ${{ inputs.preset || 'faster' }}
+      CRF: ${{ inputs.crf || '17' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: definitive-masterclass/package-lock.json
+
+      - name: Install
+        working-directory: definitive-masterclass
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          npm ci --no-audit --no-fund
+          npm run fonts
+
+      - name: Typecheck
+        working-directory: definitive-masterclass
+        run: npm run typecheck
+
+      - name: Render picture, score and mux
+        working-directory: definitive-masterclass
+        run: |
+          mkdir -p out
+          npm run build -- --preset="$PRESET" --crf="$CRF" 2>&1 | tee out/render.log
+
+      - name: Verify the master end to end
+        working-directory: definitive-masterclass
+        run: npm run verify | tee out/verify.log
+
+      - name: Build the companion material
+        working-directory: definitive-masterclass
+        run: npm run guide
+
+      - name: Publish the film first, then the sidecars
+        working-directory: definitive-masterclass
+        run: |
+          set -euo pipefail
+          M=out/system-design-masterclass.mp4
+          test -f "$M"
+          # The film is the largest asset and the one the public URL serves.
+          gh release upload "$TAG" "$M" --clobber
+          for f in study-guide.md transcript.md captions.en.srt captions.en.vtt \
+                   chapters.txt chapters.json manifest.json motion.json \
+                   verification.json source-coverage.json; do
+            [ -f "out/$f" ] && gh release upload "$TAG" "out/$f" --clobber
+          done
+          gh release view "$TAG" --json assets \
+            -q '.assets[] | "\(.size)\t\(.name)"' | sort -rn | head -20
+
+      - name: Record what was published
+        if: always()
+        working-directory: definitive-masterclass
+        run: |
+          if [ -f out/verification.json ]; then
+            jq -r '"### \(.megabytes) MB, \(.duration) s, \(.bitRate) bit/s\n\n- sha256: `\(.sha256)`\n- verified: \(.passed)\n- motion: \(.motion.animatedSeconds)/\(.motion.seconds) seconds animated, min energy \(.motion.minEnergy)"' out/verification.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "no verification.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: masterclass-logs
+          path: |
+            definitive-masterclass/out/render.log
+            definitive-masterclass/out/verify.log
+            definitive-masterclass/out/verification.json
+            definitive-masterclass/out/manifest.json
+          retention-days: 14

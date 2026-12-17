@@ -1,0 +1,110 @@
+{
+  "part": 12,
+  "slug": "interview-playbook-b",
+  "name": "Interview Playbook: Case Studies & OOD (continued)",
+  "filename": "part-12-interview-playbook-b.mp4",
+  "label": "PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED)",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 31.066666666666606,
+  "fadeOut": true,
+  "totalFrames": 8113,
+  "totalDuration": 270.43333333333334,
+  "narrationWords": 503,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-12-interview-playbook-b.mp4",
+  "bytes": 79412306,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Interview Playbook: Case Studies & OOD — continued",
+      "start": 0,
+      "duration": 24.866666666666667,
+      "narrationSeconds": 23.261632653061223,
+      "say": "Part 06B: Interview Playbook: Case Studies & OOD — continued. Scale to millions of users on AWS. OOD questions — with full solutions in the repo. LRU cache: hash map + doubly linked list. Additional system design interview questions. Real-world architectures to study. Company architectures & engineering blogs."
+    },
+    {
+      "index": 1,
+      "kind": "flow",
+      "title": "Scale to millions of users on AWS",
+      "start": 24.866666666666667,
+      "duration": 28.7,
+      "narrationSeconds": 27.0918820861678,
+      "say": "Scale to millions of users on AWS. The steps are. Users+ LB + web/app tiers. Users++ RDS primary + replicas. Users+++ ElastiCache layer. Users++++ S3 + CloudFront CDN. Users+++++ SQS workers + sharding. Each step answers a bottleneck: more app servers → read replicas → cache → static offload → decouple with queues."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "OOD questions — with full solutions in the repo",
+      "start": 53.56666666666667,
+      "duration": 21,
+      "narrationSeconds": 17.14498866213152,
+      "say": "OOD questions — with full solutions in the repo. Design a hash map · Design an LRU cache. Design a call center · Design a deck of cards. Design a parking lot · Design a chat server. Follow the same structure: requirements → core objects → behavior → trade-offs."
+    },
+    {
+      "index": 3,
+      "kind": "diagram",
+      "title": "LRU cache: hash map + doubly linked list",
+      "start": 74.56666666666666,
+      "duration": 21,
+      "narrationSeconds": 15.971337868480726,
+      "say": "LRU cache: hash map + doubly linked list. Hash map key → node. HEAD. recent. older. TAIL. Get/promote to head in O(1); evict from tail in O(1). The interview classic that combines BOTH data structures."
+    },
+    {
+      "index": 4,
+      "kind": "table",
+      "title": "Additional system design interview questions",
+      "start": 95.56666666666666,
+      "duration": 46.5,
+      "narrationSeconds": 44.914965986394556,
+      "say": "Additional system design interview questions. Full table with 24+ questions lives in the primer README — solve them in order of your target company’s domain. File sync service like Dropbox, youtube.com — Dropbox scaling talk. Search engine like Google, queue.acm.org · Stanford InfoLab. Google Docs, mobwrite · neil.fraser.name sync. Key-value store like Redis, Dynamo paper (Amazon). WhatsApp-style chat app, highscalability.com. Instagram-style photo sharing, highscalability.com. API rate limiter, stripe.com/blog/rate-limiters. Stock exchange (NASDAQ / Binance), Jane Street · limit-order-engine posts."
+    },
+    {
+      "index": 5,
+      "kind": "table",
+      "title": "Real-world architectures to study",
+      "start": 142.06666666666666,
+      "duration": 36.666666666666664,
+      "narrationSeconds": 35.06068027210885,
+      "say": "Real-world architectures to study. Don’t chase details: identify shared principles, what problem each component solves, where it works and where it fails. Data processing, MapReduce · Spark · Storm, Distributed batch & streaming. Data store, Bigtable · HBase · Cassandra, Column-oriented at scale. Data store, DynamoDB · MongoDB · Spanner, Document & globally-distributed. File system, GFS · HDFS, Commodity-disk storage. Misc, Kafka · Zookeeper · Chubby · Dapper, Queues, coordination, tracing."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "Company architectures & engineering blogs",
+      "start": 178.73333333333332,
+      "duration": 21.7,
+      "narrationSeconds": 20.115102040816325,
+      "say": "Company architectures & engineering blogs. Architectures: Twitter · Uber · WhatsApp · YouTube · Netflix · Facebook · Google. Blogs: Netflix Tech Blog · Uber Engineering · Stripe · High Scalability. Study articles for SHARED principles and patterns — not nitty-gritty details. Lessons learned > component checklists."
+    },
+    {
+      "index": 7,
+      "kind": "timeline",
+      "title": "Your 4-week interview sprint",
+      "start": 200.43333333333334,
+      "duration": 34.13333333333333,
+      "narrationSeconds": 32.54947845804989,
+      "say": "Your 4-week interview sprint. Week 1: Parts 01–02: method, trade-offs, infrastructure. Flashcard the latency numbers. Week 2: Parts 03–05: databases, caching, async, networking. Sketch one architecture daily. Week 3: Part 06: solve 8 case studies on paper, timed, out loud (45 min each). Week 4: Question bank + company blogs. Mock interviews. Review only your weak spots."
+    },
+    {
+      "index": 8,
+      "kind": "stats",
+      "title": "The five moves of every strong answer",
+      "start": 234.56666666666666,
+      "duration": 24.866666666666667,
+      "narrationSeconds": 23.26934240362812,
+      "say": "The five moves of every strong answer. 1: Clarify use cases, constraints, assumptions. 2: Sketch the high-level design, justify it. 3: Deep-dive core components. 4: Scale: LB, caches, sharding — with trade-offs. Then back it up with numbers: latency table, powers of two, and your 9s budget."
+    },
+    {
+      "index": 9,
+      "kind": "quote",
+      "title": "Learn from the open source community — then go design something great.",
+      "start": 259.43333333333334,
+      "duration": 11,
+      "narrationSeconds": 9.404263038548752,
+      "say": "Learn from the open source community — then go design something great. github.com/johnlikescarrot/system-design-primer · Everything is a trade-off."
+    }
+  ]
+}

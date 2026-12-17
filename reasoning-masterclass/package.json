@@ -4,6 +4,8 @@
   "description": "Reproducible chaptered masterclass with OpenDesign-compatible HTML and offline MP4 export",
   "scripts": {
     "build": "tsx build.ts",
+    "remaster": "tsx remaster.ts",
+    "remaster:preview": "tsx remaster.ts --preview",
     "test": "tsx --test tests.ts",
     "typecheck": "tsc --noEmit",
     "coverage": "tsx coverage.ts",
