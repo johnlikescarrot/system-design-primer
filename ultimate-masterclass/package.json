@@ -1,0 +1,24 @@
+{
+  "name": "system-design-masterclass-ultimate",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The definitive System Design Masterclass — a fully animated, soundtracked reference video built with TypeScript following the nexu-io/open-design video-hyperframes workflow.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "render": "tsx src/render.ts",
+    "typecheck": "tsc --noEmit",
+    "audio": "tsx src/render.ts --audio",
+    "concat": "tsx src/render.ts --concat",
+    "mux": "tsx src/render.ts --mux",
+    "verify": "tsx src/render.ts --verify",
+    "probe": "tsx src/render.ts --probe"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

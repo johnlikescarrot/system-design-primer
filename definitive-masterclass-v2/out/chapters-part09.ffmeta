@@ -1,0 +1,40 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Networking, APIs & Security
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=27567
+title=PART 09 · NETWORKING, APIS & SECURITY — Networking, APIs & Security
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=27567
+END=52433
+title=PART 09 · NETWORKING, APIS & SECURITY — Request/response, self-contained, hop-by-hop
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52433
+END=78233
+title=PART 09 · NETWORKING, APIS & SECURITY — The five verbs you must know cold
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=78233
+END=105900
+title=PART 09 · NETWORKING, APIS & SECURITY — Connection-oriented, guaranteed delivery
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=105900
+END=134700
+title=PART 09 · NETWORKING, APIS & SECURITY — Connectionless: fast, unordered, lossy
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=134700
+END=161267
+title=PART 09 · NETWORKING, APIS & SECURITY — The reliability trade-off

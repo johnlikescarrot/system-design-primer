@@ -1,0 +1,64 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Interview Playbook: Case Studies & OOD (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=24867
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Interview Playbook: Case Studies & OOD — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=24867
+END=53567
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Scale to millions of users on AWS
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=53567
+END=74567
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — OOD questions — with full solutions in the repo
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=74567
+END=95567
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — LRU cache: hash map + doubly linked list
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95567
+END=142067
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Additional system design interview questions
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=142067
+END=178733
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Real-world architectures to study
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=178733
+END=200433
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Company architectures & engineering blogs
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=200433
+END=234567
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Your 4-week interview sprint
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=234567
+END=259433
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — The five moves of every strong answer
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=259433
+END=270433
+title=PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Learn from the open source community — then go design something great.

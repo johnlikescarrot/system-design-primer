@@ -1,0 +1,6 @@
+00:00:00  PROOF TRAILER — The Definitive Edition
+00:00:12  PROOF TRAILER — Built from the audit of all 36 videos
+00:00:26  PROOF TRAILER — Packets flow along every edge, always
+00:00:38  PROOF TRAILER — A rate limiter that respects its budget
+00:00:50  PROOF TRAILER — Latency numbers every interviewer expects
+00:01:01  PROOF TRAILER — Everything is a trade-off.

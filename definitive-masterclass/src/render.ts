@@ -41,6 +41,10 @@ interface Args {
   fps: number;
   audio: boolean;
   stills: boolean;
+  /** Raw x264-params; empty uses only the preset's own analysis decisions. */
+  params: string;
+  /** Hard ceiling for the H.264 level used (kbit/s); keeps each part near its size budget. */
+  maxrate: string;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -58,6 +62,8 @@ function parseArgs(argv: string[]): Args {
     fps: get('fps') ? Number(get('fps')) : 30,
     audio: !flag('no-audio'),
     stills: flag('stills'),
+    params: get('params') ?? 'vbv-maxrate=3600:vbv-bufsize=7200',
+    maxrate: get('maxrate') ?? '3600',
   };
 }
 
@@ -235,7 +241,9 @@ async function encodeVideo(args: Args, scenes: PlacedScene[], total: number, out
     '-an',
     '-c:v', 'libx264', '-preset', args.preset, '-crf', args.crf,
     '-tune', 'animation', '-profile:v', 'high', '-level', '4.2',
-    '-x264-params', 'ref=4:bframes=4:me=umh:subme=7:trellis=2:aq-mode=3:vbv-maxrate=3600:vbv-bufsize=7200',
+    // Only rate-control limits here: extra analysis flags override the speed of
+    // the chosen preset, which is the dominant per-frame cost of the encode.
+    '-x264-params', args.params.replace(/maxrate=\d+/, `maxrate=${args.maxrate}`).replace(/bufsize=\d+/, `bufsize=${Number(args.maxrate) * 2}`),
     '-pix_fmt', 'yuv420p', '-g', String(args.fps * 3), '-keyint_min', String(args.fps),
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-movflags', '+faststart', '-video_track_timescale', '90000',
@@ -403,10 +411,12 @@ async function main() {
   const total = args.limit ? Math.min(fullTotal, args.limit) : fullTotal;
   const scenes = all;
   console.log(`rendering ${clockFmt(total)} at ${args.fps} fps, ${args.preset} crf=${args.crf}`);
-  const videoOnly = resolve(OUT, '.video-only.mp4');
-  const audioFile = resolve(OUT, 'score.m4a');
+  // Scratch files are keyed to the output so two renders (or a preview beside a
+  // full build) can never clobber each other's intermediate video or score.
+  const videoOnly = `${args.out}.video.mp4`;
+  const audioFile = `${args.out}.score.m4a`;
   const scoreSeconds = total + 1.5;
-  const motionPath = resolve(OUT, 'motion.json');
+  const motionPath = `${args.out}.motion.json`;
 
   // Score: synthesised in parallel with the picture. It covers the full film
   // even for limited test renders so the mux always has audio.

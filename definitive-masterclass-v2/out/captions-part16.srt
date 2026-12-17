@@ -1,0 +1,143 @@
+1
+00:00:00,400 --> 00:00:07,646
+Part sixteen: recommendations, collaborative editing, location dispatch, ads and experimentation, and finally the
+
+2
+00:00:07,646 --> 00:00:13,219
+timed mock-interview lab with object-oriented rapid-fire and your closing checklist.
+
+3
+00:00:14,833 --> 00:00:21,128
+Recommendation systems have three stages. Generate candidates cheaply from collaborative and content signals,
+
+4
+00:00:21,128 --> 00:00:27,422
+rank dozens carefully with explainable blends, and close the feedback loop with logged
+
+5
+00:00:27,422 --> 00:00:31,295
+impressions, guarding position bias and reserving exploration slots.
+
+6
+00:00:32,900 --> 00:00:39,480
+Collaborative editing means ordering concurrent operations. Operational transformation transforms them against a server
+
+7
+00:00:39,480 --> 00:00:46,060
+sequence. Conflict-free replicated data types merge commutatively without a center. Either way, presence
+
+8
+00:00:46,060 --> 00:00:50,615
+rides a separate channel and snapshots bound the log.
+
+9
+00:00:52,200 --> 00:00:57,946
+Location systems grid the earth into cells so two-dimensional search becomes key ranges.
+
+10
+00:00:57,946 --> 00:01:03,692
+Dispatch is matching under time pressure, balancing ETA and supply. Location streams are
+
+11
+00:01:03,692 --> 00:01:08,113
+lossy by design, and cold-start markets need liquidity before algorithms.
+
+12
+00:01:09,700 --> 00:01:15,371
+Ad systems rank by bid times quality, so junk winners do not degrade
+
+13
+00:01:15,371 --> 00:01:21,042
+the user experience. Frequency capping and pacing smooth budgets. And experiments need sample-size
+
+14
+00:01:21,042 --> 00:01:24,968
+math plus predeclared guardrail metrics that veto harmful wins.
+
+15
+00:01:26,567 --> 00:01:31,622
+Run the forty-five minutes in five acts: clarify invariants, put numbers on the
+
+16
+00:01:31,622 --> 00:01:36,677
+board and sketch, deep-dive the core component, scale the measured bottleneck, and close
+
+17
+00:01:36,677 --> 00:01:41,732
+with failure modes and trade-offs. The clock is a design tool; use it
+
+18
+00:01:41,732 --> 00:01:42,510
+out loud.
+
+19
+00:01:44,100 --> 00:01:49,835
+Decode the follow-ups. What fails first probes measurement versus guessing. A celebrity breaking
+
+20
+00:01:49,835 --> 00:01:55,570
+the system probes hot partitions and fan-out. How consistent probes whether you can
+
+21
+00:01:55,570 --> 00:01:59,541
+walk the spectrum per data type. Cost probes seniority.
+
+22
+00:02:01,133 --> 00:02:05,739
+For the LRU cache, state the invariant first: a hash map gives O
+
+23
+00:02:05,739 --> 00:02:10,345
+one lookups, and a doubly linked list maintains recency order. Gets and puts
+
+24
+00:02:10,345 --> 00:02:13,888
+move the node to the head; eviction removes the tail.
+
+25
+00:02:15,500 --> 00:02:21,988
+In object-oriented design, model behavior first and data second. Enumerate parking spot states,
+
+26
+00:02:21,988 --> 00:02:28,476
+chain call-center escalation by rank, compose decks from cards, and specify hash-map resizing
+
+27
+00:02:28,476 --> 00:02:31,470
+and collision policy as observable behavior.
+
+28
+00:02:33,067 --> 00:02:38,411
+Pick your runway. Two weeks is a breadth sprint with one mock. Four
+
+29
+00:02:38,411 --> 00:02:43,755
+weeks adds daily timed deep-dives. Eight weeks specializes into production depth and weekly
+
+30
+00:02:43,755 --> 00:02:48,278
+mocks. Either way, rehearse estimation and failure drills daily, out loud.
+
+31
+00:02:49,867 --> 00:02:54,954
+Close every interview the same way: restate the invariants and their mechanisms, quote
+
+32
+00:02:54,954 --> 00:03:00,042
+the numbers that shaped the design, name the top failure mode and first
+
+33
+00:03:00,042 --> 00:03:03,564
+response, and end with the trade-off you consciously accepted.
+
+34
+00:03:05,167 --> 00:03:10,065
+Design is a conversation with constraints. Lead it, quantify it, and close it.
+
+35
+00:03:10,065 --> 00:03:14,963
+You now have the complete method, the numbers, the patterns, and the rehearsal
+
+36
+00:03:14,963 --> 00:03:18,355
+plan. Go build, and good luck in the room.

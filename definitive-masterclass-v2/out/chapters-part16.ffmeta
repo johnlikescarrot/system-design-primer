@@ -1,0 +1,76 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Extended Cases II & The Interview Lab
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=14433
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Recommendations to the mock interview
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=14433
+END=32500
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Recommend: candidates, rank, feedback
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=32500
+END=51800
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Collaborative editing: order the operations
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51800
+END=69300
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Location and dispatch: index space, match markets
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=69300
+END=86167
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Ads and experiments: auctions meet statistics
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=86167
+END=103700
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Your 45 minutes, minute by minute
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=103700
+END=120733
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Follow-ups the interviewer is really asking
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=120733
+END=135100
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — LRU cache: hash map plus doubly linked list
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=135100
+END=152667
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Model behavior first, data second
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=152667
+END=169467
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Pick your runway and rehearse accordingly
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=169467
+END=184767
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Your 60-second close, every time
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=184767
+END=199567
+title=PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Design is a conversation with constraints.
