@@ -1,0 +1,74 @@
+{
+  "part": 0,
+  "slug": "trailer",
+  "name": "Definitive Edition — Proof Trailer",
+  "filename": "trailer.mp4",
+  "label": "PROOF TRAILER",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 0,
+  "fadeOut": true,
+  "totalFrames": 2109,
+  "totalDuration": 70.3,
+  "narrationWords": 148,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/trailer.mp4",
+  "bytes": 20583108,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "The Definitive Edition",
+      "start": 0,
+      "duration": 12.033333333333333,
+      "narrationSeconds": 10.426167800453515,
+      "say": "Welcome to the Definitive Edition of the System Design Masterclass. In this course, every second is animated, and an original soundtrack plays from the first second to the last."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Built from the audit of all 36 videos",
+      "start": 12.033333333333333,
+      "duration": 14.433333333333334,
+      "narrationSeconds": 12.837414965986394,
+      "say": "We audited every video in the repository. Most seconds are completely static, and no existing file combines motion, music, and the full curriculum. This edition closes all three gaps at once."
+    },
+    {
+      "index": 2,
+      "kind": "diagram",
+      "title": "Packets flow along every edge, always",
+      "start": 26.466666666666665,
+      "duration": 12,
+      "narrationSeconds": 9.902721088435374,
+      "say": "Watch the edges of this diagram. Packets of light travel along every connection, continuously, long after the diagram has appeared. Motion never stops."
+    },
+    {
+      "index": 3,
+      "kind": "code",
+      "title": "A rate limiter that respects its budget",
+      "start": 38.46666666666667,
+      "duration": 12,
+      "narrationSeconds": 8.547256235827664,
+      "say": "Even code scenes stay alive. The highlight sweeps through the lines while the caret keeps blinking, so the picture never freezes while you read."
+    },
+    {
+      "index": 4,
+      "kind": "stats",
+      "title": "Latency numbers every interviewer expects",
+      "start": 50.46666666666667,
+      "duration": 11,
+      "narrationSeconds": 9.20702947845805,
+      "say": "From in-cache reads at half a nanosecond, to a datacenter round trip at five hundred microseconds: orders of magnitude that decide real designs."
+    },
+    {
+      "index": 5,
+      "kind": "quote",
+      "title": "Everything is a trade-off.",
+      "start": 61.46666666666667,
+      "duration": 8.833333333333334,
+      "narrationSeconds": 7.2431292517006804,
+      "say": "Everything is a trade-off. The picture keeps moving, and the music keeps playing, until the very last second."
+    }
+  ]
+}

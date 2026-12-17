@@ -1,0 +1,32 @@
+[
+  {
+    "start": 0,
+    "kind": "chapter",
+    "title": "The Definitive Edition"
+  },
+  {
+    "start": 12.033,
+    "kind": "bullets",
+    "title": "Built from the audit of all 36 videos"
+  },
+  {
+    "start": 26.467,
+    "kind": "diagram",
+    "title": "Packets flow along every edge, always"
+  },
+  {
+    "start": 38.467,
+    "kind": "code",
+    "title": "A rate limiter that respects its budget"
+  },
+  {
+    "start": 50.467,
+    "kind": "stats",
+    "title": "Latency numbers every interviewer expects"
+  },
+  {
+    "start": 61.467,
+    "kind": "quote",
+    "title": "Everything is a trade-off."
+  }
+]

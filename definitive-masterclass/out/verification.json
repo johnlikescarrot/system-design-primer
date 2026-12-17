@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-17T15:50:05.499Z",
+  "files": [
+    {
+      "file": "/home/user/system-design-primer/definitive-masterclass/out/trailer.mp4",
+      "bytes": 20583108,
+      "durationSeconds": 70.3,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": "2109"
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000"
+      },
+      "subtitleStreams": 1,
+      "motion": {
+        "secondsSampled": 69,
+        "staticSeconds": 0,
+        "staticSecondNumbersFirst20": [],
+        "nearStaticSeconds": 19,
+        "minMAD": 1.083,
+        "medianMAD": 3.812,
+        "meanMAD": 4.276
+      },
+      "audioCheck": {
+        "windowsOf10s": 7,
+        "silentWindows": 0,
+        "silentWindowIndexes": [],
+        "minWindowDb": -19.4,
+        "medianWindowDb": -19.1
+      },
+      "checks": {
+        "is1080p": true,
+        "is30fps": true,
+        "hasStereoAAC": true,
+        "hasSubtitles": true,
+        "zeroStaticSeconds": true,
+        "noSilentAudioWindows": true
+      },
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,670 @@
+{
+  "baseCommit": "6e7f0ef1ea21084d3f7744c546c5947ad171eba0",
+  "scope": "Tracked checkout MP4s only; stream metadata, not audiovisual or content review. Release assets are separate.",
+  "count": 36,
+  "videos": [
+    {
+      "path": "course/Designing-for-scale.mp4",
+      "bytes": 4440653,
+      "durationSeconds": 1404.04,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1600,
+          "height": 900,
+          "avg_frame_rate": "1500/35101"
+        },
+        {
+          "codec_name": "bin_data",
+          "codec_type": "data",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-01-interview-mastery.mp4",
+      "bytes": 4800661,
+      "durationSeconds": 285,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-02-availability-infrastructure.mp4",
+      "bytes": 5167315,
+      "durationSeconds": 324,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-03-databases-at-scale.mp4",
+      "bytes": 4633973,
+      "durationSeconds": 297,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-04-caching-asynchronism.mp4",
+      "bytes": 3982523,
+      "durationSeconds": 262,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-05-networking-apis-security.mp4",
+      "bytes": 3472790,
+      "durationSeconds": 226,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/part-06-interview-playbook.mp4",
+      "bytes": 5447421,
+      "durationSeconds": 360,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "opendesign-video/out/system-design-primer-complete-course.mp4",
+      "bytes": 27508673,
+      "durationSeconds": 1754,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "reasoning-masterclass/deliverables/system-design-masterclass.mp4",
+      "bytes": 43936495,
+      "durationSeconds": 4532.22322,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "5/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "bin_data",
+          "codec_type": "data",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "short-masterclass/system-design-masterclass.mp4",
+      "bytes": 21261480,
+      "durationSeconds": 794,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "system-design-field-guide.mp4",
+      "bytes": 5174746,
+      "durationSeconds": 401.5,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        }
+      ]
+    },
+    {
+      "path": "system-design-masterclass.mp4",
+      "bytes": 2310543,
+      "durationSeconds": 231.033333,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "system-design-primer-masterclass.mp4",
+      "bytes": 36294688,
+      "durationSeconds": 1678.733333,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "22050",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "tutorial/course.mp4",
+      "bytes": 34112730,
+      "durationSeconds": 9783,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "1/1"
+        },
+        {
+          "codec_name": "bin_data",
+          "codec_type": "data",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "tutorial/system-design-masterclass.mp4",
+      "bytes": 935929,
+      "durationSeconds": 75,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/01-orientation.mp4",
+      "bytes": 7870845,
+      "durationSeconds": 417.25,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/02-foundations.mp4",
+      "bytes": 9674953,
+      "durationSeconds": 494.858968,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/03-data-state.mp4",
+      "bytes": 10787378,
+      "durationSeconds": 550.493001,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/04-production.mp4",
+      "bytes": 7536562,
+      "durationSeconds": 389.412028,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/05-case-studies-01.mp4",
+      "bytes": 8684809,
+      "durationSeconds": 437.937988,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/06-case-studies-02.mp4",
+      "bytes": 8452691,
+      "durationSeconds": 424.246989,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/07-object-design.mp4",
+      "bytes": 7829127,
+      "durationSeconds": 393.756022,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/chapters/08-interview-lab.mp4",
+      "bytes": 15501099,
+      "durationSeconds": 769.604,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/output/system-design-field-manual.mp4",
+      "bytes": 75333922,
+      "durationSeconds": 3876.802,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 1,
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle",
+          "avg_frame_rate": "0/0"
+        },
+        {
+          "codec_name": "bin_data",
+          "codec_type": "data",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch01-orientation.mp4",
+      "bytes": 4442756,
+      "durationSeconds": 65,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch02-core-concepts.mp4",
+      "bytes": 5206290,
+      "durationSeconds": 95,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch03-scaling-load-balancing.mp4",
+      "bytes": 4625009,
+      "durationSeconds": 85,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch04-databases.mp4",
+      "bytes": 4609212,
+      "durationSeconds": 83,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch05-caching.mp4",
+      "bytes": 4386458,
+      "durationSeconds": 83,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch06-asynchronous-messaging.mp4",
+      "bytes": 4370157,
+      "durationSeconds": 81,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch07-networking-web-layer.mp4",
+      "bytes": 4867046,
+      "durationSeconds": 95,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch08-url-shortener.mp4",
+      "bytes": 6278498,
+      "durationSeconds": 127,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch09-timeline-and-crawler.mp4",
+      "bytes": 5225887,
+      "durationSeconds": 101,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video-course/videos/ch10-interview-playbook.mp4",
+      "bytes": 4223440,
+      "durationSeconds": 80,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1"
+        }
+      ]
+    },
+    {
+      "path": "video/output/system-design-field-guide.mp4",
+      "bytes": 2062641,
+      "durationSeconds": 279,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1"
+        }
+      ]
+    },
+    {
+      "path": "video/readalong/system-design-masterclass.mp4",
+      "bytes": 8699691,
+      "durationSeconds": 845.666667,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "2244/2537"
+        }
+      ]
+    }
+  ]
+}
