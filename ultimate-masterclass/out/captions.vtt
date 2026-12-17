@@ -1,0 +1,418 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:16.000
+[Act 1 · ACT 01] The Method
+How to use this masterclass / The study guide: short, medium, long / The 4-step interview method / Clarify: use cases, constraints, SLOs / High-level design, core components, scale / Estimation anchors & powers of two / Latency numbers you 
+
+00:00:15.300 --> 00:00:25.300
+[Act 1 · QUOTE] Learn how to design large-scale systems. Prep for the system design interview.
+The System Design Primer — the guide this entire masterclass is built on
+
+00:00:24.600 --> 00:00:48.600
+[Act 1 · How this masterclass works] One course. Every topic in the primer — and beyond.
+Built from the complete primer: README + the full solutions library / Acts 01–02: the interview method, estimation, and core trade-offs / Acts 03–07: edge, traffic, data, caching, async, APIs, security, operations / Act 
+
+00:00:47.900 --> 00:01:06.900
+[Act 1 · Study guide] Plan by your interview timeline
+Short timeline / Medium timeline / Long timeline / All timelines
+
+00:01:06.200 --> 00:01:24.200
+[Act 1 · The method] How to approach any system design question
+Outline use cases, constraints & assumptions → Create a high-level design → Design the core components → Scale the design
+
+00:01:23.500 --> 00:01:44.500
+[Act 1 · Step 1 — clarify] Outline use cases, constraints, and assumptions
+Ask questions to clarify use cases and constraints — then discuss assumptions / Define what the system does: the inputs and outputs / Quantify the workload: data, requests/sec, read-to-write ratio / Name what is OUT of s
+
+00:01:43.799 --> 00:02:05.799
+[Act 1 · Steps 2–4] High-level design → core components → scale
+Step 2: sketch the main components and connections — justify each idea / Step 3: dive into the core components that make the problem interesting / Step 3 cont.: design the APIs and the read path too / Step 4: identify bo
+
+00:02:05.099 --> 00:02:27.099
+[Act 1 · Estimation anchor] Back-of-the-envelope math is a tool
+100B reads/month ≈ 40,000 reads/sec · 1 KB × 1B writes ≈ 1 TB/month, ~36 TB in 3 years before replication.
+
+00:02:26.400 --> 00:02:43.400
+[Act 1 · Back of the envelope] Powers of two — memorize these
+2^10 1,024 ≈ 1 thousand = 1 KB / 2^20 1,048,576 ≈ 1 million = 1 MB / 2^30 1,073,741,824 ≈ 1 billion = 1 GB / 2^40 1,099,511,627,776 ≈ 1 trillion = 1 TB
+
+00:02:42.700 --> 00:03:04.700
+[Act 1 · Back of the envelope] Latency numbers every programmer should know
+Operation | Latency | Notes
+
+00:03:04.000 --> 00:03:22.000
+[Act 1 · Back of the envelope] Handy throughput metrics
+Sequential reads: HDD 30 MB/s · Ethernet 100 MB/s · SSD 1 GB/s · memory 4 GB/s / 2,000 round trips per second within a data center / 6–7 worldwide round trips per second / Use these to sanity-check any capacity estimate 
+
+00:03:21.300 --> 00:03:31.300
+[Act 1 · QUOTE] Everything is a trade-off.
+The motto of the entire primer — say it out loud in every interview
+
+00:03:39.000 --> 00:03:55.000
+[Act 2 · ACT 02] Trade-offs & Theory
+Performance vs scalability / Latency vs throughput / Little's law: the queueing you must know / CAP theorem: pick two (really one) / CP vs AP in practice / Consistency patterns: weak, eventual, strong / The 9s: what availability actually co
+
+00:03:54.300 --> 00:04:12.300
+[Act 2 · Core trade-off #1] Performance vs scalability
+Performance vs Scalability
+
+00:04:11.599 --> 00:04:28.600
+[Act 2 · Core trade-off #2] Latency vs throughput
+Latency vs Throughput
+
+00:04:27.899 --> 00:04:49.899
+[Act 2 · Queueing theory] Little's law runs every queue you'll ever meet
+Async runtimes multiplex waiting work — in-flight ≠ threads. Bound concurrency, set deadlines, measure the whole path.
+
+00:04:49.199 --> 00:05:11.199
+[Act 2 · Core trade-off #3] CAP theorem: you can only pick two
+Networks are not reliable — partition tolerance is mandatory. The real choice is consistency vs availability.
+
+00:05:10.500 --> 00:05:30.500
+[Act 2 · CAP theorem] CP vs AP — what to choose
+CP — consistency + partition tolerance vs AP — availability + partition tolerance
+
+00:05:29.800 --> 00:05:51.800
+[Act 2 · Consistency patterns] Three ways to synchronize replicas
+Weak consistency — reads may or may not see a write (best effort) / Eventual consistency — reads eventually see the write, typically within milliseconds / Strong consistency — after a write, reads WILL see it (synchronou
+
+00:05:51.100 --> 00:06:09.100
+[Act 2 · Availability] What the 9s actually cost you
+99% 3.65 days down / year / 99.9% 8.77 hours down / year / 99.99% 52.6 minutes down / year / 99.999% 5.26 minutes down / year
+
+00:06:08.399 --> 00:06:30.399
+[Act 2 · Reliability math] Sequence vs parallel changes everything
+Dependencies in SEQUENCE multiply failure. Replicas in PARALLEL multiply survival. Draw both in every interview.
+
+00:06:29.700 --> 00:06:51.700
+[Act 2 · Systems thinking] Bottlenecks, SPOFs, and redundancy
+Find the single bottleneck before adding anything / Every single point of failure needs a named answer / Redundancy = duplicate state AND behavior / Scale by evidence: benchmark → profile → change one thing → repeat
+
+00:06:51.000 --> 00:07:01.000
+[Act 2 · QUOTE] Aim for maximal throughput with acceptable latency.
+The performance summary to quote when an interviewer asks what you optimize for
+
+00:07:08.000 --> 00:07:24.000
+[Act 3 · ACT 03] Edge & Traffic
+The journey of one request / DNS: names to IPs, hierarchically / Records, routing policies, risks / CDN: push vs pull, worth-it check / Load balancers L4 vs L7 / Reverse proxies & API gateways / Vertical vs horizontal scaling / Stateless ap
+
+00:07:23.300 --> 00:07:41.300
+[Act 3 · Mental model] The journey of one request
+Client → DNS → CDN edge → Load balancer → App servers → Data stores
+
+00:07:40.600 --> 00:08:02.600
+[Act 3 · DNS] Domain Name System: name → IP, hierarchically
+Caching happens at every level — browser, OS, resolver — and each cache entry carries a TTL.
+
+00:08:01.899 --> 00:08:23.899
+[Act 3 · DNS] Records, routing, and risks
+A / AAAA map names to IPs · CNAME aliases · MX mail · TXT verification / Route by policy: latency-based, geolocation, weighted, failover / Low TTL = fast change, slow resolution · High TTL = fast, but stale / Risks: prop
+
+00:08:23.199 --> 00:08:43.200
+[Act 3 · CDN] How a pull CDN serves the world
+HITs never touch your origin. MISS storms do — version your assets and size origin for a cold cache.
+
+00:08:42.500 --> 00:09:01.500
+[Act 3 · CDN] Push CDNs vs pull CDNs
+Push CDN vs Pull CDN
+
+00:09:00.799 --> 00:09:20.799
+[Act 3 · CDN] When a CDN is (and is not) worth it
+Worth it: global users, static/immutable assets, traffic spikes / Also worth it: TLS termination, WAF, and DDoS absorption at edge / Not worth it: purely dynamic, uncacheable, single-region traffic / Costs: money per GB,
+
+00:09:20.100 --> 00:09:42.100
+[Act 3 · Load balancing] The load balancer in front of everything
+Distribute load, route around the dead — but the balancer itself must be redundant, or it is your SPOF.
+
+00:09:41.399 --> 00:10:02.399
+[Act 3 · Load balancing] Benefits, routing metrics, and costs
+Benefits: spread load, isolate failures, enable zero-downtime deploys / Route by: round-robin, least connections, response time, hash(IP/URL) / Health checks decide who gets traffic — active AND passive / Costs: extra ho
+
+00:10:01.700 --> 00:10:20.700
+[Act 3 · Load balancing] Layer 4 vs Layer 7 load balancing
+Layer 4 — transport vs Layer 7 — application
+
+00:10:20.000 --> 00:10:41.000
+[Act 3 · Edge] Reverse proxies & API gateways: one face for your system
+Reverse proxy: one public face for many internal services / API gateway adds: auth, rate limiting, request shaping, versioning / Forward proxy vs reverse proxy: who is being protected? / Costs: another hop, config sprawl
+
+00:10:40.300 --> 00:10:58.300
+[Act 3 · Scaling] Vertical vs horizontal scaling
+Vertical — scale UP vs Horizontal — scale OUT
+
+00:10:57.600 --> 00:11:17.600
+[Act 3 · Application tier] Separate the web tier from the application tier
+Web tier: stateless, cacheable, horizontally scalable / Sessions live in a shared store — Redis, Memcached, or the DB / Sticky sessions are a trap that looks like a shortcut / Application tier: the workers, queues, and s
+
+00:11:16.900 --> 00:11:38.900
+[Act 3 · Architecture] Microservices: independently deployable, small, modular
+Split by bounded context — each service owns its data and deploys alone / Service discovery + contracts: find each other, version everything / Gains: team autonomy, independent scaling, polyglot where justified / Costs: 
+
+00:11:48.000 --> 00:12:04.000
+[Act 4 · ACT 04] Data I — Relational at Scale
+RDBMS and ACID, precisely / Master-slave: one writer, many readers / Master-master: everyone writes, conflicts included / The shared costs of replication / Federation: split by function / Sharding: split by row — and its pitfalls / Denormal
+
+00:12:03.299 --> 00:12:25.299
+[Act 4 · RDBMS] Relational databases and ACID
+Atomicity: all of the transaction or none of it / Consistency: every transaction takes the DB from one valid state to another / Isolation: concurrent transactions behave as if serialized (at strict levels) / Durability: 
+
+00:12:24.600 --> 00:12:46.600
+[Act 4 · Replication] Master-slave: one writer, many readers
+Reads scale linearly with replicas. Writes still bottleneck on ONE master — and replicas lag by design.
+
+00:12:45.899 --> 00:13:05.899
+[Act 4 · Replication] Master-master: both nodes take reads and writes
+Local writes everywhere — but concurrent writes to the same row CONFLICT. Last-write-wins loses data silently.
+
+00:13:05.200 --> 00:13:27.200
+[Act 4 · Replication] The shared costs of replication
+Replication lag: replicas serve the recent past, not the present / Failover is a procedure, not a feature — promote, redirect, verify / Write amplification: every write pays N times across replicas / Operational load: mo
+
+00:13:26.500 --> 00:13:47.500
+[Act 4 · Partitioning] Federation: split by function, not by row
+Each function gets its own database and scaling story. Cross-domain queries move into application code.
+
+00:13:46.799 --> 00:14:08.799
+[Act 4 · Partitioning] Sharding: each DB owns a subset of the rows
+Pick a shard key with high cardinality and even spread. Celebrity keys become HOT shards — plan for them.
+
+00:14:08.100 --> 00:14:30.100
+[Act 4 · Sharding] Sharding pitfalls — say these before the interviewer does
+Application logic must understand shards — complex SQL breaks / Uneven data or celebrity keys create hot, overloaded shards / Resharding is a migration project: dual-write, verify, cut over / Replicate shards too — or a 
+
+00:14:29.399 --> 00:14:49.399
+[Act 4 · Schema design] Trade writes for reads — on purpose
+Denormalization: precompute joins into redundant copies / Materialized views and counter tables for hot aggregates / Cost: every write now updates N copies — atomically if you are lucky / Normalize until it hurts, denorm
+
+00:14:48.700 --> 00:15:08.700
+[Act 4 · SQL performance] Benchmark and profile first — then tighten the schema
+EXPLAIN every hot query; fix full table scans before buying hardware / Tighten the schema: right types, NOT NULL, narrow rows / Good defaults: InnoDB/Postgres, UTC timestamps, surrogate keys / Archive cold data; partitio
+
+00:15:08.000 --> 00:15:28.000
+[Act 4 · SQL performance] Indexes: the double-edged sword
+Index it vs Every index bills you
+
+00:15:27.300 --> 00:15:45.300
+[Act 4 · Capstone] The relational scaling ladder — climb it in order
+Tune one box → Read replicas → Federation → Sharding → Offload to NoSQL / cache
+
+00:15:53.000 --> 00:16:09.000
+[Act 5 · ACT 05] Data II — NoSQL & Distributed State
+BASE: the NoSQL counterpart to ACID / Key-value vs document stores / Wide-column vs graph databases / SQL or NoSQL? the decision matrix / Consistent hashing on a ring / Quorums: tunable consistency / Sync vs async replication, precisely / P
+
+00:16:08.299 --> 00:16:27.299
+[Act 5 · Philosophy] BASE — the NoSQL counterpart to ACID
+ACID (relational) vs BASE (NoSQL)
+
+00:16:26.600 --> 00:16:46.600
+[Act 5 · NoSQL shapes] Key-value store & document store
+Key-value — Redis, DynamoDB vs Document — MongoDB, CouchDB
+
+00:16:45.899 --> 00:17:05.900
+[Act 5 · NoSQL shapes] Wide-column store & graph database
+Wide-column — Cassandra, Bigtable vs Graph — Neo4j
+
+00:17:05.200 --> 00:17:27.200
+[Act 5 · Decision] SQL or NoSQL? Ask the workload.
+Question | → SQL | → NoSQL
+
+00:17:26.500 --> 00:17:47.500
+[Act 5 · Distribution] Consistent hashing: a ring that barely moves
+Adding a node remaps only K/n keys — not everything. Virtual nodes smooth the load; hot keys still need their own plan.
+
+00:17:46.799 --> 00:18:08.799
+[Act 5 · Distribution] Quorums: consistency you can tune per request
+N replicas · W writes · R reads — R + W > N guarantees overlap / W > N/2 (majority write) prevents split-brain commits / W = 1, R = 1: fast and available — but possibly stale / Hinted handoff + read repair converge strag
+
+00:18:08.099 --> 00:18:27.099
+[Act 5 · Replication] Synchronous vs asynchronous — precisely
+Synchronous vs Asynchronous
+
+00:18:26.400 --> 00:18:45.400
+[Act 5 · Partitioning] Key-range vs hash partitioning
+Key-range (ordered) vs Hash (scattered)
+
+00:18:44.700 --> 00:19:02.700
+[Act 5 · Decision] Choosing your store: four questions, one answer
+Structured + joins? → Web-scale writes? → Strong consistency? → Known access keys?
+
+00:19:02.000 --> 00:19:12.000
+[Act 5 · QUOTE] NoSQL is not "no SQL" — it is "not only SQL".
+Polyglot persistence: use the right store per workload, and say why each one earned its place
+
+00:19:19.000 --> 00:19:36.000
+[Act 6 · ACT 06] Caching & Asynchronism
+Why cache: hit-ratio math / Cache layers, client to disk / Redis & Memcached / Query-level vs object-level / Cache-aside in flow and code / Write-through vs write-behind / Refresh-ahead & invalidation / Stampedes: TTL, jitter, single-flight
+
+00:19:35.299 --> 00:19:56.299
+[Act 6 · Caching] Faster pages, lighter databases — by the numbers
+A cache is a performance bet with a correctness bill: every entry needs an invalidation story.
+
+00:19:55.599 --> 00:20:12.599
+[Act 6 · Caching] Where you can put a cache
+Browser → CDN / edge → Reverse proxy → App / ORM → DB buffer pool
+
+00:20:11.900 --> 00:20:33.900
+[Act 6 · Caching] In-memory stores between app and data
+Memcached: dead-simple, multithreaded, pure cache / Redis: data structures + persistence + pub/sub + Lua / Both need: eviction policy, TTL discipline, hot-key plan, memory headroom / Never rely on eviction for business d
+
+00:20:33.200 --> 00:20:52.200
+[Act 6 · Caching] Caching at the query level vs the object level
+Query-level vs Object-level
+
+00:20:51.500 --> 00:21:10.500
+[Act 6 · Pattern] Cache-aside (lazy loading): the default pattern
+Read cache → HIT? serve → MISS? read DB → Fill cache + TTL
+
+00:21:09.799 --> 00:21:33.799
+[Act 6 · Pattern] Cache-aside in code
+Read-through fills on miss; write path invalidates. Versions or a change stream close the stale-fill race.
+
+00:21:33.099 --> 00:21:53.099
+[Act 6 · Pattern] Write-through vs write-behind
+Write-through vs Write-behind
+
+00:21:52.400 --> 00:22:15.400
+[Act 6 · Caching] Stampedes, TTLs, and the invalidation problem
+Stampede: one hot expiry × 10k requests = 10k recomputes at once / TTL jitter spreads expiries; stale-while-revalidate serves old + refreshes / TTL bounds RESIDENCE, not correctness — old values can refill / Cache outage
+
+00:22:14.700 --> 00:22:34.700
+[Act 6 · Messaging] Message queue workflow: decouple time, not responsibility
+Producer accepts → Durable queue → Worker leases job → ACK or redeliver
+
+00:22:34.000 --> 00:22:55.000
+[Act 6 · Messaging] Pick your broker carefully
+Broker | Model | Strengths
+
+00:22:54.299 --> 00:23:16.299
+[Act 6 · Backpressure] An unbounded queue is deferred failure
+Monitor OLDEST message age, not just depth. Shed, prioritize, or discard obsolete work — explicitly.
+
+00:23:15.600 --> 00:23:36.599
+[Act 6 · Messaging] When NOT to go async
+The request needs the answer NOW — queueing adds latency, not magic / Strict global ordering across keys — partitions fight you / Exactly-once dreams: scope every guarantee to a system boundary / Ops cost: lag, DLQs, rep
+
+00:23:35.900 --> 00:23:45.900
+[Act 6 · QUOTE] There are only two hard things in computer science: cache invalidation and naming things.
+Phil Karlton — the invalidation half is this entire act
+
+00:23:55.000 --> 00:24:11.000
+[Act 7 · ACT 07] Web, APIs, Security & Ops
+HTTP: verbs, status, statelessness / The five verbs, precisely / TCP vs UDP: the reliability trade / RPC vs REST: two styles / Same operations, two styles / Realtime: WebSocket, SSE, polling / Security checklist / Reliability patterns that 
+
+00:24:10.299 --> 00:24:32.299
+[Act 7 · HTTP] Request/response, self-contained, hop-by-hop
+Stateless application protocol over TCP (or QUIC): each request stands alone / 1.1 keep-alive · 2 multiplexing + HPACK · 3 over QUIC kills head-of-line blocking / Status codes ARE your API contract: 2xx, 4xx (client), 5x
+
+00:24:31.599 --> 00:24:51.599
+[Act 7 · HTTP] The five verbs you must know cold
+Verb | Meaning | Safe? · Idempotent?
+
+00:24:50.900 --> 00:25:09.900
+[Act 7 · Transport] Connection-oriented vs connectionless
+TCP — reliable vs UDP — fast
+
+00:25:09.200 --> 00:25:30.200
+[Act 7 · Transport] TCP deep cuts + where UDP wins
+3-way handshake + TLS adds RTTs — reuse connections, terminate at edge / Head-of-line blocking: one lost packet stalls the whole stream / UDP wins: live media, gaming, DNS — loss beats delay / Choose per interaction: bul
+
+00:25:29.500 --> 00:25:49.500
+[Act 7 · APIs] Remote procedure call vs REST
+RPC — verbs vs REST — nouns
+
+00:25:48.799 --> 00:26:08.799
+[Act 7 · APIs] Same operations, two styles
+Operation | REST | RPC (gRPC)
+
+00:26:08.099 --> 00:26:30.099
+[Act 7 · Realtime] WebSocket, SSE, polling — pick by direction
+Short polling: simple, wasteful — N clients × interval, mostly empty / Long polling: server holds until event or timeout — fewer empties / SSE: one-way server→client stream over HTTP — live scores, tickers / WebSocket: f
+
+00:26:29.400 --> 00:26:51.400
+[Act 7 · Security] The security basics every candidate should say
+Encrypt in transit (TLS everywhere) and at rest (KMS-managed keys) / Authenticate users (OAuth2/OIDC, MFA) — authorize every action (least privilege) / Secrets in a vault with rotation; parameterized queries; rate limits
+
+00:26:50.700 --> 00:27:11.700
+[Act 7 · Reliability] Patterns that save on-calls: fail fast, isolate, degrade
+Deadline + timeout → Retry w/ backoff+jitter → Circuit breaker → Bulkhead isolate → Graceful fallback
+
+00:27:11.000 --> 00:27:33.000
+[Act 7 · Observability] Metrics, logs, traces — and SLOs that mean something
+Metrics: RED (rate, errors, duration) per service + USE per resource / Structured logs with request IDs; trace across every hop / SLOs: "99% of feed reads < 300 ms in-region at stated load" / Dashboards for the 4 golden 
+
+00:27:32.299 --> 00:27:53.299
+[Act 7 · Tail latency] Averages lie — the tail is the user experience
+At 10k req/s, p99 pain hits 100 users every second. Design the tail: timeouts, isolation, load shedding.
+
+00:27:52.600 --> 00:28:02.600
+[Act 7 · QUOTE] Everything fails, all the time.
+Werner Vogels (Amazon CTO) — design for failure as the normal case, not the edge case
+
+00:28:11.000 --> 00:28:29.000
+[Act 8 · ACT 08] Cases & Playbook
+The 45-minute interview clock / Pastebin / TinyURL: IDs that never collide / Twitter: fan-out and celebrity accounts / Web crawler: politeness at scale / Mint · social graph · query cache · sales rank / YouTube: video pipeline drill / Whats
+
+00:28:28.299 --> 00:28:47.299
+[Act 8 · Time management] The 45-minute interview clock
+0–7 scope + SLOs → 7–15 APIs + sketch → 15–35 two deep dives → 35–45 failure + recap
+
+00:28:46.599 --> 00:29:10.599
+[Act 8 · Case 1 · Pastebin / TinyURL] Short IDs that never collide
+Counter+Base62 (ordered, short) vs hash+collision-check (distributed). Reads dwarf writes: cache + 302 at the edge.
+
+00:29:09.900 --> 00:29:34.900
+[Act 8 · Case 2 · Twitter] Timeline: push, pull, and celebrity accounts
+Push for normal users (fast reads), pull-merge for celebrities (bounded writes). Search = inverted index over the firehose.
+
+00:29:34.200 --> 00:29:57.200
+[Act 8 · Case 3 · Web crawler] Politeness at billion-page scale
+One politeness queue PER HOST. Fingerprint content to dedupe; recrawl by change rate, not by hope.
+
+00:29:56.500 --> 00:30:18.500
+[Act 8 · Cases 4–5] Mint + social graph: money and friendship
+Mint: aggregate bank accounts WITHOUT storing credentials raw / Money math: integer cents, idempotent imports, reconcile daily / Social graph: users + edges — person, friend, follow, block / Friend-of-friend, shortest pa
+
+00:30:17.799 --> 00:30:39.799
+[Act 8 · Cases 6–7] Query cache + sales rank: hot data, done right
+Recent-query cache: LRU over (query → results) with TTL + size cap / Amazon sales rank: rolling weekly aggregate per category / 100:1 read/write shape: precompute at write, serve from cache / Both cases reward ONE instin
+
+00:30:39.099 --> 00:31:02.099
+[Act 8 · Modern drill · YouTube] Video pipeline: upload once, watch everywhere
+Chunked resumable upload → async transcode DAG → immutable segments on CDN. View counts: sharded counters, exact never.
+
+00:31:01.400 --> 00:31:24.400
+[Act 8 · Modern drill · WhatsApp] Chat: presence, delivery, and history
+Online: route live. Offline: persist + push-notify + sync on reconnect. Ids make retries safe; receipts are their own stream.
+
+00:31:23.700 --> 00:31:45.700
+[Act 8 · Modern drill · Rate limiter] Token bucket at the gateway
+Refill rate = sustained; burst = bucket size. Fixed/sliding window for simplicity; token bucket for bursts. 429 honestly.
+
+00:31:45.000 --> 00:32:04.000
+[Act 8 · Case 8 · AWS] Scale to millions on AWS: the loop, not the diagram
+Benchmark → Profile → Fix ONE bottleneck → Repeat
+
+00:32:03.299 --> 00:32:24.299
+[Act 8 · OOD] Object-oriented questions — approach them like systems
+Six exercises in the repo: deck of cards, parking lot, online chat, + more / Model state machines explicitly: spot states, friend-request lifecycle / Concurrency is the hidden rubric: allocate atomically, no double-booki
+
+00:32:23.600 --> 00:32:47.599
+[Act 8 · OOD + systems] LRU cache: hash map + doubly linked list
+O(1) get AND put. The query-cache case study and this OOD question are the same idea — connect them out loud.
+
+00:32:46.900 --> 00:33:09.900
+[Act 8 · Question bank] Additional prompts to drill before the interview
+Systems: Dropbox sync · Google Docs collab · search engine · TinyURL / Systems: Redis-like store · Memcached cache · recommendations · Uber matching / OOD: hash table · call center · parking lot · chat · circular array /
+
+00:33:09.200 --> 00:33:31.200
+[Act 8 · Study plan] Your 4-week interview sprint
+Week 1 / Week 2 / Week 3 / Week 4
+
+00:33:30.500 --> 00:33:55.500
+[Act 8 · Playbook] The five moves of every strong answer
+1. Clarify: users, actions, scale, SLOs, out-of-scope — on the board / 2. Sketch the SIMPLEST system that works — then trace a read and a write / 3. Deep-dive where the interview points — IDs, fan-out, consistency, hot k
+
+00:33:54.800 --> 00:34:08.800
+[Act 8 · CLOSE] You can now design ANY large-scale system.
+Method · Estimation · Trade-offs · Edge · Data · Caching · Async · APIs · Security · Operations · Cases / Redraw every diagram from memory. Drill every case aloud. Defend every trade-off. / Built with TypeScript + the op
+

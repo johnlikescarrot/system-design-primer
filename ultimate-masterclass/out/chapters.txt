@@ -1,0 +1,8 @@
+00:00:00  Act 01 — The Method
+00:03:39  Act 02 — Trade-offs & Theory
+00:07:08  Act 03 — Edge & Traffic
+00:11:48  Act 04 — Data I — Relational at Scale
+00:15:53  Act 05 — Data II — NoSQL & Distributed State
+00:19:19  Act 06 — Caching & Asynchronism
+00:23:55  Act 07 — Web, APIs, Security & Ops
+00:28:11  Act 08 — Cases & Playbook

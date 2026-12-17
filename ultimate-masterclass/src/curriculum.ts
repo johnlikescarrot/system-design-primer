@@ -1,63 +1,36 @@
-import type { Chapter, SceneSpec } from './types.js';
-import { block1 } from './content/block1.js';
-import { block2 } from './content/block2.js';
-import { block3 } from './content/block3.js';
-import { block4 } from './content/block4.js';
-import { FPS } from './theme.js';
+import type { Act } from './types.js';
+import { act01 } from './content/act01.js';
+import { act02 } from './content/act02.js';
+import { act03 } from './content/act03.js';
+import { act04 } from './content/act04.js';
+import { act05 } from './content/act05.js';
+import { act06 } from './content/act06.js';
+import { act07 } from './content/act07.js';
+import { act08 } from './content/act08.js';
 
-/** The full definitive masterclass — 12 chapters, end to end. */
-export const CHAPTERS: Chapter[] = [...block1, ...block2, ...block3, ...block4];
+/**
+ * The Ultimate Masterclass curriculum — 8 acts covering every topic in the
+ * primer (README + solutions) plus modern extensions: Little's law, quorums,
+ * consistent hashing, reliability patterns, observability, tail latency, and
+ * modern drills (video pipeline, chat, rate limiting).
+ */
+export const ACTS: Act[] = [act01, act02, act03, act04, act05, act06, act07, act08];
 
-export interface TimedScene {
-  spec: SceneSpec;
-  chapter: Chapter;
-  chapterIndex: number;
-  indexInChapter: number;
-  /** Global index across the whole film. */
-  globalIndex: number;
-  startFrame: number;
-  frames: number;
+/** Global pace multiplier: scales every scene duration (1 = as authored). */
+export const PACE = Number(process.env.UM_PACE ?? 1);
+
+export function actDuration(act: Act): number {
+  return act.scenes.reduce((s, sc) => s + (sc as { dur: number }).dur * PACE, 0);
 }
 
-export interface Timeline {
-  scenes: TimedScene[];
-  chapterStarts: { chapter: Chapter; index: number; startFrame: number; frames: number }[];
-  totalFrames: number;
+export function totalDuration(): number {
+  return ACTS.reduce((s, a) => s + actDuration(a), 0);
 }
 
-/** Assemble the global frame-accurate timeline. */
-export function buildTimeline(): Timeline {
-  const scenes: TimedScene[] = [];
-  const chapterStarts: Timeline['chapterStarts'] = [];
-  let cursor = 0;
-  let globalIndex = 0;
-  CHAPTERS.forEach((chapter, ci) => {
-    const startFrame = cursor;
-    chapter.scenes.forEach((spec, si) => {
-      const frames = Math.max(1, Math.round(spec.dur * FPS));
-      scenes.push({
-        spec,
-        chapter,
-        chapterIndex: ci,
-        indexInChapter: si,
-        globalIndex,
-        startFrame: cursor,
-        frames,
-      });
-      cursor += frames;
-      globalIndex++;
-    });
-    chapterStarts.push({ chapter, index: ci, startFrame, frames: cursor - startFrame });
-  });
-  return { scenes, chapterStarts, totalFrames: cursor };
-}
-
-/** Scene-change times in seconds (for soundtrack bells). */
-export function sceneMarks(tl: Timeline): number[] {
-  return tl.scenes.map((s) => s.startFrame / FPS);
-}
-
-/** Chapter-start times in seconds (for soundtrack risers/impacts). */
-export function chapterMarks(tl: Timeline): number[] {
-  return tl.chapterStarts.map((c) => c.startFrame / FPS);
+/** Global start time (seconds) of each act in the final concatenated film. */
+export function actStartTimes(): number[] {
+  const starts: number[] = [];
+  let t = 0;
+  for (const a of ACTS) { starts.push(t); t += actDuration(a); }
+  return starts;
 }

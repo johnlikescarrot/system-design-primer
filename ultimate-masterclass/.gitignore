@@ -1,9 +1,8 @@
-# Rendered deliverables live in out/ (committed selectively) — cache everything else
-out/
-scratch/
 node_modules/
-*.wav
-*.m4a
-*.png
-!docs/*.png
-.scratch/
+out/video-*.mp4
+out/audio-*.m4a
+out/bench-*.mp4
+out/still-*.png
+out/study/
+out/concat-list.txt
+out/system-design-masterclass.mp4

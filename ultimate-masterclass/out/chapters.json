@@ -1,0 +1,46 @@
+{
+  "title": "System Design — Ultimate Masterclass",
+  "chapters": [
+    {
+      "time": "00:00:00",
+      "seconds": 0,
+      "title": "Act 01 — The Method"
+    },
+    {
+      "time": "00:03:39",
+      "seconds": 219,
+      "title": "Act 02 — Trade-offs & Theory"
+    },
+    {
+      "time": "00:07:08",
+      "seconds": 428,
+      "title": "Act 03 — Edge & Traffic"
+    },
+    {
+      "time": "00:11:48",
+      "seconds": 708,
+      "title": "Act 04 — Data I — Relational at Scale"
+    },
+    {
+      "time": "00:15:53",
+      "seconds": 953,
+      "title": "Act 05 — Data II — NoSQL & Distributed State"
+    },
+    {
+      "time": "00:19:19",
+      "seconds": 1159,
+      "title": "Act 06 — Caching & Asynchronism"
+    },
+    {
+      "time": "00:23:55",
+      "seconds": 1435,
+      "title": "Act 07 — Web, APIs, Security & Ops"
+    },
+    {
+      "time": "00:28:11",
+      "seconds": 1691,
+      "title": "Act 08 — Cases & Playbook"
+    }
+  ],
+  "scenes": 104
+}

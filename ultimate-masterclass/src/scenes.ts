@@ -1,1037 +1,825 @@
-import { Canvas, type SKRSContext2D } from '@napi-rs/canvas';
-import {
-  T, W, H, CONTENT_TOP, appear, easeOut, easeInOut, clamp01, countUp, compact, wrapText,
-} from './theme.js';
-import { motionLayer, background } from './motion.js';
-import {
-  panel, arrow, roundRect, head, kicker as drawKicker, title as drawTitle,
-  captionText, chrome, pulseRing, flowPackets, marchDash, wrapPara,
-} from './draw.js';
-import type { SceneSpec, DiagramNode, Chapter } from './types.js';
+/**
+ * Scene renderer — each scene kind is BUILT once (all text rasterized to
+ * sprites) and DRAWN per frame with kinetic animation: staggered entrances,
+ * traveling highlights, marching ants, flowing packets, count-ups, typewriter
+ * code, rotating badges, and music-synced pulses. There is always motion.
+ */
+import { T, W, H, clamp01, appear, easeOut, easeInOut, easeOutBack, pulse, roundRect, type Ctx } from './theme.js';
+import { textSprite, panelSprite, pillSprite, diamondSprite, drawSprite, type Sprite } from './sprites.js';
+import type { MusicLevel } from './background.js';
+import type { SceneSpec, DiagNode } from './types.js';
 
-const M = 72;
+export const MX = 150;                 // side margin
+export const CW = W - MX * 2;          // content width
+export const BODY_TOP = 348;
+export const BODY_BOTTOM = 896;
 
-/* --------------------------- shared render pieces -------------------------- */
+export interface BuiltScene { dur: number; draw: (ctx: Ctx, t: number, lv: MusicLevel) => void }
 
-function bulletList(
-  ctx: SKRSContext2D,
-  t: number,
-  items: { text: string; sub?: string }[],
-  opts: { x: number; y: number; width: number; size?: number; stagger?: number },
-): void {
-  const size = opts.size ?? 31;
-  const lineHeight = Math.round(size * 1.35);
-  let y = opts.y;
-  items.forEach((item, i) => {
-    const { a, dy } = appear(t, i + 2, 0.6, opts.stagger ?? 0.32);
-    ctx.save();
-    ctx.globalAlpha = a;
-    // Pulsing chevron.
-    const pulse = 0.7 + 0.3 * Math.sin(t * 3 + i);
-    ctx.fillStyle = `rgba(94, 234, 212, ${pulse.toFixed(2)})`;
-    ctx.beginPath();
-    ctx.moveTo(opts.x, y - 14 + dy);
-    ctx.lineTo(opts.x + 14, y - 8 + dy);
-    ctx.lineTo(opts.x, y - 2 + dy);
-    ctx.closePath();
-    ctx.fill();
-    ctx.font = `600 ${size}px ${T.font}`;
-    ctx.fillStyle = T.text;
-    ctx.textAlign = 'left';
-    const lines = wrapPara(ctx, item.text, opts.width - 40, `600 ${size}px ${T.font}`);
-    let yy = y + dy;
-    for (const line of lines) {
-      ctx.fillText(line, opts.x + 34, yy);
-      yy += lineHeight;
-    }
-    if (item.sub) {
-      ctx.font = `400 ${size - 5}px ${T.font}`;
-      ctx.fillStyle = T.dim;
-      const subLines = wrapPara(ctx, item.sub, opts.width - 40, `400 ${size - 5}px ${T.font}`);
-      for (const line of subLines) {
-        ctx.fillText(line, opts.x + 34, yy + 4);
-        yy += Math.round((size - 5) * 1.35);
-      }
-    }
-    ctx.restore();
-    y = yy + 20;
-  });
+const F_KICKER = `bold 27px ${T.font}`;
+const F_TITLE = `bold 66px ${T.font}`;
+const F_BODY = `36px ${T.font}`;
+const F_SUB = `29px ${T.font}`;
+const F_CAP = `28px ${T.font}`;
+const F_QUOTE = `bold 70px ${T.font}`;
+const F_CODE = `30px ${T.mono}`;
+const F_SMALL = `27px ${T.font}`;
+
+function fitTitle(title: string): Sprite {
+  let size = 66;
+  let s = textSprite(title, { font: `bold ${size}px ${T.font}`, color: T.text, pad: 6 });
+  while (s.w > CW + 40 && size > 40) {
+    size -= 4;
+    s = textSprite(title, { font: `bold ${size}px ${T.font}`, color: T.text, pad: 6 });
+  }
+  return s;
 }
 
-/* ------------------------------ scene: chapter ----------------------------- */
+interface Header { draw: (ctx: Ctx, t: number, lv: MusicLevel, dur: number) => void; titleH: number }
 
-function renderChapter(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'chapter' }>,
-  t: number,
-): void {
-  const a1 = easeOut(clamp01((t - 0.2) / 0.7));
-  const a2 = easeOut(clamp01((t - 0.7) / 0.7));
-  const a3 = easeOut(clamp01((t - 1.3) / 0.7));
-
-  ctx.save();
-  // Rotating dashed ring around the giant number — constant motion.
-  const ringR = 240;
-  const ringX = M + 200;
-  const ringY = 430;
-  ctx.save();
-  ctx.globalAlpha = a1 * 0.8;
-  ctx.translate(ringX, ringY);
-  ctx.rotate(t * 0.35);
-  ctx.strokeStyle = 'rgba(94, 234, 212, 0.5)';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([26, 18]);
-  ctx.beginPath();
-  ctx.arc(0, 0, ringR, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.rotate(-t * 0.9);
-  ctx.strokeStyle = 'rgba(167, 139, 250, 0.4)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([8, 14]);
-  ctx.beginPath();
-  ctx.arc(0, 0, ringR + 26, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
-
-  // Giant part number.
-  ctx.globalAlpha = a1 * 0.95;
-  ctx.font = `bold 240px ${T.font}`;
-  ctx.fillStyle = 'rgba(94, 234, 212, 0.14)';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(s.part, ringX, ringY + 6);
-  ctx.strokeStyle = 'rgba(94, 234, 212, 0.7)';
-  ctx.lineWidth = 3;
-  ctx.strokeText(s.part, ringX, ringY + 6);
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-
-  ctx.globalAlpha = a1;
-  ctx.font = `bold 26px ${T.mono}`;
-  ctx.fillStyle = T.accent;
-  ctx.fillText('CHAPTER', M + 6, 168);
-
-  // Title.
-  ctx.globalAlpha = a2;
-  ctx.font = `bold 74px ${T.font}`;
-  ctx.fillStyle = T.text;
-  const titleLines = wrapPara(ctx, s.title, 1000, `bold 74px ${T.font}`);
-  let y = titleLines.length > 2 ? 700 : 648;
-  for (const line of titleLines) {
-    ctx.fillText(line, M + 6, y);
-    y += 90;
-  }
-
-  // Contents list on the right.
-  const rx = 1180;
-  let ry = 260;
-  ctx.globalAlpha = a3;
-  ctx.font = `bold 22px ${T.mono}`;
-  ctx.fillStyle = T.faint;
-  ctx.fillText('IN THIS CHAPTER', rx, ry - 36);
-  s.contents.forEach((c, i) => {
-    const ca = easeOut(clamp01((t - (1.5 + i * 0.16)) / 0.5));
-    ctx.save();
-    ctx.globalAlpha = a3 * ca;
-    // Slide-in per item.
-    const dx = (1 - ca) * 40;
-    ctx.fillStyle = T.accent;
-    ctx.font = `bold 22px ${T.mono}`;
-    ctx.fillText(String(i + 1).padStart(2, '0'), rx + dx, ry + 6);
-    ctx.font = `500 26px ${T.font}`;
-    ctx.fillStyle = T.text;
-    const lines = wrapPara(ctx, c, 620, `500 26px ${T.font}`);
-    let yy = ry + 6;
-    for (const line of lines) {
-      ctx.fillText(line, rx + 56 + dx, yy);
-      yy += 35;
-    }
-    ry = yy + 24;
-    ctx.restore();
-  });
-  ctx.restore();
-}
-
-/* ------------------------------- scene: quote ------------------------------ */
-
-function renderQuote(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'quote' }>,
-  t: number,
-): void {
-  const a = easeOut(clamp01((t - 0.3) / 0.8));
-  const a2 = easeOut(clamp01((t - 1.1) / 0.7));
-  ctx.save();
-  // Breathing quotation mark.
-  const breathe = 1 + 0.04 * Math.sin(t * 1.6);
-  ctx.save();
-  ctx.globalAlpha = a * 0.9;
-  ctx.translate(M + 90, 340);
-  ctx.scale(breathe, breathe);
-  ctx.font = `bold 190px ${T.serif}`;
-  ctx.fillStyle = 'rgba(94, 234, 212, 0.35)';
-  ctx.textAlign = 'left';
-  ctx.fillText('“', 0, 0);
-  ctx.restore();
-
-  ctx.globalAlpha = a;
-  ctx.font = `bold 58px ${T.serif}`;
-  ctx.fillStyle = T.text;
-  ctx.textAlign = 'left';
-  const lines = wrapPara(ctx, s.text, W - 2 * M - 170, `bold 58px ${T.serif}`);
-  const blockH = lines.length * 80;
-  let y = Math.round((H - blockH) / 2) + 46;
-  // Light sweep across the quote text.
-  const p = ((t + 1.5) % 8) / 8;
-  for (const line of lines) {
-    const lw = ctx.measureText(line).width;
-    const sx = M + 96 - 100 + p * (lw + 200);
-    const grad = ctx.createLinearGradient(sx - 90, 0, sx + 90, 0);
-    grad.addColorStop(0, T.text);
-    grad.addColorStop(0.5, '#FFFFFF');
-    grad.addColorStop(1, T.text);
-    ctx.fillStyle = grad;
-    ctx.fillText(line, M + 96, y);
-    y += 80;
-  }
-  if (s.attrib) {
-    ctx.globalAlpha = a2;
-    ctx.font = `500 29px ${T.mono}`;
-    ctx.fillStyle = T.accent;
-    ctx.fillText(s.attrib, M + 96, y + 26);
-  }
-  ctx.restore();
-}
-
-/* ------------------------------ scene: bullets ----------------------------- */
-
-function renderBullets(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'bullets' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  bulletList(ctx, t, s.bullets, { x: M, y: CONTENT_TOP + 100, width: W - 2 * M });
-  if (s.caption) {
-    const { a, dy } = appear(t, s.bullets.length + 4, 0.6 + s.bullets.length * 0.32, 0, 0.6);
-    ctx.save();
-    ctx.globalAlpha = a;
-    panel(ctx, M, H - 200, W - 2 * M, 92, {
-      fill: 'rgba(94, 234, 212, 0.07)',
-      stroke: 'rgba(94, 234, 212, 0.35)',
-    });
-    ctx.font = `500 27px ${T.font}`;
-    ctx.fillStyle = T.text;
-    ctx.textAlign = 'left';
-    const lines = wrapPara(ctx, s.caption, W - 2 * M - 70, `500 27px ${T.font}`);
-    let ly = H - 200 + 40 + dy;
-    for (const line of lines.slice(0, 2)) {
-      ctx.fillText(line, M + 34, ly);
-      ly += 34;
-    }
-    ctx.restore();
-  }
-}
-
-/* -------------------------------- scene: flow ------------------------------ */
-
-function renderFlow(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'flow' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const n = s.steps.length;
-  const gap = 36;
-  const totalW = W - 2 * M;
-  const boxW = (totalW - gap * (n - 1)) / n;
-  const boxH = 194;
-  const y = CONTENT_TOP + 130;
-
-  s.steps.forEach((step, i) => {
-    const { a, dy } = appear(t, i + 2, 0.55, 0.5, 0.6);
-    const x = M + i * (boxW + gap);
-    ctx.save();
-    ctx.globalAlpha = a;
-    // Breathing border on the active (first) box.
-    const active = i === 0;
-    const glow = active ? 0.35 + 0.3 * Math.sin(t * 2.6) : 0;
-    panel(ctx, x, y + dy, boxW, boxH, {
-      fill: active ? 'rgba(94, 234, 212, 0.10)' : T.panel,
-      stroke: active ? `rgba(94, 234, 212, ${(0.45 + glow).toFixed(2)})` : T.panelBorder,
-    });
-    ctx.font = `bold 21px ${T.mono}`;
-    ctx.fillStyle = active ? T.accent : T.faint;
-    ctx.textAlign = 'left';
-    ctx.fillText(`STEP ${i + 1}`, x + 26, y + dy + 44);
-    ctx.font = `bold 25px ${T.font}`;
-    ctx.fillStyle = T.text;
-    const lines = wrapPara(ctx, step, boxW - 52, `bold 25px ${T.font}`);
-    let ly = y + dy + 84;
-    for (const line of lines.slice(0, 3)) {
-      ctx.fillText(line, x + 26, ly);
-      ly += 33;
-    }
-    ctx.restore();
-    if (i < n - 1) {
-      const aa = appear(t, i + 2, 0.85, 0.5, 0.5);
-      const x1 = x + boxW + 6;
-      const x2 = x + boxW + gap - 6;
-      const cy = y + boxH / 2;
-      ctx.save();
-      ctx.globalAlpha = aa.a;
-      ctx.strokeStyle = 'rgba(94, 234, 212, 0.55)';
-      ctx.lineWidth = 3;
-      ctx.setLineDash([9, 7]);
-      ctx.lineDashOffset = marchDash(t);
-      ctx.beginPath();
-      ctx.moveTo(x1, cy);
-      ctx.lineTo(x2 - 8, cy);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      // Packet flowing between steps (continuous).
-      flowPackets(ctx, [x1, cy, x2 - 10, cy], t, { count: 1, speed: 0.55, phase: i * 0.3 });
-      ctx.restore();
-    }
-  });
-
-  if (s.caption) {
-    const { a, dy } = appear(t, n + 2, 1.4, 0, 0.6);
-    ctx.save();
-    ctx.globalAlpha = a;
-    panel(ctx, M, y + boxH + 56, W - 2 * M, 104, {
-      fill: 'rgba(94, 234, 212, 0.08)',
-      stroke: 'rgba(94, 234, 212, 0.35)',
-    });
-    ctx.font = `500 27px ${T.font}`;
-    ctx.fillStyle = T.text;
-    ctx.textAlign = 'left';
-    const lines = wrapPara(ctx, s.caption, W - 2 * M - 70, `500 27px ${T.font}`);
-    let ly = y + boxH + 56 + 42 + dy;
-    for (const line of lines.slice(0, 2)) {
-      ctx.fillText(line, M + 34, ly);
-      ly += 35;
-    }
-    ctx.restore();
-  }
-}
-
-/* ------------------------------ scene: compare ----------------------------- */
-
-function renderCompare(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'compare' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const colW = (W - 2 * M - 48) / 2;
-  const y = CONTENT_TOP + 96;
-  const h = s.caption ? 520 : 610;
-  const cols = [s.left, s.right] as const;
-  cols.forEach((col, ci) => {
-    const { a, dy } = appear(t, ci + 2, 0.5, 0.28, 0.6);
-    const x = M + ci * (colW + 48);
-    ctx.save();
-    ctx.globalAlpha = a;
-    panel(ctx, x, y + dy, colW, h, {
-      fill: ci === 0 ? 'rgba(94, 234, 212, 0.06)' : 'rgba(167, 139, 250, 0.05)',
-      stroke: ci === 0 ? 'rgba(94, 234, 212, 0.4)' : 'rgba(167, 139, 250, 0.35)',
-      r: 20,
-    });
-    // Top accent bar that grows in.
-    const barW = easeOut(clamp01((t - 0.7) / 0.8)) * (colW - 72);
-    ctx.fillStyle = ci === 0 ? T.accent : T.violet;
-    roundRect(ctx, x + 36, y + dy - 4, barW, 5, 3);
-    ctx.fill();
-    ctx.font = `bold 34px ${T.font}`;
-    ctx.fillStyle = ci === 0 ? T.accent : T.violet;
-    ctx.textAlign = 'left';
-    ctx.fillText(col.head, x + 36, y + dy + 66);
-    let ly = y + dy + 130;
-    col.items.forEach((item, ii) => {
-      const ia = appear(t, ci * 6 + ii + 4, 0.8, 0.2, 0.5);
-      ctx.save();
-      ctx.globalAlpha = a * ia.a;
-      ctx.fillStyle = ci === 0 ? T.accent : T.violet;
-      ctx.beginPath();
-      ctx.arc(x + 44, ly - 10 + ia.dy, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.font = `500 27px ${T.font}`;
-      ctx.fillStyle = T.text;
-      const lines = wrapPara(ctx, item, colW - 100, `500 27px ${T.font}`);
-      let yy = ly + ia.dy;
-      for (const line of lines) {
-        ctx.fillText(line, x + 68, yy);
-        yy += 37;
-      }
-      ctx.restore();
-      ly = yy + 15;
-    });
-    ctx.restore();
-  });
-  if (s.caption) {
-    const { a } = appear(t, 16, 1.6, 0, 0.6);
-    captionText(ctx, s.caption, M, y + h + 56, a);
-  }
-}
-
-/* ------------------------------ scene: diagram ----------------------------- */
-
-function renderDiagram(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'diagram' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const areaY = CONTENT_TOP + 40;
-  const areaH = s.caption ? 580 : 660;
-  const byId = new Map<string, DiagramNode>(s.nodes.map((n) => [n.id, n]));
-  const px = (n: DiagramNode) => M + 40 + n.x * (W - 2 * M - 80);
-  const py = (n: DiagramNode) => areaY + 70 + n.y * (areaH - 160);
-  const sizeOf = (n: DiagramNode) => ({
-    w: n.w ?? Math.max(190, n.label.length * 13 + 56),
-    h: n.h ?? 78,
-  });
-
-  // Edges first (under nodes): marching dashes + flowing packets.
-  s.edges.forEach((e, i) => {
-    const a = byId.get(e.from);
-    const b = byId.get(e.to);
-    if (!a || !b) return;
-    const alpha = easeOut(clamp01((t - (0.9 + i * 0.14)) / 0.5));
-    const sa = sizeOf(a);
-    const sb = sizeOf(b);
-    const ax = px(a);
-    const ay = py(a);
-    const bx = px(b);
-    const by = py(b);
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const color = e.dashed ? T.dim : T.accent;
-    let pts: number[] = [];
-    if (e.straight) {
-      const dir = bx > ax ? 1 : -1;
-      const x1 = ax + dir * (sa.w / 2 + 4);
-      const y1 = ay;
-      const x2 = bx - dir * (sb.w / 2 + 14);
-      const y2 = by;
-      pts = [x1, y1, x2, y2];
-      arrow(ctx, x1, y1, x2 + 12, y2, { color, dashed: e.dashed });
-    } else if (Math.abs(bx - ax) > Math.abs(by - ay)) {
-      const dir = bx > ax ? 1 : -1;
-      const x1 = ax + dir * (sa.w / 2 + 4);
-      const y1 = ay;
-      const x2 = bx - dir * (sb.w / 2 + 14);
-      const y2 = by;
-      if (Math.abs(by - ay) > 8) {
-        const midX = (x1 + x2) / 2;
-        pts = [x1, y1, midX, y1, midX, y2, x2, y2];
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 3;
-        if (e.dashed) {
-          ctx.setLineDash([10, 8]);
-          ctx.lineDashOffset = marchDash(t);
+function buildHeader(kicker: string, title: string, tone: string = T.accent): Header {
+  const kick = pillSprite(kicker, F_KICKER, tone, 'rgba(8,14,28,0.72)', tone);
+  const ts = fitTitle(title);
+  return {
+    titleH: ts.h,
+    draw(ctx, t, lv, dur) {
+      const a1 = appear(t / dur, 0, 0.05, 0.10);
+      const dy1 = (1 - easeOut(a1)) * -26;
+      drawSprite(ctx, kick, MX, 148 + dy1, a1);
+      // rule line grows from the pill
+      const rw = CW * easeOut(clamp01(t / dur / 0.12));
+      ctx.globalAlpha = a1 * 0.5;
+      ctx.fillStyle = tone;
+      ctx.fillRect(MX + kick.w + 24, 148 + kick.h / 2 - 1, Math.max(0, rw - kick.w - 40), 2);
+      ctx.globalAlpha = 1;
+      const a2 = appear(t / dur, 1, 0.05, 0.10);
+      const dy2 = (1 - easeOut(a2)) * -34;
+      drawSprite(ctx, ts, MX - 6, 148 + kick.h + 14 + dy2, a2);
+      // accent underline sweep (music-synced shimmer)
+      const uw = Math.min(ts.w, CW) * easeOut(clamp01((t / dur - 0.04) / 0.10));
+      if (uw > 4) {
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = tone;
+        const uy = 148 + kick.h + 14 + ts.h + 6;
+        ctx.fillRect(MX, uy, uw, 4);
+        // traveling glow head
+        const hx = MX + ((t * 260) % Math.max(uw, 1));
+        if (t / dur > 0.06) {
+          ctx.globalAlpha = 0.5 + lv.pump * 0.5;
+          ctx.fillRect(hx - 30, uy - 3, 60, 10);
         }
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(midX, y1);
-        ctx.lineTo(midX, y2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        arrow(ctx, midX, y2, x2 + 12, y2, { color, dashed: e.dashed });
-      } else {
-        pts = [x1, y1, x2, y2];
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 3;
-        if (e.dashed) {
-          ctx.setLineDash([10, 8]);
-          ctx.lineDashOffset = marchDash(t);
-        }
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        arrow(ctx, x1, y1, x2 + 12, y2, { color, dashed: e.dashed });
+        ctx.globalAlpha = 1;
       }
-    } else {
-      const dir = by > ay ? 1 : -1;
-      const x1 = ax;
-      const y1 = ay + dir * (sa.h / 2 + 4);
-      const x2 = bx;
-      const y2 = by - dir * (sb.h / 2 + 14);
-      pts = [x1, y1, x2, y2];
-      arrow(ctx, x1, y1, x2, y2 + 12, { color, dashed: e.dashed });
-    }
-    // Glowing packets continuously flowing along the edge.
-    if (pts.length >= 4) {
-      flowPackets(ctx, pts, t, {
-        count: e.flow ?? 1,
-        speed: 0.16 + (i % 3) * 0.05,
-        phase: i * 0.13,
-        color: e.dashed ? '165, 180, 203' : '148, 255, 235',
-      });
-    }
-    if (e.label) {
-      ctx.font = `600 21px ${T.mono}`;
-      ctx.fillStyle = T.dim;
-      ctx.textAlign = 'center';
-      ctx.fillText(e.label, (ax + bx) / 2, (ay + by) / 2 - 14);
-    }
-    ctx.restore();
-  });
-
-  // Nodes with pulsing halos.
-  s.nodes.forEach((n, i) => {
-    const { a, dy } = appear(t, i + 2, 0.5, 0.2, 0.55);
-    const { w, h } = sizeOf(n);
-    const cx = px(n);
-    const cy = py(n) + dy;
-    const x = cx - w / 2;
-    const y = cy - h / 2;
-    ctx.save();
-    ctx.globalAlpha = a;
-    const stroke =
-      n.tone === 'accent' ? T.accent : n.tone === 'warn' ? T.warn : n.tone === 'violet' ? T.violet : T.panelBorder;
-    const fill =
-      n.tone === 'accent'
-        ? 'rgba(94, 234, 212, 0.12)'
-        : n.tone === 'warn'
-          ? 'rgba(251, 191, 36, 0.10)'
-          : n.tone === 'violet'
-            ? 'rgba(167, 139, 250, 0.10)'
-            : T.panel;
-    panel(ctx, x, y, w, h, { fill, stroke, r: 14 });
-    if (n.tone === 'accent' || n.tone === 'warn') {
-      pulseRing(ctx, cx, cy, Math.max(w, h) / 2 - 8, t, i * 0.9,
-        n.tone === 'warn' ? '251, 191, 36' : '94, 234, 212');
-    }
-    ctx.font = `bold 24px ${T.font}`;
-    ctx.fillStyle = n.tone === 'warn' ? T.warn : n.tone === 'accent' ? T.accent : n.tone === 'violet' ? T.violet : T.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const lines = wrapPara(ctx, n.label, w - 30, `bold 24px ${T.font}`);
-    let ly = cy - (lines.length - 1) * 15;
-    for (const line of lines) {
-      ctx.fillText(line, cx, ly);
-      ly += 30;
-    }
-    ctx.textBaseline = 'alphabetic';
-    ctx.restore();
-  });
-
-  if (s.caption) {
-    const { a } = appear(t, s.nodes.length + 4, 1.5, 0, 0.6);
-    captionText(ctx, s.caption, M, areaY + areaH + 36, a);
-  }
+    },
+  };
 }
 
-/* -------------------------------- scene: code ------------------------------ */
-
-function renderCode(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'code' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const y = CONTENT_TOP + 70;
-  const lineH = 44;
-  const padX = 40;
-  const padY = 36;
-  const h = s.code.length * lineH + padY * 2 + 66;
-  const w = W - 2 * M;
-  const { a, dy } = appear(t, 2, 0.5, 0, 0.6);
-  ctx.save();
-  ctx.globalAlpha = a;
-  panel(ctx, M, y + dy, w, h, { fill: T.codeBg, stroke: 'rgba(94, 234, 212, 0.3)', r: 18 });
-  // Window dots.
-  ['#FF5F56', '#FFBD2E', '#27C93F'].forEach((c, i) => {
-    ctx.beginPath();
-    ctx.arc(M + 34 + i * 30, y + dy + 30, 8, 0, Math.PI * 2);
-    ctx.fillStyle = c;
-    ctx.fill();
-  });
-  const kw =
-    /\b(def|return|if|else|for|while|class|import|from|new|function|const|let|await|async|SELECT|FROM|WHERE|UPDATE|SET|INSERT|INTO|VALUES|DELETE|CREATE|INDEX|GROUP|ORDER|BY|JOIN|ON|LIMIT)\b/g;
-  s.code.forEach((line, i) => {
-    const la = appear(t, i + 3, 0.7, 0.14, 0.4);
-    ctx.save();
-    ctx.globalAlpha = a * la.a;
-    const ly = y + dy + padY + 44 + i * lineH;
-    ctx.font = `500 25px ${T.mono}`;
-    ctx.fillStyle = T.faint;
-    ctx.textAlign = 'right';
-    ctx.fillText(String(i + 1), M + padX + 34, ly);
-    ctx.textAlign = 'left';
-    ctx.fillStyle = T.dim;
-    let x = M + padX + 66;
-    const segments = line.split(/(\s+|[(),.:{}[\]=])/);
-    for (const seg of segments) {
-      if (!seg) continue;
-      kw.lastIndex = 0;
-      const isKw = kw.test(seg);
-      kw.lastIndex = 0;
-      ctx.fillStyle = isKw
-        ? T.accent
-        : /^\d+$/.test(seg)
-          ? T.warn
-          : seg.startsWith('"') || seg.startsWith("'")
-            ? '#C4B5FD'
-            : T.text;
-      ctx.fillText(seg, x, ly);
-      x += ctx.measureText(seg).width;
-    }
-    // Blinking caret on the last line (continuous motion).
-    if (i === s.code.length - 1 && Math.sin(t * 5.2) > -0.2) {
-      ctx.fillStyle = T.accent;
-      ctx.fillRect(x + 4, ly - 24, 13, 30);
-    }
-    ctx.restore();
-  });
-  ctx.restore();
-
-  if (s.caption) {
-    const { a: ca } = appear(t, s.code.length + 4, 1.2, 0, 0.6);
-    captionText(ctx, s.caption, M, y + dy + h + 46, ca);
-  }
-}
-
-/* -------------------------------- scene: stats ----------------------------- */
-
-function renderStats(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'stats' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const n = s.stats.length;
-  const gap = 36;
-  const cardW = (W - 2 * M - gap * (n - 1)) / n;
-  const y = CONTENT_TOP + 130;
-  const cardH = 260;
-  s.stats.forEach((st, i) => {
-    const { a, dy } = appear(t, i + 2, 0.55, 0.3, 0.6);
-    const x = M + i * (cardW + gap);
-    ctx.save();
-    ctx.globalAlpha = a;
-    // Breathing top accent.
-    const glow = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.3);
-    ctx.fillStyle = `rgba(94, 234, 212, ${(0.35 + 0.5 * glow).toFixed(2)})`;
-    roundRect(ctx, x + 30, y + dy - 5, cardW - 60, 5, 3);
-    ctx.fill();
-    panel(ctx, x, y + dy, cardW, cardH, { r: 20 });
-    let vSize = 64;
-    ctx.font = `bold ${vSize}px ${T.font}`;
-    while (ctx.measureText(st.value).width > cardW - 56 && vSize > 30) {
-      vSize -= 3;
-      ctx.font = `bold ${vSize}px ${T.font}`;
-    }
-    ctx.fillStyle = T.accent;
-    ctx.textAlign = 'center';
-    ctx.fillText(st.value, x + cardW / 2, y + dy + 118);
-    ctx.font = `500 25px ${T.font}`;
-    ctx.fillStyle = T.dim;
-    const lines = wrapPara(ctx, st.label, cardW - 44, `500 25px ${T.font}`);
-    let ly = y + dy + 170;
-    for (const line of lines.slice(0, 3)) {
-      ctx.fillText(line, x + cardW / 2, ly);
-      ly += 33;
-    }
-    ctx.restore();
-  });
-  if (s.caption) {
-    const { a } = appear(t, n + 3, 1.3, 0, 0.6);
-    captionText(ctx, s.caption, M, y + cardH + 84, a);
-  }
-}
-
-/* -------------------------------- scene: table ----------------------------- */
-
-function renderTable(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'table' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const cols = s.headers.length;
-  const tableW = W - 2 * M;
-  const colW = tableW / cols;
-  let y = CONTENT_TOP + 90;
-  const rowH = Math.min(74, Math.floor(640 / (s.rows.length + 1)));
-
-  // Header row.
-  const ha = appear(t, 2, 0.45, 0, 0.5);
-  ctx.save();
-  ctx.globalAlpha = ha.a;
-  ctx.fillStyle = 'rgba(94, 234, 212, 0.14)';
-  ctx.fillRect(M, y + ha.dy, tableW, rowH);
-  ctx.font = `bold 26px ${T.mono}`;
-  ctx.fillStyle = T.accent;
-  ctx.textAlign = 'left';
-  s.headers.forEach((hdr, i) => {
-    ctx.fillText(hdr.toUpperCase(), M + i * colW + 26, y + ha.dy + rowH - 24);
-  });
-  ctx.restore();
-  y += rowH;
-
-  const totalH = s.rows.length * rowH;
-  // A highlight bar sweeping down the rows, forever.
-  const sweepPos = ((t % (s.rows.length * 0.9 + 2)) / (s.rows.length * 0.9 + 2)) * (totalH + 80) - 40;
-  ctx.save();
-  ctx.globalAlpha = 0.5;
-  const sweepGrad = ctx.createLinearGradient(0, y + sweepPos - 30, 0, y + sweepPos + 30);
-  sweepGrad.addColorStop(0, 'rgba(94, 234, 212, 0)');
-  sweepGrad.addColorStop(0.5, 'rgba(94, 234, 212, 0.10)');
-  sweepGrad.addColorStop(1, 'rgba(94, 234, 212, 0)');
-  ctx.fillStyle = sweepGrad;
-  ctx.fillRect(M, y + sweepPos - 30, tableW, 60);
-  ctx.restore();
-
-  s.rows.forEach((row, ri) => {
-    const ra = appear(t, ri + 3, 0.6, 0.16, 0.45);
-    ctx.save();
-    ctx.globalAlpha = ra.a;
-    if (ri % 2 === 1) {
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.05)';
-      ctx.fillRect(M, y + ra.dy, tableW, rowH);
-    }
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(M, y + ra.dy + rowH);
-    ctx.lineTo(M + tableW, y + ra.dy + rowH);
-    ctx.stroke();
-    ctx.font = `500 25px ${T.font}`;
-    ctx.fillStyle = T.text;
-    ctx.textAlign = 'left';
-    row.forEach((cell, ci) => {
-      const maxW = colW - 40;
-      const lines = wrapPara(ctx, cell, maxW, `500 25px ${T.font}`);
-      let ly = y + ra.dy + rowH / 2 + (lines.length === 1 ? 10 : -((lines.length - 1) * 17) + 10);
-      const prevFill = ctx.fillStyle;
-      if (ci > 0) ctx.fillStyle = T.dim;
-      for (const line of lines.slice(0, 2)) {
-        ctx.fillText(line, M + ci * colW + 26, ly);
-        ly += 33;
-      }
-      ctx.fillStyle = prevFill;
-    });
-    ctx.restore();
-    y += rowH;
-  });
-
-  if (s.caption) {
-    const { a } = appear(t, s.rows.length + 4, 1.3, 0, 0.6);
-    captionText(ctx, s.caption, M, y + 58, a);
-  }
-}
-
-/* ------------------------------ scene: timeline ---------------------------- */
-
-function renderTimeline(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'timeline' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const x = M + 60;
-  const y0 = CONTENT_TOP + 120;
-  const step = Math.min(150, Math.floor(640 / s.items.length));
-  // Spine draws itself in, then a pulse of light travels down it forever.
-  const spine = appear(t, 2, 0.4, 0, 0.7);
-  const spineBottom = y0 + step * (s.items.length - 1) + 30;
-  ctx.save();
-  ctx.globalAlpha = spine.a;
-  ctx.strokeStyle = 'rgba(94, 234, 212, 0.5)';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x, y0 - 20);
-  ctx.lineTo(x, spineBottom);
-  ctx.stroke();
-  // Traveling light pulse.
-  const py = y0 - 20 + (((t * 140) % (spineBottom - y0 + 60)) + (spineBottom - y0 + 60)) % (spineBottom - y0 + 60);
-  const pg = ctx.createRadialGradient(x, py, 0, x, py, 22);
-  pg.addColorStop(0, 'rgba(148, 255, 235, 0.95)');
-  pg.addColorStop(1, 'rgba(94, 234, 212, 0)');
-  ctx.fillStyle = pg;
-  ctx.beginPath();
-  ctx.arc(x, py, 22, 0, Math.PI * 2);
+function drawCaption(ctx: Ctx, cap: Sprite, t: number, dur: number): void {
+  const a = appear(t / dur, 5, 0.04, 0.12, 0.10);
+  const dy = (1 - easeOut(a)) * 20;
+  ctx.globalAlpha = a * 0.95;
+  // caption bar backdrop
+  ctx.fillStyle = 'rgba(6,10,22,0.66)';
+  roundRect(ctx, MX - 18, BODY_BOTTOM + 8 + dy, CW + 36, cap.h + 26, 12);
   ctx.fill();
-  ctx.restore();
-
-  s.items.forEach((it, i) => {
-    const { a, dy } = appear(t, i + 3, 0.6, 0.4, 0.55);
-    const y = y0 + i * step + dy;
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.beginPath();
-    ctx.arc(x, y, 14, 0, Math.PI * 2);
-    ctx.fillStyle = T.bgBottom;
-    ctx.fill();
-    ctx.strokeStyle = T.accent;
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    pulseRing(ctx, x, y, 14, t, i * 1.1);
-    ctx.font = `bold 24px ${T.mono}`;
-    ctx.fillStyle = T.accent;
-    ctx.textAlign = 'left';
-    ctx.fillText(it.when.toUpperCase(), x + 44, y - 6);
-    ctx.font = `500 29px ${T.font}`;
-    ctx.fillStyle = T.text;
-    const lines = wrapPara(ctx, it.what, W - x - 140, `500 29px ${T.font}`);
-    let ly = y + 36;
-    for (const line of lines.slice(0, 2)) {
-      ctx.fillText(line, x + 44, ly);
-      ly += 37;
-    }
-    ctx.restore();
-  });
-}
-
-/* -------------------------------- scene: chart ----------------------------- */
-
-function renderChart(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'chart' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker, s.title);
-  const n = s.bars.length;
-  const areaX = M + 60;
-  const areaW = W - 2 * M - 120;
-  const areaY = CONTENT_TOP + 110;
-  const areaH = 430;
-  const max = Math.max(...s.bars.map((b) => b.value)) * 1.12 || 1;
-
-  // Baseline + gridlines that draw in.
-  const grow = easeOut(clamp01((t - 0.4) / 0.9));
-  ctx.save();
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+  ctx.strokeStyle = 'rgba(148,184,255,0.16)';
   ctx.lineWidth = 1;
-  ctx.font = `500 20px ${T.mono}`;
-  ctx.fillStyle = T.faint;
-  ctx.textAlign = 'right';
-  for (let g = 0; g <= 4; g++) {
-    const gy = areaY + areaH - (g / 4) * areaH * grow;
-    ctx.globalAlpha = 0.7;
-    ctx.beginPath();
-    ctx.moveTo(areaX, gy);
-    ctx.lineTo(areaX + areaW * grow, gy);
-    ctx.stroke();
-    if (grow > 0.6) {
-      ctx.globalAlpha = (grow - 0.6) / 0.4;
-      const val = (max * g) / 4;
-      ctx.fillText(s.unit ? `${Math.round(val)} ${s.unit}` : compact(val), areaX - 14, gy + 6);
-    }
-  }
-  ctx.restore();
-
-  const slot = areaW / n;
-  const barW = Math.min(120, slot * 0.55);
-  const pts: number[] = [];
-  s.bars.forEach((b, i) => {
-    const { a } = appear(t, i + 2, 0.5, 0.22, 0.6);
-    const x = areaX + slot * i + slot / 2;
-    const fullH = (b.value / max) * areaH;
-    const h = fullH * easeOut(clamp01((t - (0.6 + i * 0.18)) / 0.9));
-    const yTop = areaY + areaH - h;
-    ctx.save();
-    ctx.globalAlpha = a;
-    // Bar gradient (amber → teal).
-    const grad = ctx.createLinearGradient(0, areaY + areaH, 0, yTop);
-    grad.addColorStop(0, 'rgba(94, 234, 212, 0.85)');
-    grad.addColorStop(1, 'rgba(251, 191, 36, 0.95)');
-    ctx.fillStyle = grad;
-    roundRect(ctx, x - barW / 2, yTop, barW, h, 8);
-    ctx.fill();
-    // Glowing cap that breathes.
-    const capGlow = 0.5 + 0.5 * Math.sin(t * 3 + i);
-    ctx.fillStyle = `rgba(255, 255, 255, ${(0.25 + 0.45 * capGlow).toFixed(2)})`;
-    roundRect(ctx, x - barW / 2, yTop, barW, Math.min(8, h), 4);
-    ctx.fill();
-    // Value label counts up.
-    const shown = countUp(t, 0, b.value, 0.6 + i * 0.18, 1.1);
-    ctx.font = `bold 30px ${T.font}`;
-    ctx.fillStyle = T.text;
-    ctx.textAlign = 'center';
-    const label = s.unit ? `${Math.round(shown).toLocaleString('en-US')} ${s.unit}` : compact(shown);
-    ctx.fillText(label, x, yTop - 16);
-    // Category label.
-    ctx.font = `600 24px ${T.font}`;
-    ctx.fillStyle = T.dim;
-    const lines = wrapPara(ctx, b.label, slot - 16, `600 24px ${T.font}`);
-    let ly = areaY + areaH + 40;
-    for (const line of lines.slice(0, 2)) {
-      ctx.fillText(line, x, ly);
-      ly += 30;
-    }
-    if (b.note) {
-      ctx.font = `500 20px ${T.mono}`;
-      ctx.fillStyle = T.faint;
-      ctx.fillText(b.note, x, ly + 4);
-    }
-    pts.push(x, yTop);
-    ctx.restore();
-  });
-
-  // Trend line with a traveling glowing dot (continuous).
-  if (pts.length >= 4) {
-    ctx.save();
-    ctx.globalAlpha = easeOut(clamp01((t - 1.6) / 0.8)) * 0.8;
-    ctx.strokeStyle = 'rgba(167, 139, 250, 0.9)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([12, 9]);
-    ctx.lineDashOffset = marchDash(t);
-    ctx.beginPath();
-    ctx.moveTo(pts[0], pts[1]);
-    for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    flowPackets(ctx, pts, t, { count: 2, speed: 0.2, color: '216, 180, 254' });
-    ctx.restore();
-  }
-
-  if (s.caption) {
-    const { a } = appear(t, n + 4, 1.6, 0, 0.6);
-    captionText(ctx, s.caption, M, areaY + areaH + 120, a);
-  }
+  roundRect(ctx, MX - 18, BODY_BOTTOM + 8 + dy, CW + 36, cap.h + 26, 12);
+  ctx.stroke();
+  ctx.drawImage(cap.c, MX, BODY_BOTTOM + 20 + dy);
+  ctx.globalAlpha = 1;
 }
 
-/* -------------------------------- scene: drill ----------------------------- */
+function captionSprite(text: string): Sprite {
+  return textSprite('▸ ' + text, { font: F_CAP, color: T.dim, maxWidth: CW - 60, lineHeight: 38, pad: 2 });
+}
 
-function renderDrill(
-  ctx: SKRSContext2D,
-  s: Extract<SceneSpec, { kind: 'drill' }>,
-  t: number,
-): void {
-  head(ctx, t, s.kicker ?? 'interview drill', s.title);
-  const y = CONTENT_TOP + 80;
+// ---------------------------------------------------------------- chapter
+function buildChapter(part: string, title: string, contents: string[], dur: number): BuiltScene {
+  const ghost = textSprite(part, { font: `bold 380px ${T.font}`, color: 'rgba(148,184,255,0.075)', pad: 0 });
+  const kick = pillSprite(`ACT ${part}`, F_KICKER, T.accent, 'rgba(8,14,28,0.72)', T.accent);
+  const ts = fitTitle(title);
+  const cols = 2; const colW = CW / cols;
+  const numPillW = 96;
+  const rows = contents.map((c, i) => ({
+    pill: pillSprite(`${String(i + 1).padStart(2, '0')}`, `bold 26px ${T.mono}`, T.accent, T.accentSoft, T.accentMid),
+    text: textSprite(c, { font: `31px ${T.font}`, color: T.text, maxWidth: colW - numPillW - 60, lineHeight: 42, pad: 2 }),
+  }));
+  const chRowH = Math.max(70, ...rows.map((r) => r.text.h + 26));
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      // drifting ghost numeral
+      ctx.globalAlpha = 1;
+      ctx.drawImage(ghost.c, W - ghost.w - 60 + Math.sin(t * 0.55) * 30, 300 + Math.cos(t * 0.42) * 22);
+      drawSprite(ctx, kick, MX, 170, appear(p, 0, 0.04, 0.08));
+      const a2 = appear(p, 1, 0.04, 0.08);
+      drawSprite(ctx, ts, MX - 6, 250, a2);
+      const uw = Math.min(ts.w, 900) * easeOut(clamp01((p - 0.03) / 0.08));
+      ctx.fillStyle = T.accent; ctx.fillRect(MX, 250 + ts.h + 10, uw, 5);
+      // contents, two columns
+      const topY = 250 + ts.h + 60;
+      const rowH = Math.min(chRowH, (BODY_BOTTOM + 40 - topY) / Math.ceil(rows.length / cols));
+      // traveling highlight band
+      const totalH = Math.ceil(rows.length / cols) * rowH;
+      const bandY = topY + (easeInOut(clamp01((p - 0.15) / 0.75)) * (totalH + 120) - 60);
+      ctx.fillStyle = `rgba(94,234,212,${0.05 + lv.pump * 0.03})`;
+      ctx.fillRect(MX - 20, bandY, CW + 40, 84);
+      rows.forEach((r, i) => {
+        const col = i % cols; const row = Math.floor(i / cols);
+        const a = appear(p, i, 0.035, 0.10, 0.08);
+        const dy = (1 - easeOut(a)) * 30;
+        const x = MX + col * colW; const y = topY + row * rowH + dy;
+        ctx.globalAlpha = a;
+        ctx.drawImage(r.pill.c, x, y);
+        ctx.drawImage(r.text.c, x + r.pill.w + 22, y - 6);
+        ctx.globalAlpha = 1;
+      });
+    },
+  };
+}
 
-  // Question card.
-  const { a, dy } = appear(t, 1, 0.35, 0, 0.6);
-  ctx.save();
-  ctx.globalAlpha = a;
-  panel(ctx, M, y + dy, W - 2 * M, 140, {
-    fill: 'rgba(167, 139, 250, 0.08)',
-    stroke: 'rgba(167, 139, 250, 0.45)',
-    r: 18,
-  });
-  ctx.font = `bold 21px ${T.mono}`;
-  ctx.fillStyle = T.violet;
-  ctx.textAlign = 'left';
-  ctx.fillText('QUESTION', M + 34, y + dy + 42);
-  ctx.font = `bold 34px ${T.font}`;
-  ctx.fillStyle = T.text;
-  const qlines = wrapPara(ctx, s.question, W - 2 * M - 240, `bold 34px ${T.font}`);
-  let qy = y + dy + 88;
-  for (const line of qlines.slice(0, 2)) {
-    ctx.fillText(line, M + 34, qy);
-    qy += 42;
-  }
-  ctx.restore();
+// ---------------------------------------------------------------- quote
+function buildQuote(text: string, attrib: string, dur: number): BuiltScene {
+  const mark = textSprite('“', { font: `bold 200px ${T.font}`, color: T.accentSoft.replace('0.14', '0.35'), pad: 0 });
+  const ts = textSprite(text, { font: F_QUOTE, color: T.text, maxWidth: CW - 160, lineHeight: 100, align: 'center', pad: 8 });
+  const as = pillSprite(attrib.toUpperCase().slice(0, 90), `26px ${T.font}`, T.dim, 'rgba(8,14,28,0.6)', 'rgba(148,184,255,0.25)');
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      const zoom = 1 + p * 0.09;
+      const a = clamp01(t / 0.9) * clamp01((dur - t) / 0.9);
+      // drifting glow sweep behind the text
+      const gx = W * (0.5 + 0.38 * Math.sin(t * 0.9));
+      const gg = ctx.createRadialGradient(gx, 400, 0, gx, 400, 520);
+      gg.addColorStop(0, `rgba(94,234,212,${0.10 + lv.pump * 0.06})`);
+      gg.addColorStop(1, 'rgba(94,234,212,0)');
+      ctx.fillStyle = gg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = Math.min(1, a * 1.2);
+      ctx.drawImage(mark.c, MX + 60, 190);
+      ctx.globalAlpha = 1;
+      const w = ts.w * zoom; const h = ts.h * zoom;
+      ctx.globalAlpha = a;
+      ctx.drawImage(ts.c, W / 2 - w / 2, 400 - h / 2 + Math.sin(t * 0.8) * 6, w, h);
+      ctx.globalAlpha = 1;
+      // growing rule
+      const rw = 420 * easeOut(clamp01((p - 0.05) / 0.15));
+      ctx.fillStyle = T.accent;
+      ctx.fillRect(W / 2 - rw / 2, 400 + h / 2 + 40, rw, 4);
+      const aa = appear(p, 2, 0.05, 0.12, 0.10);
+      drawSprite(ctx, as, W / 2 - as.w / 2, 400 + h / 2 + 70, aa);
+      void lv;
+    },
+  };
+}
 
-  // Countdown ring on the right — a real interview clock, always animating.
-  const ringX = W - M - 96;
-  const ringY = y + 150;
-  const dur = s.dur;
-  const remain = clamp01(1 - (t - 1.2) / (dur - 2));
-  ctx.save();
-  ctx.translate(ringX, ringY);
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.arc(0, 0, 56, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = remain > 0.35 ? T.accent : T.warn;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.arc(0, 0, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * remain);
-  ctx.stroke();
-  ctx.font = `bold 26px ${T.mono}`;
-  ctx.fillStyle = T.text;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`${Math.max(0, Math.ceil(remain * 45))}s`, 0, 2);
-  ctx.textBaseline = 'alphabetic';
-  ctx.restore();
-
-  // Hints (staggered), then the answer panel slides up at ~45% through.
-  let hy = y + 220;
-  s.hints.forEach((hint, i) => {
-    const hi = appear(t, i + 3, 1.0 + i * 0.7, 0, 0.5);
-    ctx.save();
-    ctx.globalAlpha = hi.a;
-    ctx.font = `500 27px ${T.font}`;
-    ctx.fillStyle = T.dim;
-    ctx.textAlign = 'left';
-    ctx.fillStyle = T.violet;
-    ctx.fillText('▸', M + 6, hy + hi.dy);
-    ctx.fillStyle = T.dim;
-    ctx.fillText(hint, M + 40, hy + hi.dy);
-    ctx.restore();
-    hy += 46;
-  });
-
-  const ansP = easeOut(clamp01((t - dur * 0.45) / 0.9));
-  if (ansP > 0) {
-    const panelY = H - 318 + (1 - ansP) * 60;
-    ctx.save();
-    ctx.globalAlpha = ansP;
-    panel(ctx, M, panelY, W - 2 * M, 252, {
-      fill: 'rgba(94, 234, 212, 0.08)',
-      stroke: 'rgba(94, 234, 212, 0.45)',
-      r: 18,
+// ---------------------------------------------------------------- bullets
+function buildBullets(kicker: string, title: string, bullets: { text: string; sub?: string }[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title);
+  const cap = caption ? captionSprite(caption) : null;
+  const n = bullets.length;
+  const avail = BODY_BOTTOM - BODY_TOP - 6;
+  // Auto-fit: shrink fonts until all rows fit the available height.
+  let rows: { main: Sprite; sub: Sprite | null; panel: Sprite; h: number }[] = [];
+  let rowYs: number[] = [];
+  for (const mainSize of [33, 31, 29, 27]) {
+    const subSize = mainSize - 6;
+    const cand = bullets.map((b) => {
+      const main = textSprite(b.text, { font: `${mainSize}px ${T.font}`, color: T.text, maxWidth: CW - 180, lineHeight: mainSize + 11, pad: 2 });
+      const sub = b.sub ? textSprite(b.sub, { font: `${subSize}px ${T.font}`, color: T.dim, maxWidth: CW - 180, lineHeight: subSize + 9, pad: 2 }) : null;
+      const h = main.h + (sub ? sub.h + 6 : 0) + 30;
+      return { main, sub, h };
     });
-    ctx.font = `bold 21px ${T.mono}`;
-    ctx.fillStyle = T.accent;
-    ctx.textAlign = 'left';
-    ctx.fillText('INTERVIEWER PLAYBOOK', M + 34, panelY + 42);
-    let ay = panelY + 86;
-    s.answer.forEach((line, i) => {
-      const la = easeOut(clamp01((t - dur * 0.45 - i * 0.35) / 0.5));
+    const total = cand.reduce((x, r) => x + r.h, 0) + (n - 1) * 10;
+    if (total <= avail || mainSize === 27) {
+      rows = cand.map((r) => ({ ...r, panel: panelSprite({ w: CW, h: r.h, accent: T.accent }) }));
+      let y = BODY_TOP + Math.max(0, (avail - total) / 2);
+      rowYs = cand.map((r) => { const yy = y; y += r.h + 10; return yy; });
+      break;
+    }
+  }
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const firstY = rowYs[0]; const lastY = rowYs[rowYs.length - 1] + rows[rows.length - 1].h;
+      const totalH = lastY - firstY;
+      // traveling highlight: one full sweep across the scene
+      const sweep = easeInOut(clamp01((p - 0.12) / 0.76));
+      const bandY = firstY + sweep * (totalH + 60) - 30;
+      ctx.fillStyle = `rgba(94,234,212,${0.055 + lv.pump * 0.035})`;
+      ctx.fillRect(MX - 24, bandY, CW + 48, 120);
+      rows.forEach((r, i) => {
+        const a = appear(p, i, 0.07, 0.13, 0.06);
+        const dx = (1 - easeOut(a)) * -60;
+        const y = rowYs[i];
+        ctx.globalAlpha = a;
+        ctx.drawImage(r.panel.c, MX + dx, y);
+        // active-row glow: nearest row to the sweep band
+        const active = clamp01(1 - Math.abs(y + r.h / 2 - (bandY + 60)) / (r.h * 1.1));
+        if (active > 0.02) {
+          ctx.fillStyle = `rgba(94,234,212,${0.10 * active})`;
+          roundRect(ctx, MX + dx + 2, y + 2, CW - 4, r.h - 4, 16);
+          ctx.fill();
+        }
+        const ty = y + (r.h - (r.main.h + (r.sub ? r.sub.h + 6 : 0))) / 2;
+        ctx.drawImage(r.main.c, MX + 44 + dx, ty);
+        if (r.sub) ctx.drawImage(r.sub.c, MX + 44 + dx, ty + r.main.h + 6);
+        // index tag
+        ctx.fillStyle = `rgba(94,234,212,${0.35 + active * 0.65})`;
+        ctx.font = `bold 26px ${T.mono}`;
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(i + 1).padStart(2, '0'), MX + CW - 76 + dx, y + 16);
+        ctx.globalAlpha = 1;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- flow
+function buildFlow(kicker: string, title: string, steps: (string | { label: string; sub?: string })[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.gold);
+  const cap = caption ? captionSprite(caption) : null;
+  const labels = steps.map((s) => (typeof s === 'string' ? { label: s } : s));
+  const n = labels.length;
+  const gap = 46;
+  const nodeW = (CW - gap * (n - 1)) / n;
+  const nodeH = 216;
+  const nodes = labels.map((s) => {
+    const panel = panelSprite({ w: nodeW, h: nodeH, accent: T.gold });
+    const tx = textSprite(s.label, { font: `bold 28px ${T.font}`, color: T.text, maxWidth: nodeW - 56, lineHeight: 38, align: 'center', pad: 2 });
+    const sub = s.sub ? textSprite(s.sub, { font: F_SMALL, color: T.dim, maxWidth: nodeW - 56, lineHeight: 36, align: 'center', pad: 2 }) : null;
+    return { panel, tx, sub };
+  });
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const y = BODY_TOP + 78;
+      // connector spine with marching dashes
+      const lineA = easeOut(clamp01((p - 0.05) / 0.2));
       ctx.save();
-      ctx.globalAlpha = ansP * la;
-      ctx.font = `600 27px ${T.font}`;
-      ctx.fillStyle = T.text;
-      ctx.fillText(`✓  ${line}`, M + 34, ay + (1 - la) * 14);
+      ctx.globalAlpha = lineA;
+      ctx.strokeStyle = T.gold;
+      ctx.lineWidth = 5;
+      ctx.setLineDash([26, 20]);
+      ctx.lineDashOffset = -t * 90;
+      ctx.beginPath();
+      ctx.moveTo(MX, y + nodeH / 2);
+      ctx.lineTo(MX + CW * lineA, y + nodeH / 2);
+      ctx.stroke();
       ctx.restore();
-      ay += 42;
-    });
-    ctx.restore();
+      // traveling packets along the spine
+      for (let k = 0; k < n * 2; k++) {
+        const q = (t * 0.16 + k / (n * 2)) % 1;
+        const px = MX + q * CW * lineA;
+        const pr = 7 + lv.pump * 5;
+        ctx.fillStyle = 'rgba(251,191,36,0.25)';
+        ctx.beginPath(); ctx.arc(px, y + nodeH / 2, pr * 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FDE68A';
+        ctx.beginPath(); ctx.arc(px, y + nodeH / 2, pr, 0, Math.PI * 2); ctx.fill();
+      }
+      nodes.forEach((nd, i) => {
+        const e = appear(p, i, 0.08, 0.14, 0.08);
+        const sc = 0.6 + 0.4 * easeOutBack(e);
+        const x = MX + i * (nodeW + gap);
+        const w = nodeW * sc; const h = nodeH * sc;
+        const dx = x + (nodeW - w) / 2; const dy = y + (nodeH - h) / 2;
+        ctx.globalAlpha = e;
+        ctx.drawImage(nd.panel.c, dx, dy, w, h);
+        // step number
+        ctx.fillStyle = T.gold;
+        ctx.font = `bold 30px ${T.mono}`;
+        ctx.textBaseline = 'top';
+        ctx.fillText(`0${i + 1}`, dx + 24, dy + 14);
+        const th = nd.tx.h + (nd.sub ? nd.sub.h : 0);
+        const ty = dy + (h - th) / 2 + 8;
+        const tw = nd.tx.w * sc;
+        ctx.drawImage(nd.tx.c, dx + (w - tw) / 2, ty, tw, nd.tx.h * sc);
+        if (nd.sub) {
+          const sw = nd.sub.w * sc;
+          ctx.drawImage(nd.sub.c, dx + (w - sw) / 2, ty + nd.tx.h * sc, sw, nd.sub.h * sc);
+        }
+        ctx.globalAlpha = 1;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- compare
+function buildCompare(kicker: string, title: string, left: { head: string; items: string[] }, right: { head: string; items: string[] }, caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.violet);
+  const cap = caption ? captionSprite(caption) : null;
+  const pw = (CW - 120) / 2;
+  const ph = BODY_BOTTOM - BODY_TOP - 6;
+  const mkCol = (col: { head: string; items: string[] }, tone: string) => ({
+    panel: panelSprite({ w: pw, h: ph, accent: tone, accentW: 8 }),
+    head: textSprite(col.head, { font: `bold 36px ${T.font}`, color: tone, maxWidth: pw - 90, lineHeight: 48, pad: 2 }),
+    items: col.items.map((it) => textSprite('▸  ' + it, { font: `31px ${T.font}`, color: T.text, maxWidth: pw - 110, lineHeight: 44, pad: 2 })),
+  });
+  const L = mkCol(left, T.accent);
+  const R = mkCol(right, T.gold);
+  const vs = diamondSprite(120, 'rgba(167,139,250,0.16)', T.violet);
+  const vsT = textSprite('VS', { font: `bold 40px ${T.font}`, color: '#DDD6FE', pad: 2 });
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const drawCol = (c: typeof L, x: number, idx0: number) => {
+        const a = appear(p, idx0, 0.06, 0.12, 0.06);
+        const dy = (1 - easeOut(a)) * 40;
+        ctx.globalAlpha = a;
+        ctx.drawImage(c.panel.c, x, BODY_TOP + dy);
+        ctx.drawImage(c.head.c, x + 40, BODY_TOP + 26 + dy);
+        let iy = BODY_TOP + 26 + c.head.h + 18 + dy;
+        c.items.forEach((it, j) => {
+          const ia = appear(p, idx0 + 1 + j, 0.06, 0.12, 0.10);
+          ctx.globalAlpha = a * ia;
+          ctx.drawImage(it.c, x + 44, iy);
+          iy += it.h + 14;
+        });
+        ctx.globalAlpha = 1;
+      };
+      drawCol(L, MX, 0);
+      drawCol(R, MX + pw + 120, 1);
+      // rotating VS badge + pulsing divider
+      const cx = MX + pw + 60;
+      const cy = BODY_TOP + ph / 2;
+      ctx.save();
+      ctx.globalAlpha = appear(p, 2, 0.06, 0.12, 0.08);
+      ctx.strokeStyle = `rgba(167,139,250,${0.25 + lv.pump * 0.25})`;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([14, 14]);
+      ctx.lineDashOffset = t * 40;
+      ctx.beginPath(); ctx.moveTo(cx, BODY_TOP + 10); ctx.lineTo(cx, BODY_BOTTOM - 10); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.translate(cx, cy + Math.sin(t * 1.4) * 8);
+      ctx.rotate(t * 0.5);
+      ctx.globalAlpha = 0.95;
+      ctx.drawImage(vs.c, -60, -60);
+      ctx.restore();
+      ctx.save();
+      ctx.globalAlpha = appear(p, 2, 0.06, 0.12, 0.08);
+      ctx.drawImage(vsT.c, cx - vsT.w / 2, cy + Math.sin(t * 1.4) * 8 - vsT.h / 2);
+      ctx.restore();
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- table
+function buildTable(kicker: string, title: string, headers: string[], rows: string[][], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title);
+  const cap = caption ? captionSprite(caption) : null;
+  const weights = headers.length === 3 ? [0.44, 0.24, 0.32] : headers.map(() => 1 / headers.length);
+  const colX: number[] = [];
+  { let acc = 0; for (const w of weights) { colX.push(acc); acc += w; } }
+  const rowH = Math.min(104, (BODY_BOTTOM - BODY_TOP - 76) / rows.length);
+  const hPanel = panelSprite({ w: CW, h: 70, fill: 'rgba(94,234,212,0.08)', border: T.accentMid });
+  const hCells = headers.map((h) => textSprite(h.toUpperCase(), { font: `bold 28px ${T.font}`, color: T.accent, pad: 2 }));
+  const body = rows.map((r) => r.map((cell, j) => textSprite(cell, {
+    font: j === 0 ? `bold 31px ${T.font}` : `30px ${T.font}`,
+    color: j === 0 ? T.text : (j === 1 && headers.length === 3 ? T.gold : T.dim),
+    maxWidth: weights[j] * CW - 70, lineHeight: 40, pad: 2,
+  })));
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const a0 = appear(p, 0, 0.05, 0.10, 0.04);
+      ctx.globalAlpha = a0;
+      ctx.drawImage(hPanel.c, MX, BODY_TOP);
+      hCells.forEach((hc, j) => ctx.drawImage(hc.c, MX + colX[j] * CW + 30, BODY_TOP + (70 - hc.h) / 2));
+      ctx.globalAlpha = 1;
+      // looping row highlight (sweeps the table continuously)
+      const loopP = (t / Math.max(dur * 0.9, 1)) % 1;
+      const bandY = BODY_TOP + 76 + loopP * (rows.length * rowH + 40) - 20;
+      ctx.fillStyle = `rgba(94,234,212,${0.05 + lv.pump * 0.03})`;
+      ctx.fillRect(MX - 16, bandY, CW + 32, rowH);
+      rows.forEach((_, i) => {
+        const a = appear(p, i, 0.05, 0.10, 0.08);
+        const dx = (1 - easeOut(a)) * -40;
+        const y = BODY_TOP + 76 + i * rowH;
+        ctx.globalAlpha = a;
+        if (i % 2 === 0) {
+          ctx.fillStyle = 'rgba(148,184,255,0.045)';
+          ctx.fillRect(MX + dx, y, CW, rowH - 6);
+        }
+        ctx.strokeStyle = 'rgba(148,184,255,0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(MX + dx, y + rowH - 6); ctx.lineTo(MX + dx + CW, y + rowH - 6); ctx.stroke();
+        body[i].forEach((cell, j) => {
+          ctx.drawImage(cell.c, MX + colX[j] * CW + 30 + dx, y + (rowH - 6 - cell.h) / 2);
+        });
+        ctx.globalAlpha = 1;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- stats (with count-up)
+function parseCountUp(value: string): { num: number; suffix: string; decimals: number } | null {
+  const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return null;
+  return { num: Number(m[1]), suffix: m[2], decimals: (m[1].split('.')[1] ?? '').length };
+}
+
+function buildStats(kicker: string, title: string, stats: { value: string; label: string }[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.gold);
+  const cap = caption ? captionSprite(caption) : null;
+  const n = stats.length;
+  const gap = 36;
+  const cardW = (CW - gap * (n - 1)) / n;
+  const cardH = 330;
+  const cards = stats.map((s) => ({
+    panel: panelSprite({ w: cardW, h: cardH, accent: T.gold }),
+    label: textSprite(s.label, { font: `30px ${T.font}`, color: T.dim, maxWidth: cardW - 70, lineHeight: 42, align: 'center', pad: 2 }),
+    up: parseCountUp(s.value),
+    raw: s.value,
+  }));
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const y = BODY_TOP + 60;
+      cards.forEach((cd, i) => {
+        const a = appear(p, i, 0.07, 0.13, 0.06);
+        const dy = (1 - easeOut(a)) * 50;
+        const x = MX + i * (cardW + gap);
+        ctx.globalAlpha = a;
+        ctx.drawImage(cd.panel.c, x, y + dy);
+        // sequenced glow: each card lights up in turn, looping
+        const seq = ((t / dur) * n * 1.5 + (n - i)) % n;
+        const glow = clamp01(1 - Math.abs(seq - 0.5) * 1.6);
+        if (glow > 0.02) {
+          ctx.fillStyle = `rgba(251,191,36,${0.10 * glow})`;
+          roundRect(ctx, x + 2, y + dy + 2, cardW - 4, cardH - 4, 16);
+          ctx.fill();
+        }
+        // count-up value, redrawn per frame
+        let text = cd.raw;
+        if (cd.up) {
+          const q = easeOut(clamp01((p - 0.08 - i * 0.05) / 0.35));
+          text = (cd.up.num * q).toFixed(cd.up.decimals) + cd.up.suffix;
+        }
+        ctx.fillStyle = T.gold;
+        ctx.font = `bold ${cd.raw.length > 6 ? 64 : 84}px ${T.font}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(text, x + cardW / 2, y + dy + 52);
+        ctx.textAlign = 'left';
+        ctx.drawImage(cd.label.c, x + (cardW - cd.label.w) / 2, y + dy + 190);
+        // animated top sweep
+        const sx = x + ((t * 200 + i * 300) % (cardW + 200)) - 100;
+        ctx.fillStyle = `rgba(251,191,36,${0.25 + lv.pump * 0.3})`;
+        ctx.fillRect(sx, y + dy + 6, 90, 5);
+        ctx.globalAlpha = 1;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- diagram (animated packets)
+interface EdgeGeom { x1: number; y1: number; x2: number; y2: number; label?: Sprite }
+function anchor(cx: number, cy: number, w: number, h: number, tx: number, ty: number): [number, number] {
+  const dx = tx - cx; const dy = ty - cy;
+  if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return [cx, cy];
+  const len = Math.hypot(dx, dy);
+  const nx = dx / len; const ny = dy / len;
+  const t = Math.min(Math.abs(nx) > 1e-6 ? w / 2 / Math.abs(nx) : 1e9, Math.abs(ny) > 1e-6 ? h / 2 / Math.abs(ny) : 1e9);
+  return [cx + nx * t, cy + ny * t];
+}
+
+const TONE = { accent: T.accent, warn: T.gold, violet: T.violet, plain: 'rgba(148,184,255,0.35)' } as const;
+
+function buildDiagram(kicker: string, title: string, nodes: DiagNode[], edges: { from: string; to: string; label?: string; dashed?: boolean }[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title);
+  const cap = caption ? captionSprite(caption) : null;
+  const SX = MX; const SY = BODY_TOP + 16; const SW = CW; const SH = BODY_BOTTOM - SY;
+  const built = nodes.map((nd) => {
+    const cx = SX + nd.x * SW; const cy = SY + nd.y * SH;
+    const floating = nd.w <= 0;
+    const w = floating ? 0 : nd.w; const h = floating ? 0 : nd.h;
+    const tone = TONE[nd.tone ?? 'plain'];
+    const label = textSprite(nd.label, { font: `bold 28px ${T.font}`, color: nd.tone === 'plain' ? T.text : tone, maxWidth: Math.max(w - 80, 260), lineHeight: 37, align: 'center', pad: 4 });
+    const panel = floating ? null : panelSprite({ w, h, accent: nd.tone === 'plain' ? undefined : tone });
+    return { nd, cx, cy, w, h, tone, label, panel, floating };
+  });
+  const byId = new Map(built.map((b) => [b.nd.id, b]));
+  const geoms: (EdgeGeom & { dashed?: boolean })[] = edges.map((e) => {
+    const A = byId.get(e.from)!; const B = byId.get(e.to)!;
+    const [x1, y1] = anchor(A.cx, A.cy, Math.max(A.w, 80), Math.max(A.h, 60), B.cx, B.cy);
+    const [x2, y2] = anchor(B.cx, B.cy, Math.max(B.w, 80), Math.max(B.h, 60), A.cx, A.cy);
+    return { x1, y1, x2, y2, label: e.label ? pillSprite(e.label, `24px ${T.mono}`, T.dim, 'rgba(6,10,22,0.85)', 'rgba(148,184,255,0.25)') : undefined, dashed: e.dashed };
+  });
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      // edges (draw-on + marching dashes + packets)
+      geoms.forEach((g, i) => {
+        const grow = easeOut(clamp01((p - 0.10 - i * 0.02) / 0.25));
+        if (grow <= 0) return;
+        const ex = g.x1 + (g.x2 - g.x1) * grow;
+        const ey = g.y1 + (g.y2 - g.y1) * grow;
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = g.dashed ? 'rgba(148,184,255,0.55)' : T.accent;
+        ctx.lineWidth = g.dashed ? 3 : 4;
+        ctx.setLineDash(g.dashed ? [12, 12] : [30, 18]);
+        ctx.lineDashOffset = -t * (g.dashed ? 40 : 80);
+        ctx.beginPath(); ctx.moveTo(g.x1, g.y1); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.restore();
+        // arrow head
+        if (grow > 0.95) {
+          const ang = Math.atan2(g.y2 - g.y1, g.x2 - g.x1);
+          ctx.save();
+          ctx.translate(g.x2, g.y2); ctx.rotate(ang);
+          ctx.fillStyle = g.dashed ? 'rgba(148,184,255,0.8)' : T.accent;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-16, -8); ctx.lineTo(-16, 8); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        // flowing packets (2 per edge)
+        for (let k = 0; k < 2; k++) {
+          const q = (t * 0.45 + i * 0.23 + k * 0.5) % 1;
+          if (q > grow) continue;
+          const px = g.x1 + (g.x2 - g.x1) * q;
+          const py = g.y1 + (g.y2 - g.y1) * q;
+          const pr = 7.5 + lv.pump * 5;
+          ctx.fillStyle = 'rgba(94,234,212,0.28)';
+          ctx.beginPath(); ctx.arc(px, py, pr * 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#A7F3D0';
+          ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        }
+        if (g.label && grow > 0.9) {
+          const mx = (g.x1 + g.x2) / 2; const my = (g.y1 + g.y2) / 2;
+          ctx.drawImage(g.label.c, mx - g.label.w / 2, my - g.label.h - 12 + Math.sin(t * 2 + i) * 3);
+        }
+      });
+      // nodes pop in with stagger; accent nodes breathe with the music
+      built.forEach((b, i) => {
+        const e = appear(p, i, 0.05, 0.12, 0.05);
+        if (e <= 0) return;
+        const sc = 0.5 + 0.5 * easeOutBack(e);
+        ctx.globalAlpha = e;
+        if (!b.floating && b.panel) {
+          const w = b.w * sc; const h = b.h * sc;
+          const x = b.cx - w / 2; const y = b.cy - h / 2;
+          if (b.nd.tone && b.nd.tone !== 'plain') {
+            ctx.fillStyle = b.tone === T.accent ? `rgba(94,234,212,${0.10 + lv.pump * 0.14})` : `rgba(251,191,36,${0.10 + lv.pump * 0.14})`;
+            roundRect(ctx, x - 8, y - 8, w + 16, h + 16, 22);
+            ctx.fill();
+          }
+          ctx.drawImage(b.panel.c, x, y, w, h);
+          const fit = Math.min(1, (b.w - 56) / b.label.w, (b.h - 26) / b.label.h);
+          const lw = b.label.w * sc * fit; const lh = b.label.h * sc * fit;
+          ctx.drawImage(b.label.c, b.cx - lw / 2, b.cy - lh / 2, lw, lh);
+        } else {
+          const s = 0.7 + 0.3 * e;
+          ctx.drawImage(b.label.c, b.cx - (b.label.w * s) / 2, b.cy - (b.label.h * s) / 2, b.label.w * s, b.label.h * s);
+        }
+        ctx.globalAlpha = 1;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- code (typewriter)
+function buildCode(kicker: string, title: string, code: string[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.accent);
+  const cap = caption ? captionSprite(caption) : null;
+  const padTop = 76;
+  const lineH = Math.min(44, (BODY_BOTTOM - BODY_TOP - padTop - 26) / code.length);
+  const panel = panelSprite({ w: CW, h: code.length * lineH + padTop + 26, fill: T.codeBg });
+  const totalChars = code.reduce((s, l) => s + l.length, 0);
+  // keyword tinting: pre-split each line into segments (keyword vs plain)
+  const KW = new Set(['def', 'return', 'if', 'else', 'for', 'in', 'not', 'class', 'self', 'len', 'if', 'while', 'import', 'from', 'True', 'False', 'None']);
+  const segs = code.map((line) => {
+    const out: { text: string; color: string }[] = [];
+    const parts = line.split(/(\s+|[():=+\-*/.,<>[\]{}])/g).filter((x) => x !== '');
+    for (const part of parts) {
+      if (KW.has(part)) out.push({ text: part, color: T.violet });
+      else if (/^\d+$/.test(part)) out.push({ text: part, color: T.gold });
+      else if (part.startsWith('#') || part.startsWith('//')) out.push({ text: part, color: T.faint });
+      else if (/^[A-Z_]+$/.test(part) && part.length > 1) out.push({ text: part, color: T.accent });
+      else out.push({ text: part, color: '#DCE6FA' });
+    }
+    return out;
+  });
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const a = appear(p, 0, 0.05, 0.12, 0.03);
+      const dy = (1 - easeOut(a)) * 40;
+      const py = BODY_TOP + dy;
+      ctx.globalAlpha = a;
+      ctx.drawImage(panel.c, MX, py);
+      // traffic lights + filename
+      const dots: [string, number][] = [['#F87171', 0], ['#FBBF24', 1], ['#34D399', 2]];
+      for (const [col, i] of dots) {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(MX + 44 + i * 34, py + 40, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = T.faint;
+      ctx.font = `26px ${T.mono}`;
+      ctx.textBaseline = 'top';
+      ctx.fillText(kicker.toLowerCase().replace(/[^a-z]+/g, '_') + '.py', MX + 160, py + 26);
+      ctx.strokeStyle = 'rgba(148,184,255,0.14)';
+      ctx.beginPath(); ctx.moveTo(MX + 20, py + 66); ctx.lineTo(MX + CW - 20, py + 66); ctx.stroke();
+      // typewriter: chars revealed over the middle 70% of the scene
+      const shown = Math.floor(easeInOut(clamp01((p - 0.10) / 0.70)) * totalChars);
+      let budget = shown;
+      let caretX = MX + 100; let caretY = py + padTop; let caretSet = false;
+      code.forEach((line, li) => {
+        const y = py + padTop + li * lineH;
+        // line number
+        ctx.fillStyle = 'rgba(94,107,140,0.6)';
+        ctx.font = `26px ${T.mono}`;
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(li + 1).padStart(2, ' '), MX + 36, y + 4);
+        ctx.font = F_CODE;
+        let x = MX + 100;
+        const take = Math.max(0, Math.min(budget, line.length));
+        budget -= take;
+        let rem = take;
+        const commented = line.trimStart().startsWith('#');
+        for (const sg of segs[li]) {
+          if (rem <= 0) break;
+          const tk = sg.text.slice(0, rem);
+          ctx.fillStyle = commented ? T.faint : sg.color;
+          ctx.fillText(tk, x, y);
+          x += ctx.measureText(tk).width;
+          rem -= tk.length;
+        }
+        if (!caretSet && budget <= 0) { caretX = x; caretY = y; caretSet = true; }
+      });
+      // blinking caret
+      if (Math.floor(t * 2.4) % 2 === 0 && p < 0.92) {
+        ctx.fillStyle = T.accent;
+        ctx.fillRect(caretX + 4, caretY + 2, 16, 34);
+      }
+      // scanline sweep
+      const sy = py + ((t * 120) % (panel.h - 40)) + 20;
+      ctx.fillStyle = `rgba(94,234,212,${0.04 + lv.pump * 0.03})`;
+      ctx.fillRect(MX + 8, sy, CW - 16, 26);
+      ctx.globalAlpha = 1;
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- timeline
+function buildTimelineScene(kicker: string, title: string, items: { when: string; what: string }[], dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.accent);
+  const rows = items.map((it) => ({
+    when: pillSprite(it.when, `bold 28px ${T.font}`, T.accent, T.accentSoft, T.accentMid),
+    what: textSprite(it.what, { font: F_BODY, color: T.text, maxWidth: CW - 560, lineHeight: 48, pad: 2 }),
+  }));
+  const rowH = Math.min(150, (BODY_BOTTOM - BODY_TOP) / items.length);
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const railX = MX + 24;
+      // rail grows with progress
+      const railH = (items.length * rowH - 20) * easeOut(clamp01(p / 0.25));
+      ctx.strokeStyle = 'rgba(94,234,212,0.35)';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(railX, BODY_TOP); ctx.lineTo(railX, BODY_TOP + railH); ctx.stroke();
+      // traveling progress orb
+      const oy = BODY_TOP + easeInOut(clamp01((p - 0.1) / 0.8)) * (items.length * rowH - 20);
+      const or_ = 10 + lv.pump * 8;
+      ctx.fillStyle = 'rgba(94,234,212,0.25)';
+      ctx.beginPath(); ctx.arc(railX, oy, or_ * 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#A7F3D0';
+      ctx.beginPath(); ctx.arc(railX, oy, or_, 0, Math.PI * 2); ctx.fill();
+      rows.forEach((r, i) => {
+        const a = appear(p, i, 0.08, 0.14, 0.08);
+        const dx = (1 - easeOut(a)) * -50;
+        const y = BODY_TOP + i * rowH;
+        ctx.globalAlpha = a;
+        // node dot (lights when the orb passes)
+        const lit = clamp01(1 - Math.abs(y + 30 - oy) / 90);
+        ctx.fillStyle = lit > 0.5 ? T.accent : 'rgba(94,234,212,0.4)';
+        ctx.beginPath(); ctx.arc(railX, y + 30, 8 + lit * 5, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(r.when.c, MX + 70 + dx, y);
+        ctx.drawImage(r.what.c, MX + 70 + r.when.w + 30 + dx, y - 4);
+        ctx.globalAlpha = 1;
+      });
+    },
+  };
+}
+
+// ---------------------------------------------------------------- metric
+function buildMetric(kicker: string, title: string, big: string, points: string[], caption: string | undefined, dur: number): BuiltScene {
+  const head = buildHeader(kicker, title, T.gold);
+  const cap = caption ? captionSprite(caption) : null;
+  const bigS = textSprite(big, { font: `bold 200px ${T.font}`, color: T.gold, pad: 8 });
+  const pts = points.map((pt) => textSprite('▸  ' + pt, { font: `32px ${T.font}`, color: T.text, maxWidth: CW - bigS.w - 220, lineHeight: 46, pad: 2 }));
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      head.draw(ctx, t, lv, dur);
+      const a = appear(p, 0, 0.05, 0.12, 0.05);
+      const bx = MX + 40; const by = BODY_TOP + 60;
+      // expanding rings behind the number (looping)
+      for (let k = 0; k < 3; k++) {
+        const q = ((t * 0.35 + k / 3) % 1);
+        ctx.strokeStyle = `rgba(251,191,36,${0.30 * (1 - q)})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(bx + bigS.w / 2, by + bigS.h / 2, 60 + q * 300, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const sc = 0.7 + 0.3 * easeOutBack(a);
+      ctx.globalAlpha = a;
+      const w = bigS.w * sc; const h = bigS.h * sc;
+      ctx.drawImage(bigS.c, bx + (bigS.w - w) / 2, by + Math.sin(t * 1.2) * 6, w, h);
+      ctx.globalAlpha = 1;
+      let iy = BODY_TOP + 60;
+      pts.forEach((pt, i) => {
+        const ia = appear(p, i + 1, 0.07, 0.13, 0.10);
+        const dx = (1 - easeOut(ia)) * -40;
+        ctx.globalAlpha = ia;
+        ctx.drawImage(pt.c, MX + bigS.w + 160 + dx, iy);
+        ctx.globalAlpha = 1;
+        iy += pt.h + 26;
+      });
+      if (cap) drawCaption(ctx, cap, t, dur);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- close
+function buildClose(title: string, lines: string[], dur: number): BuiltScene {
+  const kick = pillSprite('THE ULTIMATE MASTERCLASS · COMPLETE', F_KICKER, T.accent, 'rgba(8,14,28,0.72)', T.accent);
+  const ts = textSprite(title, { font: `bold 76px ${T.font}`, color: T.text, maxWidth: CW - 100, lineHeight: 104, align: 'center', pad: 8 });
+  const ls = lines.map((l) => textSprite(l, { font: `31px ${T.font}`, color: T.dim, maxWidth: CW - 200, lineHeight: 46, align: 'center', pad: 2 }));
+  return {
+    dur,
+    draw(ctx, t, lv) {
+      const p = t / dur;
+      // breathing rings
+      for (let k = 0; k < 4; k++) {
+        const q = ((t * 0.25 + k / 4) % 1);
+        ctx.strokeStyle = `rgba(94,234,212,${0.22 * (1 - q)})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2 - 40, 120 + q * 520, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const zoom = 1 + p * 0.03;
+      drawSprite(ctx, kick, W / 2 - kick.w / 2, 250, appear(p, 0, 0.05, 0.12));
+      const a = appear(p, 1, 0.05, 0.12, 0.04);
+      ctx.globalAlpha = a;
+      const w = ts.w * zoom; const h = ts.h * zoom;
+      ctx.drawImage(ts.c, W / 2 - w / 2, 360 - h / 2 + 60, w, h);
+      ctx.globalAlpha = 1;
+      let y = 360 + h / 2 + 110;
+      ls.forEach((l, i) => {
+        drawSprite(ctx, l, W / 2 - l.w / 2, y, appear(p, i + 2, 0.05, 0.12, 0.08));
+        y += l.h + 22;
+      });
+      void lv;
+    },
+  };
+}
+
+// ---------------------------------------------------------------- dispatch
+export function buildScene(spec: SceneSpec, _actIdx: number, durOverride?: number): BuiltScene {
+  void _actIdx;
+  const d = (x: SceneSpec): number => durOverride ?? (x as { dur: number }).dur;
+  switch (spec.kind) {
+    case 'chapter': return buildChapter(spec.part, spec.title, spec.contents, d(spec));
+    case 'quote': return buildQuote(spec.text, spec.attrib, d(spec));
+    case 'bullets': return buildBullets(spec.kicker, spec.title, spec.bullets, spec.caption, d(spec));
+    case 'flow': return buildFlow(spec.kicker, spec.title, spec.steps, spec.caption, d(spec));
+    case 'compare': return buildCompare(spec.kicker, spec.title, spec.left, spec.right, spec.caption, d(spec));
+    case 'table': return buildTable(spec.kicker, spec.title, spec.headers, spec.rows, spec.caption, d(spec));
+    case 'stats': return buildStats(spec.kicker, spec.title, spec.stats, spec.caption, d(spec));
+    case 'diagram': return buildDiagram(spec.kicker, spec.title, spec.nodes, spec.edges, spec.caption, d(spec));
+    case 'code': return buildCode(spec.kicker, spec.title, spec.code, spec.caption, d(spec));
+    case 'timeline': return buildTimelineScene(spec.kicker, spec.title, spec.items, d(spec));
+    case 'metric': return buildMetric(spec.kicker, spec.title, spec.big, spec.points, spec.caption, d(spec));
+    case 'close': return buildClose(spec.title, spec.lines, d(spec));
   }
 }
-
-/* -------------------------------- assembly --------------------------------- */
-
-export function drawScene(ctx: SKRSContext2D, s: SceneSpec, t: number): void {
-  ctx.drawImage(background(), 0, 0);
-  motionLayer(ctx, t);
-  ctx.save();
-  switch (s.kind) {
-    case 'chapter': renderChapter(ctx, s, t); break;
-    case 'quote': renderQuote(ctx, s, t); break;
-    case 'bullets': renderBullets(ctx, s, t); break;
-    case 'flow': renderFlow(ctx, s, t); break;
-    case 'compare': renderCompare(ctx, s, t); break;
-    case 'diagram': renderDiagram(ctx, s, t); break;
-    case 'code': renderCode(ctx, s, t); break;
-    case 'stats': renderStats(ctx, s, t); break;
-    case 'table': renderTable(ctx, s, t); break;
-    case 'timeline': renderTimeline(ctx, s, t); break;
-    case 'chart': renderChart(ctx, s, t); break;
-    case 'drill': renderDrill(ctx, s, t); break;
-  }
-  ctx.restore();
-}
-
-/** Offscreen canvases reused for crossfade compositing. */
-export const fadeBuffers = {
-  a: new Canvas(W, H),
-  b: new Canvas(W, H),
-};
-
-export function chapterLabel(chapter: Chapter): string {
-  return `CH ${String(chapter.id).padStart(2, '0')} · ${chapter.name.toUpperCase()}`;
-}
-
-export { chrome, easeInOut };

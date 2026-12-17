@@ -1,40 +1,34 @@
-import { GlobalFonts, type SKRSContext2D } from '@napi-rs/canvas';
+import { GlobalFonts } from '@napi-rs/canvas';
 
-/**
- * Cinematic dark theme — the open-design video-hyperframes signature:
- * deep space navy + a single neon accent, extended with amber/violet
- * secondaries for data-heavy scenes.
- */
+/** Ultimate Masterclass design system — cinematic dark + neon teal + gold. */
 export const T = {
   bgTop: '#070B16',
-  bgBottom: '#0E1526',
-  panel: 'rgba(148, 163, 184, 0.06)',
-  panelBorder: 'rgba(148, 163, 184, 0.20)',
-  text: '#F8FAFC',
-  dim: '#A5B4CB',
-  faint: '#64748B',
+  bgMid: '#0B1226',
+  bgBottom: '#101A36',
+  panel: 'rgba(148, 184, 255, 0.055)',
+  panelBorder: 'rgba(148, 184, 255, 0.20)',
+  text: '#F4F7FF',
+  dim: '#A9B6D3',
+  faint: '#5E6B8C',
   accent: '#5EEAD4',
-  accentDim: 'rgba(94, 234, 212, 0.14)',
-  amber: '#FBBF24',
-  amberDim: 'rgba(251, 191, 36, 0.14)',
+  accentSoft: 'rgba(94, 234, 212, 0.14)',
+  accentMid: 'rgba(94, 234, 212, 0.45)',
+  gold: '#FBBF24',
+  goldSoft: 'rgba(251, 191, 36, 0.14)',
   violet: '#A78BFA',
-  violetDim: 'rgba(167, 139, 250, 0.14)',
+  violetSoft: 'rgba(167, 139, 250, 0.12)',
   danger: '#F87171',
-  warn: '#FBBF24',
-  codeBg: '#0A0F1E',
+  codeBg: 'rgba(4, 8, 18, 0.72)',
   font: '"DejaVu Sans", sans-serif',
   mono: '"DejaVu Sans Mono", monospace',
-  serif: '"DejaVu Serif", serif',
 } as const;
 
 export const W = 1920;
 export const H = 1080;
 export const FPS = 30;
-export const M = 72; // left/right margin
-export const CONTENT_TOP = 250;
+export const SR = 48000; // soundtrack sample rate
 
 const FONT_DIR = '/usr/share/fonts/truetype/dejavu';
-
 let registered = false;
 export function registerFonts(): void {
   if (registered) return;
@@ -42,73 +36,54 @@ export function registerFonts(): void {
   GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSans-Bold.ttf`, 'DejaVu Sans', { weight: 'bold' });
   GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSansMono.ttf`, 'DejaVu Sans Mono');
   GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSansMono-Bold.ttf`, 'DejaVu Sans Mono', { weight: 'bold' });
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSerif.ttf`, 'DejaVu Serif');
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSerif-Bold.ttf`, 'DejaVu Serif', { weight: 'bold' });
   registered = true;
 }
 
-/* ---------------------------------- math ---------------------------------- */
-
-export function easeOut(x: number): number {
-  return 1 - Math.pow(1 - x, 3);
+/** Deterministic RNG (mulberry32). */
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-export function easeOutQuint(x: number): number {
-  return 1 - Math.pow(1 - x, 5);
-}
-
+export const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
+export const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+export function easeOut(x: number): number { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); }
 export function easeInOut(x: number): number {
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const t = clamp01(x);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
-
-/** Gentle overshoot for springy entrances. */
 export function easeOutBack(x: number): number {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  const t = clamp01(x); const c = 1.70158;
+  return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+}
+/** Smooth pulse 0..1 from a phase. */
+export function pulse(phase: number): number { return 0.5 - 0.5 * Math.cos(phase * Math.PI * 2); }
+
+/** Staggered entrance: delay per index, each entrance `span` long (fractions of `window`). */
+export function appear(t: number, i: number, step = 0.09, span = 0.16, start = 0.02): number {
+  return easeOut((t - start - i * step) / span);
 }
 
-export function clamp01(x: number): number {
-  return x < 0 ? 0 : x > 1 ? 1 : x;
-}
-
-export function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * t;
-}
-
-/** Deterministic pseudo-random in [0, 1) from an integer seed. */
-export function rnd(i: number): number {
-  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
-}
-
-/* ---------------------------------- text ---------------------------------- */
+export type Ctx = import('@napi-rs/canvas').SKRSContext2D;
 
 const wrapCache = new Map<string, string[]>();
-
-/** Word-wrap helper with memoization (called every frame during reveals). */
-export function wrapText(
-  ctx: SKRSContext2D,
-  text: string,
-  maxWidth: number,
-  font: string,
-): string[] {
-  const key = `${font} ${maxWidth} ${text}`;
+export function wrapText(ctx: Ctx, text: string, maxWidth: number, font: string): string[] {
+  const key = `${font}|${maxWidth}|${text}`;
   const hit = wrapCache.get(key);
   if (hit) return hit;
-  ctx.save();
-  ctx.font = font;
+  ctx.save(); ctx.font = font;
   const words = text.split(' ');
   const lines: string[] = [];
   let line = '';
   for (const w of words) {
     const trial = line ? `${line} ${w}` : w;
-    if (ctx.measureText(trial).width <= maxWidth || !line) {
-      line = trial;
-    } else {
-      lines.push(line);
-      line = w;
-    }
+    if (ctx.measureText(trial).width <= maxWidth || !line) line = trial;
+    else { lines.push(line); line = w; }
   }
   if (line) lines.push(line);
   ctx.restore();
@@ -116,46 +91,18 @@ export function wrapText(
   return lines;
 }
 
-/* -------------------------------- animation ------------------------------- */
-
-/**
- * Staggered entrance progress for element `i`.
- * Returns alpha 0..1 and a small upward slide in px.
- */
-export function appear(
-  t: number,
-  i: number,
-  start = 0.35,
-  stagger = 0.32,
-  dur = 0.55,
-): { a: number; dy: number } {
-  const local = clamp01((t - (start + i * stagger)) / dur);
-  const e = easeOut(local);
-  return { a: e, dy: (1 - e) * 26 };
+export function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number): void {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
 }
 
-/** Fade-out factor for the last `d` seconds of a scene. */
-export function exitFade(t: number, dur: number, d = 0.45): number {
-  if (t <= dur - d) return 1;
-  return 1 - clamp01((t - (dur - d)) / d);
-}
-
-/** 0..1 phase of a periodic light sweep (period seconds). */
-export function sweepPhase(t: number, period = 6, offset = 0): number {
-  return ((t + offset) % period) / period;
-}
-
-/** Value that counts up with an ease-out over `dur` seconds. */
-export function countUp(t: number, from: number, to: number, start = 0.4, dur = 1.2): number {
-  const p = easeOutQuint(clamp01((t - start) / dur));
-  return from + (to - from) * p;
-}
-
-/** Formats a large number compactly: 1234567 → 1.23M. */
-export function compact(n: number): string {
-  const abs = Math.abs(n);
-  if (abs >= 1e9) return `${(n / 1e9).toFixed(abs >= 1e10 ? 0 : 2)}B`;
-  if (abs >= 1e6) return `${(n / 1e6).toFixed(abs >= 1e7 ? 0 : 2)}M`;
-  if (abs >= 1e4) return `${(n / 1e3).toFixed(1)}K`;
-  return String(Math.round(n));
+/** Format seconds as M:SS. */
+export function fmtTime(s: number): string {
+  const m = Math.floor(s / 60); const ss = Math.floor(s % 60);
+  return `${m}:${ss.toString().padStart(2, '0')}`;
 }

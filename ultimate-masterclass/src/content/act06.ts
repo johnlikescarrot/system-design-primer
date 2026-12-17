@@ -1,0 +1,145 @@
+import type { Act } from '../types.js';
+
+/** ACT 06 — Caching & Asynchronism: speed through memory and time. */
+export const act06: Act = {
+  id: 6,
+  slug: 'caching-async',
+  name: 'Caching & Asynchronism',
+  kicker: 'ACT 06 / SPEED & TIME',
+  energy: 0.8,
+  roots: [-2, 0, 3, -5],
+  filename: 'ultimate-act-06-caching-async.mp4',
+  scenes: [
+    {
+      kind: 'chapter', part: '06', title: 'Caching & Asynchronism',
+      contents: [
+        'Why cache: hit-ratio math', 'Cache layers, client to disk',
+        'Redis & Memcached', 'Query-level vs object-level',
+        'Cache-aside in flow and code', 'Write-through vs write-behind',
+        'Refresh-ahead & invalidation', 'Stampedes: TTL, jitter, single-flight',
+        'Message queue workflow', 'Picking a broker', 'Backpressure drain math',
+        'When NOT to go async',
+      ],
+      dur: 17,
+    },
+    {
+      kind: 'metric', kicker: 'Caching', title: 'Faster pages, lighter databases — by the numbers',
+      big: '95%+', points: [
+        'Backend reads ≈ total reads × (1 − hit ratio) — at 95% hits, the DB sees 1 in 20',
+        'Cache the COST you can safely avoid: hot reads, slow joins, rendered pages',
+        'Measure hit ratio, miss cost, and byte hit ratio — per key prefix',
+        'Size for the HOT SET, not the whole database',
+      ],
+      caption: 'A cache is a performance bet with a correctness bill: every entry needs an invalidation story.',
+      dur: 21,
+    },
+    {
+      kind: 'flow', kicker: 'Caching', title: 'Where you can put a cache',
+      steps: ['Browser', 'CDN / edge', 'Reverse proxy', 'App / ORM', 'DB buffer pool'],
+      caption: 'Each layer trades freshness for speed. Name the layer AND its invalidation path — "we cache it" is not a design.',
+      dur: 17,
+    },
+    {
+      kind: 'bullets', kicker: 'Caching', title: 'In-memory stores between app and data',
+      bullets: [
+        { text: 'Memcached: dead-simple, multithreaded, pure cache', sub: 'Strings only · LRU eviction · no persistence, no replicas — rebuild from source' },
+        { text: 'Redis: data structures + persistence + pub/sub + Lua', sub: 'Hashes, sorted sets, streams · RDB/AOF · Sentinel/Cluster for HA' },
+        { text: 'Both need: eviction policy, TTL discipline, hot-key plan, memory headroom', sub: 'Keys, pointers, fragmentation, and replicas all eat RAM beyond raw values' },
+        { text: 'Never rely on eviction for business deletion', sub: 'A user deletion must propagate — waiting for random eviction is not a policy' },
+      ],
+      dur: 22,
+    },
+    {
+      kind: 'compare', kicker: 'Caching', title: 'Caching at the query level vs the object level',
+      left: { head: 'Query-level', items: ['Cache whole result sets by SQL', 'Easy to add, huge invalidation blast radius', 'One row change kills MANY entries'] },
+      right: { head: 'Object-level', items: ['Cache versioned entities by ID', 'Surgical invalidation, reusable parts', 'Assembly cost: N objects per page'] },
+      caption: 'Query cache for compound pages; object cache for reusable truth. Most systems end up with both.',
+      dur: 19,
+    },
+    {
+      kind: 'flow', kicker: 'Pattern', title: 'Cache-aside (lazy loading): the default pattern',
+      steps: ['Read cache', 'HIT? serve', 'MISS? read DB', 'Fill cache + TTL'],
+      caption: 'Writes update the DB then INVALIDATE. Beware the fill race: a slow reader can repopulate stale data after invalidation.',
+      dur: 19,
+    },
+    {
+      kind: 'code', kicker: 'Pattern', title: 'Cache-aside in code',
+      code: [
+        'def get_user(user_id):',
+        '    user = cache.get(f"user:{user_id}")',
+        '    if user: return user          # HIT',
+        '    user = db.query(User, user_id) # MISS',
+        '    cache.set(f"user:{user_id}",',
+        '              user, ttl=300)',
+        '    return user',
+        '',
+        'def update_user(user_id, fields):',
+        '    db.update(User, user_id, fields)',
+        '    cache.delete(f"user:{user_id}")',
+      ],
+      caption: 'Read-through fills on miss; write path invalidates. Versions or a change stream close the stale-fill race.',
+      dur: 24,
+    },
+    {
+      kind: 'compare', kicker: 'Pattern', title: 'Write-through vs write-behind',
+      left: { head: 'Write-through', items: ['Writes go to cache AND store together', 'Cache always warm; reads never miss fresh data', 'Every write pays full latency'] },
+      right: { head: 'Write-behind', items: ['ACK after cache; flush to store later', 'Blazing writes — with a loss window', 'Needs durable log + ordering + replay design'] },
+      caption: 'Through = safe and slow. Behind = fast and risky. Refresh-ahead refills hot keys BEFORE expiry to hide misses.',
+      dur: 20,
+    },
+    {
+      kind: 'bullets', kicker: 'Caching', title: 'Stampedes, TTLs, and the invalidation problem',
+      bullets: [
+        { text: 'Stampede: one hot expiry × 10k requests = 10k recomputes at once', sub: 'Single-flight coalescing: one filler, everyone else waits on the result' },
+        { text: 'TTL jitter spreads expiries; stale-while-revalidate serves old + refreshes', sub: 'Only where stale responses are contractually acceptable' },
+        { text: 'TTL bounds RESIDENCE, not correctness — old values can refill', sub: 'Versions, invalidation events, or a change stream for hard guarantees' },
+        { text: 'Cache outage plan: shed load, serve safe-stale, or degrade — bounded', sub: 'Unbounded fallback to the DB turns a cache outage into a DB outage' },
+      ],
+      dur: 23,
+    },
+    {
+      kind: 'flow', kicker: 'Messaging', title: 'Message queue workflow: decouple time, not responsibility',
+      steps: ['Producer accepts', 'Durable queue', 'Worker leases job', 'ACK or redeliver'],
+      caption: 'At-least-once delivery means CONSUMERS MUST BE IDEMPOTENT. Poison messages need retries + a dead-letter queue WITH an owner.',
+      dur: 20,
+    },
+    {
+      kind: 'table', kicker: 'Messaging', title: 'Pick your broker carefully',
+      headers: ['Broker', 'Model', 'Strengths'],
+      rows: [
+        ['RabbitMQ', 'Smart broker, dumb consumer', 'Routing, AMQP, per-message ACK'],
+        ['Kafka', 'Durable partitioned log', 'Replay, streams, huge throughput'],
+        ['SQS / managed', 'Hosted queue', 'No ops; visibility timeouts, DLQ'],
+        ['Redis Streams', 'In-memory log', 'Simple, fast, same box as cache'],
+      ],
+      caption: 'Ordering holds WITHIN a partition/key — never assume global order. Event time ≠ processing time; plan for late data.',
+      dur: 21,
+    },
+    {
+      kind: 'metric', kicker: 'Backpressure', title: 'An unbounded queue is deferred failure',
+      big: '120s', points: [
+        '60,000 queued jobs · workers 2,000/s · arrivals 1,500/s',
+        'Spare capacity 500/s → drain takes 120 s, not 30',
+        'If λ > μ, the backlog grows WITHOUT BOUND — the queue hides it, briefly',
+        'Bound queues + concurrency + deadlines; retry with backoff, jitter, budgets',
+      ],
+      caption: 'Monitor OLDEST message age, not just depth. Shed, prioritize, or discard obsolete work — explicitly.',
+      dur: 22,
+    },
+    {
+      kind: 'bullets', kicker: 'Messaging', title: 'When NOT to go async',
+      bullets: [
+        { text: 'The request needs the answer NOW — queueing adds latency, not magic', sub: 'Interactive reads, payments auth: synchronous with tight deadlines' },
+        { text: 'Strict global ordering across keys — partitions fight you', sub: 'Single-key order is easy; cross-key order is a distributed protocol' },
+        { text: 'Exactly-once dreams: scope every guarantee to a system boundary', sub: 'Idempotent consumers + dedupe keys beat "exactly once" slogans' },
+        { text: 'Ops cost: lag, DLQs, replays, schema versions — budget for all of it', sub: 'Async moves complexity in time; it never deletes it' },
+      ],
+      dur: 21,
+    },
+    {
+      kind: 'quote', dur: 10,
+      text: 'There are only two hard things in computer science: cache invalidation and naming things.',
+      attrib: 'Phil Karlton — the invalidation half is this entire act',
+    },
+  ],
+};
