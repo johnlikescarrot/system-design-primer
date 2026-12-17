@@ -16,7 +16,8 @@
     "release:stage": "tsx src/stage-release.ts",
     "typecheck": "tsc --noEmit",
     "preview": "tsx src/serve.ts",
-    "inventory:videos": "tsx scripts/inventory-videos.ts"
+    "inventory:videos": "tsx scripts/inventory-videos.ts",
+    "inventory:tracked-videos": "tsx src/inventory-videos.ts"
   },
   "dependencies": {
     "@ffmpeg-installer/linux-x64": "4.1.0",

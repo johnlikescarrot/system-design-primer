@@ -84,3 +84,20 @@ and companion assets. Bigger files are not inherently higher quality.
 The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
+
+## Repository video inventory
+
+Run `npm run inventory:tracked-videos` from this directory to regenerate
+[`output/video-inventory.json`](output/video-inventory.json). It probes and
+hashes each tracked MP4 in the checkout, ordered by file size. This is a
+technical inventory, **not** a content review: it cannot establish what a
+video teaches, whether motion occurs every second, or whether music plays
+throughout. GitHub release assets are not in the tracked-file inventory; the
+published masterclass linked above is a distinct 243,451,055-byte asset.
+
+The released masterclass currently uses sparse variable-frame-rate holds and
+narration without a continuous music bed. This inventory does not redesign or
+replace it. A new release would require an actual content review, new motion
+and appropriately licensed music, a full render, and fresh checks of audio,
+visuals, captions, chapters, checksums and browser playback. Increasing file
+size alone does not improve visual or audio quality.
