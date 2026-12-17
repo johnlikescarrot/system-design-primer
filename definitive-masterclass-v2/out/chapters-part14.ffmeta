@@ -1,0 +1,76 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Production Depth II: Evolution, Correctness, Regions & Cost
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=13933
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Evolve safely, stay correct, pay knowingly
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13933
+END=31933
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Expand, migrate, contract — in that order
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=31933
+END=48500
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Backfills are production jobs, safely
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48500
+END=64700
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — The outbox makes database + message atomic
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=64700
+END=82567
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Exactly-once is a property you build, not buy
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=82567
+END=99333
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — 2PC vs sagas: block everyone, or compensate
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=99333
+END=115467
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Choreographed saga: order, pay, reserve, notify
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=115467
+END=131667
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Quorum arithmetic guards every decision
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=131667
+END=148033
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Terms, leaders, and why wall clocks lie
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=148033
+END=164133
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Active-active vs active-passive
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=164133
+END=181433
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Cost engineering is design, not accounting
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=181433
+END=193533
+title=PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Migrations are a product feature.

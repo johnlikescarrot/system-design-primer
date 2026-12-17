@@ -540,7 +540,9 @@ function renderCode(
 ): void {
   head(ctx, t, s.kicker, s.title);
   const y = CONTENT_TOP + 70;
-  const lineH = 44;
+  // Long listings tighten up so the caption never collides with the footer.
+  const lineH = s.code.length > 9 ? 36 : 44;
+  const codeFont = s.code.length > 9 ? 23 : 25;
   const padX = 40;
   const padY = 36;
   const h = s.code.length * lineH + padY * 2 + (s.caption ? 60 : 0);
@@ -565,9 +567,9 @@ function renderCode(
     const ly = y + dy + padY + 44 + i * lineH;
     if (highlightIndex(ENV.globalT, 1.4, s.code.length) === i) {
       ctx.fillStyle = 'rgba(94, 234, 212, 0.10)';
-      ctx.fillRect(M + padX + 52, ly - 32, w - padX - 90, 40);
+      ctx.fillRect(M + padX + 52, ly - lineH + 8, w - padX - 90, lineH + 4);
     }
-    ctx.font = `500 25px ${T.mono}`;
+    ctx.font = `500 ${codeFont}px ${T.mono}`;
     ctx.fillStyle = T.faint;
     ctx.textAlign = 'right';
     ctx.fillText(String(i + 1), M + padX + 34, ly);

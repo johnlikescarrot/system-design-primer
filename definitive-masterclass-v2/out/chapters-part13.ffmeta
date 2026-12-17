@@ -1,0 +1,82 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Production Depth I: Estimates, Tails, Security & Abuse
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=15967
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Estimates, tails, and abuse resistance
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=15967
+END=33767
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Little's law sizes your concurrency
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=33767
+END=47333
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Spend the budget where users feel it
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=47333
+END=63767
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Fan-out multiplies your worst case
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=63767
+END=79733
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Retry storms and load shedding
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=79733
+END=95200
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — A circuit breaker has three states
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95200
+END=111833
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Backpressure is a contract, end to end
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=111833
+END=128700
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Authentication happens once, authorization everywhere
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=128700
+END=144467
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Opaque sessions vs bearer tokens
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=144467
+END=159667
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Design for the hostile client
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=159667
+END=176200
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Name the threat, the control, the cost
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=176200
+END=192567
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Privacy by design is an architecture input
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=192567
+END=205100
+title=PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Hope is not a capacity plan.

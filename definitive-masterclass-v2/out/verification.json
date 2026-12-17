@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-17T16:34:58.094Z",
+  "generatedAt": "2026-12-17T16:53:36.130Z",
   "files": [
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-09-networking-apis-a.mp4",
-      "bytes": 58497926,
-      "durationSeconds": 161.27,
+      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-13-production-depth-1.mp4",
+      "bytes": 70341644,
+      "durationSeconds": 205.1,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "4838"
+        "frames": "6153"
       },
       "audio": {
         "codec": "aac",
@@ -19,106 +19,20 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 160,
+        "secondsSampled": 204,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 25,
-        "minMAD": 0.98,
-        "medianMAD": 4.129,
-        "meanMAD": 4.312
+        "nearStaticSeconds": 42,
+        "minMAD": 0.908,
+        "medianMAD": 4.063,
+        "meanMAD": 4.429
       },
       "audioCheck": {
-        "windowsOf10s": 16,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.3,
-        "medianWindowDb": -18.8
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
-    },
-    {
-      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-10-networking-apis-b.mp4",
-      "bytes": 70546368,
-      "durationSeconds": 212.8,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "6384"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 212,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 46,
-        "minMAD": 1.078,
-        "medianMAD": 3.677,
-        "meanMAD": 4.212
-      },
-      "audioCheck": {
-        "windowsOf10s": 21,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.6,
-        "medianWindowDb": -18.8
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
-    },
-    {
-      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-11-interview-playbook-a.mp4",
-      "bytes": 81067368,
-      "durationSeconds": 222.57,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "6677"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 222,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 39,
-        "minMAD": 1.172,
-        "medianMAD": 4.155,
-        "meanMAD": 4.273
-      },
-      "audioCheck": {
-        "windowsOf10s": 22,
+        "windowsOf10s": 20,
         "silentWindows": 0,
         "silentWindowIndexes": [],
         "minWindowDb": -19.4,
-        "medianWindowDb": -18.9
+        "medianWindowDb": -18.6
       },
       "checks": {
         "is1080p": true,
@@ -131,15 +45,15 @@
       "passed": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-12-interview-playbook-b.mp4",
-      "bytes": 79412306,
-      "durationSeconds": 270.43,
+      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-14-production-depth-2.mp4",
+      "bytes": 67713353,
+      "durationSeconds": 193.53,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "8113"
+        "frames": "5806"
       },
       "audio": {
         "codec": "aac",
@@ -148,19 +62,148 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 269,
+        "secondsSampled": 193,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 59,
-        "minMAD": 0.807,
-        "medianMAD": 3.52,
-        "meanMAD": 4.138
+        "nearStaticSeconds": 43,
+        "minMAD": 1.025,
+        "medianMAD": 3.905,
+        "meanMAD": 4.396
       },
       "audioCheck": {
-        "windowsOf10s": 27,
+        "windowsOf10s": 19,
         "silentWindows": 0,
         "silentWindowIndexes": [],
-        "minWindowDb": -19.6,
+        "minWindowDb": -19,
+        "medianWindowDb": -18.7
+      },
+      "checks": {
+        "is1080p": true,
+        "is30fps": true,
+        "hasStereoAAC": true,
+        "hasSubtitles": true,
+        "zeroStaticSeconds": true,
+        "noSilentAudioWindows": true
+      },
+      "passed": true
+    },
+    {
+      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-15-extended-cases-1.mp4",
+      "bytes": 47835435,
+      "durationSeconds": 137.1,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": "4113"
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000"
+      },
+      "subtitleStreams": 1,
+      "motion": {
+        "secondsSampled": 136,
+        "staticSeconds": 0,
+        "staticSecondNumbersFirst20": [],
+        "nearStaticSeconds": 26,
+        "minMAD": 1.025,
+        "medianMAD": 4.105,
+        "meanMAD": 4.358
+      },
+      "audioCheck": {
+        "windowsOf10s": 13,
+        "silentWindows": 0,
+        "silentWindowIndexes": [],
+        "minWindowDb": -19.9,
+        "medianWindowDb": -18.7
+      },
+      "checks": {
+        "is1080p": true,
+        "is30fps": true,
+        "hasStereoAAC": true,
+        "hasSubtitles": true,
+        "zeroStaticSeconds": true,
+        "noSilentAudioWindows": true
+      },
+      "passed": true
+    },
+    {
+      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-16-interview-lab.mp4",
+      "bytes": 72060173,
+      "durationSeconds": 199.57,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": "5987"
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000"
+      },
+      "subtitleStreams": 1,
+      "motion": {
+        "secondsSampled": 199,
+        "staticSeconds": 0,
+        "staticSecondNumbersFirst20": [],
+        "nearStaticSeconds": 36,
+        "minMAD": 1.066,
+        "medianMAD": 3.962,
+        "meanMAD": 4.388
+      },
+      "audioCheck": {
+        "windowsOf10s": 19,
+        "silentWindows": 0,
+        "silentWindowIndexes": [],
+        "minWindowDb": -19.5,
+        "medianWindowDb": -18.7
+      },
+      "checks": {
+        "is1080p": true,
+        "is30fps": true,
+        "hasStereoAAC": true,
+        "hasSubtitles": true,
+        "zeroStaticSeconds": true,
+        "noSilentAudioWindows": true
+      },
+      "passed": true
+    },
+    {
+      "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-07-caching-async-a.mp4",
+      "bytes": 61125606,
+      "durationSeconds": 188.73,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": "5662"
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRate": "48000"
+      },
+      "subtitleStreams": 1,
+      "motion": {
+        "secondsSampled": 188,
+        "staticSeconds": 0,
+        "staticSecondNumbersFirst20": [],
+        "nearStaticSeconds": 56,
+        "minMAD": 1.11,
+        "medianMAD": 3.606,
+        "meanMAD": 3.991
+      },
+      "audioCheck": {
+        "windowsOf10s": 18,
+        "silentWindows": 0,
+        "silentWindowIndexes": [],
+        "minWindowDb": -19.4,
         "medianWindowDb": -18.8
       },
       "checks": {

@@ -12,6 +12,10 @@ import { part09 } from './content/part09.js';
 import { part10 } from './content/part10.js';
 import { part11 } from './content/part11.js';
 import { part12 } from './content/part12.js';
+import { part13 } from './content/part13.js';
+import { part14 } from './content/part14.js';
+import { part15 } from './content/part15.js';
+import { part16 } from './content/part16.js';
 
 /**
  * The Definitive Edition curriculum — 16 parts in the finished film:
@@ -23,17 +27,18 @@ import { part12 } from './content/part12.js';
  *   adapted with per-scene narration by `src/adapt-content.ts` and
  *   split into half-parts so each rendered MP4 stays under Git's
  *   100 MB limit at CRF 18.
- * - Parts 13–16 (added in follow-up PRs): new material closing the gaps
- *   found in AUDIT.md — production depth (estimation drills, security/
- *   privacy/abuse, observability/SLOs, migrations, consensus/clocks/
- *   idempotency/sagas, multi-region, cost), extended case studies
- *   (chat/notifications, media, payments, search/recs, collaboration,
- *   location/dispatch, ads/experimentation), and the timed
- *   mock-interview lab with object-oriented rapid-fire.
+ * - Parts 13–16: new material closing the gaps found in AUDIT.md —
+ *   production depth (estimation drills, tails/queues, security/
+ *   privacy/abuse, circuit breakers; migrations, outbox/idempotency/
+ *   sagas, consensus/quorums/clocks, multi-region, cost), extended
+ *   case studies (chat/notifications, media, payments, search;
+ *   recommendations, collaboration, location/dispatch, ads), and the
+ *   timed mock-interview lab with object-oriented rapid-fire.
  */
 export const PARTS: Part[] = [
   part01, part02, part03, part04, part05, part06,
   part07, part08, part09, part10, part11, part12,
+  part13, part14, part15, part16,
 ];
 
 export { trailer };
