@@ -73,6 +73,22 @@ npx tsx src/curriculum.ts                                                 # scen
 repository blob. `out/manifest.json` records the file size, SHA-256, probe data and the
 per-second motion report of whatever build you produce.
 
+## Companion material
+
+The build also emits, from the same curriculum the film renders:
+
+- `out/study-guide.md` — one section per scene: what to say out loud, and the source.
+- `out/source-coverage.json` — chapters, durations and every Primer path cited.
+- `out/transcript.md` — the caption text in order with timestamps.
+- `out/captions.en.srt` / `.vtt` — the embedded subtitle track as files.
+- `out/manifest.json` — size, SHA-256, probe data, motion report and the full scene index.
+
+## Publishing
+
+`scripts/publish.sh` uploads the rendered master to the release first (largest asset
+first), then the sidecars, using `--clobber` so the public URL keeps serving
+`system-design-masterclass.mp4`.
+
 ## Verification
 
 `npm run verify` checks the shipped MP4 and writes `out/verification.json`:
