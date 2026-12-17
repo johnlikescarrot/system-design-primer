@@ -12,6 +12,8 @@ SHA-256: `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`.
 
 No claim of covering every possible system or guaranteeing interview success is made.
 
+> **Release/source distinction:** The linked v1 film is the already-published artifact and has no music. This branch adds an unreleased TypeScript/OpenDesign motion-and-score revision to the authoring source. Until the revised course is rendered, fully verified, and uploaded, the release URL still serves v1; its existing size, checksum, and validation reports do not describe this source revision.
+
 ## Stack
 
 - TypeScript: curriculum, composition generation, narration orchestration, capture, encoding, verification, preview.

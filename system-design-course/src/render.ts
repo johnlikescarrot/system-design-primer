@@ -7,19 +7,21 @@ import { browserOptions } from './browser.js';
 import { buildCourse } from './build.js';
 import { loadChapters } from './curriculum.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
+import { writeAmbientScore } from './audio.js';
 import { ROOT,FFMPEG,FFPROBE,exists,run,main } from './util.js';
 import type { TimedScene } from './types.js';
-import { AMBIENT_SOURCE, AMBIENT_MIX } from './soundtrack.js';
+export const MOTION_CADENCE_SECONDS=.5;
 export function frameSchedule(scenes:TimedScene[],duration:number,continuous=false):number[]{
  if(!Number.isFinite(duration)||duration<=0)throw new Error('duration must be positive and finite');
- // Full-rate capture preserves continuously moving timeline indicators.
+ // Full-rate capture is available for high-motion review; default still samples every half second.
  if(continuous)return Array.from({length:Math.ceil(duration*24)},(_,i)=>i/24);
  const values=new Set<number>();
  const add=(t:number)=>values.add(Math.max(0,Math.min(Math.round(t*24),Math.round(duration*24)-1)));
+ for(let i=0;i<Math.ceil(duration/MOTION_CADENCE_SECONDS);i++)add(i*MOTION_CADENCE_SECONDS);
  for(const s of scenes){for(let f=0;f<=27;f++)add(s.start+f/24);for(const q of s.sentences)add(s.start+q.start+.04);add(s.start+s.duration-1/24);}
  add(duration-1/24);return [...values].sort((a,b)=>a-b).map(f=>f/24);
 }
-export const RENDER_PROFILE='sparse-v6-medium';
+export const RENDER_PROFILE='animated-2fps-score-v1';
 export const normalizationHash=(chapterHashes:string[],duration:number)=>createHash('sha256').update(JSON.stringify([chapterHashes,duration,'limited-bt709-crf18-v1'])).digest('hex');
 const continuous=process.argv.includes('--continuous-motion'),music=process.argv.includes('--soundtrack');
 const follow=process.argv.includes('--follow'),only=process.argv.find(x=>x.startsWith('--chapter='))?.split('=')[1];
@@ -83,14 +85,15 @@ export async function renderCourse(){
   await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-map','0:v:0','-an','-vf','scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','18','-bf','0','-tune','stillimage','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-enc_time_base','1:24','-fps_mode','vfr','-video_track_timescale','24000','-t',course.duration.toFixed(8),'-movflags','+faststart',normalized]);
   await writeFile(normalizedMeta,JSON.stringify({hash:normalizedHash},null,2)+'\n');
  }else console.log('Normalized BT.709 video cached.');
- const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4');
- console.log('Muxing narration with AAC headroom, captions, and chapters…');
- // One continuous synthesized source; normalize narration before mixing.
- const audioInput=music?['-f','lavfi','-i',AMBIENT_SOURCE]:[];
- const audioMap=music?['-filter_complex',AMBIENT_MIX,'-map','[a]']:['-map','1:a:0','-af','loudnorm=I=-16:TP=-3.5:LRA=11'];
- await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),...audioInput,'-map','0:v:0',...audioMap,'-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','64k','-ac','1','-ar','24000','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
+ const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4'),score=resolve('.cache/audio/ambient-score.wav');
+ if(music&&!await exists(score))await writeAmbientScore(score);
+ console.log('Muxing narration, optional continuous original ambient score, captions, and chapters…');
+ const audioInput=music?['-stream_loop','-1','-i',score]:[];
+ const audioMap=music?['-filter_complex','[1:a]volume=1.0[narration];[2:a]volume=0.20[score];[narration][score]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-16:TP=-3.5:LRA=11[mix]','-map','[mix]']:['-map','1:a:0','-af','loudnorm=I=-16:TP=-3.5:LRA=11'];
+ const metadataInput=music?'3':'2',captionInput=music?'4':'3';
+ await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),...audioInput,'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0',...audioMap,'-map',`${captionInput}:0`,'-map_metadata',metadataInput,'-map_chapters',metadataInput,'-c:v','copy','-c:a','aac','-b:a',music?'96k':'64k','-ac','1','-ar','24000','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
  await rename(temporary,destination);
- await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,continuousMotion:continuous,staticHolds:continuous?'None: full 24 fps capture':'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:64,targetIntegratedLufs:-16,limiterTruePeakDb:-3.5,soundtrack:music?'original synthesized ambient bed':'none'},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
+ await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript capture of OpenDesign HyperFrames compositions',motionSampleCadenceSeconds:continuous?1/24:MOTION_CADENCE_SECONDS,continuousMotion:continuous,staticHolds:continuous?'None: 24 fps capture':'Variable-frame-rate holds are limited to half-second motion samples plus denser entrance and narration cues',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:music?96:64,targetIntegratedLufs:-16,limiterTruePeakDb:-3.5,continuousOriginalAmbientScore:music,scoreLoopSeconds:music?64:0,scorePreMixGainDb:music?-13.98:null},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
  console.log(`FINAL MP4 READY: ${destination} (${((await stat(destination)).size/1e6).toFixed(2)} MB)`);
 }
 async function seek(page:any,t:number){await page.evaluate(async(time:number)=>{const w=window as any;w.__player.pause();w.__player.seek(time);w.__courseSeek(time);},t);}

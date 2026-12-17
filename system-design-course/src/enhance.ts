@@ -12,7 +12,7 @@ export const FILTER = [
   "[base][beacon]overlay=x='mod(t*90\\,W+w)-w':y='H-h-8':shortest=1,format=yuv420p[v]",
   '[0:a:0]aresample=48000,aformat=channel_layouts=stereo,volume=0.90[voice]',
   '[2:a:0]aformat=channel_layouts=stereo[music]',
-  '[voice][music]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.90:level=0:latency=1[a]',
+  '[voice][music]amix=inputs=2:duration=first:dropout_transition=0,volume=2,alimiter=limit=0.90:level=0[a]',
 ].join(';');
 
 export async function enhance(inputPath: string, outputPath: string) {
