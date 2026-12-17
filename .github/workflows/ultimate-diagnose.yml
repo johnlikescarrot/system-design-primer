@@ -39,8 +39,8 @@ jobs:
             echo "## done rc=$?"
           } > /tmp/diag.txt 2>&1
           echo "step-shell-rc=$?" 
-          tail -c 60000 /tmp/diag.txt > diag.txt
-          echo "--- diag preview ---"; head -40 diag.txt
+          tail -c 60000 /tmp/diag.txt > "$GITHUB_WORKSPACE/diag.txt"
+          echo "--- diag preview ---"; head -40 "$GITHUB_WORKSPACE/diag.txt"
       - name: Report back to PR
         if: always()
         env:
