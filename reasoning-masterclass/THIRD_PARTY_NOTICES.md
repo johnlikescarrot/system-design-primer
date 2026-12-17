@@ -29,4 +29,4 @@ Exact versions and integrity hashes are in `package-lock.json`. Dependencies are
 - FFmpeg binary supplied by Python `imageio-ffmpeg`: FFmpeg build license and linked codecs apply; no executable is distributed in this project. H.264 is rendered with libx264. Review codec/patent obligations for your distribution context.
 - DejaVu Sans fonts: the environment's installed fonts are used for rendering. The MP4 contains rasterized glyphs, not redistributed font files.
 
-Generated speech is explicitly synthetic and does not imitate a named person. No music or stock footage is used.
+Generated speech is explicitly synthetic and does not imitate a named person. The remaster's instrumental ambient bed is generated procedurally by the tracked TypeScript source; it contains no sampled third-party recordings or stock footage.
