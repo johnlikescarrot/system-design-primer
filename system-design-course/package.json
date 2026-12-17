@@ -15,7 +15,8 @@
     "test:helpers": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "release:stage": "tsx src/stage-release.ts",
     "typecheck": "tsc --noEmit",
-    "preview": "tsx src/serve.ts"
+    "preview": "tsx src/serve.ts",
+    "enhance": "tsx src/enhance.ts"
   },
   "dependencies": {
     "@ffmpeg-installer/linux-x64": "4.1.0",
