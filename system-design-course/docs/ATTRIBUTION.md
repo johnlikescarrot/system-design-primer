@@ -23,7 +23,7 @@ Narration is generated locally, not recorded by a human lecturer. It uses Kokoro
 - Model SHA-256: `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478`.
 - Voice: Kokoro `af_heart`, originally distributed with `kokoro-js@1.2.1`; its Apache-2.0 notice is retained in `../vendor/kokoro/KOKORO-JS-LICENSE`.
 - Voice SHA-256: `d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b`.
-- Speech speed: `0.96`; mono 24 kHz. The existing verified release used narration only. The pending TypeScript remaster synthesizes an original, loop-safe ambient pad in `src/audio.ts`; it uses no sampled music or third-party composition. Its final mix ducks the bed beneath speech. The release is not updated until that full remaster passes the media and browser gates.
+- Speech speed: `0.96`; mono 24 kHz. The existing verified release used narration only. The pending TypeScript remaster synthesizes an original, loop-safe ambient pad in `src/audio.ts`; it uses no sampled music or third-party composition. Its final mix keeps the bed quiet beneath speech. The release is not updated until that full remaster passes the media and browser gates.
 
 ## Other production dependencies
 

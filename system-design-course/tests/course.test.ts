@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { loadChapters } from '../src/curriculum.js';
 import { diagramNames,diagram } from '../src/diagrams.js';
 import { splitSentences,normalizeSpeech } from '../src/speech.js';
-import { makeCues } from '../src/build.js';
+import { makeCues,mountAudioTracks } from '../src/build.js';
 import { frameSchedule,MOTION_CADENCE_SECONDS } from '../src/render.js';
 import { ambientScorePcm,SAMPLE_RATE } from '../src/audio.js';
 import { ROOT,esc,subtitleTime } from '../src/util.js';
@@ -26,6 +26,7 @@ test('capture schedule samples synchronized motion at least twice in every secon
 test('original ambient score is long, non-silent, and click-safe at its loop boundary',()=>{const pcm=ambientScorePcm();assert.equal(pcm.length,SAMPLE_RATE*64*2);let peak=0,sum=0;for(let i=0;i<pcm.length;i+=2){const value=pcm.readInt16LE(i);peak=Math.max(peak,Math.abs(value));sum+=value*value;}assert.ok(peak>1000&&peak<12000);assert.ok(Math.sqrt(sum/(pcm.length/2))>300);assert.ok(Math.abs(pcm.readInt16LE(0))<50);assert.ok(Math.abs(pcm.readInt16LE(pcm.length-2))<50);});
 test('HTML is escaped and every diagram is renderable',()=>{assert.equal(esc('<script>"&'), '&lt;script&gt;&quot;&amp;');for(const name of diagramNames){const svg=diagram(name);assert.ok(svg.startsWith('<svg'));assert.ok(svg.endsWith('</svg>'));assert.ok(!svg.includes('undefined'));}});
 test('composition implements OpenDesign metadata and registered paused timeline',()=>{const html=composition([sample()],'',20,'Test');for(const token of ['data-composition-id="main"','data-duration="20"','od-motion-output','gsap.timeline({paused:true})','window.__timelines.main=tl','class="ambient-motion"','getPointAtLength','signal-orbit-inner'])assert.ok(html.includes(token),token);assert.ok(!html.includes('index===total'));});
+test('OpenDesign chapter compositions mount a looping score and optional measured narration',()=>{const base=composition([sample()],'',20,'Test'),withVoice=mountAudioTracks(base,20,true),withoutVoice=mountAudioTracks(base,20,false);assert.match(withVoice,/<audio id="ambient-score"[^>]*loop[^>]*src="assets\/ambient-loop\.wav"/);assert.match(withVoice,/<audio id="narration"[^>]*src="assets\/narration\.wav"/);assert.ok(!withoutVoice.includes('id="narration"'));assert.ok(withoutVoice.includes('id="ambient-score"'));assert.throws(()=>mountAudioTracks(base,0,false));});
 test('standalone OpenDesign scaffold rejects traversal and absolute composition paths',async()=>{for(const compositionDir of ['../escape','/tmp/escape','motion-source/../../escape','motion-source/a/b'])await assert.rejects(scaffoldHyperFramesComposition({projectDir:ROOT,compositionDir,html:'',name:'test'}));});
 
 test('continuous schedule captures every 24 fps frame through the end',()=>{const times=frameSchedule([sample()],2.1,true);assert.equal(times.length,51);assert.equal(times[0],0);assert.equal(times.at(-1),50/24);assert.ok(times.at(-1)!<2.1);assert.throws(()=>frameSchedule([],0,true));});
