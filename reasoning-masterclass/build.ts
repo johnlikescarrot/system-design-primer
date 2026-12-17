@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const PYTHON = process.env.PYTHON || resolve('../.venv/bin/python');
 const FFMPEG = process.env.FFMPEG || execFileSync(PYTHON,['-c','import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'],{encoding:'utf8'}).trim();
 const tsx = resolve('node_modules/tsx/dist/cli.mjs');
-const RENDER_VERSION = 4;
+const RENDER_VERSION = 5;
 
 function run(command: string, args: string[]) {
   return new Promise<void>((ok,bad)=> {
@@ -59,7 +59,8 @@ async function main() {
       });
       const concat=durations.map((d,p)=>`file '${join(dir,`phase-${p}.png`)}'\nduration ${d.toFixed(3)}\n`).join('')+`file '${join(dir,'phase-2.png')}'\n`;
       writeFileSync(join(dir,'frames.txt'),concat);
-      await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',join(dir,'frames.txt'),'-i',join(dir,'audio.wav'),'-map','0:v:0','-map','1:a:0','-vf','fps=5,format=yuv420p,fade=t=in:st=0:d=0.2','-af','adelay=400:all=1,loudnorm=I=-18:TP=-1.5:LRA=7,apad','-c:v','libx264','-threads','2','-preset','veryfast','-crf','25','-tune','stillimage','-g','150','-c:a','aac','-b:a','64k','-ar','44100','-t',String(duration),'-video_track_timescale','10240',join(dir,'clip.mp4')]);
+      const ambient=`aevalsrc=0.012*sin(2*PI*110*t)+0.009*sin(2*PI*164.81*t)+0.007*sin(2*PI*220*t)+0.004*sin(2*PI*329.63*t):s=44100:d=${duration},afade=t=in:st=0:d=2,afade=t=out:st=${Math.max(0,duration-3)}:d=3`;
+      await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',join(dir,'frames.txt'),'-i',join(dir,'audio.wav'),'-f','lavfi','-i',ambient,'-map','0:v:0','-filter_complex','[1:a]adelay=400:all=1,loudnorm=I=-18:TP=-1.5:LRA=7[voice];[voice][2:a]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]','-map','[a]',"-vf","fps=5,zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)+2*sin(on/110)':y='ih/2-(ih/zoom/2)+2*cos(on/130)':d=1:s=1280x720:fps=5,format=yuv420p,fade=t=in:st=0:d=0.2",'-c:v','libx264','-threads','2','-preset','veryfast','-crf','25','-tune','stillimage','-g','150','-c:a','aac','-b:a','96k','-ar','44100','-t',String(duration),'-video_track_timescale','10240',join(dir,'clip.mp4')]);
       writeFileSync(join(dir,'fingerprint'),fingerprint);
     }
     manifest.push({index:i+1,id,chapter:l.chapter,title:l.title,source:l.source,start:total,duration,voiceDuration:voice,phases:durations,fingerprint});
