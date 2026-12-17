@@ -16,6 +16,7 @@
     "release:stage": "tsx src/stage-release.ts",
     "typecheck": "tsc --noEmit",
     "preview": "tsx src/serve.ts",
+    "enhance": "tsx src/enhance.ts",
     "inventory:videos": "tsx scripts/inventory-videos.ts",
     "inventory:tracked-videos": "tsx src/inventory-videos.ts"
   },

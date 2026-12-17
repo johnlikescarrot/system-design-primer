@@ -85,6 +85,29 @@ The audio probe is an automated signal check, **not a claim of full subjective l
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
 
+### Experimental post-production treatment (not the published film)
+
+`npm run enhance -- INPUT.mp4 NEW-OUTPUT.mp4` is a separate TypeScript/FFmpeg
+experiment for an **already rendered** film such as the OpenDesign-based master.
+It transcodes to 24 fps H.264 CRF 18, retains chapters, global metadata and
+compatible embedded subtitles, mixes a quiet original four-oscillator ambient
+bed under the first audio stream, and moves a small turquoise beacon along the
+bottom edge. It refuses to overwrite an existing file. Supply a recent FFmpeg
+(e.g. imageio-ffmpeg 0.8.2) via `FFMPEG_PATH` and a compatible FFprobe via
+`FFPROBE_PATH`; the bundled older FFmpeg may not support the required filters.
+Use a fresh output path on a filesystem with sufficient free space.
+
+This is **not** a full animation redesign: the beacon does not animate the
+underlying diagrams, the simple synthesized tone is not a professionally mixed
+score, and no new educational content is added. Re-encoding cannot recover
+quality already lost in the source, and a larger file is not inherently better.
+The three-second synthetic smoke test checks changing frames, non-silent audio,
+stream presence, and overwrite protection; it does not establish uninterrupted
+motion or music across the full course, subtitle/chapter fidelity, perceptual
+quality, loudness, or speech intelligibility. These require full-file decode,
+measurement and human review. The unchanged release and its historical reports
+still describe the original film; do not publish an experimental output in their
+place without re-verifying and updating all dependent release artifacts.
 ### Motion edition of the release master
 
 The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
