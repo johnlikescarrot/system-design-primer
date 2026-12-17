@@ -1,0 +1,9 @@
+# Rendered deliverables live in out/ (committed selectively) — cache everything else
+out/
+scratch/
+node_modules/
+*.wav
+*.m4a
+*.png
+!docs/*.png
+.scratch/
