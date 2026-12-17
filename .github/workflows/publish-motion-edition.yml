@@ -1,0 +1,39 @@
+name: Finish and publish masterclass motion edition
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'system-design-course/src/motion-edition.ts'
+      - 'system-design-course/scripts/publish_motion_edition.sh'
+      - '.github/workflows/publish-motion-edition.yml'
+  workflow_dispatch:
+concurrency:
+  group: masterclass-motion-release
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  finish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: system-design-masterclass-v1-8bc64717
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install the pinned TypeScript runner and media tools
+        run: |
+          npm ci
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Fetch the original master and finish the motion edition
+        run: |
+          mkdir -p "$RUNNER_TEMP/master" "$RUNNER_TEMP/edition"
+          gh release download "$TAG" -p 'system-design-masterclass.mp4' -D "$RUNNER_TEMP/master"
+          node_modules/.bin/tsx system-design-course/src/motion-edition.ts \
+            "$RUNNER_TEMP/master/system-design-masterclass.mp4" "$RUNNER_TEMP/edition"
+      - name: Stage, verify, and replace the canonical video asset
+        run: bash system-design-course/scripts/publish_motion_edition.sh
