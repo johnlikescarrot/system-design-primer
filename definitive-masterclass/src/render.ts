@@ -456,7 +456,9 @@ async function main() {
       '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0',
       '-map_metadata', '3', '-map_chapters', '3',
       '-c:v', 'copy',
-      '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+      // The score is an ambient bed with a wide crest factor: gentle compression
+      // and a hard ceiling keep it audible without pumping.
+      '-af', 'volume=10dB,acompressor=threshold=0.1:ratio=2:attack=25:release=500,alimiter=limit=0.89:level=0',
       '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-ac', '2',
       '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:s:0', 'title=English captions',
       '-metadata', 'title=System Design: The Definitive Masterclass',
