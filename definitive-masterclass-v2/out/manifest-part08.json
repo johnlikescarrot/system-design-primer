@@ -1,0 +1,92 @@
+{
+  "part": 8,
+  "slug": "caching-async-b",
+  "name": "Caching & Asynchronism (continued)",
+  "filename": "part-08-caching-async-b.mp4",
+  "label": "PART 08 · CACHING & ASYNCHRONISM (CONTINUED)",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 24.966666666666697,
+  "fadeOut": false,
+  "totalFrames": 5324,
+  "totalDuration": 177.46666666666667,
+  "narrationWords": 352,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-08-caching-async-b.mp4",
+  "bytes": 64358146,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Caching & Asynchronism — continued",
+      "start": 0,
+      "duration": 18,
+      "narrationSeconds": 16.402721088435374,
+      "say": "Part 04B: Caching & Asynchronism — continued. Write-through vs write-behind. Refresh-ahead & the invalidation problem. Message queue workflow. Pick your broker carefully. Back pressure keeps queues honest. When NOT to go async."
+    },
+    {
+      "index": 1,
+      "kind": "compare",
+      "title": "Write-through vs write-behind",
+      "start": 18,
+      "duration": 28.6,
+      "narrationSeconds": 27.001678004535147,
+      "say": "Write-through vs write-behind. Write-through: Cache synchronously writes to the store. Never stale; predictable. New node caches nothing until updates arrive. Much of what is written may never be read (use TTL). Write-behind (write-back): Cache ASYNCHRONOUSLY flushes to the store. Fast writes — improved write performance. Data loss risk if cache dies before flush. Harder to implement than cache-aside / write-through."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "Refresh-ahead & the invalidation problem",
+      "start": 46.6,
+      "duration": 25.466666666666665,
+      "narrationSeconds": 23.85451247165533,
+      "say": "Refresh-ahead & the invalidation problem. Refresh-ahead: auto-refresh recently accessed entries before expiry. Bad predictions make performance WORSE than no refresh-ahead. Cache invalidation is a difficult problem — know when to update the cache. You must maintain consistency between cache and the source of truth. Adding Redis/memcached means application changes everywhere"
+    },
+    {
+      "index": 3,
+      "kind": "flow",
+      "title": "Message queue workflow",
+      "start": 72.06666666666666,
+      "duration": 20.866666666666667,
+      "narrationSeconds": 19.250748299319728,
+      "say": "Message queue workflow. The steps are. User posts a tweet. App publishes job to queue. User sees instant confirmation. Worker pulls job, processes. Result delivered to followers. The user is not blocked; the job runs in the background. Queues defer expensive work done in-line."
+    },
+    {
+      "index": 4,
+      "kind": "compare",
+      "title": "Pick your broker carefully",
+      "start": 92.93333333333334,
+      "duration": 30.2,
+      "narrationSeconds": 28.59718820861678,
+      "say": "Pick your broker carefully. Message brokers: Redis — simple broker, messages CAN be lost. RabbitMQ — popular, but AMQP protocol + self-managed nodes. Amazon SQS — hosted, higher latency, at-least-once delivery. Task queues: Receive tasks + data, run them, deliver results. Support scheduling. Computationally intensive background jobs. Celery — scheduling support, mostly Python."
+    },
+    {
+      "index": 5,
+      "kind": "bullets",
+      "title": "Back pressure keeps queues honest",
+      "start": 123.13333333333334,
+      "duration": 23.066666666666666,
+      "narrationSeconds": 21.460861678004534,
+      "say": "Back pressure keeps queues honest. Queues larger than memory → cache misses, disk reads, slower everything. Limit queue size to protect throughput and response times for queued jobs. Full queue → server busy / HTTP 503 — client retries later. Retry with exponential backoff — never hammer a saturated system."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "When NOT to go async",
+      "start": 146.2,
+      "duration": 18.7,
+      "narrationSeconds": 17.108344671201813,
+      "say": "When NOT to go async. Inexpensive calculations — queueing costs more than doing it. Realtime workflows — queues add unacceptable delay. Introducing queues adds delays AND complexity. Design the happy path synchronously, THEN move the expensive tail async."
+    },
+    {
+      "index": 7,
+      "kind": "quote",
+      "title": "Cache invalidation is one of the hard problems — and it is the interviewer’s favorite follow-up.",
+      "start": 164.9,
+      "duration": 12.566666666666666,
+      "narrationSeconds": 10.975918367346939,
+      "say": "Cache invalidation is one of the hard problems — and it is the interviewer’s favorite follow-up. Caching section — prepare TTL, invalidation, and cold-start answers."
+    }
+  ]
+}

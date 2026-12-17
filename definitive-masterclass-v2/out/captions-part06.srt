@@ -1,0 +1,171 @@
+1
+00:00:00,400 --> 00:00:06,417
+Part 03B: Databases at Scale — continued. Trade writes for reads — on
+
+2
+00:00:06,417 --> 00:00:12,435
+purpose. Benchmark and profile first — then tighten the schema. Indexes: the double-edged
+
+3
+00:00:12,435 --> 00:00:18,452
+sword. BASE — the NoSQL counterpart to ACID. Key-value store & document store.
+
+4
+00:00:18,452 --> 00:00:20,766
+Wide-column store & graph database.
+
+5
+00:00:22,367 --> 00:00:29,498
+Trade writes for reads — on purpose. Redundant copies in multiple tables avoid
+
+6
+00:00:29,498 --> 00:00:36,629
+expensive joins. Reads often outnumber writes 100:1 — even 1000:1. After federation/sharding, cross-DC
+
+7
+00:00:36,629 --> 00:00:43,760
+joins get worse — denormalize around them. Cost: duplicated data, sync constraints, heavy-write
+
+8
+00:00:43,760 --> 00:00:45,405
+workloads may suffer.
+
+9
+00:00:47,000 --> 00:00:51,894
+Benchmark and profile first — then tighten the schema. Benchmark with ab ·
+
+10
+00:00:51,894 --> 00:00:56,789
+profile with the slow query log. CHAR over VARCHAR for fixed length ·
+
+11
+00:00:56,789 --> 00:01:01,683
+TEXT for large blocks · INT up to 2^32. VARCHAR(255) fits a byte-length
+
+12
+00:01:01,683 --> 00:01:06,578
+count in 8-bit systems · add NOT NULL where applicable. Partition tables: move
+
+13
+00:01:06,578 --> 00:01:10,719
+hot spots to their own table to keep it in memory.
+
+14
+00:01:12,333 --> 00:01:17,780
+Indexes: the double-edged sword. Index the columns you SELECT, GROUP BY, ORDER BY,
+
+15
+00:01:17,780 --> 00:01:23,228
+JOIN on. Indexes keep data in memory — more space, better reads. Writes
+
+16
+00:01:23,228 --> 00:01:28,675
+slow down: every index must be updated too. Bulk loading: disable indexes →
+
+17
+00:01:28,675 --> 00:01:34,122
+load → rebuild. And watch the query cache — it can cause performance
+
+18
+00:01:34,122 --> 00:01:34,541
+issues
+
+19
+00:01:36,133 --> 00:01:42,331
+BASE — the NoSQL counterpart to ACID. Basically Available guarantees availability. Soft State
+
+20
+00:01:42,331 --> 00:01:48,529
+state may change over time. Eventual Consistency consistent given no new input. In
+
+21
+00:01:48,529 --> 00:01:54,727
+CAP terms, BASE chooses availability over consistency. Data is denormalized; joins happen in
+
+22
+00:01:54,727 --> 00:01:55,681
+application code.
+
+23
+00:01:57,267 --> 00:02:04,871
+Key-value store & document store. Key-value store: Abstraction: hash table. O(1) reads/writes, memory
+
+24
+00:02:04,871 --> 00:02:12,475
+or SSD backed. Lexicographic key order → fast key ranges. Redis, Memcached —
+
+25
+00:02:12,475 --> 00:02:20,080
+the in-memory cache layer. Document store: Abstraction: KV store with documents as values.
+
+26
+00:02:20,080 --> 00:02:27,684
+JSON/XML/binary documents in collections. Query by internal structure; SQL-like languages. MongoDB, CouchDB, DynamoDB.
+
+27
+00:02:27,684 --> 00:02:35,289
+KV is the basis for document stores (and sometimes graph DBs). Documents: high
+
+28
+00:02:35,289 --> 00:02:37,628
+flexibility for changing data.
+
+29
+00:02:39,233 --> 00:02:46,659
+Wide-column store & graph database. Wide column: Nested map: ColumnFamily<RowKey, Columns<ColKey, Value, Timestamp>>.
+
+30
+00:02:46,659 --> 00:02:54,084
+Column = basic unit; column families ≈ SQL tables. Timestamps for versioning and
+
+31
+00:02:54,084 --> 00:03:01,510
+conflict resolution. Bigtable → HBase, Cassandra — keys in lex order. Graph database:
+
+32
+00:03:01,510 --> 00:03:08,935
+Abstraction: graph — nodes are records, arcs are relationships. Optimized for many foreign
+
+33
+00:03:08,935 --> 00:03:16,361
+keys / many-to-many. Great for social networks; high performance on complex relations. Neo4j,
+
+34
+00:03:16,361 --> 00:03:23,786
+FlockDB — newer, fewer tools, often REST-only. Wide column: very large datasets, high
+
+35
+00:03:23,786 --> 00:03:26,071
+availability. Graph: relationship-heavy models.
+
+36
+00:03:27,667 --> 00:03:35,443
+SQL or NoSQL? Choose SQL when: Structured data, strict schema, relations. Complex joins
+
+37
+00:03:35,443 --> 00:03:43,219
+and transactions matter. Clear patterns for scaling; mature tools. Fast index lookups. Choose
+
+38
+00:03:43,219 --> 00:03:50,995
+NoSQL when: Semi-structured, flexible schema, non-relational. No complex joins; many TB–PB of data.
+
+39
+00:03:50,995 --> 00:03:58,771
+Data-intensive workloads. Very high IOPS throughput. Sample NoSQL wins: clickstream ingest, leaderboards, shopping
+
+40
+00:03:58,771 --> 00:04:01,761
+carts, hot tables, metadata lookups.
+
+41
+00:04:03,367 --> 00:04:08,584
+A relational database like SQL is a collection of data items organized in
+
+42
+00:04:08,584 --> 00:04:13,802
+tables. NoSQL favors availability over consistency. Database section — know BOTH sides before
+
+43
+00:04:13,802 --> 00:04:14,605
+the interview.

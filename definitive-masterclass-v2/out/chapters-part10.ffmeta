@@ -1,0 +1,46 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Networking, APIs & Security (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=23933
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Networking, APIs & Security — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=23933
+END=50600
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Remote procedure call: a local call, remotely
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=50600
+END=85433
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Representational state transfer: resources, not procedures
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=85433
+END=135000
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Same operations, two styles
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=135000
+END=166200
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Costs of each style
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=166200
+END=188900
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — The security basics every candidate should say
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=188900
+END=212800
+title=PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — One request, end to end

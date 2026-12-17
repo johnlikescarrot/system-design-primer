@@ -1,0 +1,110 @@
+{
+  "part": 4,
+  "slug": "infrastructure-b",
+  "name": "High Availability & Core Infrastructure (continued)",
+  "filename": "part-04-infrastructure-b.mp4",
+  "label": "PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED)",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 9.633333333333326,
+  "fadeOut": false,
+  "totalFrames": 7623,
+  "totalDuration": 254.1,
+  "narrationWords": 496,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-04-infrastructure-b.mp4",
+  "bytes": 91778514,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "High Availability & Core Infrastructure — continued",
+      "start": 0,
+      "duration": 23.233333333333334,
+      "narrationSeconds": 21.64439909297052,
+      "say": "Part 02B: High Availability & Core Infrastructure — continued. When a CDN is (and is not) worth it. The load balancer in front of everything. Benefits, routing metrics, and costs. Layer 4 vs Layer 7 load balancing. Vertical vs horizontal scaling. One unified face for your internal services."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "When a CDN is (and is not) worth it",
+      "start": 23.233333333333334,
+      "duration": 22.066666666666666,
+      "narrationSeconds": 20.46081632653061,
+      "say": "When a CDN is (and is not) worth it. Static files first: HTML, CSS, JS, photos, videos. Costs can be significant — weigh against serving everything yourself. Content can be STALE if updated before the TTL expires. Requires rewriting static URLs to point at the CDN."
+    },
+    {
+      "index": 2,
+      "kind": "diagram",
+      "title": "The load balancer in front of everything",
+      "start": 45.3,
+      "duration": 23.333333333333332,
+      "narrationSeconds": 21.72340136054422,
+      "say": "The load balancer in front of everything. Clients. Load balancer HAProxy / NGINX / ELB. Web / app 1. Web / app 2. Web / app 3. Routes away from unhealthy servers, prevents overload, eliminates a single point of failure. Hardware (expensive) or software (HAProxy)."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Benefits, routing metrics, and costs",
+      "start": 68.63333333333334,
+      "duration": 29.2,
+      "narrationSeconds": 27.58453514739229,
+      "say": "Benefits, routing metrics, and costs. SSL termination — decrypt once, spare every backend server. Session persistence — pin a client to one instance via cookies. Routing: random · least loaded · session/cookies · round robin · weighted RR · L4 · L7. Costs: a misconfigured LB becomes the bottleneck; HA pairs add complexity. Run multiple LBs in active-passive or active-active for protection"
+    },
+    {
+      "index": 4,
+      "kind": "compare",
+      "title": "Layer 4 vs Layer 7 load balancing",
+      "start": 97.83333333333333,
+      "duration": 36.43333333333333,
+      "narrationSeconds": 34.83297052154195,
+      "say": "Layer 4 vs Layer 7 load balancing. Layer 4 — transport: Reads source/destination IP + ports only. Forwards packets with NAT — blind to content. Less CPU, lower latency, fewer features. Layer 7 — application: Reads headers, message body, cookies. Terminates traffic, decides, opens a new connection. Route video to video servers, billing to hardened servers. L4 = speed. L7 = intelligence. Modern commodity hardware makes the perf gap small."
+    },
+    {
+      "index": 5,
+      "kind": "compare",
+      "title": "Vertical vs horizontal scaling",
+      "start": 134.26666666666668,
+      "duration": 34.166666666666664,
+      "narrationSeconds": 32.583083900226754,
+      "say": "Vertical vs horizontal scaling. Vertical — scale up: Bigger single machine. Expensive specialized hardware. Harder to hire for, single point of failure. Horizontal — scale out: More commodity machines behind the LB. Cost efficient, higher availability. Requires STATELESS servers. Stateless: no sessions or profile pics on the box — store sessions in SQL/NoSQL or Redis/Memcached. Downstream caches and DBs must handle more connections as you scale out."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "One unified face for your internal services",
+      "start": 168.43333333333334,
+      "duration": 23.266666666666666,
+      "narrationSeconds": 21.681451247165533,
+      "say": "One unified face for your internal services. Security: hide backend IPs, blacklist, limit connections per client. SSL termination, compression, caching of responses. Useful even with ONE server — unlike a load balancer, which needs several. Cost: another moving part, another possible single point of failure."
+    },
+    {
+      "index": 7,
+      "kind": "diagram",
+      "title": "Separate the web tier from the application tier",
+      "start": 191.7,
+      "duration": 22.166666666666668,
+      "narrationSeconds": 20.56235827664399,
+      "say": "Separate the web tier from the application tier. Clients. Reverse proxy. Web tier HTTP, static. App tier business logic. Workers async jobs. Scale and configure each layer independently. Workers enable asynchronism. Small autonomous services = single responsibility principle."
+    },
+    {
+      "index": 8,
+      "kind": "bullets",
+      "title": "Independently deployable, small, modular services",
+      "start": 213.86666666666667,
+      "duration": 28.4,
+      "narrationSeconds": 26.795600907029478,
+      "say": "Independently deployable, small, modular services. Each service runs a unique process over a lightweight mechanism. Small teams with small services plan aggressively for rapid growth. Service discovery: Consul, Etcd, Zookeeper track names, addresses, ports. Cost: different architectural, operational, and process thinking vs a monolith. Deployments and operations get harder — not free speed"
+    },
+    {
+      "index": 9,
+      "kind": "quote",
+      "title": "The single responsibility principle advocates for small and autonomous services that work together.",
+      "start": 242.26666666666668,
+      "duration": 11.833333333333334,
+      "narrationSeconds": 10.223356009070296,
+      "say": "The single responsibility principle advocates for small and autonomous services that work together. Application layer — Intro to architecting systems for scale."
+    }
+  ]
+}
