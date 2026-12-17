@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-17T16:04:53.127Z",
+  "generatedAt": "2026-12-17T16:21:23.492Z",
   "files": [
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-01-interview-mastery-a.mp4",
-      "bytes": 86004628,
-      "durationSeconds": 240.07,
+      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-05-databases-a.mp4",
+      "bytes": 60521673,
+      "durationSeconds": 180.7,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "7202"
+        "frames": "5421"
       },
       "audio": {
         "codec": "aac",
@@ -19,19 +19,19 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 239,
+        "secondsSampled": 180,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 59,
-        "minMAD": 0.842,
-        "medianMAD": 3.586,
-        "meanMAD": 4.079
+        "nearStaticSeconds": 46,
+        "minMAD": 1.126,
+        "medianMAD": 3.849,
+        "meanMAD": 4.101
       },
       "audioCheck": {
-        "windowsOf10s": 24,
+        "windowsOf10s": 18,
         "silentWindows": 0,
         "silentWindowIndexes": [],
-        "minWindowDb": -19.7,
+        "minWindowDb": -19.4,
         "medianWindowDb": -18.6
       },
       "checks": {
@@ -45,15 +45,15 @@
       "passed": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-02-interview-mastery-b.mp4",
-      "bytes": 82875567,
-      "durationSeconds": 243.1,
+      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-06-databases-b.mp4",
+      "bytes": 75342034,
+      "durationSeconds": 255.8,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "7293"
+        "frames": "7674"
       },
       "audio": {
         "codec": "aac",
@@ -62,19 +62,19 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 242,
+        "secondsSampled": 255,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 58,
-        "minMAD": 0.979,
-        "medianMAD": 3.814,
-        "meanMAD": 4.237
+        "nearStaticSeconds": 63,
+        "minMAD": 1.124,
+        "medianMAD": 3.786,
+        "meanMAD": 4.117
       },
       "audioCheck": {
-        "windowsOf10s": 24,
+        "windowsOf10s": 25,
         "silentWindows": 0,
         "silentWindowIndexes": [],
-        "minWindowDb": -20.3,
+        "minWindowDb": -19.8,
         "medianWindowDb": -18.8
       },
       "checks": {
@@ -88,15 +88,15 @@
       "passed": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-03-infrastructure-a.mp4",
-      "bytes": 79008766,
-      "durationSeconds": 246.47,
+      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-07-caching-async-a.mp4",
+      "bytes": 60876704,
+      "durationSeconds": 188.73,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "7394"
+        "frames": "5662"
       },
       "audio": {
         "codec": "aac",
@@ -105,20 +105,20 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 245,
+        "secondsSampled": 188,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 67,
-        "minMAD": 0.75,
-        "medianMAD": 3.626,
-        "meanMAD": 3.994
+        "nearStaticSeconds": 58,
+        "minMAD": 1.11,
+        "medianMAD": 3.601,
+        "meanMAD": 3.983
       },
       "audioCheck": {
-        "windowsOf10s": 24,
+        "windowsOf10s": 18,
         "silentWindows": 0,
         "silentWindowIndexes": [],
-        "minWindowDb": -19.3,
-        "medianWindowDb": -18.6
+        "minWindowDb": -19.4,
+        "medianWindowDb": -18.8
       },
       "checks": {
         "is1080p": true,
@@ -131,15 +131,15 @@
       "passed": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-04-infrastructure-b.mp4",
-      "bytes": 91778514,
-      "durationSeconds": 254.1,
+      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-08-caching-async-b.mp4",
+      "bytes": 64358146,
+      "durationSeconds": 177.47,
       "video": {
         "codec": "h264",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": "7623"
+        "frames": "5324"
       },
       "audio": {
         "codec": "aac",
@@ -148,20 +148,20 @@
       },
       "subtitleStreams": 1,
       "motion": {
-        "secondsSampled": 253,
+        "secondsSampled": 176,
         "staticSeconds": 0,
         "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 65,
-        "minMAD": 0.665,
-        "medianMAD": 3.774,
-        "meanMAD": 4.084
+        "nearStaticSeconds": 46,
+        "minMAD": 0.702,
+        "medianMAD": 3.833,
+        "meanMAD": 4.165
       },
       "audioCheck": {
-        "windowsOf10s": 25,
+        "windowsOf10s": 17,
         "silentWindows": 0,
         "silentWindowIndexes": [],
-        "minWindowDb": -19.5,
-        "medianWindowDb": -18.9
+        "minWindowDb": -19.9,
+        "medianWindowDb": -18.7
       },
       "checks": {
         "is1080p": true,
