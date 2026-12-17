@@ -1,6 +1,6 @@
 name: ultimate-masterclass-release
 # Assembles the Ultimate Masterclass film from the in-repo reels and publishes
-# it to the release asset (concat is lossless: identical codec settings).
+# it to the release asset (lossless: identical codec settings throughout).
 on:
   workflow_dispatch:
     inputs:
@@ -30,17 +30,41 @@ jobs:
             ultimate-masterclass/out/captions.vtt
             ultimate-masterclass/out/verification.json
             ultimate-masterclass/RELEASE-NOTES.md
+      - name: Tool versions
+        run: |
+          ffmpeg -version | head -2
+          ffprobe -version | head -1
       - name: Verify reels present
         run: |
           ls -lh ultimate-masterclass/out/reels/
           test "$(ls ultimate-masterclass/out/reels/*.mp4 | wc -l)" = "17"
+      - name: Build concat list
+        run: |
+          cd ultimate-masterclass/out
+          : > concat-list.txt
+          for f in reels/act-*.mp4; do printf 'file ./%s\n' "$f" >> concat-list.txt; done
+          cat concat-list.txt
+          test "$(wc -l < concat-list.txt)" = "17"
       - name: Concatenate film (lossless)
         run: |
           cd ultimate-masterclass/out
-          for f in reels/*.mp4; do echo "file '$PWD/$f'"; done | sort > concat-list.txt
-          cat concat-list.txt
-          ffmpeg -y -f concat -safe 0 -i concat-list.txt -c copy -movflags +faststart film.mp4
+          ffmpeg -y -v warning -f concat -safe 0 -i concat-list.txt -c copy -movflags +faststart film.mp4
           ls -lh film.mp4
+          test -s film.mp4
+      - name: Concatenate film via mpegts (fallback)
+        if: failure()
+        run: |
+          cd ultimate-masterclass/out
+          rm -f film.mp4
+          mkdir -p ts
+          i=0
+          for f in reels/act-*.mp4; do
+            i=$((i+1))
+            ffmpeg -y -v warning -i "$f" -c copy -bsf:v h264_mp4toannexb -f mpegts "ts/$(printf '%02d' "$i").ts"
+          done
+          ffmpeg -y -v warning -i "concat:$(echo ts/*.ts | tr ' ' '|')" -c copy -movflags +faststart film.mp4
+          ls -lh film.mp4
+          test -s film.mp4
       - name: Verify film streams
         run: |
           cd ultimate-masterclass/out
@@ -51,11 +75,12 @@ jobs:
         run: |
           cd ultimate-masterclass/out
           cp film.mp4 "${{ inputs.asset }}"
+          sha256sum "${{ inputs.asset }}" | tee SHA256SUMS.ultimate
           gh release upload "${{ inputs.tag }}" "${{ inputs.asset }}" --clobber
           cp chapters.txt ultimate-chapters.txt
           cp chapters.json ultimate-chapters.json
           cp captions.srt ultimate-captions.srt
           cp captions.vtt ultimate-captions.vtt
           cp verification.json ultimate-verification.json
-          gh release upload "${{ inputs.tag }}" ultimate-chapters.txt ultimate-chapters.json ultimate-captions.srt ultimate-captions.vtt ultimate-verification.json --clobber
+          gh release upload "${{ inputs.tag }}" ultimate-chapters.txt ultimate-chapters.json ultimate-captions.srt ultimate-captions.vtt ultimate-verification.json SHA256SUMS.ultimate --clobber
           gh release view "${{ inputs.tag }}" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort
