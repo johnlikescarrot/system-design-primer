@@ -75,7 +75,9 @@ async function main() {
   const duration = Number(info.format.duration);
   const size = Number(info.format.size);
 
-  const motion = existsSync(resolve(OUT, 'motion.json')) ? JSON.parse(readFileSync(resolve(OUT, 'motion.json'), 'utf8')) : null;
+  // The renderer writes its per-second motion report beside the film.
+  const motionFile = [`${file}.motion.json`, resolve(OUT, 'motion.json')].find((f) => existsSync(f));
+  const motion = motionFile ? JSON.parse(readFileSync(motionFile, 'utf8')) : null;
   const placed = placeScenes();
   const expected = placed[placed.length - 1].end;
 
@@ -108,6 +110,7 @@ async function main() {
   ];
 
   const report = {
+    passed: checks.every((c) => c.pass),
     file,
     bytes: size,
     megabytes: Number((size / 1e6).toFixed(2)),
@@ -124,7 +127,6 @@ async function main() {
       : null,
     silentSeconds: silent,
     checks,
-    passed: checks.every((c) => c.pass),
   };
   writeFileSync(resolve(OUT, 'verification.json'), JSON.stringify(report, null, 2) + '\n');
 
