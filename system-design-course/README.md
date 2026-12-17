@@ -61,17 +61,10 @@ A release maintainer with an authenticated `gh` CLI can run `npm run release:sta
 
 ## Experimental continuous-motion and soundtrack render
 
-The existing published release is unchanged. For a new full-rate render, use
-`npm run render -- --continuous-motion --soundtrack` after building and generating
-narration. Continuous mode captures the animated progress indicator at 24 fps
-throughout every scene instead of holding sparse frames. `--soundtrack` mixes an
-original, quiet synthesized ambient tone bed under the narration for the entire
-course. Either option can be used independently. This is a restrained procedural
-bed, not a composed score. Full-rate capture of a 2½-hour course requires over
-220,000 browser screenshots and substantial time and temporary disk space; it has
-not been rendered or subjectively reviewed as part of this source change. Verify
-and listen to a new render before publishing it, and regenerate all release reports
-and companion assets. Bigger files are not inherently higher quality.
+The linked release asset and its measured reports remain the previous verified edition, without a continuous music bed. For a new render, use
+`npm run render -- --continuous-motion --soundtrack` after building and generating narration. The normal capture schedule now samples every 0.5 seconds plus scene and narration beats; `--continuous-motion` raises capture to all 24 fps frames. The OpenDesign compositions include the same original, loop-safe 64-second ambient score used by the final MP4; it is mixed quietly beneath narration. The soundtrack edition uses 96 kbit/s AAC. This is a restrained procedural score, not a professionally performed composition.
+
+The full-rate 2½-hour render entails over 220,000 browser screenshots, substantial runtime, and temporary disk use. This source update has not rebuilt or subjectively reviewed the full release asset. The validator now requires score signal in speech-free opening and closing windows and enforces the motion-capture cadence, in addition to the existing full decode, browser and checksum gates. Run all checks, listen to the complete render, and regenerate its release reports and companions before publishing. Bigger files alone are not higher quality.
 
 ## Final validation
 

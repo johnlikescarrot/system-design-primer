@@ -18,6 +18,11 @@ scenes.forEach(s=>{
  tl.fromTo(el.querySelector('.heading'),{y:22,opacity:0},{y:0,opacity:1,duration:.65,ease:'power3.out',immediateRender:false},s.start+.08);
  tl.fromTo(el.querySelectorAll('.point'),{x:-18,opacity:0},{x:0,opacity:1,stagger:.1,duration:.48,ease:'power2.out',immediateRender:false},s.start+.16);
  tl.fromTo(el.querySelector('.visual'),{y:16,opacity:0},{y:0,opacity:1,duration:.65,ease:'sine.out',immediateRender:false},s.start+.18);
+ // A restrained four-second camera breathe keeps the explanatory canvas alive
+ // during long spoken beats; the independently captured progress edge and
+ // sentence-led node focus supply additional deterministic movement.
+ const breatheCycles=Math.max(1,Math.floor(Math.max(1,s.duration-.8)/4));
+ tl.fromTo(el.querySelector('.visual'),{scale:1},{scale:1.008,duration:2,ease:'sine.inOut',repeat:breatheCycles*2-1,yoyo:true,transformOrigin:'50% 50%',immediateRender:false},s.start+.8);
 });
 tl.to({clock:0},{clock:1,duration:${duration},ease:'none'},0);
 window.__timelines.main=tl;
