@@ -57,6 +57,20 @@ Large generated media and model weights are excluded from Git. The final MP4 is 
 
 A release maintainer with an authenticated `gh` CLI can run `npm run release:stage` **after both media and browser verification pass**. The TypeScript stager uploads checksummed binary parts through the Git Data API without putting them in a commit or branch; it writes `output/publish-request.json`. Pushing that request on the current branch starts `.github/workflows/publish-system-design-course.yml`. Its GitHub-hosted runner reconstructs the exact MP4, checks every part and the full SHA-256 against the final reports, and uploads the release assets through GitHub's separate upload service. The binary's durable home is the published release, not temporary unreferenced staging objects. After success, set the request state to `published` so subsequent merges do not re-upload it. No token is embedded in the request or sent to the course viewer.
 
+## Experimental continuous-motion and soundtrack render
+
+The existing published release is unchanged. For a new full-rate render, use
+`npm run render -- --continuous-motion --soundtrack` after building and generating
+narration. Continuous mode captures the animated progress indicator at 24 fps
+throughout every scene instead of holding sparse frames. `--soundtrack` mixes an
+original, quiet synthesized ambient tone bed under the narration for the entire
+course. Either option can be used independently. This is a restrained procedural
+bed, not a composed score. Full-rate capture of a 2½-hour course requires over
+220,000 browser screenshots and substantial time and temporary disk space; it has
+not been rendered or subjectively reviewed as part of this source change. Verify
+and listen to a new render before publishing it, and regenerate all release reports
+and companion assets. Bigger files are not inherently higher quality.
+
 ## Final validation
 
 - All 139 pinned source blobs verified; semantic review complete, zero pending files.
@@ -73,7 +87,7 @@ This course is namespaced separately to preserve the other tutorial implementati
 
 ## Repository video inventory
 
-Run `npm run inventory:videos` from this directory to regenerate
+Run `npm run inventory:tracked-videos` from this directory to regenerate
 [`output/video-inventory.json`](output/video-inventory.json). It probes and
 hashes each tracked MP4 in the checkout, ordered by file size. This is a
 technical inventory, **not** a content review: it cannot establish what a

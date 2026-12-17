@@ -43,6 +43,24 @@
       ]
     },
     {
+      "path": "system-design-masterclass.mp4",
+      "bytes": 43936495,
+      "sha256": "7ecaa3af1224fd8edc79fa3a5de78ab9c5244d1f436431c20dfd24a7b593119c",
+      "durationSeconds": 4532.22322,
+      "video": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720
+      },
+      "audio": [
+        {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      ]
+    },
+    {
       "path": "system-design-primer-masterclass.mp4",
       "bytes": 36294688,
       "sha256": "eb7147a26c3d448944d81ad4636e98359300332398c83733ec549743e5728c73",
@@ -471,18 +489,6 @@
         "codec": "h264",
         "width": 1920,
         "height": 1080
-      },
-      "audio": []
-    },
-    {
-      "path": "system-design-masterclass.mp4",
-      "bytes": 2310543,
-      "sha256": "8e1a5b8e01b4cde8b87d4504b30c160c4fe89b51cb9531b87126757d8f791d2f",
-      "durationSeconds": 231.033333,
-      "video": {
-        "codec": "h264",
-        "width": 1280,
-        "height": 720
       },
       "audio": []
     },
