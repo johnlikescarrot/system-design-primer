@@ -1,0 +1,583 @@
+1
+00:00:00,050 --> 00:00:07,580
+Design systems that survive success.
+
+2
+00:00:07,650 --> 00:00:15,880
+One film, the whole discipline
+Reason from requirements; memorize only the numbers that change decisions.
+
+3
+00:00:15,950 --> 00:00:24,480
+The loop behind every design in this film
+A design is a chain of justified decisions, not a diagram of products.
+
+4
+00:00:24,550 --> 00:00:31,880
+What “large-scale” actually measures
+Scale is four numbers, not one. Interviewers want to see you separate them.
+
+5
+00:00:31,950 --> 00:00:39,080
+An interview is a design review, not a quiz
+Make your thinking observable; never silently invent a giant solution.
+
+6
+00:00:39,150 --> 00:00:46,980
+The 45-minute clock
+Protect the last fifteen minutes: that is where seniority is visible.
+
+7
+00:00:47,050 --> 00:00:54,380
+Define the product before the platform
+A design without a workload is just a collection of technologies.
+
+8
+00:00:54,450 --> 00:01:02,680
+Functional scope vs quality attributes
+Use cases set behavior; quality attributes decide the architecture.
+
+9
+00:01:02,750 --> 00:01:10,780
+Five questions that change the architecture
+Ask about skew and failure, not only the average.
+
+10
+00:01:10,850 --> 00:01:19,280
+Trace one request end to end
+Draw the simplest path that satisfies the requirements, then evolve it.
+
+11
+00:01:19,350 --> 00:01:26,980
+Pick the deep dive from your riskiest assumption
+A deep dive earns trust when it follows directly from the workload.
+
+12
+00:01:27,050 --> 00:01:35,080
+Put the decision log on the board
+Written trade-offs are how you survive follow-up questions.
+
+13
+00:01:35,150 --> 00:01:43,380
+What interviewers actually score
+Every dimension rewards the same habit: justify, then check.
+
+14
+00:01:43,450 --> 00:01:50,080
+Close like an engineer
+A design is not complete until you can explain how you know it works.
+
+15
+00:01:50,150 --> 00:01:56,880
+Estimate to make decisions
+Order-of-magnitude arithmetic beats false precision every time.
+
+16
+00:01:56,950 --> 00:02:04,280
+Four constants carry most estimates
+Memorize the ratios; verify the digits on the hardware you will run.
+
+17
+00:02:04,350 --> 00:02:12,780
+A napkin that drives decisions
+If an estimate does not change a design choice, it was decoration.
+
+18
+00:02:12,850 --> 00:02:20,480
+URL shortener: what the numbers say
+Read-heavy traffic plus 85% cacheability makes the cache the design.
+
+19
+00:02:20,550 --> 00:02:27,280
+Latency numbers are ratios
+Spend latency where users feel it; batch everywhere else.
+
+20
+00:02:27,350 --> 00:02:34,480
+Little's law and the tail
+Throughput collapses near saturation; queueing delay is non-linear.
+
+21
+00:02:34,550 --> 00:02:42,380
+Scale the constraint, not every box
+Adding app servers to a database bottleneck only increases the queue.
+
+22
+00:02:42,450 --> 00:02:49,380
+Vertical vs horizontal scaling
+Start vertical, plan horizontal: statelessness and partition keys early.
+
+23
+00:02:49,450 --> 00:02:56,380
+Headroom is a feature
+Capacity plans that assume no failures are capacity plans that fail.
+
+24
+00:02:56,450 --> 00:03:01,780
+Rough is fine. Unexplained is not.
+
+25
+00:03:01,850 --> 00:03:07,680
+Scale is a property of shape, not size.
+
+26
+00:03:07,750 --> 00:03:15,580
+Any server can serve any request
+Statelessness is what turns servers into replaceable capacity.
+
+27
+00:03:15,650 --> 00:03:22,380
+L4 vs L7 load balancing
+Terminate TLS and route by path at L7; keep bulk transport at L4.
+
+28
+00:03:22,450 --> 00:03:30,480
+Spend a cache before you spend a query
+Caching is a latency strategy and a staleness negotiation.
+
+29
+00:03:30,550 --> 00:03:38,180
+Cache patterns and their failure modes
+Every cache is a bet about reuse; size the bet and cap the damage.
+
+30
+00:03:38,250 --> 00:03:44,880
+CDN pull vs push
+Pull for the long tail, push for launches, purge for correctness.
+
+31
+00:03:44,950 --> 00:03:51,580
+DNS and global traffic management
+DNS decides where a user goes before your code ever runs.
+
+32
+00:03:51,650 --> 00:03:59,480
+Queues turn a crowd into a schedule
+Queue to decouple arrival from capacity, never to hide overload.
+
+33
+00:03:59,550 --> 00:04:05,980
+Autoscaling has a cold-start tax
+Elasticity helps only if a new node is useful within the spike.
+
+34
+00:04:06,050 --> 00:04:12,680
+Session state: pick your poison
+Session strategy is a revocation and failure question.
+
+35
+00:04:12,750 --> 00:04:19,180
+Edge compute: move code, not data
+Push computation to the edge; never push the source of truth there.
+
+36
+00:04:19,250 --> 00:04:25,080
+Data outlives every service you write.
+
+37
+00:04:25,150 --> 00:04:32,280
+Start from the access pattern
+The query shapes the schema; the schema shapes the scale limit.
+
+38
+00:04:32,350 --> 00:04:41,680
+SQL vs NoSQL by workload
+Polyglot persistence is fine; polyglot transactions are not.
+
+39
+00:04:41,750 --> 00:04:49,080
+ACID and isolation, precisely
+Name the anomaly you must prevent, then pick the weakest isolation that does.
+
+40
+00:04:49,150 --> 00:04:57,180
+One writer, many readers
+Read replicas scale reads; they never scale writes.
+
+41
+00:04:57,250 --> 00:05:04,180
+Replication lag is a product decision
+Decide what a user may see stale, and for how long.
+
+42
+00:05:04,250 --> 00:05:12,280
+R + W > N guarantees overlap
+Quorum arithmetic is necessary, not sufficient, for linearizability.
+
+43
+00:05:12,350 --> 00:05:21,080
+Sharding: hash, range, directory
+The partition key determines the failure mode; choose it with the queries.
+
+44
+00:05:21,150 --> 00:05:28,680
+Hot keys survive every hash
+Design for the head of the distribution, not the mean.
+
+45
+00:05:28,750 --> 00:05:35,480
+Resharding without an outage
+A shard move is a migration project, not a config change.
+
+46
+00:05:35,550 --> 00:05:42,280
+Denormalization is a cache with obligations
+If you copy data, you now own a consistency protocol.
+
+47
+00:05:42,350 --> 00:05:49,480
+Transactions across services
+Distributed transactions are workflows with visible failure states.
+
+48
+00:05:49,550 --> 00:05:58,280
+Choosing the datastore
+Choose the simplest store that satisfies the strongest invariant.
+
+49
+00:05:58,350 --> 00:06:04,080
+Correctness is a promise, not a setting.
+
+50
+00:06:04,150 --> 00:06:12,180
+Choose the weakest promise that is safe
+Different operations in one product may need different models.
+
+51
+00:06:12,250 --> 00:06:19,580
+CAP without the folklore
+CAP is a per-operation partition policy, not a product label.
+
+52
+00:06:19,650 --> 00:06:26,580
+PACELC: the other half
+The steady-state cost of consistency is latency; budget for it.
+
+53
+00:06:26,650 --> 00:06:33,780
+Idempotency makes retries safe
+A timeout tells you nothing about whether the work happened.
+
+54
+00:06:33,850 --> 00:06:40,780
+Versioning and conflict resolution
+Pick a conflict policy before the conflict, not during an incident.
+
+55
+00:06:40,850 --> 00:06:47,780
+Exactly-once is a myth; effects are not
+Delivery semantics are a property of the consumer, not the broker.
+
+56
+00:06:47,850 --> 00:06:55,880
+Follow the write to its promise
+Define RPO/RTO, then prove them with restore drills.
+
+57
+00:06:55,950 --> 00:07:02,880
+Test correctness, not just endpoints
+If you cannot test the invariant, you do not have one.
+
+58
+00:07:02,950 --> 00:07:08,680
+Decouple the user from the work.
+
+59
+00:07:08,750 --> 00:07:15,880
+Queue vs log
+Queues distribute work; logs distribute facts.
+
+60
+00:07:15,950 --> 00:07:24,180
+One durable fact, many derived views
+The log is the contract between the write model and every derived view.
+
+61
+00:07:24,250 --> 00:07:31,780
+Delivery semantics and the outbox
+Atomic state plus event is the outbox pattern, and it is table stakes.
+
+62
+00:07:31,850 --> 00:07:38,580
+Backpressure, not buffering
+A queue that never fills is a queue that never tells you to scale.
+
+63
+00:07:38,650 --> 00:07:45,380
+Idempotent consumers and dedupe keys
+Retries are guaranteed; make the second one boring.
+
+64
+00:07:45,450 --> 00:07:52,380
+Event sourcing and CQRS — when
+Use derived read models when read shapes diverge; not before.
+
+65
+00:07:52,450 --> 00:07:59,080
+Retries, schedules, dead letters
+Unbounded retries are an outage with extra steps.
+
+66
+00:07:59,150 --> 00:08:05,880
+Stream processing: windows and watermarks
+For streams, define lateness and state before choosing a framework.
+
+67
+00:08:05,950 --> 00:08:11,780
+Reliability is engineered, not wished for.
+
+68
+00:08:11,850 --> 00:08:20,280
+The nines ladder
+Availability is a target with a price, not a moral position.
+
+69
+00:08:20,350 --> 00:08:27,480
+Failure domains and blast radius
+The question is not whether it fails, but how much fails with it.
+
+70
+00:08:27,550 --> 00:08:34,680
+Timeouts, retries, backoff, jitter
+Unbounded retries turn a blip into a cascade.
+
+71
+00:08:34,750 --> 00:08:41,480
+Circuit breakers and bulkheads
+Fail fast and fail small; slow failure consumes everything.
+
+72
+00:08:41,550 --> 00:08:48,280
+Graceful degradation and load shedding
+A degraded product that answers beats a perfect one that hangs.
+
+73
+00:08:48,350 --> 00:08:56,780
+Active-passive vs active-active
+Global routing is easy; globally correct mutable state is not.
+
+74
+00:08:56,850 --> 00:09:03,580
+Backups restore; replicas fail over
+An untested backup is a rumour about durability.
+
+75
+00:09:03,650 --> 00:09:10,380
+Chaos engineering and game days
+You learn the failure modes you practise, not the ones you document.
+
+76
+00:09:10,450 --> 00:09:17,380
+Observability: the three signals
+Dashboards answer known questions; traces answer new ones.
+
+77
+00:09:17,450 --> 00:09:24,380
+SLI, SLO, error budget
+Alert on burn rate, not on every spike.
+
+78
+00:09:24,450 --> 00:09:29,980
+The network is hostile and slow.
+
+79
+00:09:30,050 --> 00:09:37,580
+DNS → TLS → HTTP/2/3
+Latency budgets are spent on handshakes before the first byte of work.
+
+80
+00:09:37,650 --> 00:09:45,880
+REST vs gRPC vs GraphQL
+Choose by contract, caching, and streaming needs — not by trend.
+
+81
+00:09:45,950 --> 00:09:52,880
+An API contract includes failure
+Error semantics are part of the interface, not an afterthought.
+
+82
+00:09:52,950 --> 00:09:59,580
+Pagination and idempotent writes
+Every list endpoint needs a stable order and a bounded cost.
+
+83
+00:09:59,650 --> 00:10:06,580
+Rate limiting algorithms
+Decide the fairness unit and the failure behaviour before the algorithm.
+
+84
+00:10:06,650 --> 00:10:15,080
+Authentication and authorization, in order
+Identity is verified at the edge; permission is verified at the resource.
+
+85
+00:10:15,150 --> 00:10:22,080
+Data protection
+Collect less, encrypt more, and prove isolation with tests.
+
+86
+00:10:22,150 --> 00:10:28,880
+DDoS, abuse, and trust boundaries
+Availability attacks are a product risk, not only an infrastructure one.
+
+87
+00:10:28,950 --> 00:10:38,080
+URL shortener
+Read-heavy plus immutable mappings equals cache aggressively, write simply.
+
+88
+00:10:38,150 --> 00:10:45,680
+URL shortener · generating unique codes
+Pick an ID strategy that matches the write rate and privacy promise.
+
+89
+00:10:45,750 --> 00:10:53,280
+URL shortener · scale and abuse
+Keep the redirect path pure: one lookup, one response, no side effects.
+
+90
+00:10:53,350 --> 00:11:01,880
+Distributed rate limiter
+Rate limiting is a distributed counter problem with a UX contract.
+
+91
+00:11:01,950 --> 00:11:09,080
+Rate limiter · the distributed details
+Roughly fair and fast beats exactly fair and slow.
+
+92
+00:11:09,150 --> 00:11:17,880
+Notification platform
+Notifications are a fanout pipeline with consent and dedupe at the core.
+
+93
+00:11:17,950 --> 00:11:26,380
+Typeahead search
+Typeahead is a bounded-cost cache problem, not a search problem.
+
+94
+00:11:26,450 --> 00:11:33,580
+Typeahead · structure and freshness
+Precompute the answer; the user types faster than you can rank.
+
+95
+00:11:33,650 --> 00:11:39,880
+The recurring shape: a stateless read path over derived data.
+
+96
+00:11:39,950 --> 00:11:49,280
+Home timeline (Twitter-style)
+Fanout-on-write for the many, fanout-on-read for the few.
+
+97
+00:11:49,350 --> 00:11:56,680
+Timeline · the write path
+A materialized feed is derived state: rebuild it, never trust it blindly.
+
+98
+00:11:56,750 --> 00:12:04,080
+Timeline · the read path
+Optimize time-to-first-page; do not eagerly materialize infinity.
+
+99
+00:12:04,150 --> 00:12:12,880
+Chat and presence
+Separate durable messages from ephemeral presence and connection state.
+
+100
+00:12:12,950 --> 00:12:20,080
+Chat · ordering and delivery
+One conversation is one ordering domain; keep it small.
+
+101
+00:12:20,150 --> 00:12:28,680
+Web crawler
+Crawling is an ingestion pipeline where politeness is a correctness rule.
+
+102
+00:12:28,750 --> 00:12:37,480
+Video platform
+Never proxy video bytes through application servers.
+
+103
+00:12:37,550 --> 00:12:46,080
+Payments and ledger
+Model money as facts with compensating entries, not as mutable balances.
+
+104
+00:12:46,150 --> 00:12:54,580
+Ticket sales and contention
+Handle contention with reservations and admission control, not with retries.
+
+105
+00:12:54,650 --> 00:13:03,180
+File sync and sharing
+Sync is a change-log problem with checksums and idempotent chunk uploads.
+
+106
+00:13:03,250 --> 00:13:12,680
+Eleven designs, one decision pattern
+Recognize the shape, name the deciding number, then reuse the pattern.
+
+107
+00:13:12,750 --> 00:13:18,580
+Object design is about boundaries.
+
+108
+00:13:18,650 --> 00:13:26,680
+How to answer an object-design prompt
+Design the interface first; the data structure serves the interface.
+
+109
+00:13:26,750 --> 00:13:35,680
+O(1) reads and evictions
+Name the invariant (recency order) and the two structures that preserve it.
+
+110
+00:13:35,750 --> 00:13:44,480
+The five classics and what each tests
+Object design rewards explicit state transitions over cleverness.
+
+111
+00:13:44,550 --> 00:13:52,980
+Entities with honest responsibilities
+Separate allocation, pricing, and payment; each is independently testable.
+
+112
+00:13:53,050 --> 00:13:59,980
+From classes to contracts
+The design is done when each class has one reason to change.
+
+113
+00:14:00,050 --> 00:14:08,280
+The 45-minute answer, end to end
+Practise the clock until the structure is automatic.
+
+114
+00:14:08,350 --> 00:14:17,680
+Requirement → pattern, in one table
+Patterns are answers; requirements are the questions that license them.
+
+115
+00:14:17,750 --> 00:14:26,480
+Twelve ways candidates fail
+Most failures are process failures, not knowledge gaps.
+
+116
+00:14:26,550 --> 00:14:34,080
+A four-week preparation plan
+Volume of designs matters less than feedback on each one.
+
+117
+00:14:34,150 --> 00:14:40,580
+The one question that keeps you honest
+
+118
+00:14:40,650 --> 00:14:47,780
+When you do not know
+Calibrated honesty reads as seniority; confident guessing does not.
+
+119
+00:14:47,850 --> 00:14:57,680
+Design deliberately. Prove it works. Then simplify.
+

@@ -1,0 +1,4 @@
+node_modules/
+work/
+out/stills/
+out/preview-*/preview-video.mp4
