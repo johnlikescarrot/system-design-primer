@@ -1,9 +1,14 @@
 # System design course deliverables and reconciliation
 
-## Verified narrated masterclass
+## The release asset: redesigned masterclass (current)
 
-- [Permanent MP4 and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717): **243.451055 MB**, **02:35:44.208**, 1920×1080 H.264/AAC, 33 chapters / 203 lessons. Published successfully by the checksum-gated workflow; the release asset size and SHA-256 match the verified local film.
-- [TypeScript + OpenDesign source and measured verification](system-design-course/README.md).
+- [Permanent MP4 and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717): the file at that URL is now the **redesigned edition** — **1,726,939,655 bytes (1.727 GB)**, **65:34**, 1920×1080 H.264 High / 30 fps CFR / AAC stereo 48 kHz, **15 chapters / 134 scenes**, embedded English captions and 15 chapter markers. Verified: **3934/3934 seconds animated** (no static second) and **score audible in every second** ([`definitive-masterclass/out/verification.json`](definitive-masterclass/out/verification.json)). SHA-256: `b004cf1624753d56423f766fc219bd8b385647c3dac04877eb0ce8aaf3ffbdcf`.
+- Published through the checksum-gated workflow [`.github/workflows/publish-definitive-masterclass.yml`](.github/workflows/publish-definitive-masterclass.yml): the MP4 is never committed — it is staged as Git Data API blob parts, reassembled and re-verified on the runner, then uploaded **largest asset first** with `--clobber`.
+- [Source, design notes and build commands](definitive-masterclass/README.md). The earlier narrated edition is preserved on the same release as `system-design-masterclass-narrated-155min.mp4`.
+
+## Original narrated masterclass (superseded at the same URL)
+
+- The previous release asset: **243.451055 MB**, **02:35:44.208**, 1920×1080 H.264/AAC, 33 chapters / 203 lessons, published by the checksum-gated workflow; its size and SHA-256 (`84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`) matched the verified local film. It is preserved as a release asset and documented in [`system-design-course/README.md`](system-design-course/README.md).
 
 ## Existing implementations are preserved
 

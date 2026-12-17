@@ -1,0 +1,92 @@
+[
+  {
+    "id": "01",
+    "title": "Orientation & method",
+    "start": 0,
+    "end": 270
+  },
+  {
+    "id": "02",
+    "title": "Foundations",
+    "start": 270,
+    "end": 492
+  },
+  {
+    "id": "03",
+    "title": "Scaling the edge",
+    "start": 492,
+    "end": 804
+  },
+  {
+    "id": "04",
+    "title": "Data at scale",
+    "start": 804,
+    "end": 1164
+  },
+  {
+    "id": "05",
+    "title": "Caching",
+    "start": 1164,
+    "end": 1426
+  },
+  {
+    "id": "06",
+    "title": "Asynchronism",
+    "start": 1426,
+    "end": 1690
+  },
+  {
+    "id": "07",
+    "title": "Protocols & APIs",
+    "start": 1690,
+    "end": 1924
+  },
+  {
+    "id": "08",
+    "title": "The distributed core",
+    "start": 1924,
+    "end": 2212
+  },
+  {
+    "id": "09",
+    "title": "Storage & analytics",
+    "start": 2212,
+    "end": 2446
+  },
+  {
+    "id": "10",
+    "title": "Reliability",
+    "start": 2446,
+    "end": 2704
+  },
+  {
+    "id": "11",
+    "title": "Security & tenancy",
+    "start": 2704,
+    "end": 2902
+  },
+  {
+    "id": "12",
+    "title": "Worked designs I",
+    "start": 2902,
+    "end": 3190
+  },
+  {
+    "id": "13",
+    "title": "Worked designs II",
+    "start": 3190,
+    "end": 3528
+  },
+  {
+    "id": "14",
+    "title": "Object-oriented design",
+    "start": 3528,
+    "end": 3734
+  },
+  {
+    "id": "15",
+    "title": "Interview playbook",
+    "start": 3734,
+    "end": 3934
+  }
+]

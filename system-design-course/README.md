@@ -1,8 +1,16 @@
 # System Design: From First Principles to Production
 
+> **Status note:** the release URL this course published to now serves the
+> [redesigned masterclass](../definitive-masterclass/README.md) (65:34,
+> 1.727 GB, animation in every second, continuous score). This course remains
+> the source and verification record of the **original 155-minute narrated
+> edition**, which is preserved on the same release as
+> `system-design-masterclass-narrated-155min.mp4`. Everything below documents
+> that original edition.
+
 A narrated, chaptered masterclass derived from the **entire checked-in System Design Primer** at `ae9bbd7b02d90b9866215de185217d33f39ab733`, with original diagrams, TypeScript examples, source coverage, interview drills, and explicitly labeled extensions and corrections.
 
-## Production status
+## Production status (original edition)
 
 **Final film rendered and verified:** 02:35:44.208 · **243.45 MB** (243,451,055 bytes) · 1920 × 1080 H.264 / AAC · **33 chapters, 203 lessons, 20,328 narration words**. Includes 2,514 selectable English caption cues, SRT/VTT sidecars, transcript, chapter times, and interview workbook.
 
