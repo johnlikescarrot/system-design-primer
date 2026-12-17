@@ -11,7 +11,7 @@
 |---|---|---|
 | Animation in **every second** | 24 fps entrances, then frozen frames; 75–95 % of sampled seconds static in repo editions | **Constant 30 fps, deterministic continuous motion in every frame** — drifting particle field, packets flowing along every diagram edge, sweeping highlights, pulsing nodes, rotating chapter ring. Verified second-by-second: 0 static seconds allowed. |
 | **Background soundtrack, start to finish** | No music at all | **Original ambient score synthesized in TypeScript** (`src/soundtrack.ts`): chord pads + arpeggio pulse + sub bass, looped seamlessly, sidechain-ducked under narration, full level in chapter intros. Verified non-silent in every 10 s window. |
-| Highest quality / largest sensible file | 243 MB, VFR, mono 24 kHz 64 kbps narration | **1920×1080, 30 fps CFR, H.264 CRF 16 (`veryfast`, near-transparent), stereo AAC 192 kbps, embedded chapters + selectable English captions, fast-start.** Motion in every frame naturally raises bitrate; no padding or fake grain is added. |
+| Highest quality / largest sensible file | 243 MB, VFR, mono 24 kHz 64 kbps narration | **1920×1080, 30 fps CFR, H.264 CRF 18 (`veryfast`, near-transparent for flat-design slides), stereo AAC 192 kbps, embedded chapters + selectable English captions, fast-start.** Motion in every frame naturally raises bitrate; no padding or fake grain is added. |
 | Comprehensive interview reference | 33 chapters / 203 lessons (textbook of record) | **9 parts**: the complete OpenDesign course (method, trade-offs, infrastructure, databases, caching/async, networking/APIs/security, 8 case studies + OOD) **plus** new parts closing the audited gaps — production depth (security/privacy, observability/SLOs, migrations, consensus/clocks/idempotency, multi-region, cost), extended case studies (chat, media, payments, search/recs, collaboration, location, ads), and a timed mock-interview lab. Ships with transcript, captions, chapter list and study guide generated from the same scene source as the picture. |
 
 ## Honest scope
@@ -62,7 +62,7 @@ npm test
 npm run typecheck
 npm run soundtrack              # writes out/soundtrack.wav (48 s seamless loop, stereo 48 kHz)
 npm run narrate                 # synthesizes + caches per-scene narration WAVs
-npm run render -- --part 1      # one part  (add --crf 16 default)
+npm run render -- --part 1      # one part  (default CRF 18; parts sized to stay under Git's 100 MB file limit)
 npm run render -- --all         # every part, then --concat for the complete film
 npm run render -- --trailer     # 45-second proof trailer (motion + soundtrack check)
 npm run verify                  # motion-every-second + audio-continuity + probe report
