@@ -5,34 +5,7 @@ import { createReadStream } from 'node:fs';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const RATE = 48000;
-const PERIOD = 32;
-export function score() {
- const n = RATE * PERIOD, wav = Buffer.alloc(44 + n * 4);
- wav.write('RIFF'); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8);
- wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22);
- wav.writeUInt32LE(RATE, 24); wav.writeUInt32LE(RATE * 4, 28); wav.writeUInt16LE(4, 32);
- wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 4, 40);
- const chords = [[48,55,62,64], [45,52,59,60], [41,48,55,57], [43,50,57,62]];
- const tau = 2 * Math.PI;
- // Eight-second harmonies with a two-second overlap, including across the loop boundary.
- for (let i = 0; i < n; i++) {
-  const t = i / RATE, chord = Math.floor(t / 8), local = t % 8;
-  const overlap = Math.min(local / 2, 1), blend = .5 - .5 * Math.cos(Math.PI * overlap);
-  for (let channel = 0; channel < 2; channel++) {
-   let value = 0;
-   for (const [index, age, gain] of [[chord, local, blend], [(chord + 3) % 4, local + 8, 1 - blend]]) {
-    chords[index].forEach((pitch, voice) => {
-     const phase = tau * 440 * 2 ** ((pitch - 69) / 12) * age;
-     const pan = (voice % 2 === channel ? 1 : .65);
-     value += gain * pan * (Math.sin(phase) + .09 * Math.sin(phase * 2 + channel * .4)) * .11;
-    });
-   }
-   wav.writeInt16LE(Math.round(value * 32767), 44 + i * 4 + channel * 2);
-  }
- }
- return wav;
-}
+import { writeOriginalScore } from './music-score.js';
 
 type Chapter = {id:string;start:number;duration:number;title:string};
 const stamp = (t:number) => {
@@ -78,10 +51,10 @@ async function finish(input:string, directory:string, preview:boolean) {
  const output=resolve(directory,'system-design-masterclass.mp4');
  if(input===output) throw new Error('Input and output must differ');
  await writeFile(resolve(directory,'rail.ass'),motionRail(preview?[{...chapters[0],duration}]:chapters));
- await writeFile(resolve(directory,'score.wav'),score());
+ await writeOriginalScore(resolve(directory,'score.wav'));
  const ff=process.env.FFMPEG_PATH??'ffmpeg', fp=process.env.FFPROBE_PATH??'ffprobe';
  run(ff,['-v','error','-stats','-nostdin','-y','-i',input,'-stream_loop','-1','-i','score.wav',
-  '-filter_complex','[0:v]fps=24,scale=1760:990:flags=lanczos,pad=1920:1080:80:0:color=0x081421,ass=rail.ass[v];[1:a]volume=0.085[music];[0:a]aresample=48000,aformat=channel_layouts=stereo[voice];[voice][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9:level=false:latency=true[a]',
+  '-filter_complex','[0:v]fps=24,scale=1760:990:flags=lanczos,pad=1920:1080:80:0:color=0x081421,ass=rail.ass[v];[1:a]volume=0.085[music];[0:a]aresample=48000,aformat=channel_layouts=stereo[voice];[voice][music]amix=inputs=2:duration=first,volume=2,alimiter=limit=0.9[a]',
   '-map','[v]','-map','[a]','-map','0:s?','-map_chapters','0','-c:s','copy','-c:v','libx264','-threads','4','-preset','veryfast','-crf','14','-maxrate','1500k','-bufsize','3000k','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-c:a','aac','-b:a','224k','-movflags','+faststart','-t',String(duration),output],directory);
  const probe=JSON.parse(run(fp,['-v','error','-show_streams','-show_format','-show_chapters','-of','json',output],directory,true));
  const v=probe.streams.find((s:{codec_type:string})=>s.codec_type==='video'), a=probe.streams.find((s:{codec_type:string})=>s.codec_type==='audio');
