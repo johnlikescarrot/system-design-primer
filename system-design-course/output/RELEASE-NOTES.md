@@ -1,6 +1,8 @@
 # System Design: From First Principles to Production
 
-**Completed 16 December 2026.** A source-audited, narrated system design and interview masterclass authored and rendered in **TypeScript with OpenDesign HyperFrames**.
+**Completed 16 December 2026.** A source-audited, narrated system design and interview masterclass authored and rendered in **TypeScript with OpenDesign HyperFrames**. These notes describe the published v1 file only.
+
+> The active working branch now contains an unreleased authoring revision for two-per-second ambient motion and a continuous original score. No replacement MP4 has been rendered or published from that source yet; the download below remains the validated v1 asset and retains its original no-music characteristics.
 
 ## Download
 

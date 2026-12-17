@@ -1,0 +1,101 @@
+{
+  "part": 1,
+  "slug": "interview-mastery-a",
+  "name": "Interview Mastery & Core Concepts",
+  "filename": "part-01-interview-mastery-a.mp4",
+  "label": "PART 01 · INTERVIEW MASTERY & CORE CONCEPTS",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 0,
+  "fadeOut": false,
+  "totalFrames": 7202,
+  "totalDuration": 240.06666666666666,
+  "narrationWords": 435,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-01-interview-mastery-a.mp4",
+  "bytes": 86004628,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Interview Mastery & Core Concepts",
+      "start": 0,
+      "duration": 25.9,
+      "narrationSeconds": 24.285396825396827,
+      "say": "Part 01: Interview Mastery & Core Concepts. How to use this course. The study guide: short, medium, long. The 4-step interview method. Back-of-the-envelope calculations. Powers of two & latency numbers. Performance vs scalability. Latency vs throughput. Availability vs consistency — CAP. Consistency patterns."
+    },
+    {
+      "index": 1,
+      "kind": "quote",
+      "title": "Learn how to design large-scale systems. Prep for the system design interview.",
+      "start": 25.9,
+      "duration": 11,
+      "narrationSeconds": 9.41015873015873,
+      "say": "Learn how to design large-scale systems. Prep for the system design interview. The System Design Primer — the guide this entire course is built on."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "One course. Every topic in the primer.",
+      "start": 36.9,
+      "duration": 35.13333333333333,
+      "narrationSeconds": 33.53487528344671,
+      "say": "One course. Every topic in the primer. Built from the complete System Design Primer: README + full solutions library. Part 01–02: interview method, trade-offs, availability, infrastructure. Part 03–05: databases, caching, asynchronism, networking & APIs. Part 06: 8 full case studies + OOD + the question bank. Everything is a trade-off — every screen shows the costs too. Interviewers grade judgment, not memorized diagrams"
+    },
+    {
+      "index": 3,
+      "kind": "timeline",
+      "title": "Plan by your interview timeline",
+      "start": 72.03333333333333,
+      "duration": 26.766666666666666,
+      "narrationSeconds": 25.150839002267574,
+      "say": "Plan by your interview timeline. Short timeline: Aim for breadth. Review the topics, solve SOME interview questions. Medium timeline: Breadth + some depth. Work through MANY interview questions. Long timeline: Breadth + more depth. Work through MOST interview questions. All timelines: Read company engineering blogs and real-world architectures for your target companies."
+    },
+    {
+      "index": 4,
+      "kind": "bullets",
+      "title": "What actually determines what you are asked",
+      "start": 98.8,
+      "duration": 20.7,
+      "narrationSeconds": 19.102902494331065,
+      "say": "What actually determines what you are asked. Your experience level, technical background, and target role. Which companies you are interviewing with. Start broad, then go deep in a few areas. No — you do NOT need to know everything here to pass. The guide adapts to your timeline; depth comes after breadth"
+    },
+    {
+      "index": 5,
+      "kind": "flow",
+      "title": "How to approach a system design interview question",
+      "start": 119.5,
+      "duration": 20,
+      "narrationSeconds": 18.401043083900227,
+      "say": "How to approach a system design interview question. The steps are. Outline use cases, constraints & assumptions. Create a high-level design. Design the core components. Scale the design. The interview is an open-ended conversation — YOU are expected to lead it with these four steps."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "Outline use cases, constraints, and assumptions",
+      "start": 139.5,
+      "duration": 21.166666666666668,
+      "narrationSeconds": 19.558684807256235,
+      "say": "Outline use cases, constraints, and assumptions. Ask questions to clarify use cases and constraints — then discuss assumptions. Define what the system does. Quantify the workload. Write the constraints on the board before designing anything. Scope creep is the #1 time-killer in interviews"
+    },
+    {
+      "index": 7,
+      "kind": "bullets",
+      "title": "High-level design → core components → scale",
+      "start": 160.66666666666666,
+      "duration": 25.9,
+      "narrationSeconds": 24.287891156462585,
+      "say": "High-level design → core components → scale. Step 2: sketch the main components and connections — justify each idea. Step 3: dive into each core component. Step 3 cont.: translate the hashed URL back — database lookup. Step 4: identify bottlenecks and scale. Load balancer · horizontal scaling · caching · database sharding — with trade-offs"
+    },
+    {
+      "index": 8,
+      "kind": "stats",
+      "title": "Powers of two — memorize these",
+      "start": 186.56666666666666,
+      "duration": 53.5,
+      "narrationSeconds": 51.91528344671202,
+      "say": "Powers of two — memorize these. 2^10: 1,024 ≈ 1 thousand = 1 KB. 2^20: 1,048,576 ≈ 1 million = 1 MB. 2^30: 1,073,741,824 ≈ 1 billion = 1 GB. 2^40: 1,099,511,627,776 ≈ 1 trillion = 1 TB. Also: 2^7 = 128, 2^8 = 256, 2^16 = 65,536 (64 KB), 2^32 ≈ 4.3 billion (4 GB)."
+    }
+  ]
+}

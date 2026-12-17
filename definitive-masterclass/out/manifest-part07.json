@@ -1,0 +1,92 @@
+{
+  "part": 7,
+  "slug": "caching-async-a",
+  "name": "Caching & Asynchronism",
+  "filename": "part-07-caching-async-a.mp4",
+  "label": "PART 07 · CACHING & ASYNCHRONISM",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 28.23333333333335,
+  "fadeOut": false,
+  "totalFrames": 5662,
+  "totalDuration": 188.73333333333332,
+  "narrationWords": 383,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-07-caching-async-a.mp4",
+  "bytes": 60876704,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Caching & Asynchronism",
+      "start": 0,
+      "duration": 22.133333333333333,
+      "narrationSeconds": 20.52267573696145,
+      "say": "Part 04: Caching & Asynchronism. Why caching wins (and when it lies). Cache layers: client to database. Query-level vs object-level caching. Cache-aside, write-through, write-behind. Refresh-ahead & invalidation. Message queues & task queues. Back pressure & retries."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Faster pages, lighter databases",
+      "start": 22.133333333333333,
+      "duration": 25.333333333333332,
+      "narrationSeconds": 23.741496598639454,
+      "say": "Faster pages, lighter databases. Dispatcher checks for a previous result BEFORE executing the work. Absorbs uneven load: popular items skew partitions and cause bottlenecks. Improve page load times AND reduce load on servers and databases. Databases like uniform read/write distribution across partitions — caches keep hot keys off that hot path."
+    },
+    {
+      "index": 2,
+      "kind": "flow",
+      "title": "Where you can put a cache",
+      "start": 47.46666666666667,
+      "duration": 23.166666666666668,
+      "narrationSeconds": 21.58045351473923,
+      "say": "Where you can put a cache. The steps are. Client (OS / browser). CDN (static edge). Web server (reverse proxy). Application (Redis / Memcached). Database (built-in). Each layer trades freshness, cost, and invalidation complexity. Avoid file-based caching — it breaks cloning and autoscaling."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "In-memory stores between app and data",
+      "start": 70.63333333333334,
+      "duration": 25.033333333333335,
+      "narrationSeconds": 23.427800453514738,
+      "say": "In-memory stores between app and data. Memcached and Redis hold data in RAM — far faster than disk databases. RAM is scarce: LRU invalidation evicts cold entries, keeps hot data. Redis extras: persistence option + built-in sorted sets, lists. What to cache: user sessions · fully rendered pages · activity streams · user graph data."
+    },
+    {
+      "index": 4,
+      "kind": "compare",
+      "title": "Caching at the query level vs the object level",
+      "start": 95.66666666666667,
+      "duration": 32.766666666666666,
+      "narrationSeconds": 31.17655328798186,
+      "say": "Caching at the query level vs the object level. Query level: Hash the query → store the result. Hard to delete one cached result for complex queries. One cell changes → purge every query that touches it. Object level: Treat data as objects your app already builds. Invalidate the object when underlying data changes. Workers can assemble objects from the latest cached object. Object level survives schema churn better — but requires app cooperation on every write path."
+    },
+    {
+      "index": 5,
+      "kind": "diagram",
+      "title": "Cache-aside (lazy loading)",
+      "start": 128.43333333333334,
+      "duration": 21,
+      "narrationSeconds": 17.41873015873016,
+      "say": "Cache-aside (lazy loading). Application. Cache 1. get → MISS. Database 2. load entry. 3. add to cache → 4. return. The app owns storage reads/writes; the cache never talks to the DB. Memcached works this way. Also called lazy loading."
+    },
+    {
+      "index": 6,
+      "kind": "code",
+      "title": "Cache-aside in code",
+      "start": 149.43333333333334,
+      "duration": 20,
+      "narrationSeconds": 15.341950113378685,
+      "say": "Cache-aside in code. Only requested data is cached. Costs: every miss = 3 trips; staleness until TTL or write-through; a new node starts EMPTY (cold start). Follow the highlighted line as it sweeps through the code."
+    },
+    {
+      "index": 7,
+      "kind": "diagram",
+      "title": "Write-through: the cache is the source of truth",
+      "start": 169.43333333333334,
+      "duration": 19.3,
+      "narrationSeconds": 17.706485260770975,
+      "say": "Write-through: the cache is the source of truth. Application add / update entry. Cache main data store. Database SYNCHRONOUS write. Slow overall (every write hits disk) but reads of fresh data are instant and never stale. Users tolerate write latency more than read latency."
+    }
+  ]
+}

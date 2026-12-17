@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Databases at Scale (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=21967
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Databases at Scale — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=21967
+END=46600
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Trade writes for reads — on purpose
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46600
+END=71933
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Benchmark and profile first — then tighten the schema
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=71933
+END=95733
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Indexes: the double-edged sword
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95733
+END=116867
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — BASE — the NoSQL counterpart to ACID
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=116867
+END=158833
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Key-value store & document store
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=158833
+END=207267
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — Wide-column store & graph database
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=207267
+END=242967
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — SQL or NoSQL?
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=242967
+END=255800
+title=PART 06 · DATABASES AT SCALE (CONTINUED) — A relational database like SQL is a collection of data items organized in tables. NoSQL favors availability over consistency.
