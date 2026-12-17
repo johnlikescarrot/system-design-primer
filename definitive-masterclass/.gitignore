@@ -1,0 +1,9 @@
+node_modules/
+out/
+.preview/
+*.log
+bench*.ts
+bench*.mjs
+musictest.ts
+fontconv.mjs
+rawbench*.ts

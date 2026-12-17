@@ -1,0 +1,31 @@
+{
+  "name": "system-design-definitive-masterclass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The definitive System Design masterclass: a continuously animated, scored 1080p TypeScript motion-graphics course.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "build": "tsx src/render.ts",
+    "fonts": "tsx src/fonts.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx src/verify.ts",
+    "preview": "tsx src/render.ts --limit=120 --preset=veryfast --out=out/preview.mp4"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "wawoff2": "^2.0.1"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22"
+  }
+}
