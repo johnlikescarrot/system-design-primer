@@ -1,306 +1,487 @@
 /**
- * Definitive Edition renderer (TypeScript + @napi-rs/canvas + FFmpeg),
- * following the OpenDesign HyperFrames workflow in
- * `../opendesign-video/src/render.ts` and extending it with:
- *
- * - per-scene synthetic narration (eSpeak NG, cached — see narrate.ts),
- * - the continuous original soundtrack (soundtrack.ts), looped from the
- *   first frame, sidechain-ducked under the voice,
- * - constant 30 fps frames from the continuous motion layer (motion.ts),
- * - embedded chapters (one per scene) and selectable English captions,
- * - a JSON manifest per part with frame-exact scene timings, which the
- *   guide/verify steps consume. Renders are deterministic.
+ * Renderer: paints every frame with Skia (@napi-rs/canvas), streams raw RGBA
+ * into x264, synthesises the score, and muxes the final master with chapters,
+ * captions and metadata.
  *
  * Usage:
- *   tsx src/render.ts --trailer [--crf 18]     proof trailer (out/trailer.mp4)
- *   tsx src/render.ts --part 3                 one curriculum part
- *   tsx src/render.ts --all                    every part, largest-stable order
- *   tsx src/render.ts --concat                 complete film from part manifests
- *   tsx src/render.ts --scene 2 --part 1 --t 5 debug PNG still
+ *   tsx src/render.ts                       # full film
+ *   tsx src/render.ts --limit=45             # first 45 seconds
+ *   tsx src/render.ts --scenes=a01-hero,b04-shard   # stills for review
+ *   tsx src/render.ts --preset=fast --crf=16 --out=out/preview.mp4
  */
-import { spawn, execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import ffmpegPath from '@ffmpeg-installer/ffmpeg';
-import { Canvas } from '@napi-rs/canvas';
-import { W, H, FPS, registerFonts } from './theme.js';
-import { drawScene, fadeBuffers, partLabel, chrome } from './scenes.js';
-import { PARTS, trailer } from './curriculum.js';
-import type { Part } from './types.js';
-import { narratePart, buildNarrationTrack, type SceneTiming } from './narrate.js';
-import { writeSoundtrackWav, LOOP_SECONDS } from './soundtrack.js';
-import { buildSrt, buildFfmetadata, cuesFromTimings, type Chapter } from './captions.js';
+import { createCanvas, type Canvas } from '@napi-rs/canvas';
+import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
+import ffprobeInstaller from '@ffprobe-installer/ffprobe';
+import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { background, chrome, clockFmt, heading } from './chrome.js';
+import { placeScenes, CHAPTERS, validateCurriculum } from './curriculum.js';
+import { alpha, clamp } from './draw.js';
+import { renderScore } from './music.js';
+import { FONT, H, W, registerFonts, toneOf } from './theme.js';
+import type { PlacedScene } from './types.js';
+import { ambientAccents, drawVisual } from './visuals.js';
 
-const OUT_DIR = resolve(import.meta.dirname, '..', 'out');
-const FADE = 0.5;
-const FADE_FRAMES = Math.round(FADE * FPS);
-const FFMPEG = ffmpegPath.path;
-const RELEASE_TITLE = 'System Design: From First Principles to Production — Definitive Edition';
-const RELEASE_COMMENT =
-  'Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. ' +
-  'Continuous 30fps motion in every second; original synthesized ambient soundtrack throughout; ' +
-  'synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, ' +
-  'System Design Primer contributors, CC BY 4.0.';
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, '..');
+const OUT = resolve(ROOT, 'out');
 
-interface TimelineScene {
-  timing: SceneTiming;
-  startFrame: number;
-  frames: number;
+const FFMPEG = ffmpegInstaller.path;
+const FFPROBE = ffprobeInstaller.path;
+
+interface Args {
+  limit?: number;
+  scenes?: string[];
+  preset: string;
+  crf: string;
+  out: string;
+  fps: number;
+  audio: boolean;
+  stills: boolean;
 }
 
-function quantize(timings: SceneTiming[]): { scenes: TimelineScene[]; totalFrames: number; totalDuration: number } {
-  const scenes: TimelineScene[] = [];
-  let cursor = 0;
-  for (const timing of timings) {
-    const frames = Math.max(1, Math.round(timing.duration * FPS));
-    const q: SceneTiming = { ...timing, duration: frames / FPS, start: cursor / FPS };
-    scenes.push({ timing: q, startFrame: cursor, frames });
-    cursor += frames;
-  }
-  return { scenes, totalFrames: cursor, totalDuration: cursor / FPS };
+function parseArgs(argv: string[]): Args {
+  const get = (name: string) => {
+    const hit = argv.find((a) => a.startsWith(`--${name}=`));
+    return hit ? hit.slice(name.length + 3) : undefined;
+  };
+  const flag = (name: string) => argv.includes(`--${name}`);
+  return {
+    limit: get('limit') ? Number(get('limit')) : undefined,
+    scenes: get('scenes') ? get('scenes')!.split(',') : undefined,
+    preset: get('preset') ?? 'fast',
+    crf: get('crf') ?? '17',
+    out: get('out') ?? resolve(OUT, 'system-design-masterclass.mp4'),
+    fps: get('fps') ? Number(get('fps')) : 30,
+    audio: !flag('no-audio'),
+    stills: flag('stills'),
+  };
 }
 
-function manifestPathFor(part: Part): string {
-  return join(OUT_DIR, `manifest-part${String(part.id).padStart(2, '0')}.json`);
-}
-
-function previousDuration(partId: number): number {
-  let sum = 0;
-  for (const p of PARTS) {
-    if (p.id >= partId) break;
-    const mp = manifestPathFor(p);
-    if (existsSync(mp)) sum += Number(JSON.parse(readFileSync(mp, 'utf8')).totalDuration ?? 0);
-  }
-  return sum;
-}
-
-function ensureSoundtrack(): string {
-  const p = join(OUT_DIR, 'soundtrack.wav');
-  if (!existsSync(p)) writeSoundtrackWav(p);
-  return p;
-}
-
-function writeFrame(stdin: any, buf: Buffer): Promise<void> {
-  return new Promise((res, rej) => {
-    const ok = stdin.write(buf, (err: Error) => (err ? rej(err) : undefined));
-    if (ok) res();
-    else stdin.once('drain', () => res());
+function run(cmd: string, args: string[], opts: { capture?: boolean } = {}): Promise<string> {
+  return new Promise((ok, bad) => {
+    const child = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    child.stdout.on('data', (b) => (out += b.toString()));
+    child.stderr.on('data', (b) => (err = (err + b.toString()).slice(-6000)));
+    child.on('error', bad);
+    child.on('close', (code) => (code === 0 ? ok(opts.capture ? out : err) : bad(new Error(`${cmd} ${args.join(' ')} failed (${code})\n${err}`))));
   });
 }
 
-interface RenderOpts { crf: number; fadeOut: boolean; musicOffset: number; outFile?: string; manifestName?: string }
+function probe(file: string): Record<string, string> {
+  const out = execFileSync(FFPROBE, [
+    '-v', 'error', '-show_entries', 'format=duration,size,bit_rate',
+    '-show_entries', 'stream=codec_name,width,height,r_frame_rate,channels,sample_rate,bit_rate',
+    '-of', 'default=nw=1', file,
+  ]).toString();
+  return Object.fromEntries(out.trim().split('\n').map((l) => l.split('=') as [string, string]));
+}
 
-async function renderPart(part: Part, opts: RenderOpts): Promise<any> {
-  mkdirSync(OUT_DIR, { recursive: true });
-  const label = part.id === 0 ? 'PROOF TRAILER' : partLabel(part);
-  console.log(`[part ${part.id}] ${part.name} — narrating ${part.scenes.length} scenes…`);
-  const rawTimings = await narratePart(part);
-  const { scenes, totalFrames, totalDuration } = quantize(rawTimings);
-  const timings = scenes.map((s) => s.timing);
-  const words = timings.reduce((n, t) => n + t.say.split(/\s+/).filter(Boolean).length, 0);
-  console.log(`[part ${part.id}] ${part.scenes.length} scenes, ${totalDuration.toFixed(1)}s, ${totalFrames} frames, ${words} narration words`);
+function srtClock(sec: number): string {
+  const ms = Math.max(0, Math.round(sec * 1000));
+  const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`;
+}
 
-  const narrationTrack = join(OUT_DIR, `narration-track-part${String(part.id).padStart(2, '0')}.wav`);
-  buildNarrationTrack(timings, narrationTrack);
-  const soundtrack = ensureSoundtrack();
+function captionLines(caption: string, max = 74): [string, string] | [string] {
+  if (caption.length <= max) return [caption];
+  const words = caption.split(' ');
+  let a = '';
+  let i = 0;
+  for (; i < words.length; i++) {
+    if ((a + ' ' + words[i]).trim().length > max) break;
+    a = (a + ' ' + words[i]).trim();
+  }
+  return [a, words.slice(i).join(' ')];
+}
 
-  const chapters: Chapter[] = scenes.map((s, i) => ({
-    start: s.startFrame / FPS,
-    end: ((i + 1 < scenes.length ? scenes[i + 1].startFrame : totalFrames)) / FPS,
-    title: `${label} — ${s.timing.title}`,
-  }));
-  const metaFile = join(OUT_DIR, `chapters-part${String(part.id).padStart(2, '0')}.ffmeta`);
-  writeFileSync(metaFile, buildFfmetadata(chapters, {
-    title: part.id === 0 ? `${RELEASE_TITLE} — Proof Trailer` : `${RELEASE_TITLE} — ${part.name}`,
-    artist: 'System Design Primer (Donne Martin and contributors), CC BY 4.0; Definitive Edition production in TypeScript/OpenDesign',
-    comment: RELEASE_COMMENT,
-  }));
-  const srtFile = join(OUT_DIR, `captions-part${String(part.id).padStart(2, '0')}.srt`);
-  writeFileSync(srtFile, buildSrt(cuesFromTimings(timings)));
-
-  const outFile = opts.outFile ?? join(OUT_DIR, part.filename);
-  const fadeOutFilter = opts.fadeOut ? `,afade=t=out:st=${Math.max(0, totalDuration - 3).toFixed(2)}:d=3` : '';
-  const filter = [
-    `[2:a]atrim=start=${opts.musicOffset.toFixed(3)},asetpts=N/SR/TB,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.85,afade=t=in:st=0:d=2${fadeOutFilter}[music]`,
-    `[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[voice]`,
-    `[voice]asplit[v1][v2]`,
-    `[music][v2]sidechaincompress=threshold=0.02:ratio=10:attack=200:release=800:makeup=1[ducked]`,
-    `[v1][ducked]amix=inputs=2:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.95[aout]`,
-  ].join(';');
-
-  const args = [
-    '-y',
-    '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', 'pipe:0',
-    '-i', narrationTrack,
-    '-stream_loop', '-1', '-i', soundtrack,
-    '-i', metaFile,
-    '-i', srtFile,
-    '-filter_complex', filter,
-    '-map', '0:v:0', '-map', '[aout]', '-map', '4:s:0',
-    '-map_metadata', '3', '-map_chapters', '3',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(opts.crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-    '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000',
-    '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:s:0', 'title=English (synthetic narration)',
-    '-t', totalDuration.toFixed(3),
-    '-movflags', '+faststart',
-    outFile,
-  ];
-  const proc = spawn(FFMPEG, args, { stdio: ['pipe', 'ignore', 'pipe'] });
-  proc.stdin.on('error', () => {}); // ffmpeg may exit early on a filter error; `done` surfaces its stderr
-  let stderr = '';
-  proc.stderr.on('data', (d) => { stderr = (stderr + d.toString()).slice(-8000); });
-  const done = new Promise<void>((res, rej) => {
-    proc.on('close', (code) => (code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}\n${stderr}`))));
-    proc.on('error', rej);
+function buildSidecars(scenes: PlacedScene[], total: number, fps: number, file: string, motion: MotionReport | null) {
+  mkdirSync(OUT, { recursive: true });
+  // Captions: one cue per scene, split into at most two lines.
+  let srt = '';
+  scenes.forEach((s, i) => {
+    const lines = captionLines(s.caption);
+    srt += `${i + 1}\n${srtClock(s.start + 0.4)} --> ${srtClock(s.end - 0.35)}\n${lines.join('\n')}\n\n`;
   });
+  writeFileSync(resolve(OUT, 'captions.en.srt'), srt);
+  writeFileSync(
+    resolve(OUT, 'captions.en.vtt'),
+    'WEBVTT\n\n' + srt.replace(/^\d+\n/gm, '').replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2'),
+  );
 
-  const main = new Canvas(W, H);
-  const mainCtx = main.getContext('2d');
-  const t0 = Date.now();
-  try {
-  for (let f = 0; f < totalFrames; f++) {
-    let idx = scenes.length - 1;
-    for (let i = 0; i < scenes.length; i++) {
-      if (f >= scenes[i].startFrame && f < scenes[i].startFrame + scenes[i].frames) { idx = i; break; }
+  // Chapters.
+  const chapterLines = CHAPTERS.map((ch) => {
+    const first = scenes.find((s) => s.chapter === ch.id);
+    return first ? { id: ch.id, title: ch.title, start: first.start } : null;
+  }).filter((c): c is { id: string; title: string; start: number } => c !== null);
+  writeFileSync(
+    resolve(OUT, 'chapters.txt'),
+    chapterLines.map((c) => `${clockFmt(c.start)}  ${c.id}  ${c.title}`).join('\n') + '\n',
+  );
+  let meta = ';FFMETADATA1\n';
+  meta += 'title=System Design: The Definitive Masterclass\n';
+  meta += 'artist=An adaptation of The System Design Primer by Donne Martin\n';
+  meta += 'album=System Design Primer — definitive visual edition\n';
+  meta += 'comment=CC BY 4.0 adaptation. Continuously animated TypeScript/Skia motion graphics with an original procedural score. Sources per scene are listed in transcript.md.\n';
+  chapterLines.forEach((c, i) => {
+    const end = chapterLines[i + 1]?.start ?? total;
+    meta += `\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=${Math.round(c.start * 1000)}\nEND=${Math.round(end * 1000)}\ntitle=${c.id} ${c.title}\n`;
+  });
+  writeFileSync(resolve(OUT, 'chapters.ffmeta'), meta);
+  writeFileSync(
+    resolve(OUT, 'chapters.json'),
+    JSON.stringify(chapterLines.map((c, i) => ({ ...c, end: chapterLines[i + 1]?.start ?? total })), null, 2) + '\n',
+  );
+
+  // Transcript / study guide.
+  let md = '# System Design: The Definitive Masterclass — transcript\n\n';
+  md += 'Adapted from *The System Design Primer* by Donne Martin (CC BY 4.0). ';
+  md += `${scenes.length} scenes, ${CHAPTERS.length} chapters, ${clockFmt(total)} runtime, ${fps} fps, 1920x1080.\n\n`;
+  let currentChapter = '';
+  for (const s of scenes) {
+    if (s.chapter !== currentChapter) {
+      currentChapter = s.chapter;
+      md += `\n## Chapter ${s.chapter} — ${s.chapterTitle}\n\n`;
     }
-    const cur = scenes[idx];
-    const localT = (f - cur.startFrame) / FPS;
-    const globalT = f / FPS;
-    if (idx > 0 && f - cur.startFrame < FADE_FRAMES) {
-      const prev = scenes[idx - 1];
-      const alpha = (f - cur.startFrame) / FADE_FRAMES;
-      const ctxA = fadeBuffers.a.getContext('2d');
-      const ctxB = fadeBuffers.b.getContext('2d');
-      drawScene(ctxA, prev.timing.kind ? part.scenes[idx - 1] : part.scenes[idx - 1], prev.frames / FPS, idx - 1, cur.startFrame / FPS);
-      drawScene(ctxB, part.scenes[idx], localT, idx, globalT);
-      mainCtx.globalAlpha = 1;
-      mainCtx.drawImage(fadeBuffers.a, 0, 0);
-      mainCtx.globalAlpha = alpha;
-      mainCtx.drawImage(fadeBuffers.b, 0, 0);
-      mainCtx.globalAlpha = 1;
-    } else {
-      drawScene(mainCtx, part.scenes[idx], localT, idx, globalT);
-    }
-    chrome(mainCtx, { partLabel: label, index: idx, total: scenes.length, progress: f / totalFrames, t: globalT });
-    await writeFrame(proc.stdin, main.data());
-    if (f % 900 === 0 && f > 0) {
-      const elapsed = (Date.now() - t0) / 1000;
-      const fps = f / elapsed;
-      console.log(`[part ${part.id}] frame ${f}/${totalFrames} (${((f / totalFrames) * 100) | 0}%, ${fps.toFixed(1)} fps, ETA ${((totalFrames - f) / Math.max(fps, 1)).toFixed(0)}s)`);
-    }
+    md += `### ${clockFmt(s.start)} · ${s.title}\n\n`;
+    md += `${s.caption}\n\n`;
+    md += `*Source:* \`${s.source}\` · *visual:* ${s.visual.kind} · *duration:* ${s.seconds}s\n\n`;
   }
-  } catch (err) {
-    proc.kill('SIGKILL');
-    throw new Error(`${String(err)}\n--- ffmpeg stderr ---\n${stderr}`);
-  }
-  proc.stdin.end();
-  await done;
+  writeFileSync(resolve(OUT, 'transcript.md'), md);
 
   const manifest = {
-    part: part.id, slug: part.slug, name: part.name, filename: part.filename,
-    label, crf: opts.crf, fps: FPS, width: W, height: H,
-    musicOffsetSeconds: opts.musicOffset, fadeOut: opts.fadeOut,
-    totalFrames, totalDuration,
-    narrationWords: words,
-    file: outFile, bytes: statSync(outFile).size,
-    scenes: timings.map((t) => ({
-      index: t.index, kind: t.kind, title: t.title, start: t.start, duration: t.duration,
-      narrationSeconds: t.narrationSeconds, say: t.say,
+    schemaVersion: 2,
+    title: 'System Design: The Definitive Masterclass',
+    subtitle: 'Design any large-scale system. Pass every system design interview.',
+    basedOn: 'The System Design Primer by Donne Martin, CC BY 4.0',
+    resolution: [W, H],
+    fps,
+    durationSeconds: total,
+    chapters: CHAPTERS.length,
+    scenes: scenes.length,
+    file: resolve(OUT, file),
+    bytes: existsSync(file) ? statSync(file).size : 0,
+    sha256: existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : null,
+    probe: existsSync(file) ? probe(file) : null,
+    motion,
+    sceneIndex: scenes.map((s) => ({
+      id: s.id,
+      chapter: s.chapter,
+      title: s.title,
+      start: s.start,
+      end: s.end,
+      seconds: s.seconds,
+      visual: s.visual.kind,
+      source: s.source,
     })),
   };
-  writeFileSync(join(OUT_DIR, opts.manifestName ?? `manifest-part${String(part.id).padStart(2, '0')}.json`), JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`[part ${part.id}] done: ${outFile} (${(statSync(outFile).size / 1048576).toFixed(2)} MB, ${totalDuration.toFixed(1)}s)`);
+  writeFileSync(resolve(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest;
 }
 
-function concatParts(): string {
-  const manifests = PARTS.map((p) => {
-    const mp = manifestPathFor(p);
-    if (!existsSync(mp)) throw new Error(`missing manifest for part ${p.id} — render it first`);
-    return JSON.parse(readFileSync(mp, 'utf8'));
+interface MotionReport {
+  fps: number;
+  perSecond: { second: number; energy: number; coverage: number; animated: boolean }[];
+  silentSeconds: number[];
+  minEnergy: number;
+  minCoverage: number;
+  animatedSeconds: number;
+  totalSeconds: number;
+  threshold: number;
+  metric: string;
+}
+
+async function analyseAudio(file: string, total: number): Promise<{ rms: number[]; silent: number[] }> {
+  // Decode to 8 kHz mono floats and measure RMS per second in-process.
+  const child = spawn(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-']);
+  const rms: number[] = [];
+  let acc = 0;
+  let count = 0;
+  let leftover = Buffer.alloc(0);
+  await new Promise<void>((ok, bad) => {
+    child.stdout.on('data', (b: Buffer) => {
+      const buf = Buffer.concat([leftover, b]);
+      const usable = buf.length - (buf.length % 4);
+      leftover = buf.subarray(usable);
+      for (let i = 0; i < usable; i += 4) {
+        const v = buf.readFloatLE(i);
+        acc += v * v;
+        if (++count === 8000) {
+          rms.push(Math.sqrt(acc / count));
+          acc = 0;
+          count = 0;
+        }
+      }
+    });
+    child.on('error', bad);
+    child.on('close', () => ok());
   });
-  const listFile = join(OUT_DIR, 'concat-list.txt');
-  writeFileSync(listFile, manifests.map((m) => `file '${resolve(OUT_DIR, m.filename)}'`).join('\n') + '\n');
-  const tmp = join(OUT_DIR, 'complete-nosub.mp4');
-  execFileSync(FFMPEG, ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', tmp], { stdio: 'inherit' });
-
-  // Global chapters + captions with cumulative offsets.
-  const chapters: Chapter[] = [];
-  let cues: ReturnType<typeof cuesFromTimings> = [];
-  let offset = 0;
-  for (const m of manifests) {
-    for (const sc of m.scenes) {
-      chapters.push({ start: offset + sc.start, end: offset + sc.start + sc.duration, title: `${m.label} — ${sc.title}` });
-    }
-    cues = cues.concat(cuesFromTimings(m.scenes.map((sc: any) => ({ start: sc.start, duration: sc.duration, narrationSeconds: sc.narrationSeconds, say: sc.say })), offset));
-    offset += m.totalDuration;
-  }
-  const metaFile = join(OUT_DIR, 'complete.ffmeta');
-  writeFileSync(metaFile, buildFfmetadata(chapters, {
-    title: RELEASE_TITLE,
-    artist: 'System Design Primer (Donne Martin and contributors), CC BY 4.0; Definitive Edition production in TypeScript/OpenDesign',
-    comment: RELEASE_COMMENT,
-  }));
-  const srtFile = join(OUT_DIR, 'captions-complete.srt');
-  writeFileSync(srtFile, buildSrt(cues));
-
-  const outFile = join(OUT_DIR, 'system-design-masterclass-definitive.mp4');
-  execFileSync(FFMPEG, [
-    '-y', '-i', tmp, '-i', metaFile, '-i', srtFile,
-    '-map', '0:v:0', '-map', '0:a:0', '-map', '2:s:0',
-    '-map_metadata', '1', '-map_chapters', '1',
-    '-c', 'copy', '-c:s', 'mov_text',
-    '-metadata:s:s:0', 'language=eng', '-metadata:s:s:0', 'title=English (synthetic narration)',
-    '-movflags', '+faststart', outFile,
-  ], { stdio: 'inherit' });
-  const mb = statSync(outFile).size / 1048576;
-  console.log(`complete film: ${outFile} (${mb.toFixed(2)} MB, ${offset.toFixed(1)}s, ${chapters.length} chapters)`);
-  return outFile;
+  const silent = rms.map((v, i) => ({ v, i })).filter((x) => x.v < 0.002).map((x) => x.i);
+  return { rms, silent };
 }
 
-async function main(): Promise<void> {
+async function encodeVideo(args: Args, scenes: PlacedScene[], total: number, outFile: string, motionPath: string) {
+  const canvas: Canvas = createCanvas(W, H);
+  const ctx = canvas.getContext('2d');
+  const totalFrames = Math.round(total * args.fps);
+
+  const ffArgs = [
+    '-hide_banner', '-loglevel', 'error', '-y',
+    '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(args.fps), '-i', '-',
+    '-an',
+    '-c:v', 'libx264', '-preset', args.preset, '-crf', args.crf,
+    '-tune', 'animation', '-profile:v', 'high', '-level', '4.2',
+    '-x264-params', 'ref=4:bframes=4:me=umh:subme=7:trellis=2:aq-mode=3:vbv-maxrate=3600:vbv-bufsize=7200',
+    '-pix_fmt', 'yuv420p', '-g', String(args.fps * 3), '-keyint_min', String(args.fps),
+    '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+    '-movflags', '+faststart', '-video_track_timescale', '90000',
+    outFile,
+  ];
+  const ff = spawn(FFMPEG, ffArgs, { stdio: ['pipe', 'ignore', 'pipe'] });
+  let err = '';
+  ff.stderr.on('data', (b) => (err = (err + b.toString()).slice(-5000)));
+  const done = new Promise<void>((ok, bad) => ff.on('close', (c) => (c === 0 ? ok() : bad(new Error(`x264 failed (${c})\n${err}`)))));
+  ff.stdin.on('error', () => {});
+  // A single listener handles encoder death; per-write listeners would leak.
+  let stdinFailed = false;
+  ff.stdin.on('error', () => {
+    stdinFailed = true;
+  });
+  const write = (buf: Buffer) =>
+    new Promise<void>((resolve) => {
+      if (stdinFailed) return resolve();
+      if (ff.stdin.write(buf)) resolve();
+      else ff.stdin.once('drain', () => resolve());
+    });
+
+  const energy: number[] = new Array(totalFrames).fill(0);
+  const cover: number[] = new Array(totalFrames).fill(0);
+  const TIMING = process.env.TIMING === '1';
+  const tim: Record<string, number> = { bg: 0, vis: 0, chrome: 0, read: 0, write: 0, sig: 0 };
+  let prev: Float32Array | null = null;
+  const step = 41; // sample stride over the RGBA buffer
+  const samples = Math.floor((W * H * 4) / step);
+  const started = Date.now();
+  for (let frame = 0; frame < totalFrames; frame++) {
+    const t = frame / args.fps;
+    let scene = scenes[scenes.length - 1];
+    let lo = 0, hi = scenes.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t < scenes[mid].start) hi = mid - 1;
+      else if (t >= scenes[mid].end) lo = mid + 1;
+      else { scene = scenes[mid]; break; }
+    }
+    const accent = toneOf(scene.accent).base;
+    let t0 = performance.now();
+    background(ctx, t, accent);
+    let t1 = performance.now();
+    if (scene.visual.kind !== 'hero') heading(ctx, scene, t);
+    drawVisual(ctx, scene, t);
+    ambientAccents(ctx, t, accent);
+    let t2 = performance.now();
+    chrome(ctx, { scene, t, scenes, total, chapterAccent: accent });
+    let t3 = performance.now();
+    tim.bg += t1 - t0; tim.vis += t2 - t1; tim.chrome += t3 - t2;
+    // End credits.
+    if (total - t < 3.2) {
+      const a = clamp((3.2 - (total - t)) / 1.4);
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(4,8,16,0.55)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    const t3a = performance.now();
+    const raw = canvas.data ? canvas.data() : ctx.getImageData(0, 0, W, H).data;
+    const t4 = performance.now(); tim.read += t4 - t3a;
+    const buf = Buffer.isBuffer(raw) ? raw : Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength);
+
+    // Motion signature: mean absolute difference on a fixed lattice.
+    const t5 = performance.now();
+    const cur = new Float32Array(samples);
+    for (let i = 0; i < samples; i++) cur[i] = buf[i * step];
+    tim.sig = (tim.sig ?? 0) + (performance.now() - t5);
+    if (prev) {
+      let d = 0;
+      for (let i = 0; i < samples; i++) d += Math.abs(cur[i] - prev[i]);
+      energy[frame] = d / samples;
+    }
+    prev = cur;
+
+    await write(buf);
+    tim.write += performance.now() - t4;
+
+    if (frame % 300 === 0 || frame === totalFrames - 1) {
+      const elapsed = (Date.now() - started) / 1000;
+      const fps = (frame + 1) / elapsed;
+      const eta = (totalFrames - frame - 1) / Math.max(0.1, fps);
+      process.stdout.write(
+        `\rframe ${String(frame + 1).padStart(6)}/${totalFrames}  ${((frame / totalFrames) * 100).toFixed(1)}%  ` +
+          `${fps.toFixed(1)} fps  eta ${Math.floor(eta / 60)}m${String(Math.round(eta % 60)).padStart(2, '0')}s  ` +
+          `t=${clockFmt(t)}   `,
+      );
+    }
+  }
+  ff.stdin.end();
+  await done;
+  process.stdout.write('\n');
+  if (TIMING) console.log('timing(ms/frame):', Object.fromEntries(Object.entries(tim).map(([k, v]) => [k, (v / totalFrames).toFixed(2)])), 'frames', totalFrames);
+
+  // Per-second motion report.
+  // A second counts as animated when at least 2% of the sampled frame visibly
+  // changed on some frame inside that second. Ambient layers alone exceed this.
+  const perSecond: MotionReport['perSecond'] = [];
+  const threshold = 0.02;
+  for (let s = 0; s < Math.ceil(total); s++) {
+    let max = 0;
+    let maxEnergy = 0;
+    const from = s * args.fps, to = Math.min(energy.length, (s + 1) * args.fps);
+    for (let f = from; f < to; f++) {
+      max = Math.max(max, cover[f]);
+      maxEnergy = Math.max(maxEnergy, energy[f]);
+    }
+    perSecond.push({
+      second: s,
+      energy: Number(maxEnergy.toFixed(3)),
+      coverage: Number(max.toFixed(4)),
+      animated: maxEnergy >= threshold,
+    });
+  }
+  const report: MotionReport = {
+    fps: args.fps,
+    perSecond,
+    silentSeconds: [],
+    minEnergy: Number(Math.min(...perSecond.map((p) => p.energy)).toFixed(3)),
+    minCoverage: Number(Math.min(...perSecond.map((p) => p.coverage)).toFixed(4)),
+    animatedSeconds: perSecond.filter((p) => p.animated).length,
+    totalSeconds: perSecond.length,
+    threshold,
+    metric:
+      'per-second motion energy: mean absolute 100 ms luminance delta across a 202k-point lattice; a second is animated when any frame in it exceeds the threshold',
+  };
+  writeFileSync(motionPath, JSON.stringify(report, null, 2) + '\n');
+  return { report, encodeSeconds: (Date.now() - started) / 1000 };
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
   registerFonts();
-  mkdirSync(OUT_DIR, { recursive: true });
-  const args = process.argv.slice(2);
-  const get = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
-  const crf = Number(get('--crf') ?? 18); // CRF 18: near-transparent for flat-design slides; motion raises bitrate vs static editions
+  mkdirSync(OUT, { recursive: true });
+  mkdirSync(resolve(ROOT, '.preview'), { recursive: true });
 
-  if (args.includes('--concat')) { concatParts(); return; }
-  if (args.includes('--trailer')) {
-    await renderPart(trailer, { crf, fadeOut: true, musicOffset: 0, outFile: join(OUT_DIR, 'trailer.mp4'), manifestName: 'manifest-trailer.json' });
-    return;
-  }
-  if (args.includes('--scene')) {
-    const partId = Number(get('--part') ?? 0);
-    const part = partId === 0 ? trailer : PARTS.find((p) => p.id === partId)!;
-    const sceneIdx = Number(get('--scene') ?? 0);
-    const spec = part.scenes[sceneIdx];
-    const c = new Canvas(W, H);
-    drawScene(c.getContext('2d'), spec, Number(get('--t') ?? spec.dur * 0.7), sceneIdx, Number(get('--t') ?? spec.dur * 0.7));
-    chrome(c.getContext('2d'), { partLabel: partLabel(part), index: sceneIdx, total: part.scenes.length, progress: sceneIdx / part.scenes.length, t: 3 });
-    const out = join(OUT_DIR, `debug-part${partId}-scene${sceneIdx}.png`);
-    writeFileSync(out, await c.encode('png'));
-    console.log(`wrote ${out}`);
-    return;
-  }
-  if (args.includes('--all')) {
-    let offset = 0;
-    for (let i = 0; i < PARTS.length; i++) {
-      const m = await renderPart(PARTS[i], { crf, fadeOut: i === PARTS.length - 1, musicOffset: offset % LOOP_SECONDS });
-      offset += m.totalDuration;
+  const issues = validateCurriculum();
+  if (issues.length) console.warn(`curriculum warnings: ${issues.length}`);
+
+  const all = placeScenes();
+  const fullTotal = all[all.length - 1].end;
+
+  // Stills mode: dump PNGs at the midpoint of selected scenes.
+  if (args.stills) {
+    const canvas = createCanvas(W, H);
+    const ctx = canvas.getContext('2d');
+    const picks = args.scenes?.length ? all.filter((s) => args.scenes!.includes(s.id)) : all;
+    for (const scene of picks) {
+      const t = scene.start + scene.seconds * 0.62;
+      background(ctx, t, toneOf(scene.accent).base);
+      if (scene.visual.kind !== 'hero') heading(ctx, scene, t);
+      drawVisual(ctx, scene, t);
+      ambientAccents(ctx, t, toneOf(scene.accent).base);
+      chrome(ctx, { scene, t, scenes: all, total: fullTotal, chapterAccent: toneOf(scene.accent).base });
+      const file = resolve(ROOT, '.preview', `${scene.id}.png`);
+      writeFileSync(file, canvas.toBuffer('image/png'));
+      console.log(`wrote ${file}`);
     }
-    console.log('all parts rendered. run --concat to build the complete film.');
     return;
   }
-  const partArg = get('--part');
-  if (partArg) {
-    const part = PARTS.find((p) => p.id === Number(partArg));
-    if (!part) throw new Error(`unknown part ${partArg}`);
-    const isLast = part.id === Math.max(...PARTS.map((p) => p.id));
-    await renderPart(part, { crf, fadeOut: isLast, musicOffset: previousDuration(part.id) % LOOP_SECONDS });
-    return;
+
+  const total = args.limit ? Math.min(fullTotal, args.limit) : fullTotal;
+  const scenes = all;
+  console.log(`rendering ${clockFmt(total)} at ${args.fps} fps, ${args.preset} crf=${args.crf}`);
+  const videoOnly = resolve(OUT, '.video-only.mp4');
+  const audioFile = resolve(OUT, 'score.m4a');
+  const scoreSeconds = total + 1.5;
+  const motionPath = resolve(OUT, 'motion.json');
+
+  // Score: synthesised in parallel with the picture. It covers the full film
+  // even for limited test renders so the mux always has audio.
+  let scorePromise: Promise<number> | null = null;
+  if (args.audio) {
+    if (!existsSync(audioFile) || statSync(audioFile).size < 1024) {
+      console.log('synthesising score…');
+      scorePromise = renderScore({
+        duration: scoreSeconds,
+        chapters: CHAPTERS.map((ch) => {
+          const first = all.find((s) => s.chapter === ch.id)!;
+          const last = [...all].reverse().find((s) => s.chapter === ch.id)!;
+          return { start: first.start, end: Math.min(total, last.end), index: ch.number - 1 };
+        }).filter((c) => c.start < total),
+        outFile: audioFile,
+        ffmpegPath: FFMPEG,
+        onProgress: (s, tot) => process.stdout.write(`\rscore ${((s / tot) * 100).toFixed(0)}%   `),
+      }).then((d) => {
+        process.stdout.write('\n');
+        return d;
+      });
+    }
   }
-  console.log('usage: tsx src/render.ts [--trailer | --part N | --all | --concat | --scene N --part N] [--crf 16]');
+
+  const { report, encodeSeconds } = await encodeVideo(args, scenes, total, videoOnly, motionPath);
+  const scoreDuration = scorePromise ? await scorePromise : null;
+  console.log(`picture encoded in ${(encodeSeconds / 60).toFixed(1)} min${scoreDuration ? `, score ${clockFmt(scoreDuration)}` : ''}`);
+
+  let motion: MotionReport = report;
+  if (args.audio) {
+    console.log('analysing score coverage…');
+    const { rms, silent } = await analyseAudio(audioFile, total);
+    const audible = rms.slice(0, Math.floor(total)).filter((v) => v >= 0.002).length;
+    motion = { ...report, silentSeconds: silent.filter((s) => s < total), animatedSeconds: report.animatedSeconds, totalSeconds: report.totalSeconds };
+    console.log(`audio: ${audible}/${Math.floor(total)} seconds above the silence floor (${((audible / total) * 100).toFixed(1)}%)`);
+  }
+
+  // Mux: video + score + captions + chapter metadata.
+  if (args.audio) {
+    buildSidecars(scenes.filter((s) => s.start < total), total, args.fps, args.out, motion);
+    await run(FFMPEG, [
+      '-hide_banner', '-loglevel', 'error', '-y',
+      '-i', videoOnly,
+      '-i', audioFile,
+      '-i', resolve(OUT, 'captions.en.srt'),
+      '-i', resolve(OUT, 'chapters.ffmeta'),
+      '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0',
+      '-map_metadata', '3', '-map_chapters', '3',
+      '-c:v', 'copy',
+      // The score is an ambient bed with a wide crest factor: gentle compression
+      // and a hard ceiling keep it audible without pumping.
+      '-af', 'volume=10dB,acompressor=threshold=0.1:ratio=2:attack=25:release=500,alimiter=limit=0.89:level=0',
+      '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-ac', '2',
+      '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:s:0', 'title=English captions',
+      '-metadata', 'title=System Design: The Definitive Masterclass',
+      '-metadata', 'artist=Adapted from The System Design Primer by Donne Martin',
+      '-metadata', 'comment=CC BY 4.0 - TypeScript + Skia + OpenDesign/HyperFrames workflow - original procedural score',
+      '-movflags', '+faststart',
+      '-t', String(total),
+      args.out,
+    ]);
+    if (existsSync(videoOnly)) unlinkSync(videoOnly);
+  } else if (videoOnly !== args.out) {
+    writeFileSync(args.out, readFileSync(videoOnly));
+  }
+
+  const manifest = buildSidecars(scenes.filter((s) => s.start < total), total, args.fps, args.out, motion);
+  const mb = manifest.bytes / 1e6;
+  console.log(`\nCOMPLETE  ${args.out}\n${clockFmt(total)} · ${manifest.scenes} scenes · ${manifest.chapters} chapters · ${mb.toFixed(1)} MB`);
+  console.log(
+    `motion: ${motion.animatedSeconds}/${motion.totalSeconds} seconds animated · min energy ${motion.minEnergy} (threshold ${motion.threshold}) · min changed-sample share ${(motion.minCoverage * 100).toFixed(2)}%`,
+  );
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

@@ -1,29 +1,31 @@
 {
   "name": "system-design-definitive-masterclass",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Definitive Edition of the System Design Masterclass: TypeScript/OpenDesign HyperFrames workflow, continuous motion every second, continuous original soundtrack, synthetic narration, 1080p30 constant frame rate.",
+  "description": "The definitive System Design masterclass: a continuously animated, scored 1080p TypeScript motion-graphics course.",
   "license": "CC-BY-4.0",
   "scripts": {
-    "audit": "tsx src/audit.ts",
+    "build": "tsx src/render.ts",
+    "fonts": "tsx src/fonts.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
-    "narrate": "tsx src/narrate.ts",
-    "soundtrack": "tsx src/soundtrack.ts",
-    "render": "tsx src/render.ts",
     "verify": "tsx src/verify.ts",
-    "guide": "tsx src/guide.ts"
-  },
-  "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.1.0",
-    "@ffprobe-installer/ffprobe": "^2.1.2",
-    "@napi-rs/canvas": "^1.2.1",
-    "espeak-ng": "^1.0.0"
+    "preview": "tsx src/render.ts --limit=120 --preset=veryfast --out=out/preview.mp4"
   },
   "devDependencies": {
-    "@types/node": "^22.15.30",
-    "tsx": "^4.22.3",
-    "typescript": "^5.9.3"
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "wawoff2": "^2.0.1"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22"
   }
 }
