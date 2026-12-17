@@ -57,6 +57,20 @@ Large generated media and model weights are excluded from Git. The final MP4 is 
 
 A release maintainer with an authenticated `gh` CLI can run `npm run release:stage` **after both media and browser verification pass**. The TypeScript stager uploads checksummed binary parts through the Git Data API without putting them in a commit or branch; it writes `output/publish-request.json`. Pushing that request on the current branch starts `.github/workflows/publish-system-design-course.yml`. Its GitHub-hosted runner reconstructs the exact MP4, checks every part and the full SHA-256 against the final reports, and uploads the release assets through GitHub's separate upload service. The binary's durable home is the published release, not temporary unreferenced staging objects. After success, set the request state to `published` so subsequent merges do not re-upload it. No token is embedded in the request or sent to the course viewer.
 
+## Experimental continuous-motion and soundtrack render
+
+The existing published release is unchanged. For a new full-rate render, use
+`npm run render -- --continuous-motion --soundtrack` after building and generating
+narration. Continuous mode captures the animated progress indicator at 24 fps
+throughout every scene instead of holding sparse frames. `--soundtrack` mixes an
+original, quiet synthesized ambient tone bed under the narration for the entire
+course. Either option can be used independently. This is a restrained procedural
+bed, not a composed score. Full-rate capture of a 2½-hour course requires over
+220,000 browser screenshots and substantial time and temporary disk space; it has
+not been rendered or subjectively reviewed as part of this source change. Verify
+and listen to a new render before publishing it, and regenerate all release reports
+and companion assets. Bigger files are not inherently higher quality.
+
 ## Final validation
 
 - All 139 pinned source blobs verified; semantic review complete, zero pending files.
@@ -70,3 +84,33 @@ A release maintainer with an authenticated `gh` CLI can run `npm run release:sta
 The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
+
+### Motion edition of the release master
+
+The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
+
+With FFmpeg (including libass), FFprobe, DejaVu Sans and the root npm dependencies installed:
+
+```sh
+mkdir -p /tmp/master /tmp/motion-edition
+gh release download system-design-masterclass-v1-8bc64717 -p system-design-masterclass.mp4 -D /tmp/master
+npx tsx system-design-course/src/motion-edition.ts /tmp/master/system-design-masterclass.mp4 /tmp/motion-edition
+```
+
+`--preview` renders the first 12 seconds of any local input that has a narration track; it skips the release input checksum and chapter/subtitle parity checks. The full release job checks the input hash, streams, duration, chapter count, file size, full decode and remote asset digest before promoting the candidate. It retains the original MP4 under a separate name. This is a motion and sound finishing pass, not a replacement curriculum or a new set of diagrams.
+## Repository video inventory
+
+Run `npm run inventory:tracked-videos` from this directory to regenerate
+[`output/video-inventory.json`](output/video-inventory.json). It probes and
+hashes each tracked MP4 in the checkout, ordered by file size. This is a
+technical inventory, **not** a content review: it cannot establish what a
+video teaches, whether motion occurs every second, or whether music plays
+throughout. GitHub release assets are not in the tracked-file inventory; the
+published masterclass linked above is a distinct 243,451,055-byte asset.
+
+The released masterclass currently uses sparse variable-frame-rate holds and
+narration without a continuous music bed. This inventory does not redesign or
+replace it. A new release would require an actual content review, new motion
+and appropriately licensed music, a full render, and fresh checks of audio,
+visuals, captions, chapters, checksums and browser playback. Increasing file
+size alone does not improve visual or audio quality.
