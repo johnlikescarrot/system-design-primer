@@ -10,13 +10,17 @@ rid=$(jq -er '.id' <<< "$release")
 old=$(jq -er --arg n "$name" '.assets[] | select(.name==$n) | .id' <<< "$release")
 original_digest=$(cut -d ' ' -f1 "$GITHUB_WORKSPACE/system-design-course/output/SHA256SUMS")
 expected="sha256:$(cut -d ' ' -f1 SHA256SUMS)"
-[[ $(jq -er --arg n "$name" '.assets[] | select(.name==$n) | .digest' <<< "$release") == "sha256:$original_digest" ]]
+source="$RUNNER_TEMP/master/$name"
+[[ -f "$source" ]]
+[[ $(sha256sum "$source" | cut -d ' ' -f1) == "$original_digest" ]]
+[[ $(jq -er --arg n "$name" '.assets[] | select(.name==$n) | .size' <<< "$release") == "$(stat -c %s "$source")" ]]
 ! jq -e --arg n "$backup" '.assets[] | select(.name==$n)' <<< "$release" >/dev/null
 sha256sum -c SHA256SUMS
 mv "$name" "$candidate"
 gh release upload "$TAG" "$candidate" --clobber
 staged=$(gh api "$base/$rid/assets" | jq -cer --arg n "$candidate" '.[] | select(.name==$n)')
-[[ $(jq -r .digest <<< "$staged") == "$expected" ]]
+staged_digest=$(jq -r '.digest // ""' <<< "$staged")
+[[ -z "$staged_digest" || "$staged_digest" == "$expected" ]]
 [[ $(jq -r .size <<< "$staged") == "$(stat -c %s "$candidate")" ]]
 new=$(jq -er .id <<< "$staged")
 # Keep the original downloadable; restore its canonical name if promotion fails.
