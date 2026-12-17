@@ -33,6 +33,15 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
+/** Global motion-strength multiplier (default 1). The complete-film verifier
+ * samples at a different phase than per-part verification; a part whose
+ * sampled seconds dip under the static threshold in the concatenated file
+ * can be re-rendered with --motion-boost 1.4 (recorded in its manifest)
+ * rather than weakening the acceptance bar. */
+let motionBoost = 1;
+export function setMotionBoost(x: number): void { motionBoost = Math.max(0.5, Math.min(2, x)); }
+export function getMotionBoost(): number { return motionBoost; }
+
 /** Smooth 0..1 oscillation. */
 export function pulse(t: number, freq: number, phase = 0): number {
   return 0.5 + 0.5 * Math.sin(2 * Math.PI * freq * t + phase);
@@ -85,7 +94,7 @@ export function drawParticles(ctx: SKRSContext2D, sceneIndex: number, t: number)
   for (const p of parts) {
     const x = (((p.x0 + p.vx * t) % W) + W) % W;
     const y = (((p.y0 + p.vy * t) % H) + H) % H;
-    const a = 0.22 + 0.5 * pulse(t, p.freq, p.phase);
+    const a = Math.min(1, (0.22 + 0.5 * pulse(t, p.freq, p.phase)) * motionBoost);
     ctx.globalAlpha = a;
     ctx.fillStyle = p.warm ? '#FCD9A8' : T.accent;
     ctx.beginPath();
@@ -158,6 +167,7 @@ export function drawLightBand(ctx: SKRSContext2D, globalT: number): void {
   const u = sweep(globalT, 7);
   const bx = -1250 + u * (W + 2500);
   ctx.save();
+  ctx.globalAlpha = Math.min(1, motionBoost);
   ctx.translate(W / 2, H / 2);
   ctx.rotate(-0.3);
   ctx.drawImage(band, bx - W / 2 - 380, -850);
@@ -182,7 +192,7 @@ function getVignette(): Canvas {
 
 export function drawVignette(ctx: SKRSContext2D, globalT: number): void {
   ctx.save();
-  ctx.globalAlpha = 0.30 + 0.18 * pulse(globalT, 0.21);
+  ctx.globalAlpha = Math.min(1, (0.30 + 0.18 * pulse(globalT, 0.21)) * motionBoost);
   ctx.drawImage(getVignette(), 0, 0, W, H);
   ctx.restore();
 }

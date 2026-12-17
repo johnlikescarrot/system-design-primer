@@ -26,6 +26,7 @@ import { Canvas } from '@napi-rs/canvas';
 import { W, H, FPS, registerFonts } from './theme.js';
 import { drawScene, fadeBuffers, partLabel, chrome } from './scenes.js';
 import { PARTS, trailer } from './curriculum.js';
+import { setMotionBoost } from './motion.js';
 import type { Part } from './types.js';
 import { narratePart, buildNarrationTrack, type SceneTiming } from './narrate.js';
 import { writeSoundtrackWav, LOOP_SECONDS } from './soundtrack.js';
@@ -36,6 +37,7 @@ const FADE = 0.5;
 const FADE_FRAMES = Math.round(FADE * FPS);
 const FFMPEG = ffmpegPath.path;
 const RELEASE_TITLE = 'System Design: From First Principles to Production — Definitive Edition';
+let MOTION_BOOST = 1;
 const RELEASE_COMMENT =
   'Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. ' +
   'Continuous 30fps motion in every second; original synthesized ambient soundtrack throughout; ' +
@@ -198,7 +200,7 @@ async function renderPart(part: Part, opts: RenderOpts): Promise<any> {
 
   const manifest = {
     part: part.id, slug: part.slug, name: part.name, filename: part.filename,
-    label, crf: opts.crf, fps: FPS, width: W, height: H,
+    label, crf: opts.crf, motionBoost: MOTION_BOOST, fps: FPS, width: W, height: H,
     musicOffsetSeconds: opts.musicOffset, fadeOut: opts.fadeOut,
     totalFrames, totalDuration,
     narrationWords: words,
@@ -264,6 +266,8 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const get = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
   const crf = Number(get('--crf') ?? 18); // CRF 18: near-transparent for flat-design slides; motion raises bitrate vs static editions
+  MOTION_BOOST = Number(get('--motion-boost') ?? 1);
+  setMotionBoost(MOTION_BOOST);
 
   if (args.includes('--concat')) { concatParts(); return; }
   if (args.includes('--trailer')) {

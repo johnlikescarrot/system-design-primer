@@ -1,0 +1,148 @@
+00:00:00  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Interview Mastery & Core Concepts
+00:00:25  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Learn how to design large-scale systems. Prep for the system design interview.
+00:00:36  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — One course. Every topic in the primer.
+00:01:12  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Plan by your interview timeline
+00:01:38  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — What actually determines what you are asked
+00:01:59  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — How to approach a system design interview question
+00:02:19  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Outline use cases, constraints, and assumptions
+00:02:40  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — High-level design → core components → scale
+00:03:06  PART 01 · INTERVIEW MASTERY & CORE CONCEPTS — Powers of two — memorize these
+00:04:00  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Interview Mastery & Core Concepts — continued
+00:04:20  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Latency numbers every programmer should know
+00:05:10  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Handy throughput metrics
+00:05:40  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Performance vs scalability
+00:06:10  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Latency vs throughput
+00:06:36  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — CAP theorem: you can only pick two
+00:06:58  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — CP vs AP — what to choose
+00:07:29  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Three ways to synchronize replicas
+00:07:54  PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED) — Everything is a trade-off.
+00:08:03  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — High Availability & Core Infrastructure
+00:08:32  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Active-passive failover with heartbeats
+00:08:52  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Active-active: both servers serve traffic
+00:09:11  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Failover costs and replication
+00:09:32  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — What the 9s actually cost you
+00:10:02  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Sequence vs parallel changes everything
+00:10:42  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Domain Name System: name → IP, hierarchically
+00:11:07  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Records, routing, and risks
+00:11:31  PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Push CDNs vs pull CDNs
+00:12:09  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — High Availability & Core Infrastructure — continued
+00:12:32  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — When a CDN is (and is not) worth it
+00:12:54  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — The load balancer in front of everything
+00:13:18  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Benefits, routing metrics, and costs
+00:13:47  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Layer 4 vs Layer 7 load balancing
+00:14:23  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Vertical vs horizontal scaling
+00:14:58  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — One unified face for your internal services
+00:15:21  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Separate the web tier from the application tier
+00:15:43  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Independently deployable, small, modular services
+00:16:11  PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — The single responsibility principle advocates for small and autonomous services that work together.
+00:16:23  PART 05 · DATABASES AT SCALE — Databases at Scale
+00:16:48  PART 05 · DATABASES AT SCALE — Relational databases and ACID
+00:17:17  PART 05 · DATABASES AT SCALE — Master-slave: one writer, many readers
+00:17:37  PART 05 · DATABASES AT SCALE — Master-master: both nodes take reads and writes
+00:17:56  PART 05 · DATABASES AT SCALE — The shared costs of replication
+00:18:21  PART 05 · DATABASES AT SCALE — Functional partitioning: split by function, not by row
+00:18:43  PART 05 · DATABASES AT SCALE — Sharding: each DB owns a subset of the rows
+00:19:05  PART 05 · DATABASES AT SCALE — Sharding pitfalls
+00:19:24  PART 06 · DATABASES AT SCALE (CONTINUED) — Databases at Scale — continued
+00:19:46  PART 06 · DATABASES AT SCALE (CONTINUED) — Trade writes for reads — on purpose
+00:20:11  PART 06 · DATABASES AT SCALE (CONTINUED) — Benchmark and profile first — then tighten the schema
+00:20:36  PART 06 · DATABASES AT SCALE (CONTINUED) — Indexes: the double-edged sword
+00:21:00  PART 06 · DATABASES AT SCALE (CONTINUED) — BASE — the NoSQL counterpart to ACID
+00:21:21  PART 06 · DATABASES AT SCALE (CONTINUED) — Key-value store & document store
+00:22:03  PART 06 · DATABASES AT SCALE (CONTINUED) — Wide-column store & graph database
+00:22:51  PART 06 · DATABASES AT SCALE (CONTINUED) — SQL or NoSQL?
+00:23:27  PART 06 · DATABASES AT SCALE (CONTINUED) — A relational database like SQL is a collection of data items organized in tables. NoSQL favors availability over consistency.
+00:23:40  PART 07 · CACHING & ASYNCHRONISM — Caching & Asynchronism
+00:24:02  PART 07 · CACHING & ASYNCHRONISM — Faster pages, lighter databases
+00:24:27  PART 07 · CACHING & ASYNCHRONISM — Where you can put a cache
+00:24:50  PART 07 · CACHING & ASYNCHRONISM — In-memory stores between app and data
+00:25:15  PART 07 · CACHING & ASYNCHRONISM — Caching at the query level vs the object level
+00:25:48  PART 07 · CACHING & ASYNCHRONISM — Cache-aside (lazy loading)
+00:26:09  PART 07 · CACHING & ASYNCHRONISM — Cache-aside in code
+00:26:29  PART 07 · CACHING & ASYNCHRONISM — Write-through: the cache is the source of truth
+00:26:48  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Caching & Asynchronism — continued
+00:27:06  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Write-through vs write-behind
+00:27:35  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Refresh-ahead & the invalidation problem
+00:28:01  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Message queue workflow
+00:28:21  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Pick your broker carefully
+00:28:52  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Back pressure keeps queues honest
+00:29:15  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — When NOT to go async
+00:29:33  PART 08 · CACHING & ASYNCHRONISM (CONTINUED) — Cache invalidation is one of the hard problems — and it is the interviewer’s favorite follow-up.
+00:29:46  PART 09 · NETWORKING, APIS & SECURITY — Networking, APIs & Security
+00:30:14  PART 09 · NETWORKING, APIS & SECURITY — Request/response, self-contained, hop-by-hop
+00:30:38  PART 09 · NETWORKING, APIS & SECURITY — The five verbs you must know cold
+00:31:04  PART 09 · NETWORKING, APIS & SECURITY — Connection-oriented, guaranteed delivery
+00:31:32  PART 09 · NETWORKING, APIS & SECURITY — Connectionless: fast, unordered, lossy
+00:32:01  PART 09 · NETWORKING, APIS & SECURITY — The reliability trade-off
+00:32:27  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Networking, APIs & Security — continued
+00:32:51  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Remote procedure call: a local call, remotely
+00:33:18  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Representational state transfer: resources, not procedures
+00:33:53  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Same operations, two styles
+00:34:42  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — Costs of each style
+00:35:13  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — The security basics every candidate should say
+00:35:36  PART 10 · NETWORKING, APIS & SECURITY (CONTINUED) — One request, end to end
+00:36:00  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Interview Playbook: Case Studies & OOD
+00:36:27  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Pastebin.com (or Bit.ly)
+00:36:57  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Pastebin high-level design
+00:37:21  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design the Twitter timeline and search
+00:37:45  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design a web crawler
+00:38:11  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Mint.com
+00:38:32  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design the data structures for a social network
+00:38:58  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design a key-value cache for recent queries
+00:39:21  PART 11 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD — Design Amazon's sales rank by category
+00:39:43  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Interview Playbook: Case Studies & OOD — continued
+00:40:07  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Scale to millions of users on AWS
+00:40:36  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — OOD questions — with full solutions in the repo
+00:40:57  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — LRU cache: hash map + doubly linked list
+00:41:18  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Additional system design interview questions
+00:42:05  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Real-world architectures to study
+00:42:41  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Company architectures & engineering blogs
+00:43:03  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Your 4-week interview sprint
+00:43:37  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — The five moves of every strong answer
+00:44:02  PART 12 · INTERVIEW PLAYBOOK: CASE STUDIES & OOD (CONTINUED) — Learn from the open source community — then go design something great.
+00:44:13  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Estimates, tails, and abuse resistance
+00:44:29  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Little's law sizes your concurrency
+00:44:47  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Spend the budget where users feel it
+00:45:00  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Fan-out multiplies your worst case
+00:45:17  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Retry storms and load shedding
+00:45:33  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — A circuit breaker has three states
+00:45:48  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Backpressure is a contract, end to end
+00:46:05  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Authentication happens once, authorization everywhere
+00:46:22  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Opaque sessions vs bearer tokens
+00:46:37  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Design for the hostile client
+00:46:53  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Name the threat, the control, the cost
+00:47:09  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Privacy by design is an architecture input
+00:47:26  PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE — Hope is not a capacity plan.
+00:47:38  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Evolve safely, stay correct, pay knowingly
+00:47:52  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Expand, migrate, contract — in that order
+00:48:10  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Backfills are production jobs, safely
+00:48:27  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — The outbox makes database + message atomic
+00:48:43  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Exactly-once is a property you build, not buy
+00:49:01  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — 2PC vs sagas: block everyone, or compensate
+00:49:17  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Choreographed saga: order, pay, reserve, notify
+00:49:34  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Quorum arithmetic guards every decision
+00:49:50  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Terms, leaders, and why wall clocks lie
+00:50:06  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Active-active vs active-passive
+00:50:22  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Cost engineering is design, not accounting
+00:50:40  PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST — Migrations are a product feature.
+00:50:52  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Chat, media, payments, and search
+00:51:06  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Messages need order inside the conversation
+00:51:21  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Chat path: socket, sequencer, store, push
+00:51:35  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Notifications: fan-out with manners
+00:51:52  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Upload once, derive many renditions
+00:52:07  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Payments: invariants before features
+00:52:24  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Hold generously, capture carefully
+00:52:41  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Search is an inverted index plus ranking
+00:52:57  PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Scale the pattern, not the special case.
+00:53:09  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Recommendations to the mock interview
+00:53:23  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Recommend: candidates, rank, feedback
+00:53:41  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Collaborative editing: order the operations
+00:54:01  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Location and dispatch: index space, match markets
+00:54:18  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Ads and experiments: auctions meet statistics
+00:54:35  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Your 45 minutes, minute by minute
+00:54:52  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Follow-ups the interviewer is really asking
+00:55:09  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — LRU cache: hash map plus doubly linked list
+00:55:24  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Model behavior first, data second
+00:55:41  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Pick your runway and rehearse accordingly
+00:55:58  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Your 60-second close, every time
+00:56:14  PART 16 · EXTENDED CASES II & THE INTERVIEW LAB — Design is a conversation with constraints.

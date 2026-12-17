@@ -1,0 +1,138 @@
+{
+  "state": "publish",
+  "format": "github-git-blobs-v1",
+  "tag": "system-design-masterclass-v1-8bc64717",
+  "assetName": "system-design-masterclass.mp4",
+  "backupAssetName": "system-design-masterclass-predefinitive-v2-backup.mp4",
+  "sha256": "dc6bcd9478867e8ba388e61dfa64b8ac31fd74a6d0e56f9d86ee7c6c6890a39a",
+  "bytes": 1152837014,
+  "parts": [
+    {
+      "sha": "580ec06aa2784b8f82d1e75cafde39ccaabfc5ac",
+      "bytes": 40000000
+    },
+    {
+      "sha": "3f9ee4ec7661517b9cefa7ef660dc2213ea661c9",
+      "bytes": 40000000
+    },
+    {
+      "sha": "d85eec076063c4fed36e450fa7d2a3114e890ad6",
+      "bytes": 40000000
+    },
+    {
+      "sha": "aaf675060e952216d822aa2bc452c26725941cd9",
+      "bytes": 40000000
+    },
+    {
+      "sha": "cf9704049bb0723f50d54dc12f0035ce79c77428",
+      "bytes": 40000000
+    },
+    {
+      "sha": "2a2a5d1c7111e15775e9c9948f4d0b0387752037",
+      "bytes": 40000000
+    },
+    {
+      "sha": "f89f002547dd71a29fdb966b89de289b56ea4969",
+      "bytes": 40000000
+    },
+    {
+      "sha": "15db7afc533dfec4bb9e5640ff8bac1fe26a543f",
+      "bytes": 40000000
+    },
+    {
+      "sha": "199763fa71ce630425c4ffb9059a0b675692ddc6",
+      "bytes": 40000000
+    },
+    {
+      "sha": "046d10286b55a85b27a9c246aed397e52bea5e6a",
+      "bytes": 40000000
+    },
+    {
+      "sha": "d8436a8b6c2798373823d90bb1f6b5ac4609580d",
+      "bytes": 40000000
+    },
+    {
+      "sha": "24030fa3c9c00631deee4f2d2c0a919d12d230df",
+      "bytes": 40000000
+    },
+    {
+      "sha": "6e0961b73374952590c8baed239e90d440271dfa",
+      "bytes": 40000000
+    },
+    {
+      "sha": "7ac47d06a5934accb73cd7beab6684e10d15b907",
+      "bytes": 40000000
+    },
+    {
+      "sha": "b898b669ad82e5eff88ebcf7bbee74f78dcbc3d9",
+      "bytes": 40000000
+    },
+    {
+      "sha": "9ca8aec5e9f57d21ec25210bbc314e2a23159faf",
+      "bytes": 40000000
+    },
+    {
+      "sha": "e1b16a851e6df4efe0a94a77ce4f547f46912432",
+      "bytes": 40000000
+    },
+    {
+      "sha": "07ef72c42564602f2ab92b769b29edded2148df3",
+      "bytes": 40000000
+    },
+    {
+      "sha": "b574b0374ddfb98fcb1e5ebfbb72b28207d83f02",
+      "bytes": 40000000
+    },
+    {
+      "sha": "faeccaaa10f27fcad33215270cef21a2862fe7a2",
+      "bytes": 40000000
+    },
+    {
+      "sha": "f2c7f37136cce1b333c4cb6203421bddc3902fd6",
+      "bytes": 40000000
+    },
+    {
+      "sha": "baad0be36638c7b09ec78b8fdc6237618808f468",
+      "bytes": 40000000
+    },
+    {
+      "sha": "12ae24446f7f47e8f169cffd14880dfa34f3d42d",
+      "bytes": 40000000
+    },
+    {
+      "sha": "fc5ab66959cbb9a5644c1b20574869266bb7c668",
+      "bytes": 40000000
+    },
+    {
+      "sha": "6fb6d8ca08e4c1ed002a2c17212a7db860492b2c",
+      "bytes": 40000000
+    },
+    {
+      "sha": "98b337d8b0dcb55af40ca23837ddbab24942cee6",
+      "bytes": 40000000
+    },
+    {
+      "sha": "6b25fa255db4a995b6d687d595c844444fc21828",
+      "bytes": 40000000
+    },
+    {
+      "sha": "eb35f44426a317d0d047ff4572f674f38eac4d3f",
+      "bytes": 40000000
+    },
+    {
+      "sha": "fd0ca25f03ed2069ef48f5d28ddc28aa7c67ee87",
+      "bytes": 32837014
+    }
+  ],
+  "companions": [
+    "captions.srt",
+    "captions.vtt",
+    "chapters.json",
+    "chapters.txt",
+    "transcript.md",
+    "study-guide.md",
+    "verification.json",
+    "SHA256SUMS",
+    "RELEASE-NOTES.md"
+  ]
+}
