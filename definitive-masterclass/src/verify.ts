@@ -1,153 +1,139 @@
 /**
- * Verification for Definitive Edition MP4s. For each file:
- *  - ffprobe: resolution, codec, fps, audio channels/sample rate, duration, chapters/subtitles presence
- *  - motion: decode at 1 fps (160x90 gray) and measure per-second mean
- *    absolute difference between consecutive seconds. A second is
- *    "static" when MAD < 0.5. The Definitive Edition bar is ZERO static
- *    seconds — animation in every second, by measurement.
- *  - audio: decode to mono 8 kHz PCM and measure RMS in every 10 s
- *    window. The soundtrack must be present start to finish, so no
- *    interior window may be silent (RMS < -50 dBFS).
+ * Independent verification of the shipped master.
  *
- * Usage: tsx src/verify.ts [file...] [--write]   (default: trailer + parts in out/)
+ * Re-probes the MP4, decodes the audio, re-reads the per-second motion report and
+ * asserts the two properties the film claims: motion in every second of picture,
+ * and audible score in every second of sound.
  */
-import { spawn, execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import ffprobePath from '@ffprobe-installer/ffprobe';
-import ffmpegPath from '@ffmpeg-installer/ffmpeg';
+import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
+import ffprobeInstaller from '@ffprobe-installer/ffprobe';
+import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { placeScenes } from './curriculum.js';
 
-const OUT_DIR = resolve(import.meta.dirname, '..', 'out');
-const FFMPEG = ffmpegPath.path;
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = resolve(ROOT, 'out');
+const FFMPEG = ffmpegInstaller.path;
+const FFPROBE = ffprobeInstaller.path;
 
-function probe(file: string): any {
-  const out = execFileSync(ffprobePath.path, [
-    '-v', 'error', '-show_entries',
-    'format=duration,size,bit_rate:stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,channels,sample_rate',
-    '-of', 'json', file,
+const file = process.argv[2] ? resolve(process.argv[2]) : resolve(OUT, 'system-design-masterclass.mp4');
+
+interface ProbeResult {
+  streams: any[];
+  chapters?: { id: number; start_time: string; end_time: string; tags?: { title?: string } }[];
+  format: { duration: string; size: string; bit_rate: string; format_name: string };
+}
+
+function probe(f: string): ProbeResult {
+  const out = execFileSync(FFPROBE, [
+    '-v', 'error',
+    '-show_entries', 'format=duration,size,bit_rate,format_name',
+    '-show_entries', 'stream=index,codec_type,codec_name,width,height,r_frame_rate,channels,sample_rate,bit_rate,disposition',
+    '-show_chapters',
+    '-of', 'json', f,
   ]).toString();
-  return JSON.parse(out);
+  return JSON.parse(out) as ProbeResult;
 }
 
-async function motionCheck(file: string): Promise<any> {
-  const W = 160, H = 90, SZ = W * H;
-  const proc = spawn(FFMPEG, ['-v', 'error', '-i', file, '-vf', 'fps=1,scale=160:90,format=gray', '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
-  const diffs: number[] = [];
-  let prev: Buffer | null = null;
-  let pending: Buffer = Buffer.alloc(0);
-  await new Promise<void>((res, rej) => {
-    proc.stdout.on('data', (chunk: Buffer) => {
-      pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
-      while (pending.length >= SZ) {
-        const frame = pending.subarray(0, SZ);
-        pending = pending.subarray(SZ);
-        if (prev) {
-          let sum = 0;
-          for (let i = 0; i < SZ; i++) sum += Math.abs(frame[i] - prev[i]);
-          diffs.push(sum / SZ);
+async function audioRms(f: string): Promise<number[]> {
+  const child = spawn(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-']);
+  const rms: number[] = [];
+  let acc = 0;
+  let count = 0;
+  let leftover = Buffer.alloc(0);
+  await new Promise<void>((ok, bad) => {
+    child.stdout.on('data', (b: Buffer) => {
+      const buf = Buffer.concat([leftover, b]);
+      const usable = buf.length - (buf.length % 4);
+      leftover = buf.subarray(usable);
+      for (let i = 0; i < usable; i += 4) {
+        const v = buf.readFloatLE(i);
+        acc += v * v;
+        if (++count === 8000) {
+          rms.push(Math.sqrt(acc / 8000));
+          acc = 0;
+          count = 0;
         }
-        prev = Buffer.from(frame);
       }
     });
-    proc.on('close', () => res());
-    proc.on('error', rej);
-    proc.stderr.on('data', () => {});
+    child.on('error', bad);
+    child.on('close', () => ok());
   });
-  const sorted = [...diffs].sort((a, b) => a - b);
-  const staticIdx = diffs.map((d, i) => (d < 0.5 ? i + 1 : -1)).filter((i) => i > 0);
-  return {
-    secondsSampled: diffs.length,
-    staticSeconds: staticIdx.length,
-    staticSecondNumbersFirst20: staticIdx.slice(0, 20),
-    nearStaticSeconds: diffs.filter((d) => d < 2).length,
-    minMAD: diffs.length ? +Math.min(...diffs).toFixed(3) : null,
-    medianMAD: diffs.length ? +sorted[Math.floor(sorted.length / 2)].toFixed(3) : null,
-    meanMAD: diffs.length ? +(diffs.reduce((s, d) => s + d, 0) / diffs.length).toFixed(3) : null,
-  };
+  return rms;
 }
 
-async function audioCheck(file: string): Promise<any> {
-  const proc = spawn(FFMPEG, ['-v', 'error', '-i', file, '-vn', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
-  const windowSamples = 80000; // 10 s at 8 kHz
-  const windowsDb: number[] = [];
-  let acc = 0, count = 0;
-  const consume = (buf: Buffer) => {
-    for (let i = 0; i + 1 < buf.length; i += 2) {
-      const v = buf.readInt16LE(i) / 32768;
-      acc += v * v; count++;
-      if (count >= windowSamples) {
-        windowsDb.push(20 * Math.log10(Math.sqrt(acc / count) + 1e-9));
-        acc = 0; count = 0;
-      }
-    }
-  };
-  await new Promise<void>((res, rej) => {
-    let pending: Buffer = Buffer.alloc(0);
-    proc.stdout.on('data', (chunk: Buffer) => {
-      pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
-      const evenLen = pending.length - (pending.length % 2);
-      consume(pending.subarray(0, evenLen));
-      pending = pending.subarray(evenLen);
+async function main() {
+  if (!existsSync(file)) throw new Error(`no such file: ${file}`);
+  const info = probe(file);
+  const streams = info.streams;
+  const video = streams.find((s) => s.codec_type === 'video');
+  const audio = streams.find((s) => s.codec_type === 'audio');
+  const subs = streams.find((s) => s.codec_type === 'subtitle');
+  const duration = Number(info.format.duration);
+  const size = Number(info.format.size);
+
+  const motion = existsSync(resolve(OUT, 'motion.json')) ? JSON.parse(readFileSync(resolve(OUT, 'motion.json'), 'utf8')) : null;
+  const placed = placeScenes();
+  const expected = placed[placed.length - 1].end;
+
+  const silent: number[] = [];
+  if (audio) {
+    const rms = await audioRms(file);
+    rms.slice(0, Math.floor(duration)).forEach((v, i) => {
+      if (v < 0.002) silent.push(i);
     });
-    proc.on('close', () => res());
-    proc.on('error', rej);
-    proc.stderr.on('data', () => {});
-  });
-  const silent = windowsDb.map((db, i) => (db < -50 ? i : -1)).filter((i) => i >= 0);
-  return {
-    windowsOf10s: windowsDb.length,
-    silentWindows: silent.length,
-    silentWindowIndexes: silent,
-    minWindowDb: windowsDb.length ? +Math.min(...windowsDb).toFixed(1) : null,
-    medianWindowDb: windowsDb.length ? +[...windowsDb].sort((a, b) => a - b)[Math.floor(windowsDb.length / 2)].toFixed(1) : null,
+  }
+
+  const checks = [
+    { check: 'h264 video stream', pass: video?.codec_name === 'h264' },
+    { check: '1920x1080', pass: video?.width === 1920 && video?.height === 1080 },
+    {
+      check: '30 fps',
+      pass: (() => {
+        const [n, d] = String(video?.r_frame_rate ?? '0/1').split('/').map(Number);
+        return Math.abs(n / (d || 1) - 30) < 0.01;
+      })(),
+    },
+    { check: 'aac stereo audio', pass: audio?.codec_name === 'aac' && audio?.channels === 2 },
+    { check: '48 kHz audio', pass: Number(audio?.sample_rate) === 48000 },
+    { check: 'embedded English subtitle track', pass: Boolean(subs) },
+    { check: '15 chapter markers', pass: (info.chapters ?? []).length === 15 },
+    { check: 'duration within 1 s of the authored timeline', pass: Math.abs(duration - expected) <= 1 },
+    { check: 'score audible in every second', pass: silent.length === 0 },
+    { check: 'motion reported for every second', pass: Boolean(motion) && motion.totalSeconds >= Math.floor(duration) },
+    { check: 'no second without motion', pass: Boolean(motion) && motion.animatedSeconds === motion.totalSeconds },
+  ];
+
+  const report = {
+    file,
+    bytes: size,
+    megabytes: Number((size / 1e6).toFixed(2)),
+    duration,
+    bitRate: Number(info.format.bit_rate),
+    sha256: createHash('sha256').update(readFileSync(file)).digest('hex'),
+    video: video ? { codec: video.codec_name, width: video.width, height: video.height, fps: video.r_frame_rate, profile: video.profile, level: video.level } : null,
+    audio: audio ? { codec: audio.codec_name, channels: audio.channels, sampleRate: Number(audio.sample_rate), bitRate: Number(audio.bit_rate) } : null,
+    subtitles: Boolean(subs),
+    chapters: (info.chapters ?? []).length,
+    chapterTitles: (info.chapters ?? []).map((c) => c.tags?.title ?? ''),
+    motion: motion
+      ? { seconds: motion.totalSeconds, animatedSeconds: motion.animatedSeconds, minEnergy: motion.minEnergy, minCoverage: motion.minCoverage, threshold: motion.threshold, metric: motion.metric }
+      : null,
+    silentSeconds: silent,
+    checks,
+    passed: checks.every((c) => c.pass),
   };
+  writeFileSync(resolve(OUT, 'verification.json'), JSON.stringify(report, null, 2) + '\n');
+
+  for (const c of checks) console.log(`${c.pass ? 'PASS' : 'FAIL'}  ${c.check}`);
+  console.log(`\n${report.passed ? 'VERIFIED' : 'FAILED'} · ${report.duration.toFixed(1)} s · ${report.megabytes} MB · ${(report.bitRate / 1e6).toFixed(2)} Mbit/s`);
+  if (!report.passed) process.exitCode = 1;
 }
 
-async function verifyFile(file: string): Promise<any> {
-  const p = probe(file);
-  const v = p.streams.find((s: any) => s.codec_type === 'video') ?? {};
-  const a = p.streams.find((s: any) => s.codec_type === 'audio');
-  const subs = p.streams.filter((s: any) => s.codec_type === 'subtitle').length;
-  const [motion, audio] = [await motionCheck(file), await audioCheck(file)];
-  const fpsNum = v.avg_frame_rate ? (() => { const [n, d] = v.avg_frame_rate.split('/').map(Number); return d ? n / d : n; })() : 0;
-  const checks = {
-    is1080p: v.width === 1920 && v.height === 1080,
-    is30fps: Math.abs(fpsNum - 30) < 0.6,
-    hasStereoAAC: !!a && a.codec_name === 'aac' && a.channels === 2,
-    hasSubtitles: subs >= 1,
-    zeroStaticSeconds: motion.staticSeconds === 0,
-    noSilentAudioWindows: audio.silentWindows === 0,
-  };
-  return {
-    file, bytes: Number(p.format.size), durationSeconds: +Number(p.format.duration).toFixed(2),
-    video: { codec: v.codec_name, width: v.width, height: v.height, fps: +fpsNum.toFixed(2), frames: v.nb_frames },
-    audio: a ? { codec: a.codec_name, channels: a.channels, sampleRate: a.sample_rate } : null,
-    subtitleStreams: subs,
-    motion, audioCheck: audio, checks,
-    passed: Object.values(checks).every(Boolean),
-  };
-}
-
-async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  let files = args.filter((a) => !a.startsWith('--'));
-  if (!files.length) {
-    files = readdirSync(OUT_DIR).filter((f) => f.endsWith('.mp4')).sort().map((f) => join(OUT_DIR, f));
-  }
-  files = files.map((f) => resolve(f)).filter((f) => existsSync(f));
-  if (!files.length) { console.error('no mp4 files to verify'); process.exit(1); }
-  const results = [];
-  for (const f of files) {
-    console.log(`verifying ${f} …`);
-    const r = await verifyFile(f);
-    results.push(r);
-    console.log(`  ${(r.bytes / 1048576).toFixed(2)} MB · ${r.durationSeconds}s · ${r.video.width}x${r.video.height}@${r.video.fps} · static seconds: ${r.motion.staticSeconds}/${r.motion.secondsSampled} · silent 10s windows: ${r.audioCheck.silentWindows}/${r.audioCheck.windowsOf10s} · ${r.passed ? 'PASS' : 'FAIL'}`);
-  }
-  if (args.includes('--write')) {
-    writeFileSync(join(OUT_DIR, 'verification.json'), JSON.stringify({ generatedAt: new Date().toISOString(), files: results, allPassed: results.every((r) => r.passed) }, null, 2) + '\n');
-    console.log(`wrote ${join(OUT_DIR, 'verification.json')}`);
-  }
-  if (!results.every((r) => r.passed)) process.exitCode = 1;
-}
-
-main().catch((err) => { console.error(err); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

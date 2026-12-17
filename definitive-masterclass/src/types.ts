@@ -1,139 +1,160 @@
 /**
- * Scene model for the Definitive Edition.
+ * Typed scene model for the Definitive System Design Masterclass.
  *
- * Follows the nexu-io/open-design `video-hyperframes` skill conventions
- * (see `../opendesign-video/open-design/skills/video-hyperframes/SKILL.md`):
- * the timeline is a sequence of scenes, each with a duration, stitched with
- * fades into a HyperFrames-compatible composition that this TypeScript
- * renderer encodes to MP4 with FFmpeg.
- *
- * Definitive Edition additions over the OpenDesign course model:
- * - `say` — the exact narration sentence(s) for the scene. On-screen text
- *   and spoken text are generated from the same source, so the captions,
- *   transcript and study guide can never drift from the picture.
- * - Scene durations in `dur` are *minimum* display times (silent-reading
- *   pace). The renderer uses `max(dur, narrationDuration + reviewPad)`,
- *   so a heavily narrated scene is never rushed off screen.
- * - Every scene kind is drawn with continuous, deterministic motion as a
- *   pure function of time (see `motion.ts`): packets flow along edges,
- *   highlights sweep, counters breathe and a particle field drifts — in
- *   every frame, not only during entrances.
+ * Every scene is a pure function of time: given the scene-relative progress
+ * `p` in [0,1] and the absolute timeline second `t`, the renderer paints one
+ * complete 1920x1080 frame. Nothing is random at paint time; the ambient layer
+ * uses a seeded generator so every re-render is byte-identical.
  */
 
-export interface Bullet {
-  text: string;
-  /** Optional secondary line rendered dimmed underneath. */
-  sub?: string;
-}
+export type Tone = 'blue' | 'cyan' | 'violet' | 'amber' | 'emerald' | 'rose' | 'slate';
 
 export interface DiagramNode {
   id: string;
   label: string;
-  /** Normalized coordinates (0..1) of the node center. */
-  x: number;
-  y: number;
-  /** Width/height in pixels (defaults sized to label). */
-  w?: number;
-  h?: number;
-  tone?: 'accent' | 'muted' | 'warn';
+  sub?: string;
+  col: number;
+  row: number;
+  tone?: Tone;
+  icon?: string;
 }
 
 export interface DiagramEdge {
   from: string;
   to: string;
   label?: string;
-  /** Straight line instead of elbow routing. */
-  straight?: boolean;
   dashed?: boolean;
+  tone?: Tone;
 }
 
-type Say = { say: string };
-
-export type SceneSpec =
-  | (Say & {
-      kind: 'chapter';
-      part: string;
+export type Visual =
+  | {
+      kind: 'hero';
+      kicker: string;
       title: string;
-      contents: string[];
-      dur: number;
-    })
-  | (Say & {
-      kind: 'quote';
-      text: string;
-      attrib?: string;
-      dur: number;
-    })
-  | (Say & {
+      subtitle: string;
+      meta?: string[];
+    }
+  | {
       kind: 'bullets';
-      kicker?: string;
-      title: string;
-      bullets: Bullet[];
-      dur: number;
-    })
-  | (Say & {
-      kind: 'flow';
-      kicker?: string;
-      title: string;
-      steps: string[];
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
-      kind: 'compare';
-      kicker?: string;
-      title: string;
-      left: { head: string; items: string[] };
-      right: { head: string; items: string[] };
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
+      items: { head: string; body: string; icon?: string }[];
+    }
+  | {
       kind: 'diagram';
-      kicker?: string;
-      title: string;
       nodes: DiagramNode[];
       edges: DiagramEdge[];
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
+      note?: string;
+      columns?: number;
+      rows?: number;
+    }
+  | {
+      kind: 'layers';
+      layers: { name: string; detail: string; tone?: Tone }[];
+      note?: string;
+    }
+  | {
+      kind: 'bars';
+      unit?: string;
+      series: { label: string; value: number; note?: string; tone?: Tone }[];
+      note?: string;
+    }
+  | {
+      kind: 'compare';
+      left: { title: string; tone?: Tone; items: string[] };
+      right: { title: string; tone?: Tone; items: string[] };
+      verdict?: string;
+    }
+  | {
+      kind: 'steps';
+      steps: { label: string; detail: string }[];
+      note?: string;
+    }
+  | {
       kind: 'code';
-      kicker?: string;
-      title: string;
-      code: string[];
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
-      kind: 'stats';
-      kicker?: string;
-      title: string;
-      stats: { value: string; label: string }[];
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
-      kind: 'table';
-      kicker?: string;
-      title: string;
-      headers: string[];
-      rows: string[][];
-      caption?: string;
-      dur: number;
-    })
-  | (Say & {
+      lang: string;
+      lines: string[];
+      highlight?: number[];
+      note?: string;
+    }
+  | {
       kind: 'timeline';
-      kicker?: string;
-      title: string;
-      items: { when: string; what: string }[];
-      dur: number;
-    });
+      items: { when: string; what: string; tone?: Tone }[];
+      note?: string;
+    }
+  | {
+      kind: 'stats';
+      stats: { value: string; label: string; detail?: string; tone?: Tone }[];
+      note?: string;
+    }
+  | {
+      kind: 'matrix';
+      axisX: [string, string];
+      axisY: [string, string];
+      cells: { x: number; y: number; label: string; tone?: Tone; glyph?: string }[];
+      note?: string;
+    }
+  | {
+      kind: 'sequence';
+      actors: string[];
+      messages: { from: number; to: number; label: string; dashed?: boolean }[];
+      note?: string;
+    }
+  | {
+      kind: 'ladder';
+      rows: { op: string; ms: string; meter: number; tone?: Tone }[];
+      note?: string;
+    };
 
+export interface Scene {
+  /** Stable identifier used by captions, chapters and the verification report. */
+  id: string;
+  /** Chapter id this scene belongs to, e.g. "04". */
+  chapter: string;
+  /** Short on-screen section label. */
+  section: string;
+  /** Headline of the scene. */
+  title: string;
+  /** Two or three sentences of teaching, shown as an animated caption bar. */
+  caption: string;
+  /** Seconds; scenes are laid out on a fixed grid so captions stay legible. */
+  seconds: number;
+  visual: Visual;
+  /** Provenance inside the Primer (relative path / section). */
+  source: string;
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  title: string;
+  subtitle: string;
+  accent: Tone;
+  scenes: Scene[];
+}
+
+export interface PlacedScene extends Scene {
+  start: number;
+  end: number;
+  chapterTitle: string;
+  chapterNumber: number;
+  accent: Tone;
+  indexInChapter: number;
+  chapterSceneCount: number;
+}
+
+/**
+ * Legacy parallel-generation model, preserved for the adapted OpenDesign-course
+ * parts (`src/content/part01.ts` … `part12.ts`, written by `src/adapt-content.ts`).
+ * Those data files belong to the earlier part-series edition whose rendered
+ * MP4s remain committed under `out/part-*.mp4`; the current film is assembled
+ * from `partA`–`partC` via `src/curriculum.ts`. Kept loose so both generations
+ * coexist without coupling the active engine to retired scene shapes.
+ */
 export interface Part {
   id: number;
   slug: string;
   name: string;
   /** Output filename (MP4) for this part. */
   filename: string;
-  scenes: SceneSpec[];
+  scenes: Array<Record<string, unknown>>;
 }

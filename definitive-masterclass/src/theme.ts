@@ -1,99 +1,62 @@
-import { GlobalFonts, type SKRSContext2D } from '@napi-rs/canvas';
+import { GlobalFonts } from '@napi-rs/canvas';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Tone } from './types.js';
 
-/** Cinematic dark theme + neon accent (open-design video-hyperframes signature).
- *  Adapted from ../opendesign-video/src/theme.ts for the Definitive Edition:
- *  same dark/neon identity, plus secondary hues used only by the continuous
- *  motion layer (packets, particles, highlights). */
-export const T = {
-  bgTop: '#0B1020',
-  bgBottom: '#111A33',
-  panel: 'rgba(148, 163, 184, 0.07)',
-  panelBorder: 'rgba(148, 163, 184, 0.22)',
-  text: '#F8FAFC',
-  dim: '#94A3B8',
-  faint: '#64748B',
-  accent: '#5EEAD4',
-  accentDim: 'rgba(94, 234, 212, 0.16)',
-  warn: '#FBBF24',
-  codeBg: '#0A0F1E',
-  font: '"DejaVu Sans", sans-serif',
-  mono: '"DejaVu Sans Mono", monospace',
-} as const;
+const HERE = dirname(fileURLToPath(import.meta.url));
+export const FONT_DIR = resolve(HERE, '..', 'assets', 'fonts');
+
+let registered = false;
+export function registerFonts(): void {
+  if (registered) return;
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Inter-400.ttf'), 'Inter');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Inter-600.ttf'), 'Inter SemiBold');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Inter-700.ttf'), 'Inter Bold');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Inter-800.ttf'), 'Inter Black');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'JBM-400.ttf'), 'JetBrains Mono');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'JBM-700.ttf'), 'JetBrains Mono Bold');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Grotesk-500.ttf'), 'Grotesk Medium');
+  GlobalFonts.registerFromPath(resolve(FONT_DIR, 'Grotesk-700.ttf'), 'Grotesk Bold');
+  registered = true;
+}
 
 export const W = 1920;
 export const H = 1080;
 export const FPS = 30;
 
-const FONT_DIR = '/usr/share/fonts/truetype/dejavu';
+export const TONES: Record<Tone, { base: string; soft: string; deep: string; glow: string }> = {
+  blue: { base: '#5aa2ff', soft: '#a9ccff', deep: '#12294d', glow: 'rgba(90,162,255,0.55)' },
+  cyan: { base: '#37e0d8', soft: '#a6f6f1', deep: '#0c2f34', glow: 'rgba(55,224,216,0.5)' },
+  violet: { base: '#a68bff', soft: '#d3c6ff', deep: '#1d1740', glow: 'rgba(166,139,255,0.5)' },
+  amber: { base: '#ffb454', soft: '#ffd9a4', deep: '#3a2409', glow: 'rgba(255,180,84,0.5)' },
+  emerald: { base: '#43e08a', soft: '#a9f4c8', deep: '#0c2f20', glow: 'rgba(67,224,138,0.48)' },
+  rose: { base: '#ff6f91', soft: '#ffb8c8', deep: '#3a1220', glow: 'rgba(255,111,145,0.48)' },
+  slate: { base: '#93a7c4', soft: '#cfdaea', deep: '#161f31', glow: 'rgba(147,167,196,0.4)' },
+};
 
-let registered = false;
-export function registerFonts(): void {
-  if (registered) return;
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSans.ttf`, 'DejaVu Sans');
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSans-Bold.ttf`, 'DejaVu Sans', { weight: 'bold' });
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSansMono.ttf`, 'DejaVu Sans Mono');
-  GlobalFonts.registerFromPath(`${FONT_DIR}/DejaVuSansMono-Bold.ttf`, 'DejaVu Sans Mono', { weight: 'bold' });
-  registered = true;
-}
+export const INK = {
+  bg0: '#04070f',
+  bg1: '#070c18',
+  panel: 'rgba(13,21,38,0.86)',
+  panelHi: 'rgba(23,35,60,0.92)',
+  line: 'rgba(120,152,205,0.22)',
+  lineHi: 'rgba(140,178,240,0.42)',
+  text: '#f2f6ff',
+  textSoft: '#c2cfe4',
+  textMute: '#8298b8',
+  mono: '#9db4d6',
+};
 
-/** Word-wrap helper with memoization (called every frame during reveals). */
-const wrapCache = new Map<string, string[]>();
-export function wrapText(
-  ctx: SKRSContext2D,
-  text: string,
-  maxWidth: number,
-  font: string,
-): string[] {
-  const key = `${font} ${maxWidth} ${text}`;
-  const hit = wrapCache.get(key);
-  if (hit) return hit;
-  ctx.save();
-  ctx.font = font;
-  const words = text.split(' ');
-  const lines: string[] = [];
-  let line = '';
-  for (const w of words) {
-    const trial = line ? `${line} ${w}` : w;
-    if (ctx.measureText(trial).width <= maxWidth || !line) {
-      line = trial;
-    } else {
-      lines.push(line);
-      line = w;
-    }
-  }
-  if (line) lines.push(line);
-  ctx.restore();
-  wrapCache.set(key, lines);
-  return lines;
-}
+export const FONT = {
+  display: 'Grotesk Bold, Inter Black, sans-serif',
+  displayMid: 'Grotesk Medium, Inter SemiBold, sans-serif',
+  body: 'Inter, sans-serif',
+  bodySemi: 'Inter SemiBold, sans-serif',
+  bodyBold: 'Inter Bold, sans-serif',
+  mono: 'JetBrains Mono, monospace',
+  monoBold: 'JetBrains Mono Bold, monospace',
+};
 
-/** Ease-out cubic. */
-export function easeOut(x: number): number {
-  return 1 - Math.pow(1 - x, 3);
-}
-
-export function clamp01(x: number): number {
-  return x < 0 ? 0 : x > 1 ? 1 : x;
-}
-
-/**
- * Staggered entrance progress for element `i`.
- * Returns alpha 0..1 and a small upward slide in px.
- */
-export function appear(
-  t: number,
-  i: number,
-  start = 0.35,
-  stagger = 0.32,
-  dur = 0.55,
-): { a: number; dy: number } {
-  const local = clamp01((t - (start + i * stagger)) / dur);
-  const e = easeOut(local);
-  return { a: e, dy: (1 - e) * 26 };
-}
-
-/** Fade-out factor for the last `d` seconds of a scene. */
-export function exitFade(t: number, dur: number, d = 0.45): number {
-  if (t <= dur - d) return 1;
-  return 1 - clamp01((t - (dur - d)) / d);
+export function toneOf(t: Tone | undefined): (typeof TONES)[Tone] {
+  return TONES[t ?? 'blue'];
 }

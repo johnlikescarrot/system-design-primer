@@ -1,8 +1,9 @@
 node_modules/
-out/*.wav
-out/narration/
-out/soundtrack.wav
-out/concat-list.txt
-out/*.png
-out/debug-*.png
+out/
+.preview/
 *.log
+bench*.ts
+bench*.mjs
+musictest.ts
+fontconv.mjs
+rawbench*.ts
