@@ -1,0 +1,103 @@
+name: Finish the masterclass publication (sidecars + narrated archive)
+
+# One-shot complements the checksum-gated publisher: the film itself was
+# promoted to system-design-masterclass.mp4; this run adds the companion
+# files, restores the original narrated edition under its own asset name,
+# removes reports that describe superseded films and rewrites the release
+# notes. Safe to re-run (every upload uses --clobber / is idempotent).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: system-design-masterclass-v1-8bc64717
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Restore the narrated edition as its own asset (best effort)
+        run: |
+          set -uo pipefail
+          if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx 'system-design-masterclass-narrated-155min.mp4'; then
+            echo 'narrated-155min asset already present'
+            exit 0
+          fi
+          if python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.request
+          from pathlib import Path
+          repo = os.environ['GITHUB_REPOSITORY']
+          req = json.loads(Path('system-design-course/output/publish-request.json').read_text())
+          assert req['sha256'] == '84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad'
+          dest = Path(os.environ['RUNNER_TEMP']) / 'system-design-masterclass-narrated-155min.mp4'
+          digest = hashlib.sha256(); length = 0
+          with dest.open('wb') as out:
+              for part in req['parts']:
+                  url = f"https://api.github.com/repos/{repo}/git/blobs/{part['sha']}"
+                  r = urllib.request.Request(url, headers={
+                      'Accept': 'application/vnd.github+json',
+                      'Authorization': f"Bearer {os.environ['GH_TOKEN']}",
+                      'X-GitHub-Api-Version': '2022-11-28'})
+                  with urllib.request.urlopen(r, timeout=120) as resp:
+                      data = json.load(resp)
+                  chunk = base64.b64decode(data['content'])
+                  git_sha = hashlib.sha1(f'blob {len(chunk)}\0'.encode() + chunk).hexdigest()
+                  assert len(chunk) == part['bytes'] and git_sha == part['sha']
+                  digest.update(chunk); length += len(chunk); out.write(chunk)
+          assert digest.hexdigest() == req['sha256'] and length == req['bytes']
+          print(f'reconstructed narrated edition: {length} bytes')
+          PY
+          then
+            gh release upload "$TAG" "$RUNNER_TEMP/system-design-masterclass-narrated-155min.mp4" --clobber \
+              || echo '::warning::narrated-155min upload failed; publication continues'
+          else
+            echo '::warning::narrated-155min restore skipped (staged blobs unavailable); publication continues'
+          fi
+
+      - name: Upload companion files
+        run: |
+          set -euo pipefail
+          out=definitive-masterclass/out
+          for f in SHA256SUMS RELEASE-NOTES.md verification.json manifest.json motion.json \
+                   transcript.md study-guide.md source-coverage.json \
+                   chapters.json chapters.txt captions.en.srt captions.en.vtt; do
+            test -f "$out/$f"
+          done
+          gh release upload "$TAG" \
+            "$out/SHA256SUMS" \
+            "$out/RELEASE-NOTES.md" \
+            "$out/verification.json" \
+            "$out/manifest.json" \
+            "$out/motion.json" \
+            "$out/transcript.md" \
+            "$out/study-guide.md" \
+            "$out/source-coverage.json" \
+            "$out/chapters.json" \
+            "$out/chapters.txt" \
+            "$out/captions.en.srt" \
+            "$out/captions.en.vtt" --clobber
+          cp "$out/captions.en.srt" "$RUNNER_TEMP/captions.srt"
+          cp "$out/captions.en.vtt" "$RUNNER_TEMP/captions.vtt"
+          gh release upload "$TAG" "$RUNNER_TEMP/captions.srt" "$RUNNER_TEMP/captions.vtt" --clobber
+
+      - name: Remove stale reports that describe superseded films
+        run: |
+          set -euo pipefail
+          base="repos/$GITHUB_REPOSITORY/releases"
+          rid=$(gh api "$base/tags/$TAG" --jq .id)
+          for name in render-report.json layout-verification.json visual-review.json \
+                      browser-verification.json SOURCE-REVIEW-NOTES.md; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$rid/assets" --jq --arg n "$name" '[.[] | select(.name==$n)][0].id // empty')
+            if [ -n "$id" ]; then gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/$rid/assets/$id"; fi
+          done
+
+      - name: Update the release notes
+        run: gh release edit "$TAG" --notes-file definitive-masterclass/out/RELEASE-NOTES.md
