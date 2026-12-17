@@ -23,7 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, '..', 'out');
 const FILM_FILE = 'system-design-masterclass.mp4';
 
-const CRF = Number(process.env.UM_CRF ?? 16);
+const CRF = Number(process.env.UM_CRF ?? 20); // calibrated: film ~1.2GB, reels <100MB
 const PRESET = process.env.UM_PRESET ?? 'veryfast';
 
 function spawnEncoder(outFile: string, crf: number, preset: string): { stdin: NodeJS.WriteStream; close: () => Promise<void> } {
