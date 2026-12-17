@@ -7,6 +7,7 @@ import { ROOT,exists,clock,subtitleTime,main } from './util.js';
 import { splitSentences,normalizeSpeech } from './speech.js';
 import { loadChapters } from './curriculum.js';
 import { writeWave,SAMPLE_RATE, type WavePart } from './audio.js';
+import { writeAmbientSoundtrack } from './soundtrack.js';
 import { composition } from './composition.js';
 import { scaffoldHyperFramesComposition } from '../vendor/open-design/scaffold.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
@@ -24,6 +25,8 @@ export function makeCues(scenes:TimedScene[]):Cue[]{
 }
 export async function buildCourse(opts:{requireAudio?:boolean;writeCompositions?:boolean}={}):Promise<Course>{
  process.chdir(ROOT);await mkdir('output',{recursive:true});await mkdir('.cache/audio',{recursive:true});
+ const ambientLoop=resolve('.cache/audio','ambient-loop.wav');
+ if(!await exists(ambientLoop))await writeAmbientSoundtrack(ambientLoop);
  const chapters=await loadChapters(),timed:Course['chapters']=[],scenes:TimedScene[]=[];
  let cursorFrames=0,allReady=true;const hashes:Record<string,string>=await readFile('.cache/audio/hashes.json','utf8').then(JSON.parse).catch(()=>({}));
  const saveAudio=async(key:string,frames:number,parts:WavePart[],hash:string)=>{const path=resolve('.cache/audio',key+'.wav');if(hashes[key]!==hash||!await exists(path)){await writeWave(path,frames,parts);hashes[key]=hash;}return path;};
@@ -63,10 +66,12 @@ export async function buildCourse(opts:{requireAudio?:boolean;writeCompositions?
   const assets=[['node_modules/gsap/dist/gsap.min.js','gsap.min.js'],...['400','500','700'].map(w=>[`node_modules/@fontsource/dm-sans/files/dm-sans-latin-${w}-normal.woff2`,`dm-sans-latin-${w}-normal.woff2`]),['node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2','ibm-plex-mono-latin-400-normal.woff2']];
   for(const c of timed){
    const local=scenes.filter(s=>s.chapterId===c.id).map(s=>({...s,start:s.start-c.start}));
-   const html=composition(local,css,c.duration,c.title).replace('</main>',c.ready?`<audio id="narration" data-start="0" data-duration="${c.duration}" data-track-index="0" src="assets/narration.wav"></audio></main>`:'</main>');
+   const narration=c.ready?`<audio id="narration" data-start="0" data-duration="${c.duration}" data-track-index="0" src="assets/narration.wav"></audio>`:'';
+   const html=composition(local,css,c.duration,c.title).replace('</main>',`${narration}<audio id="soundtrack" data-start="0" data-duration="${c.duration}" data-track-index="1" src="assets/ambient-loop.wav" loop></audio></main>`);
    const dir=await scaffoldHyperFramesComposition({projectDir:ROOT,compositionDir:'motion-source/chapter-'+c.id,html,name:c.title});
    await mkdir(resolve(dir,'assets'),{recursive:true});for(const [src,name]of assets)await copyFile(resolve(src),resolve(dir,'assets',name));
    if(c.ready)await copyFile(resolve('.cache/audio','chapter-'+c.id+'.wav'),resolve(dir,'assets/narration.wav'));
+   await copyFile(ambientLoop,resolve(dir,'assets/ambient-loop.wav'));
   }
  }
  if(allReady){const h=createHash('sha256').update(timed.map(c=>hashes['chapter-'+c.id]).join('|')).digest('hex');await saveAudio('master',Math.round(course.duration*SAMPLE_RATE),timed.map(c=>({path:resolve('.cache/audio','chapter-'+c.id+'.wav')})),h);await writeFile('.cache/audio/hashes.json',JSON.stringify(hashes,null,2)+'\n');}

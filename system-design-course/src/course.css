@@ -32,3 +32,11 @@ pre{font:25px/1.5 Mono,monospace;color:#d9e8f5;white-space:pre-wrap;overflow-wra
 .challenge{background:#2e261f;color:#ffd2ad;border:1px solid #765c47;padding:13px 19px;font:19px Mono,monospace;letter-spacing:2px;display:inline-block;border-radius:8px;margin:0 10px 8px;align-self:flex-start}
 .cover .heading{min-height:255px}.cover h1{font-size:102px;max-width:1550px;letter-spacing:-4px}.cover .chapter-label{font-size:28px}.cover .main-grid{grid-template-columns:620px 1fr}.cover .point{font-size:32px}.cover .architecture{max-height:430px}
 .compare .visual{border-left:2px solid #39536c;padding-left:24px}
+
+/* Slow, deterministic system pulse under every lesson: authored and seekable in GSAP. */
+.scene-inner{position:relative;z-index:1}
+.ambient-orbit{position:absolute;z-index:0;right:118px;top:252px;width:166px;height:166px;border:1px solid #76e5c122;border-radius:50%;pointer-events:none;will-change:transform}
+.orbit-ring{position:absolute;inset:17px;border:1px dashed #76e5c13a;border-radius:50%}
+.orbit-core{position:absolute;inset:68px;border:1px solid #76e5c144;border-radius:50%;background:#76e5c10a}
+.orbit-node{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px #76e5c166}
+.orbit-node-a{left:76px;top:-5px}.orbit-node-b{right:8px;bottom:34px}.orbit-node-c{left:18px;bottom:18px}

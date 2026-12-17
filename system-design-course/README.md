@@ -12,6 +12,10 @@ SHA-256: `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`.
 
 No claim of covering every possible system or guaranteeing interview success is made.
 
+## Current source refresh
+
+This branch adds a source-level motion and original soundtrack refresh: seek-deterministic background motion sampled at four states per second during long holds, 24 fps entrances, and a loop-safe generated ambient score mixed continuously beneath ducked narration. See [the redesign notes](docs/AMBIENT-REDESIGN.md). The published release remains the checksum-verified asset above until the updated full render and its audio/video/browser checks pass and a new checksum-gated upload replaces it; source changes alone are not evidence of a new MP4.
+
 ## Stack
 
 - TypeScript: curriculum, composition generation, narration orchestration, capture, encoding, verification, preview.
@@ -24,7 +28,7 @@ The full OpenDesign desktop/agent workspace is not required to reproduce the cou
 
 ## Scope
 
-All **139 original tracked files** are inventoried, hashed, and content-reviewed. The completed semantic-review ledger is separate from the hash inventory in `content/source-review.json`; hashes alone are not evidence of reading. The review includes all three translated README editions and eight translated cases, all Python and notebook differences, all **56 Anki fronts and backs**, all **59 source images**, all **17 Graffle label sets**, and supporting metadata. [Reading notes and concrete corrections](docs/SOURCE-REVIEW-NOTES.md) document snapshot drift, unit errors, and incomplete skeletons. This is not independent native-speaker translation certification. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks.
+This branch also inventories every checked-in MP4: [36-file media audit and sampled visual review](docs/VIDEO-ASSET-REVIEW.md). All **139 original tracked files** are inventoried, hashed, and content-reviewed. The completed semantic-review ledger is separate from the hash inventory in `content/source-review.json`; hashes alone are not evidence of reading. The review includes all three translated README editions and eight translated cases, all Python and notebook differences, all **56 Anki fronts and backs**, all **59 source images**, all **17 Graffle label sets**, and supporting metadata. [Reading notes and concrete corrections](docs/SOURCE-REVIEW-NOTES.md) document snapshot drift, unit errors, and incomplete skeletons. This is not independent native-speaker translation certification. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks.
 
 ## Licensing
 
