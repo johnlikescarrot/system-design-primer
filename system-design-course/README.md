@@ -26,6 +26,12 @@ The full OpenDesign desktop/agent workspace is not required to reproduce the cou
 
 All **139 original tracked files** are inventoried, hashed, and content-reviewed. The completed semantic-review ledger is separate from the hash inventory in `content/source-review.json`; hashes alone are not evidence of reading. The review includes all three translated README editions and eight translated cases, all Python and notebook differences, all **56 Anki fronts and backs**, all **59 source images**, all **17 Graffle label sets**, and supporting metadata. [Reading notes and concrete corrections](docs/SOURCE-REVIEW-NOTES.md) document snapshot drift, unit errors, and incomplete skeletons. This is not independent native-speaker translation certification. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks.
 
+## Current remaster source status
+
+The next TypeScript/OpenDesign remaster now has a deterministic, original 96-second ambient score loop (loop-safe PCM, continuously repeated and sidechain-ducked below narration), a 4-second restrained visual breathe, and a deterministic capture at least every 0.5 seconds so diagram focus and the lesson-progress glow do not freeze during long explanations. H.264 remains CRF 18 / 1080p; AAC is raised to 128 kbit/s to carry the music without needlessly inflating the video stream.
+
+**The release asset and measured reports linked above are still the previous verified edition, without music.** This source change does not silently replace that binary: a complete rerender, listening/playback review, full-decode verification, checksum update, browser checks, and checksum-gated release publication must all pass before the release URL is updated. The renderer is intentionally designed to fail closed rather than claim a soundtrack or motion cadence that was not actually rendered.
+
 ## Licensing
 
 Primer-derived educational content: Donne Martin and contributors, **CC BY 4.0**, with adaptations/corrections. OpenDesign-derived code: **Apache-2.0**. Original production code: MIT. See `docs/ATTRIBUTION.md` for details and dependency/model licenses.

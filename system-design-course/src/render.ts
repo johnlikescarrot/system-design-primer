@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { browserOptions } from './browser.js';
+import { writeAmbientLoop,MUSIC_MIX_FILTER } from './audio.js';
 import { buildCourse } from './build.js';
 import { loadChapters } from './curriculum.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
@@ -12,10 +13,14 @@ import type { TimedScene } from './types.js';
 export function frameSchedule(scenes:TimedScene[],duration:number):number[]{
  const values=new Set<number>();
  const add=(t:number)=>values.add(Math.max(0,Math.min(Math.round(t*24),Math.round(duration*24)-1)));
+ // Two deterministic captures per second keep the live focus, slow camera
+ // breathe, and expanding lesson-progress trace visibly moving throughout
+ // long explanations instead of freezing on a static slate.
+ for(let t=0;t<duration;t+=.5)add(t);
  for(const s of scenes){for(let f=0;f<=27;f++)add(s.start+f/24);for(const q of s.sentences)add(s.start+q.start+.04);add(s.start+s.duration-1/24);}
  add(duration-1/24);return [...values].sort((a,b)=>a-b).map(f=>f/24);
 }
-export const RENDER_PROFILE='sparse-v6-medium';
+export const RENDER_PROFILE='continuous-motion-v7-ambient-score';
 export const normalizationHash=(chapterHashes:string[],duration:number)=>createHash('sha256').update(JSON.stringify([chapterHashes,duration,'limited-bt709-crf18-v1'])).digest('hex');
 const follow=process.argv.includes('--follow'),only=process.argv.find(x=>x.startsWith('--chapter='))?.split('=')[1];
 export async function renderCourse(){
@@ -78,11 +83,12 @@ export async function renderCourse(){
   await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',list,'-map','0:v:0','-an','-vf','scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','18','-bf','0','-tune','stillimage','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-enc_time_base','1:24','-fps_mode','vfr','-video_track_timescale','24000','-t',course.duration.toFixed(8),'-movflags','+faststart',normalized]);
   await writeFile(normalizedMeta,JSON.stringify({hash:normalizedHash},null,2)+'\n');
  }else console.log('Normalized BT.709 video cached.');
- const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4');
- console.log('Muxing narration with AAC headroom, captions, and chapters…');
- await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-map','0:v:0','-map','1:a:0','-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','64k','-ac','1','-ar','24000','-af','loudnorm=I=-16:TP=-3.5:LRA=11','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
+ const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4'),music=resolve('.cache/audio/ambient-loop.wav');
+ await writeAmbientLoop(music);
+ console.log('Mixing a continuous original ambient score under narration, captions, and chapters…');
+ await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),'-stream_loop','-1','-i',music,'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),'-filter_complex',MUSIC_MIX_FILTER,'-map','0:v:0','-map','[aout]','-map','4:0','-map_metadata','3','-map_chapters','3','-c:v','copy','-c:a','aac','-b:a','128k','-ac','1','-ar','24000','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
  await rename(temporary,destination);
- await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,staticHolds:'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:64,targetIntegratedLufs:-16,limiterTruePeakDb:-3.5},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
+ await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript/OpenDesign HyperFrames capture with deterministic subtitle-sidecar timings',motionCaptureIntervalSeconds:.5,cameraPulse:{peakScale:1.008,cycleSeconds:4,easing:'sine.inOut'},staticHolds:'Variable-frame-rate holds only between 0.5-second captures and explicit scene transitions',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:128,sampleRate:24000,targetIntegratedLufs:-16,truePeakLimitDb:-3.5,music:'Original seamless 96-second ambient pad, continuous from first to last frame, sidechain-ducked beneath narration'},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
  console.log(`FINAL MP4 READY: ${destination} (${((await stat(destination)).size/1e6).toFixed(2)} MB)`);
 }
 async function seek(page:any,t:number){await page.evaluate(async(time:number)=>{const w=window as any;w.__player.pause();w.__player.seek(time);w.__courseSeek(time);},t);}

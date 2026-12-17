@@ -6,7 +6,7 @@ import type { Chapter,TimedScene } from './types.js';
 import { ROOT,exists,clock,subtitleTime,main } from './util.js';
 import { splitSentences,normalizeSpeech } from './speech.js';
 import { loadChapters } from './curriculum.js';
-import { writeWave,SAMPLE_RATE, type WavePart } from './audio.js';
+import { writeWave,writeAmbientLoop,SAMPLE_RATE, type WavePart } from './audio.js';
 import { composition } from './composition.js';
 import { scaffoldHyperFramesComposition } from '../vendor/open-design/scaffold.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
@@ -59,13 +59,17 @@ export async function buildCourse(opts:{requireAudio?:boolean;writeCompositions?
  const meta=';FFMETADATA1\n'+`title=${course.title}\nartist=System Design Primer adaptation\ncomment=CC BY 4.0; synthetic Kokoro narration; TypeScript + OpenDesign HyperFrames\n`+timed.map(c=>`[CHAPTER]\nTIMEBASE=1/24000\nSTART=${Math.round(c.start*SAMPLE_RATE)}\nEND=${Math.round((c.start+c.duration)*SAMPLE_RATE)}\ntitle=${c.title.replace(/[=;#\\\n]/g,' ')}\n`).join('');
  await writeFile('.cache/chapters.ffmeta',meta);
  if(opts.writeCompositions!==false){
+  const ambientPath=resolve('.cache/audio/ambient-loop.wav');await writeAmbientLoop(ambientPath);
   const css=await readFile('src/course.css','utf8');
   const assets=[['node_modules/gsap/dist/gsap.min.js','gsap.min.js'],...['400','500','700'].map(w=>[`node_modules/@fontsource/dm-sans/files/dm-sans-latin-${w}-normal.woff2`,`dm-sans-latin-${w}-normal.woff2`]),['node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2','ibm-plex-mono-latin-400-normal.woff2']];
   for(const c of timed){
    const local=scenes.filter(s=>s.chapterId===c.id).map(s=>({...s,start:s.start-c.start}));
-   const html=composition(local,css,c.duration,c.title).replace('</main>',c.ready?`<audio id="narration" data-start="0" data-duration="${c.duration}" data-track-index="0" src="assets/narration.wav"></audio></main>`:'</main>');
+   const narration=c.ready?`<audio id="narration" data-start="0" data-duration="${c.duration}" data-track-index="0" src="assets/narration.wav"></audio>`:'';
+   const score=`<audio id="ambient-score" data-start="0" data-duration="${c.duration}" data-track-index="10" data-volume="1" loop src="assets/ambient-loop.wav"></audio>`;
+   const html=composition(local,css,c.duration,c.title).replace('</main>',`${narration}${score}</main>`);
    const dir=await scaffoldHyperFramesComposition({projectDir:ROOT,compositionDir:'motion-source/chapter-'+c.id,html,name:c.title});
    await mkdir(resolve(dir,'assets'),{recursive:true});for(const [src,name]of assets)await copyFile(resolve(src),resolve(dir,'assets',name));
+   await copyFile(ambientPath,resolve(dir,'assets/ambient-loop.wav'));
    if(c.ready)await copyFile(resolve('.cache/audio','chapter-'+c.id+'.wav'),resolve(dir,'assets/narration.wav'));
   }
  }
