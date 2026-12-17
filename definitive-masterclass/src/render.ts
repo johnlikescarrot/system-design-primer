@@ -411,10 +411,12 @@ async function main() {
   const total = args.limit ? Math.min(fullTotal, args.limit) : fullTotal;
   const scenes = all;
   console.log(`rendering ${clockFmt(total)} at ${args.fps} fps, ${args.preset} crf=${args.crf}`);
-  const videoOnly = resolve(OUT, '.video-only.mp4');
-  const audioFile = resolve(OUT, 'score.m4a');
+  // Scratch files are keyed to the output so two renders (or a preview beside a
+  // full build) can never clobber each other's intermediate video or score.
+  const videoOnly = `${args.out}.video.mp4`;
+  const audioFile = `${args.out}.score.m4a`;
   const scoreSeconds = total + 1.5;
-  const motionPath = resolve(OUT, 'motion.json');
+  const motionPath = `${args.out}.motion.json`;
 
   // Score: synthesised in parallel with the picture. It covers the full film
   // even for limited test renders so the mux always has audio.
