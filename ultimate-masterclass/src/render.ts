@@ -389,6 +389,13 @@ if (isMain) {
       const t = Number(get('--t') ?? 6);
       return void await still(actId, sc, t, get('--out'));
     }
+    if (get('--reel')) {
+      const [aid, ridx] = String(get('--reel')).split(':').map(Number);
+      const crf = Number(get('--crf') ?? CRF);
+      await renderReelVideo(aid, ridx, crf, get('--preset') ?? PRESET);
+      await muxReel(aid, ridx);
+      return;
+    }
     if (args.includes('--reels')) {
       const actId = Number(get('--act') ?? 0);
       const crf = Number(get('--crf') ?? CRF);

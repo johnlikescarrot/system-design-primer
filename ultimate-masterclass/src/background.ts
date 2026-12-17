@@ -161,6 +161,25 @@ export function drawBackground(ctx: Ctx, t: number, frame: number, lv: MusicLeve
   // Vignette.
   ctx.drawImage(vignette!, 0, 0);
 
+  // Cinematic shine sweep: a soft diagonal light band crossing the frame
+  // every 9 seconds — guarantees full-frame motion in every scene tail.
+  {
+    const period = 9;
+    const q = (t % period) / period;
+    const sx = q * (W + 700) - 350 + H * 0.18;
+    ctx.save();
+    ctx.translate(sx, H / 2);
+    ctx.rotate(-0.32);
+    const g = ctx.createLinearGradient(-150, 0, 150, 0);
+    const a = 0.055 + lv.pump * 0.02;
+    g.addColorStop(0, 'rgba(200,240,255,0)');
+    g.addColorStop(0.5, `rgba(200,240,255,${a})`);
+    g.addColorStop(1, 'rgba(200,240,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-150, -H, 300, H * 2);
+    ctx.restore();
+  }
+
   // Animated film grain (tile + offset step every frame).
   const tile = grainTiles[frame % grainTiles.length];
   const ox = ((frame * 173) % 160) - 80;

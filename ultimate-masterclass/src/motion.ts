@@ -24,7 +24,7 @@ for (const a of ACTS) {
     if (r.status !== 0) { console.error(`FAIL ${f}: decode error`); fails++; continue; }
     const buf = r.stdout as Buffer;
     const frames = Math.floor(buf.length / N);
-    let still = 0; let minCh = 1;
+    let still = 0; let minCh = 1; const stillList: number[] = [];
     for (let i = 1; i < frames; i++) {
       const p0 = (i - 1) * N; const p1 = i * N;
       let diff = 0;
@@ -33,11 +33,11 @@ for (const a of ACTS) {
       }
       const ch = diff / (N / 3);
       if (ch < minCh) minCh = ch;
-      if (ch < MIN_CHANGED) still++;
+      if (ch < MIN_CHANGED) { still++; stillList.push(i); }
     }
     const ok = still === 0;
     if (!ok) fails++;
-    console.log(`${ok ? 'PASS' : 'FAIL'} act${a.id}r${rl.idx}: ${frames}s sampled, min second-to-second change ${(minCh * 100).toFixed(2)}%, still seconds: ${still}`);
+    console.log(`${ok ? 'PASS' : 'FAIL'} act${a.id}r${rl.idx}: ${frames}s sampled, min second-to-second change ${(minCh * 100).toFixed(2)}%, still seconds: ${still}${stillList.length ? ' @[' + stillList.join(',') + ']' : ''}`);
   }
 }
 if (fails) { console.error(`\n${fails} reel(s) FAILED motion check`); process.exit(1); }

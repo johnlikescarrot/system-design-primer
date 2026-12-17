@@ -112,7 +112,7 @@ function buildChapter(part: string, title: string, contents: string[], dur: numb
       const p = t / dur;
       // drifting ghost numeral
       ctx.globalAlpha = 1;
-      ctx.drawImage(ghost.c, W - ghost.w - 60 + Math.sin(t * 0.4) * 14, 300 + Math.cos(t * 0.3) * 10);
+      ctx.drawImage(ghost.c, W - ghost.w - 60 + Math.sin(t * 0.55) * 30, 300 + Math.cos(t * 0.42) * 22);
       drawSprite(ctx, kick, MX, 170, appear(p, 0, 0.04, 0.08));
       const a2 = appear(p, 1, 0.04, 0.08);
       drawSprite(ctx, ts, MX - 6, 250, a2);
@@ -149,8 +149,15 @@ function buildQuote(text: string, attrib: string, dur: number): BuiltScene {
     dur,
     draw(ctx, t, lv) {
       const p = t / dur;
-      const zoom = 1 + p * 0.045;
+      const zoom = 1 + p * 0.09;
       const a = clamp01(t / 0.9) * clamp01((dur - t) / 0.9);
+      // drifting glow sweep behind the text
+      const gx = W * (0.5 + 0.38 * Math.sin(t * 0.9));
+      const gg = ctx.createRadialGradient(gx, 400, 0, gx, 400, 520);
+      gg.addColorStop(0, `rgba(94,234,212,${0.10 + lv.pump * 0.06})`);
+      gg.addColorStop(1, 'rgba(94,234,212,0)');
+      ctx.fillStyle = gg;
+      ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = Math.min(1, a * 1.2);
       ctx.drawImage(mark.c, MX + 60, 190);
       ctx.globalAlpha = 1;
@@ -552,7 +559,7 @@ function buildDiagram(kicker: string, title: string, nodes: DiagNode[], edges: {
           if (q > grow) continue;
           const px = g.x1 + (g.x2 - g.x1) * q;
           const py = g.y1 + (g.y2 - g.y1) * q;
-          const pr = 6 + lv.pump * 4;
+          const pr = 7.5 + lv.pump * 5;
           ctx.fillStyle = 'rgba(94,234,212,0.28)';
           ctx.beginPath(); ctx.arc(px, py, pr * 2.4, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#A7F3D0';
