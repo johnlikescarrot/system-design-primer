@@ -1,0 +1,149 @@
+{
+  "failures": [],
+  "report": [
+    {
+      "file": "reels/act-01-reel-1-of-2-the-method.mp4",
+      "mb": 85.92,
+      "dur": 146.4,
+      "expect": 146.4,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-01-reel-2-of-2-the-method.mp4",
+      "mb": 35.77,
+      "dur": 64.9,
+      "expect": 64.9,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-02-reel-1-of-2-tradeoffs-theory.mp4",
+      "mb": 87.19,
+      "dur": 149.4,
+      "expect": 149.4,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-02-reel-2-of-2-tradeoffs-theory.mp4",
+      "mb": 30.98,
+      "dur": 52.6,
+      "expect": 52.6,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-03-reel-1-of-2-edge-traffic.mp4",
+      "mb": 77.98,
+      "dur": 132.1,
+      "expect": 132.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-03-reel-2-of-2-edge-traffic.mp4",
+      "mb": 78.21,
+      "dur": 138.8,
+      "expect": 138.8,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-04-reel-1-of-2-data-relational.mp4",
+      "mb": 79.33,
+      "dur": 140.1,
+      "expect": 140.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-04-reel-2-of-2-data-relational.mp4",
+      "mb": 54.53,
+      "dur": 97.2,
+      "expect": 97.2,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-05-reel-1-of-2-data-nosql.mp4",
+      "mb": 76.24,
+      "dur": 135.1,
+      "expect": 135.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-05-reel-2-of-2-data-nosql.mp4",
+      "mb": 37.57,
+      "dur": 63.9,
+      "expect": 63.9,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-06-reel-1-of-2-caching-async.mp4",
+      "mb": 75.48,
+      "dur": 134.1,
+      "expect": 134.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-06-reel-2-of-2-caching-async.mp4",
+      "mb": 77,
+      "dur": 132.8,
+      "expect": 132.8,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-07-reel-1-of-2-web-apis-security.mp4",
+      "mb": 73.74,
+      "dur": 133.1,
+      "expect": 133.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-07-reel-2-of-2-web-apis-security.mp4",
+      "mb": 65.69,
+      "dur": 114.5,
+      "expect": 114.5,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-08-reel-1-of-3-cases-playbook.mp4",
+      "mb": 86.86,
+      "dur": 148.1,
+      "expect": 148.1,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-08-reel-2-of-3-cases-playbook.mp4",
+      "mb": 70.18,
+      "dur": 127.8,
+      "expect": 127.8,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "reels/act-08-reel-3-of-3-cases-playbook.mp4",
+      "mb": 47.11,
+      "dur": 81.9,
+      "expect": 81.9,
+      "streams": "h264+aac",
+      "ok": true
+    },
+    {
+      "file": "system-design-masterclass.mp4",
+      "mb": 1139.78,
+      "dur": 1992.82,
+      "reelsSum": 1992.8,
+      "streams": "h264+aac",
+      "ok": true
+    }
+  ]
+}
