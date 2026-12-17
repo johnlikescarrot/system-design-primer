@@ -12,6 +12,8 @@ SHA-256: `84e556072faad70c92329c235af787cbdca3cb754941f68ce5caa30fe5a13fad`.
 
 No claim of covering every possible system or guaranteeing interview success is made.
 
+> **Release/source distinction:** The linked v1 film is the already-published artifact and has no music. This branch adds an unreleased TypeScript/OpenDesign motion-and-score revision to the authoring source. Until the revised course is rendered, fully verified, and uploaded, the release URL still serves v1; its existing size, checksum, and validation reports do not describe this source revision.
+
 ## Stack
 
 - TypeScript: curriculum, composition generation, narration orchestration, capture, encoding, verification, preview.
@@ -103,7 +105,7 @@ still describe the original film; do not publish an experimental output in their
 place without re-verifying and updating all dependent release artifacts.
 ### Motion edition of the release master
 
-The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
+The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. Its locally synthesized stereo score follows a gentle four-chord progression with a restrained bell pulse, looped seamlessly and mixed beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
 
 With FFmpeg (including libass), FFprobe, DejaVu Sans and the root npm dependencies installed:
 
