@@ -1,0 +1,101 @@
+{
+  "part": 15,
+  "slug": "extended-cases-1",
+  "name": "Extended Cases I: Chat, Media, Payments & Search",
+  "filename": "part-15-extended-cases-1.mp4",
+  "label": "PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 28.133333333333212,
+  "fadeOut": false,
+  "totalFrames": 4113,
+  "totalDuration": 137.1,
+  "narrationWords": 278,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-15-extended-cases-1.mp4",
+  "bytes": 47835435,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Chat, media, payments, and search",
+      "start": 0,
+      "duration": 13.933333333333334,
+      "narrationSeconds": 12.337732426303855,
+      "say": "Part fifteen: extended case studies. Chat with per-conversation sequencing, notifications with manners, media upload pipelines, payment ledgers with idempotency, and search indexes."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Messages need order inside the conversation",
+      "start": 13.933333333333334,
+      "duration": 15.066666666666666,
+      "narrationSeconds": 13.454648526077097,
+      "say": "Design chat around per-conversation sequence numbers from a single writer. Presence is ephemeral and lossy by design. Read state is a per-user cursor. And fan-out choices follow the familiar hybrid rule from timelines."
+    },
+    {
+      "index": 2,
+      "kind": "diagram",
+      "title": "Chat path: socket, sequencer, store, push",
+      "start": 29,
+      "duration": 14.533333333333333,
+      "narrationSeconds": 12.9340589569161,
+      "say": "The chat path runs from persistent socket gateways through a per-conversation sequencer to an append-only store, then fan-out and push. Persist before pushing, because the store is the truth that clients resync from."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Notifications: fan-out with manners",
+      "start": 43.53333333333333,
+      "duration": 16.7,
+      "narrationSeconds": 15.094421768707482,
+      "say": "Notifications need manners. Each channel multiplies volume and cost, so budget them. Preferences, quiet hours, and digests are core logic. Throttle and coalesce bursts, and make every send idempotent with a reconciled ledger."
+    },
+    {
+      "index": 4,
+      "kind": "diagram",
+      "title": "Upload once, derive many renditions",
+      "start": 60.233333333333334,
+      "duration": 15.6,
+      "narrationSeconds": 14.008027210884354,
+      "say": "Media pipelines upload heavy bytes directly to object storage with presigned URLs, so your servers never carry the payload. Workers then derive renditions and thumbnails asynchronously, and the CDN serves adaptive streaming."
+    },
+    {
+      "index": 5,
+      "kind": "bullets",
+      "title": "Payments: invariants before features",
+      "start": 75.83333333333333,
+      "duration": 16.9,
+      "narrationSeconds": 15.304036281179139,
+      "say": "Payments design starts with invariants. A double-entry ledger where every cent has a debit and a credit. An idempotency key per charge. An explicit money state machine. And webhooks treated as signals to reconcile, never as truth."
+    },
+    {
+      "index": 6,
+      "kind": "flow",
+      "title": "Hold generously, capture carefully",
+      "start": 92.73333333333333,
+      "duration": 16.133333333333333,
+      "narrationSeconds": 14.52172335600907,
+      "say": "Authorize and hold first, capture on fulfilment, settle in batches, and record refunds as reversal entries, never edits. Reservations reuse this shape: a time-to-live hold on seats or stock that converts or expires."
+    },
+    {
+      "index": 7,
+      "kind": "bullets",
+      "title": "Search is an inverted index plus ranking",
+      "start": 108.86666666666666,
+      "duration": 16.2,
+      "narrationSeconds": 14.60095238095238,
+      "say": "Search is an inverted index from term to posting lists, sharded and replicated, with ranking that blends explainable signals. Analyzer consistency between indexing and querying is critical, and zero-result logs drive the improvements."
+    },
+    {
+      "index": 8,
+      "kind": "quote",
+      "title": "Scale the pattern, not the special case.",
+      "start": 125.06666666666666,
+      "duration": 12.033333333333333,
+      "narrationSeconds": 10.444263038548753,
+      "say": "Scale the pattern, not the special case. Sequencing, fan-out, idempotency, holds, and indexes recur across every extended case study in this course."
+    }
+  ]
+}

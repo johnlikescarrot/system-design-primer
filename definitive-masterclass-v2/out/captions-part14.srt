@@ -1,0 +1,139 @@
+1
+00:00:00,400 --> 00:00:07,691
+Part fourteen: evolution and correctness. Zero-downtime migrations, reliable side effects with the outbox
+
+2
+00:00:07,691 --> 00:00:12,739
+pattern, consensus and quorums, multi-region strategies, and cost engineering.
+
+3
+00:00:14,333 --> 00:00:20,253
+Zero-downtime migration follows expand, migrate, contract. Add the new schema alongside the old,
+
+4
+00:00:20,253 --> 00:00:26,173
+dual-write and backfill with checkpoints, cut reads over, and only then contract by
+
+5
+00:00:26,173 --> 00:00:30,727
+dropping the old shape. Every step before contract is reversible.
+
+6
+00:00:32,333 --> 00:00:38,411
+Treat backfills as production jobs: small batches, checkpoints, idempotent writes, throttled to a
+
+7
+00:00:38,411 --> 00:00:44,490
+latency budget. Verify with counts, checksums, and shadow reads before cutover, and write
+
+8
+00:00:44,490 --> 00:00:47,295
+the rollback trigger down in advance.
+
+9
+00:00:48,900 --> 00:00:54,176
+The outbox pattern writes the business state and the event in one database
+
+10
+00:00:54,176 --> 00:00:59,452
+transaction. A relay publishes marked rows to the queue, and consumers stay idempotent,
+
+11
+00:00:59,452 --> 00:01:03,511
+because delivery is at-least-once. This removes the dual-write window entirely.
+
+12
+00:01:05,100 --> 00:01:10,133
+Exactly-once delivery across a network is not a product feature, it is a
+
+13
+00:01:10,133 --> 00:01:15,165
+property you build. Clients retry with an idempotency key per logical operation, you
+
+14
+00:01:15,165 --> 00:01:20,198
+store the key with its result, and at-least-once delivery plus idempotent handling gives
+
+15
+00:01:20,198 --> 00:01:21,359
+you effectively once.
+
+16
+00:01:22,967 --> 00:01:28,946
+Two-phase commit gives atomicity across participants but blocks everyone while locks are held,
+
+17
+00:01:28,946 --> 00:01:34,925
+and coordinator failure blocks the world. Sagas instead run local transactions with compensating
+
+18
+00:01:34,925 --> 00:01:38,145
+actions like refunds, which fits across services.
+
+19
+00:01:39,733 --> 00:01:44,980
+In a choreographed saga, each service reacts to events and publishes the next.
+
+20
+00:01:44,980 --> 00:01:50,227
+The interview move is drawing the compensations before the happy path: if reservation
+
+21
+00:01:50,227 --> 00:01:54,263
+fails, refund the payment; if payment fails, cancel the order.
+
+22
+00:01:55,867 --> 00:02:00,859
+Quorum arithmetic: two f plus one nodes tolerate f failures. Three nodes survive
+
+23
+00:02:00,859 --> 00:02:05,850
+one loss, five survive two. And whenever reads plus writes exceed the replica
+
+24
+00:02:05,850 --> 00:02:10,458
+count, the quorums overlap at a node that remembers the latest write.
+
+25
+00:02:12,067 --> 00:02:17,882
+Consensus protocols elect a leader per term, and only majority-committed entries survive, because
+
+26
+00:02:17,882 --> 00:02:23,698
+any two majorities intersect. Wall clocks skew across machines, so ordering must follow
+
+27
+00:02:23,698 --> 00:02:26,829
+causality with logical or hybrid logical clocks.
+
+28
+00:02:28,433 --> 00:02:34,716
+Active-passive keeps one writer region and simple failover. Active-active serves local latency everywhere
+
+29
+00:02:34,716 --> 00:02:40,999
+but forces you to solve conflicts, usually by geo-partitioning ownership or merging with
+
+30
+00:02:40,999 --> 00:02:42,933
+conflict-free replicated data types.
+
+31
+00:02:44,533 --> 00:02:50,370
+Cost engineering is design. Quote unit economics, like cost per thousand requests. Tier
+
+32
+00:02:50,370 --> 00:02:56,207
+storage by lifecycle with deletion dates. Watch egress, which often dominates at scale,
+
+33
+00:02:56,207 --> 00:03:00,248
+and shift flexible work to batch and spot capacity.
+
+34
+00:03:01,833 --> 00:03:07,523
+Migrations are a product feature. Ship reversible steps, explicit compensations, and known costs,
+
+35
+00:03:07,523 --> 00:03:12,337
+and your system can evolve for years without a heroic rewrite.

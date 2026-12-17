@@ -1,0 +1,137 @@
+{
+  "part": 13,
+  "slug": "production-depth-1",
+  "name": "Production Depth I: Estimates, Tails, Security & Abuse",
+  "filename": "part-13-production-depth-1.mp4",
+  "label": "PART 13 · PRODUCTION DEPTH I: ESTIMATES, TAILS, SECURITY & ABUSE",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 13.5,
+  "fadeOut": false,
+  "totalFrames": 6153,
+  "totalDuration": 205.1,
+  "narrationWords": 452,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-13-production-depth-1.mp4",
+  "bytes": 70341644,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Estimates, tails, and abuse resistance",
+      "start": 0,
+      "duration": 15.966666666666667,
+      "narrationSeconds": 14.382947845804988,
+      "say": "Part thirteen: production depth. We drill estimation arithmetic, tail latency mathematics, overload protection, and then security, privacy, and abuse resistance as first-class design axes, not afterthoughts."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Little's law sizes your concurrency",
+      "start": 15.966666666666667,
+      "duration": 17.8,
+      "narrationSeconds": 16.18471655328798,
+      "say": "Little's law: concurrency equals throughput times latency. A thousand requests per second at two hundred milliseconds means two hundred requests in flight, so size your connection pools from that arithmetic, and always state whether you sized for average or peak."
+    },
+    {
+      "index": 2,
+      "kind": "stats",
+      "title": "Spend the budget where users feel it",
+      "start": 33.766666666666666,
+      "duration": 13.566666666666666,
+      "narrationSeconds": 11.974240362811791,
+      "say": "Split a three hundred millisecond budget across layers before you design: ninety for the client and network, one twenty for edge and API, ninety for data. A budget with owners beats a hope."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Fan-out multiplies your worst case",
+      "start": 47.333333333333336,
+      "duration": 16.433333333333334,
+      "narrationSeconds": 14.81718820861678,
+      "say": "Fan-out multiplies tails. With a hundred parallel calls and one percent slow, there is a sixty-three percent chance at least one is slow, so your users live at the tail. Defend with deadlines, cancellation, and hedged requests."
+    },
+    {
+      "index": 4,
+      "kind": "flow",
+      "title": "Retry storms and load shedding",
+      "start": 63.766666666666666,
+      "duration": 15.966666666666667,
+      "narrationSeconds": 14.383310657596372,
+      "say": "Under overload, retries amplify the failure. Bound the queues, time out fast, retry with jitter and a strict attempt budget, open circuit breakers per dependency, and shed low-priority work early while protecting the core path."
+    },
+    {
+      "index": 5,
+      "kind": "diagram",
+      "title": "A circuit breaker has three states",
+      "start": 79.73333333333333,
+      "duration": 15.466666666666667,
+      "narrationSeconds": 13.859863945578232,
+      "say": "A circuit breaker cycles through three states. Closed means calls flow. Too many errors opens it, and calls fail fast without touching the struggling dependency. After a cooldown, a single probe call tests recovery."
+    },
+    {
+      "index": 6,
+      "kind": "bullets",
+      "title": "Backpressure is a contract, end to end",
+      "start": 95.2,
+      "duration": 16.633333333333333,
+      "narrationSeconds": 15.042675736961451,
+      "say": "Backpressure is a contract. Every queue needs a bound, a policy, and a metric. Producers must feel pressure through rate signals and retry hints, admission control at the edge beats collapse at the core, and you should autoscale on queue age."
+    },
+    {
+      "index": 7,
+      "kind": "diagram",
+      "title": "Authentication happens once, authorization everywhere",
+      "start": 111.83333333333333,
+      "duration": 16.866666666666667,
+      "narrationSeconds": 15.281678004535147,
+      "say": "Authenticate once at the edge, but authorize everywhere. The gateway terminates TLS and verifies tokens, while every service re-checks tenant and object-level permissions before touching data, because a single missing check leaks across tenants."
+    },
+    {
+      "index": 8,
+      "kind": "compare",
+      "title": "Opaque sessions vs bearer tokens",
+      "start": 128.7,
+      "duration": 15.766666666666667,
+      "narrationSeconds": 14.18,
+      "say": "Opaque sessions give instant revocation at the cost of a lookup per request. Signed bearer tokens avoid the lookup but are hard to revoke before expiry, so keep lifetimes short with a refresh flow. Choose by revocation needs."
+    },
+    {
+      "index": 9,
+      "kind": "bullets",
+      "title": "Design for the hostile client",
+      "start": 144.46666666666667,
+      "duration": 15.2,
+      "narrationSeconds": 13.594195011337868,
+      "say": "Design for the hostile client. Rate-limit per user, per IP, per tenant, and per endpoint. Defend credential stuffing with slow failures and anomaly signals, and give every public write an abuse case with a cost cap."
+    },
+    {
+      "index": 10,
+      "kind": "table",
+      "title": "Name the threat, the control, the cost",
+      "start": 159.66666666666666,
+      "duration": 16.533333333333335,
+      "narrationSeconds": 14.942585034013605,
+      "say": "Present threats as a table: the threat, the primary control, and what it costs. Account takeover wants multi-factor and anomaly checks. Tenant leaks want authorization in the data layer. Every control has a price; name it."
+    },
+    {
+      "index": 11,
+      "kind": "bullets",
+      "title": "Privacy by design is an architecture input",
+      "start": 176.2,
+      "duration": 16.366666666666667,
+      "narrationSeconds": 14.773877551020409,
+      "say": "Privacy by design: collect the minimum, encrypt in transit and at rest, rotate keys, and design retention and deletion as owned features. Remember that logs and traces are data stores too, and must redact personal data."
+    },
+    {
+      "index": 12,
+      "kind": "quote",
+      "title": "Hope is not a capacity plan.",
+      "start": 192.56666666666666,
+      "duration": 12.533333333333333,
+      "narrationSeconds": 10.939909297052154,
+      "say": "Hope is not a capacity plan. Estimate with arithmetic, budget latency per layer, shed load deliberately, and measure everything. That discipline is what scale actually means."
+    }
+  ]
+}

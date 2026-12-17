@@ -1,0 +1,128 @@
+{
+  "part": 14,
+  "slug": "production-depth-2",
+  "name": "Production Depth II: Evolution, Correctness, Regions & Cost",
+  "filename": "part-14-production-depth-2.mp4",
+  "label": "PART 14 · PRODUCTION DEPTH II: EVOLUTION, CORRECTNESS, REGIONS & COST",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 26.59999999999991,
+  "fadeOut": false,
+  "totalFrames": 5806,
+  "totalDuration": 193.53333333333333,
+  "narrationWords": 397,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-14-production-depth-2.mp4",
+  "bytes": 67713353,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Evolve safely, stay correct, pay knowingly",
+      "start": 0,
+      "duration": 13.933333333333334,
+      "narrationSeconds": 12.338775510204082,
+      "say": "Part fourteen: evolution and correctness. Zero-downtime migrations, reliable side effects with the outbox pattern, consensus and quorums, multi-region strategies, and cost engineering."
+    },
+    {
+      "index": 1,
+      "kind": "flow",
+      "title": "Expand, migrate, contract — in that order",
+      "start": 13.933333333333334,
+      "duration": 18,
+      "narrationSeconds": 16.39342403628118,
+      "say": "Zero-downtime migration follows expand, migrate, contract. Add the new schema alongside the old, dual-write and backfill with checkpoints, cut reads over, and only then contract by dropping the old shape. Every step before contract is reversible."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "Backfills are production jobs, safely",
+      "start": 31.933333333333334,
+      "duration": 16.566666666666666,
+      "narrationSeconds": 14.961587301587302,
+      "say": "Treat backfills as production jobs: small batches, checkpoints, idempotent writes, throttled to a latency budget. Verify with counts, checksums, and shadow reads before cutover, and write the rollback trigger down in advance."
+    },
+    {
+      "index": 3,
+      "kind": "diagram",
+      "title": "The outbox makes database + message atomic",
+      "start": 48.5,
+      "duration": 16.2,
+      "narrationSeconds": 14.610884353741497,
+      "say": "The outbox pattern writes the business state and the event in one database transaction. A relay publishes marked rows to the queue, and consumers stay idempotent, because delivery is at-least-once. This removes the dual-write window entirely."
+    },
+    {
+      "index": 4,
+      "kind": "bullets",
+      "title": "Exactly-once is a property you build, not buy",
+      "start": 64.7,
+      "duration": 17.866666666666667,
+      "narrationSeconds": 16.25922902494331,
+      "say": "Exactly-once delivery across a network is not a product feature, it is a property you build. Clients retry with an idempotency key per logical operation, you store the key with its result, and at-least-once delivery plus idempotent handling gives you effectively once."
+    },
+    {
+      "index": 5,
+      "kind": "compare",
+      "title": "2PC vs sagas: block everyone, or compensate",
+      "start": 82.56666666666666,
+      "duration": 16.766666666666666,
+      "narrationSeconds": 15.178231292517006,
+      "say": "Two-phase commit gives atomicity across participants but blocks everyone while locks are held, and coordinator failure blocks the world. Sagas instead run local transactions with compensating actions like refunds, which fits across services."
+    },
+    {
+      "index": 6,
+      "kind": "diagram",
+      "title": "Choreographed saga: order, pay, reserve, notify",
+      "start": 99.33333333333333,
+      "duration": 16.133333333333333,
+      "narrationSeconds": 14.529886621315192,
+      "say": "In a choreographed saga, each service reacts to events and publishes the next. The interview move is drawing the compensations before the happy path: if reservation fails, refund the payment; if payment fails, cancel the order."
+    },
+    {
+      "index": 7,
+      "kind": "stats",
+      "title": "Quorum arithmetic guards every decision",
+      "start": 115.46666666666667,
+      "duration": 16.2,
+      "narrationSeconds": 14.591655328798186,
+      "say": "Quorum arithmetic: two f plus one nodes tolerate f failures. Three nodes survive one loss, five survive two. And whenever reads plus writes exceed the replica count, the quorums overlap at a node that remembers the latest write."
+    },
+    {
+      "index": 8,
+      "kind": "bullets",
+      "title": "Terms, leaders, and why wall clocks lie",
+      "start": 131.66666666666666,
+      "duration": 16.366666666666667,
+      "narrationSeconds": 14.762766439909297,
+      "say": "Consensus protocols elect a leader per term, and only majority-committed entries survive, because any two majorities intersect. Wall clocks skew across machines, so ordering must follow causality with logical or hybrid logical clocks."
+    },
+    {
+      "index": 9,
+      "kind": "compare",
+      "title": "Active-active vs active-passive",
+      "start": 148.03333333333333,
+      "duration": 16.1,
+      "narrationSeconds": 14.499183673469387,
+      "say": "Active-passive keeps one writer region and simple failover. Active-active serves local latency everywhere but forces you to solve conflicts, usually by geo-partitioning ownership or merging with conflict-free replicated data types."
+    },
+    {
+      "index": 10,
+      "kind": "bullets",
+      "title": "Cost engineering is design, not accounting",
+      "start": 164.13333333333333,
+      "duration": 17.3,
+      "narrationSeconds": 15.714829931972789,
+      "say": "Cost engineering is design. Quote unit economics, like cost per thousand requests. Tier storage by lifecycle with deletion dates. Watch egress, which often dominates at scale, and shift flexible work to batch and spot capacity."
+    },
+    {
+      "index": 11,
+      "kind": "quote",
+      "title": "Migrations are a product feature.",
+      "start": 181.43333333333334,
+      "duration": 12.1,
+      "narrationSeconds": 10.50344671201814,
+      "say": "Migrations are a product feature. Ship reversible steps, explicit compensations, and known costs, and your system can evolve for years without a heroic rewrite."
+    }
+  ]
+}

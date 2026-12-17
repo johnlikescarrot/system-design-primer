@@ -39,7 +39,7 @@ test('part ids are sequential and filenames unique', () => {
 test('every Primer topic family is covered somewhere in the full curriculum', () => {
   const all = [...PARTS, trailer].flatMap((p) => p.scenes);
   const hay = all.map((s) => JSON.stringify(s)).join('\n').toLowerCase();
-  for (const topic of ['trade-off', 'cap theorem', 'load balanc', 'sharding', 'cache', 'pastebin', 'timeline', 'crawler', 'social graph', 'lru', 'consistent hashing']) {
+  for (const topic of ['trade-off', 'cap theorem', 'load balanc', 'sharding', 'cache', 'pastebin', 'timeline', 'crawler', 'social graph', 'lru', 'consistent hashing', 'circuit breaker', 'outbox', 'idempotency', 'saga', 'quorum', 'multi-region', 'notification', 'transcode', 'ledger', 'inverted index', 'crdt', 'mock interview', 'geohash', 'auction']) {
     assert.ok(hay.includes(topic), `curriculum missing topic: ${topic}`);
   }
 });
