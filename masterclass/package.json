@@ -1,0 +1,28 @@
+{
+  "name": "system-design-masterclass-definitive",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The definitive System Design Masterclass — a 15-minute, 1080p30, fully animated TypeScript film with a continuous original score, built on the OpenDesign HyperFrames motion model.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "plan": "tsx src/build.ts plan",
+    "still": "tsx src/build.ts stills",
+    "audio": "tsx src/build.ts audio",
+    "render": "tsx src/build.ts render",
+    "encode": "tsx src/build.ts encode",
+    "validate": "tsx src/build.ts validate",
+    "build": "tsx src/build.ts all",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

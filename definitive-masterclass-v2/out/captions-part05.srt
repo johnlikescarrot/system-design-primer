@@ -1,0 +1,119 @@
+1
+00:00:00,400 --> 00:00:08,571
+Part 03: Databases at Scale. RDBMS and ACID transactions. Master-slave & master-master replication.
+
+2
+00:00:08,571 --> 00:00:16,742
+Federation (functional partitioning). Sharding & consistent hashing. Denormalization. SQL tuning & indexing. NoSQL:
+
+3
+00:00:16,742 --> 00:00:23,656
+BASE, key-value, document, wide-column, graph. SQL or NoSQL — deciding deliberately.
+
+4
+00:00:25,267 --> 00:00:30,658
+Relational databases and ACID. Atomicity — each transaction is all or nothing. Consistency
+
+5
+00:00:30,658 --> 00:00:36,050
+— any transaction moves the DB from one valid state to another. Isolation
+
+6
+00:00:36,050 --> 00:00:41,441
+— concurrent transactions behave as if run serially. Durability — once committed, a
+
+7
+00:00:41,441 --> 00:00:46,833
+transaction remains. Six ways to scale: replication · federation · sharding · denormalization
+
+8
+00:00:46,833 --> 00:00:52,224
+· SQL tuning. We cover each in this part — with their costs
+
+9
+00:00:53,833 --> 00:01:00,201
+Master-slave: one writer, many readers. Application. Master reads + writes. Slave — reads.
+
+10
+00:01:00,201 --> 00:01:06,568
+Slave — reads. Slave (tree). Master offline → read-only mode until a slave
+
+11
+00:01:06,568 --> 00:01:09,997
+is promoted. Extra logic needed for promotion.
+
+12
+00:01:13,833 --> 00:01:19,341
+Master-master: both nodes take reads and writes. Application / LB. Master A reads
+
+13
+00:01:19,341 --> 00:01:24,849
++ writes. Master B reads + writes. Sync both ways. Either node can
+
+14
+00:01:24,849 --> 00:01:30,357
+fail and the system keeps serving reads AND writes — but routing and
+
+15
+00:01:30,357 --> 00:01:31,628
+conflicts get harder.
+
+16
+00:01:33,233 --> 00:01:38,993
+The shared costs of replication. Data loss window: master fails before new writes
+
+17
+00:01:38,993 --> 00:01:44,753
+replicate. Write replay can bog down replicas — fewer reads while catching up.
+
+18
+00:01:44,753 --> 00:01:50,513
+More read slaves = more replication = greater replication lag. Masters may write
+
+19
+00:01:50,513 --> 00:01:56,272
+in parallel threads; replicas often apply sequentially. More hardware, more complexity — always.
+
+20
+00:01:57,867 --> 00:02:03,819
+Functional partitioning: split by function, not by row. Application. Forums DB. Users DB.
+
+21
+00:02:03,819 --> 00:02:09,772
+Products DB. Hot data fits in memory. Less traffic per DB → less
+
+22
+00:02:09,772 --> 00:02:15,724
+lag, better cache locality, parallel writes. Cross-DB joins need server links — app
+
+23
+00:02:15,724 --> 00:02:18,472
+must know which DB to hit.
+
+24
+00:02:20,067 --> 00:02:25,410
+Sharding: each DB owns a subset of the rows. Application. Sharding function hash
+
+25
+00:02:25,410 --> 00:02:30,754
+/ geography / range. Shard A users a–f. Shard B users g–m. Shard
+
+26
+00:02:30,754 --> 00:02:36,097
+C users n–z. Add shards as users grow: less traffic, less replication, smaller
+
+27
+00:02:36,097 --> 00:02:41,030
+indexes, parallel writes — one shard dying does not stop the others.
+
+28
+00:02:42,633 --> 00:02:49,081
+Sharding pitfalls. Application logic must understand shards — complex SQL results. Lopsided data:
+
+29
+00:02:49,081 --> 00:02:55,529
+power users overload one shard → rebalancing. Cross-shard joins are painful. Replicate shards
+
+30
+00:02:55,529 --> 00:02:59,497
+too, or a lost shard = lost data.

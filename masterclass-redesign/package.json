@@ -1,0 +1,30 @@
+{
+  "name": "system-design-masterclass-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The System Design Masterclass, redesigned: a TypeScript + @napi-rs/canvas film authored against the OpenDesign HyperFrames contract, with motion in every second and a continuous synthesized soundtrack.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "list": "tsx src/render.ts --list",
+    "render": "tsx src/render.ts --all",
+    "render:one": "tsx src/render.ts --only",
+    "concat": "tsx src/render.ts --concat",
+    "music": "tsx src/music.ts",
+    "mux": "tsx src/render.ts --mux",
+    "stills": "tsx src/stills.ts",
+    "validate": "tsx src/validate.ts",
+    "chapters": "tsx src/chapters.ts",
+    "stage": "tsx src/stage.ts",
+    "build": "tsx src/render.ts --all && tsx src/music.ts && tsx src/render.ts --concat && tsx src/render.ts --mux && tsx src/chapters.ts && tsx src/validate.ts"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0",
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

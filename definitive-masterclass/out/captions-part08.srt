@@ -1,0 +1,119 @@
+1
+00:00:00,400 --> 00:00:07,064
+Part 04B: Caching & Asynchronism — continued. Write-through vs write-behind. Refresh-ahead & the
+
+2
+00:00:07,064 --> 00:00:13,727
+invalidation problem. Message queue workflow. Pick your broker carefully. Back pressure keeps queues
+
+3
+00:00:13,727 --> 00:00:16,803
+honest. When NOT to go async.
+
+4
+00:00:18,400 --> 00:00:24,250
+Write-through vs write-behind. Write-through: Cache synchronously writes to the store. Never stale; predictable.
+
+5
+00:00:24,250 --> 00:00:30,101
+New node caches nothing until updates arrive. Much of what is written may
+
+6
+00:00:30,101 --> 00:00:35,951
+never be read (use TTL). Write-behind (write-back): Cache ASYNCHRONOUSLY flushes to the store.
+
+7
+00:00:35,951 --> 00:00:41,801
+Fast writes — improved write performance. Data loss risk if cache dies before
+
+8
+00:00:41,801 --> 00:00:45,402
+flush. Harder to implement than cache-aside / write-through.
+
+9
+00:00:47,000 --> 00:00:53,202
+Refresh-ahead & the invalidation problem. Refresh-ahead: auto-refresh recently accessed entries before expiry. Bad
+
+10
+00:00:53,202 --> 00:00:59,404
+predictions make performance WORSE than no refresh-ahead. Cache invalidation is a difficult problem
+
+11
+00:00:59,404 --> 00:01:05,607
+— know when to update the cache. You must maintain consistency between cache
+
+12
+00:01:05,607 --> 00:01:10,855
+and the source of truth. Adding Redis/memcached means application changes everywhere
+
+13
+00:01:12,467 --> 00:01:18,154
+Message queue workflow. The steps are. User posts a tweet. App publishes job
+
+14
+00:01:18,154 --> 00:01:23,842
+to queue. User sees instant confirmation. Worker pulls job, processes. Result delivered to
+
+15
+00:01:23,842 --> 00:01:29,530
+followers. The user is not blocked; the job runs in the background. Queues
+
+16
+00:01:29,530 --> 00:01:31,717
+defer expensive work done in-line.
+
+17
+00:01:33,333 --> 00:01:40,348
+Pick your broker carefully. Message brokers: Redis — simple broker, messages CAN be
+
+18
+00:01:40,348 --> 00:01:47,362
+lost. RabbitMQ — popular, but AMQP protocol + self-managed nodes. Amazon SQS —
+
+19
+00:01:47,362 --> 00:01:54,377
+hosted, higher latency, at-least-once delivery. Task queues: Receive tasks + data, run them,
+
+20
+00:01:54,377 --> 00:02:01,391
+deliver results. Support scheduling. Computationally intensive background jobs. Celery — scheduling support, mostly
+
+21
+00:02:01,391 --> 00:02:01,931
+Python.
+
+22
+00:02:03,533 --> 00:02:09,113
+Back pressure keeps queues honest. Queues larger than memory → cache misses, disk
+
+23
+00:02:09,113 --> 00:02:14,693
+reads, slower everything. Limit queue size to protect throughput and response times for
+
+24
+00:02:14,693 --> 00:02:20,273
+queued jobs. Full queue → server busy / HTTP 503 — client retries
+
+25
+00:02:20,273 --> 00:02:24,994
+later. Retry with exponential backoff — never hammer a saturated system.
+
+26
+00:02:26,600 --> 00:02:32,453
+When NOT to go async. Inexpensive calculations — queueing costs more than doing
+
+27
+00:02:32,453 --> 00:02:38,306
+it. Realtime workflows — queues add unacceptable delay. Introducing queues adds delays AND
+
+28
+00:02:38,306 --> 00:02:43,708
+complexity. Design the happy path synchronously, THEN move the expensive tail async.
+
+29
+00:02:45,300 --> 00:02:51,007
+Cache invalidation is one of the hard problems — and it is the
+
+30
+00:02:51,007 --> 00:02:56,276
+interviewer’s favorite follow-up. Caching section — prepare TTL, invalidation, and cold-start answers.

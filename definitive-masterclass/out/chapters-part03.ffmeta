@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — High Availability & Core Infrastructure
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=29400
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — High Availability & Core Infrastructure
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29400
+END=49400
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Active-passive failover with heartbeats
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=49400
+END=68333
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Active-active: both servers serve traffic
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=68333
+END=88967
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Failover costs and replication
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=88967
+END=119500
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — What the 9s actually cost you
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=119500
+END=159400
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Sequence vs parallel changes everything
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=159400
+END=184367
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Domain Name System: name → IP, hierarchically
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=184367
+END=208633
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Records, routing, and risks
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=208633
+END=246467
+title=PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE — Push CDNs vs pull CDNs

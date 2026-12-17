@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Extended Cases I: Chat, Media, Payments & Search
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=13933
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Chat, media, payments, and search
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13933
+END=29000
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Messages need order inside the conversation
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29000
+END=43533
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Chat path: socket, sequencer, store, push
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=43533
+END=60233
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Notifications: fan-out with manners
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60233
+END=75833
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Upload once, derive many renditions
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=75833
+END=92733
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Payments: invariants before features
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=92733
+END=108867
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Hold generously, capture carefully
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=108867
+END=125067
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Search is an inverted index plus ranking
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=125067
+END=137100
+title=PART 15 · EXTENDED CASES I: CHAT, MEDIA, PAYMENTS & SEARCH — Scale the pattern, not the special case.

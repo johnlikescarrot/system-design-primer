@@ -1,0 +1,171 @@
+1
+00:00:00,400 --> 00:00:06,262
+Part 02B: High Availability & Core Infrastructure — continued. When a CDN is
+
+2
+00:00:06,262 --> 00:00:12,124
+(and is not) worth it. The load balancer in front of everything. Benefits,
+
+3
+00:00:12,124 --> 00:00:17,986
+routing metrics, and costs. Layer 4 vs Layer 7 load balancing. Vertical vs
+
+4
+00:00:17,986 --> 00:00:22,044
+horizontal scaling. One unified face for your internal services.
+
+5
+00:00:23,633 --> 00:00:29,416
+When a CDN is (and is not) worth it. Static files first: HTML,
+
+6
+00:00:29,416 --> 00:00:35,198
+CSS, JS, photos, videos. Costs can be significant — weigh against serving everything
+
+7
+00:00:35,198 --> 00:00:40,981
+yourself. Content can be STALE if updated before the TTL expires. Requires rewriting
+
+8
+00:00:40,981 --> 00:00:44,094
+static URLs to point at the CDN.
+
+9
+00:00:45,700 --> 00:00:51,976
+The load balancer in front of everything. Clients. Load balancer HAProxy / NGINX
+
+10
+00:00:51,976 --> 00:00:58,251
+/ ELB. Web / app 1. Web / app 2. Web / app
+
+11
+00:00:58,251 --> 00:01:04,527
+3. Routes away from unhealthy servers, prevents overload, eliminates a single point of
+
+12
+00:01:04,527 --> 00:01:07,423
+failure. Hardware (expensive) or software (HAProxy).
+
+13
+00:01:09,033 --> 00:01:14,817
+Benefits, routing metrics, and costs. SSL termination — decrypt once, spare every backend
+
+14
+00:01:14,817 --> 00:01:20,601
+server. Session persistence — pin a client to one instance via cookies. Routing:
+
+15
+00:01:20,601 --> 00:01:26,385
+random · least loaded · session/cookies · round robin · weighted RR ·
+
+16
+00:01:26,385 --> 00:01:32,169
+L4 · L7. Costs: a misconfigured LB becomes the bottleneck; HA pairs add
+
+17
+00:01:32,169 --> 00:01:36,618
+complexity. Run multiple LBs in active-passive or active-active for protection
+
+18
+00:01:38,233 --> 00:01:44,702
+Layer 4 vs Layer 7 load balancing. Layer 4 — transport: Reads source/destination
+
+19
+00:01:44,702 --> 00:01:51,171
+IP + ports only. Forwards packets with NAT — blind to content. Less
+
+20
+00:01:51,171 --> 00:01:57,640
+CPU, lower latency, fewer features. Layer 7 — application: Reads headers, message body,
+
+21
+00:01:57,640 --> 00:02:04,109
+cookies. Terminates traffic, decides, opens a new connection. Route video to video servers,
+
+22
+00:02:04,109 --> 00:02:10,578
+billing to hardened servers. L4 = speed. L7 = intelligence. Modern commodity hardware
+
+23
+00:02:10,578 --> 00:02:13,066
+makes the perf gap small.
+
+24
+00:02:14,667 --> 00:02:20,989
+Vertical vs horizontal scaling. Vertical — scale up: Bigger single machine. Expensive specialized
+
+25
+00:02:20,989 --> 00:02:27,311
+hardware. Harder to hire for, single point of failure. Horizontal — scale out:
+
+26
+00:02:27,311 --> 00:02:33,633
+More commodity machines behind the LB. Cost efficient, higher availability. Requires STATELESS servers.
+
+27
+00:02:33,633 --> 00:02:39,955
+Stateless: no sessions or profile pics on the box — store sessions in
+
+28
+00:02:39,955 --> 00:02:46,277
+SQL/NoSQL or Redis/Memcached. Downstream caches and DBs must handle more connections as you
+
+29
+00:02:46,277 --> 00:02:47,250
+scale out.
+
+30
+00:02:48,833 --> 00:02:55,097
+One unified face for your internal services. Security: hide backend IPs, blacklist, limit
+
+31
+00:02:55,097 --> 00:03:01,360
+connections per client. SSL termination, compression, caching of responses. Useful even with ONE
+
+32
+00:03:01,360 --> 00:03:07,624
+server — unlike a load balancer, which needs several. Cost: another moving part,
+
+33
+00:03:07,624 --> 00:03:10,515
+another possible single point of failure.
+
+34
+00:03:12,100 --> 00:03:19,134
+Separate the web tier from the application tier. Clients. Reverse proxy. Web tier
+
+35
+00:03:19,134 --> 00:03:26,169
+HTTP, static. App tier business logic. Workers async jobs. Scale and configure each
+
+36
+00:03:26,169 --> 00:03:32,662
+layer independently. Workers enable asynchronism. Small autonomous services = single responsibility principle.
+
+37
+00:03:34,267 --> 00:03:40,839
+Independently deployable, small, modular services. Each service runs a unique process over a
+
+38
+00:03:40,839 --> 00:03:47,412
+lightweight mechanism. Small teams with small services plan aggressively for rapid growth. Service
+
+39
+00:03:47,412 --> 00:03:53,984
+discovery: Consul, Etcd, Zookeeper track names, addresses, ports. Cost: different architectural, operational, and
+
+40
+00:03:53,984 --> 00:04:00,557
+process thinking vs a monolith. Deployments and operations get harder — not free
+
+41
+00:04:00,557 --> 00:04:01,062
+speed
+
+42
+00:04:02,667 --> 00:04:08,708
+The single responsibility principle advocates for small and autonomous services that work together.
+
+43
+00:04:08,708 --> 00:04:12,890
+Application layer — Intro to architecting systems for scale.

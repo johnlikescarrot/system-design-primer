@@ -1,0 +1,74 @@
+{
+  "part": 9,
+  "slug": "networking-apis-a",
+  "name": "Networking, APIs & Security",
+  "filename": "part-09-networking-apis-a.mp4",
+  "label": "PART 09 · NETWORKING, APIS & SECURITY",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 10.433333333333394,
+  "fadeOut": false,
+  "totalFrames": 4838,
+  "totalDuration": 161.26666666666668,
+  "narrationWords": 310,
+  "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-09-networking-apis-a.mp4",
+  "bytes": 58497926,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Networking, APIs & Security",
+      "start": 0,
+      "duration": 27.566666666666666,
+      "narrationSeconds": 25.969931972789116,
+      "say": "Part 05: Networking, APIs & Security. HTTP: verbs, idempotency, cacheability. TCP: guarantees and their price. UDP: speed over certainty. RPC: procedures as a service. REST: resources as a service. RPC vs REST, side by side. Security fundamentals. Capstone: one request, end to end."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Request/response, self-contained, hop-by-hop",
+      "start": 27.566666666666666,
+      "duration": 24.866666666666667,
+      "narrationSeconds": 23.253832199546487,
+      "say": "Request/response, self-contained, hop-by-hop. Clients issue requests; servers return content + completion status. A basic request = a verb (method) + a resource (endpoint). HTTP sits on top of TCP (and UDP) — application layer only. Idempotent = calling it many times has the same outcome."
+    },
+    {
+      "index": 2,
+      "kind": "table",
+      "title": "The five verbs you must know cold",
+      "start": 52.43333333333333,
+      "duration": 25.8,
+      "narrationSeconds": 24.20562358276644,
+      "say": "The five verbs you must know cold. GET, Reads a resource, Yes, Yes, Yes. POST, Creates a resource / triggers a process, No, No, If freshness info. PUT, Creates or replaces a resource, Yes, No, No. PATCH, Partially updates a resource, No, No, If freshness info. DELETE, Deletes a resource, Yes, No, No."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Connection-oriented, guaranteed delivery",
+      "start": 78.23333333333333,
+      "duration": 27.666666666666668,
+      "narrationSeconds": 26.056825396825396,
+      "say": "Connection-oriented, guaranteed delivery. Connection established and terminated with a handshake. Sequence numbers + checksums keep packets ordered and intact. Flow control and congestion control prevent overwhelming receivers/networks. Cost: delays, less efficient than UDP. Use for: web servers, databases, SMTP, FTP, SSH — reliability over timeliness."
+    },
+    {
+      "index": 4,
+      "kind": "bullets",
+      "title": "Connectionless: fast, unordered, lossy",
+      "start": 105.9,
+      "duration": 28.8,
+      "narrationSeconds": 27.213106575963717,
+      "say": "Connectionless: fast, unordered, lossy. Datagrams guaranteed only at the datagram level — may arrive late, out of order, or never. No congestion control → generally more efficient. Can BROADCAST to the whole subnet — DHCP needs it before an IP exists. Use for: VoIP, video chat, streaming, realtime multiplayer — lowest latency wins. Late data is worse than loss · you implement your own error correction."
+    },
+    {
+      "index": 5,
+      "kind": "compare",
+      "title": "The reliability trade-off",
+      "start": 134.7,
+      "duration": 26.566666666666666,
+      "narrationSeconds": 24.979637188208617,
+      "say": "The reliability trade-off. Use TCP when: You need ALL data to arrive intact. You want automatic throughput estimation. Correctness beats milliseconds. Use UDP when: You need the lowest latency. Late data is worse than lost data. You will write your own error correction. Scaling memcached at Facebook showed: at massive scale, even \"reliable\" protocols sometimes move to UDP."
+    }
+  ]
+}

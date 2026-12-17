@@ -1,0 +1,101 @@
+{
+  "part": 6,
+  "slug": "databases-b",
+  "name": "Databases at Scale (continued)",
+  "filename": "part-06-databases-b.mp4",
+  "label": "PART 06 · DATABASES AT SCALE (CONTINUED)",
+  "crf": 20,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 12.433333333333394,
+  "fadeOut": false,
+  "totalFrames": 7674,
+  "totalDuration": 255.8,
+  "narrationWords": 479,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-06-databases-b.mp4",
+  "bytes": 75342034,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Databases at Scale — continued",
+      "start": 0,
+      "duration": 21.966666666666665,
+      "narrationSeconds": 20.366303854875284,
+      "say": "Part 03B: Databases at Scale — continued. Trade writes for reads — on purpose. Benchmark and profile first — then tighten the schema. Indexes: the double-edged sword. BASE — the NoSQL counterpart to ACID. Key-value store & document store. Wide-column store & graph database."
+    },
+    {
+      "index": 1,
+      "kind": "bullets",
+      "title": "Trade writes for reads — on purpose",
+      "start": 21.966666666666665,
+      "duration": 24.633333333333333,
+      "narrationSeconds": 23.038820861678005,
+      "say": "Trade writes for reads — on purpose. Redundant copies in multiple tables avoid expensive joins. Reads often outnumber writes 100:1 — even 1000:1. After federation/sharding, cross-DC joins get worse — denormalize around them. Cost: duplicated data, sync constraints, heavy-write workloads may suffer."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "Benchmark and profile first — then tighten the schema",
+      "start": 46.6,
+      "duration": 25.333333333333332,
+      "narrationSeconds": 23.71904761904762,
+      "say": "Benchmark and profile first — then tighten the schema. Benchmark with ab · profile with the slow query log. CHAR over VARCHAR for fixed length · TEXT for large blocks · INT up to 2^32. VARCHAR(255) fits a byte-length count in 8-bit systems · add NOT NULL where applicable. Partition tables: move hot spots to their own table to keep it in memory."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Indexes: the double-edged sword",
+      "start": 71.93333333333334,
+      "duration": 23.8,
+      "narrationSeconds": 22.207392290249434,
+      "say": "Indexes: the double-edged sword. Index the columns you SELECT, GROUP BY, ORDER BY, JOIN on. Indexes keep data in memory — more space, better reads. Writes slow down: every index must be updated too. Bulk loading: disable indexes → load → rebuild. And watch the query cache — it can cause performance issues"
+    },
+    {
+      "index": 4,
+      "kind": "diagram",
+      "title": "BASE — the NoSQL counterpart to ACID",
+      "start": 95.73333333333333,
+      "duration": 21.133333333333333,
+      "narrationSeconds": 19.547619047619047,
+      "say": "BASE — the NoSQL counterpart to ACID. Basically Available guarantees availability. Soft State state may change over time. Eventual Consistency consistent given no new input. In CAP terms, BASE chooses availability over consistency. Data is denormalized; joins happen in application code."
+    },
+    {
+      "index": 5,
+      "kind": "compare",
+      "title": "Key-value store & document store",
+      "start": 116.86666666666666,
+      "duration": 41.96666666666667,
+      "narrationSeconds": 40.36167800453515,
+      "say": "Key-value store & document store. Key-value store: Abstraction: hash table. O(1) reads/writes, memory or SSD backed. Lexicographic key order → fast key ranges. Redis, Memcached — the in-memory cache layer. Document store: Abstraction: KV store with documents as values. JSON/XML/binary documents in collections. Query by internal structure; SQL-like languages. MongoDB, CouchDB, DynamoDB. KV is the basis for document stores (and sometimes graph DBs). Documents: high flexibility for changing data."
+    },
+    {
+      "index": 6,
+      "kind": "compare",
+      "title": "Wide-column store & graph database",
+      "start": 158.83333333333334,
+      "duration": 48.43333333333333,
+      "narrationSeconds": 46.8374149659864,
+      "say": "Wide-column store & graph database. Wide column: Nested map: ColumnFamily<RowKey, Columns<ColKey, Value, Timestamp>>. Column = basic unit; column families ≈ SQL tables. Timestamps for versioning and conflict resolution. Bigtable → HBase, Cassandra — keys in lex order. Graph database: Abstraction: graph — nodes are records, arcs are relationships. Optimized for many foreign keys / many-to-many. Great for social networks; high performance on complex relations. Neo4j, FlockDB — newer, fewer tools, often REST-only. Wide column: very large datasets, high availability. Graph: relationship-heavy models."
+    },
+    {
+      "index": 7,
+      "kind": "compare",
+      "title": "SQL or NoSQL?",
+      "start": 207.26666666666668,
+      "duration": 35.7,
+      "narrationSeconds": 34.094739229024945,
+      "say": "SQL or NoSQL? Choose SQL when: Structured data, strict schema, relations. Complex joins and transactions matter. Clear patterns for scaling; mature tools. Fast index lookups. Choose NoSQL when: Semi-structured, flexible schema, non-relational. No complex joins; many TB–PB of data. Data-intensive workloads. Very high IOPS throughput. Sample NoSQL wins: clickstream ingest, leaderboards, shopping carts, hot tables, metadata lookups."
+    },
+    {
+      "index": 8,
+      "kind": "quote",
+      "title": "A relational database like SQL is a collection of data items organized in tables. NoSQL favors availability over consistency.",
+      "start": 242.96666666666667,
+      "duration": 12.833333333333334,
+      "narrationSeconds": 11.237913832199547,
+      "say": "A relational database like SQL is a collection of data items organized in tables. NoSQL favors availability over consistency. Database section — know BOTH sides before the interview."
+    }
+  ]
+}

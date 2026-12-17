@@ -1,0 +1,101 @@
+{
+  "part": 2,
+  "slug": "interview-mastery-b",
+  "name": "Interview Mastery & Core Concepts (continued)",
+  "filename": "part-02-interview-mastery-b.mp4",
+  "label": "PART 02 · INTERVIEW MASTERY & CORE CONCEPTS (CONTINUED)",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 0.06666666666666288,
+  "fadeOut": false,
+  "totalFrames": 7293,
+  "totalDuration": 243.1,
+  "narrationWords": 481,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-02-interview-mastery-b.mp4",
+  "bytes": 82875567,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "Interview Mastery & Core Concepts — continued",
+      "start": 0,
+      "duration": 19.933333333333334,
+      "narrationSeconds": 18.34077097505669,
+      "say": "Part 01B: Interview Mastery & Core Concepts — continued. Latency numbers every programmer should know. Handy throughput metrics. Performance vs scalability. Latency vs throughput. CAP theorem: you can only pick two. CP vs AP — what to choose."
+    },
+    {
+      "index": 1,
+      "kind": "table",
+      "title": "Latency numbers every programmer should know",
+      "start": 19.933333333333334,
+      "duration": 50.166666666666664,
+      "narrationSeconds": 48.55301587301587,
+      "say": "Latency numbers every programmer should know. Compress 1 KB with Zippy: 10 µs · Send 1 KB over 1 Gbps network: 10 µs · Read 1 MB sequentially from memory: 250 µs. L1 cache reference, 0.5 ns. Main memory reference, 100 ns, 20× L2, 200× L1. Read 4 KB randomly from SSD, 150 µs, ~1 GB/sec SSD. Round trip within same datacenter, 500 µs, 2,000 RTTs per second. HDD seek, 10 ms, 20× datacenter roundtrip. Send packet CA → Netherlands → CA, 150 ms, 6–7 worldwide RTTs per second."
+    },
+    {
+      "index": 2,
+      "kind": "bullets",
+      "title": "Handy throughput metrics",
+      "start": 70.1,
+      "duration": 30.033333333333335,
+      "narrationSeconds": 28.448662131519274,
+      "say": "Handy throughput metrics. Sequential reads: HDD 30 MB/s · Ethernet 100 MB/s · SSD 1 GB/s · memory 4 GB/s. 2,000 round trips per second within a data center. 6–7 worldwide round trips per second. Use these to sanity-check any capacity estimate out loud. \"100 thumbnails/sec × 100 KB each ≈ 10 MB/s — a single disk can do that\""
+    },
+    {
+      "index": 3,
+      "kind": "compare",
+      "title": "Performance vs scalability",
+      "start": 100.13333333333334,
+      "duration": 30.433333333333334,
+      "narrationSeconds": 28.842312925170067,
+      "say": "Performance vs scalability. Performance: A performance problem: your system is slow for a SINGLE user. Optimizes latency for one request. Caching an individual query, faster algorithms. Scalability: A scalability problem: fast for one user, SLOW under heavy load. Serving more units of work as resources are added. Proportional gains from added hardware. A service is scalable if adding resources increases performance proportionally."
+    },
+    {
+      "index": 4,
+      "kind": "compare",
+      "title": "Latency vs throughput",
+      "start": 130.56666666666666,
+      "duration": 25.7,
+      "narrationSeconds": 24.08843537414966,
+      "say": "Latency vs throughput. Latency: Time to perform ONE action / produce one result. Measured in ms per request. Optimize when users wait interactively. Throughput: Number of actions per unit of time. Requests/sec, jobs/sec, bytes/sec. Optimize for batch and background work. Aim for MAXIMAL throughput with ACCEPTABLE latency."
+    },
+    {
+      "index": 5,
+      "kind": "diagram",
+      "title": "CAP theorem: you can only pick two",
+      "start": 156.26666666666668,
+      "duration": 22.333333333333332,
+      "narrationSeconds": 20.71764172335601,
+      "say": "CAP theorem: you can only pick two. Consistency Every read = most recent write. Availability Every request gets a response. Partition tolerance Survives network failures. CP. AP. Networks are not reliable — partition tolerance is mandatory. The real choice is consistency vs availability."
+    },
+    {
+      "index": 6,
+      "kind": "compare",
+      "title": "CP vs AP — what to choose",
+      "start": 178.6,
+      "duration": 31.2,
+      "narrationSeconds": 29.614603174603175,
+      "say": "CP vs AP — what to choose. CP — consistency + partition tolerance: Waiting on a partitioned node may time out. Good when business needs require atomic reads and writes. Banking ledgers, inventory reservations. AP — availability + partition tolerance: Responses return the most readily available version — maybe not the latest. Writes propagate after the partition resolves. Good for eventual consistency or systems that must keep working."
+    },
+    {
+      "index": 7,
+      "kind": "bullets",
+      "title": "Three ways to synchronize replicas",
+      "start": 209.8,
+      "duration": 24.3,
+      "narrationSeconds": 22.689433106575965,
+      "say": "Three ways to synchronize replicas. Weak consistency — reads may or may not see a write (best effort). Eventual consistency — reads eventually see the write, typically within milliseconds. Strong consistency — after a write, reads WILL see it (synchronous replication). The CAP definition of consistency: every read receives the most recent write or an error."
+    },
+    {
+      "index": 8,
+      "kind": "quote",
+      "title": "Everything is a trade-off.",
+      "start": 234.1,
+      "duration": 9,
+      "narrationSeconds": 5.69922902494331,
+      "say": "Everything is a trade-off. The motto of the entire primer — say it out loud in every interview."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — High Availability & Core Infrastructure (continued)
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=23233
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — High Availability & Core Infrastructure — continued
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=23233
+END=45300
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — When a CDN is (and is not) worth it
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=45300
+END=68633
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — The load balancer in front of everything
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=68633
+END=97833
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Benefits, routing metrics, and costs
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=97833
+END=134267
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Layer 4 vs Layer 7 load balancing
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=134267
+END=168433
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Vertical vs horizontal scaling
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=168433
+END=191700
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — One unified face for your internal services
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=191700
+END=213867
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Separate the web tier from the application tier
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=213867
+END=242267
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — Independently deployable, small, modular services
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=242267
+END=254100
+title=PART 04 · HIGH AVAILABILITY & CORE INFRASTRUCTURE (CONTINUED) — The single responsibility principle advocates for small and autonomous services that work together.

@@ -1,0 +1,25 @@
+{
+  "upstream": "https://github.com/nexu-io/open-design",
+  "license": "Apache-2.0",
+  "retrieved": "2026-12-17",
+  "retrievedCommit": "main",
+  "vendored": [
+    {
+      "path": "open-design/skills/video-hyperframes-SKILL.md",
+      "source": "nexu-io/open-design skills/video-hyperframes/SKILL.md",
+      "purpose": "HyperFrames frame-marker and composition contract used as the authoring format for scene timing metadata"
+    },
+    {
+      "path": "open-design/skills/motion-design-SKILL.md",
+      "source": "nexu-io/open-design skills/motion-design/SKILL.md",
+      "purpose": "Motion-craft guidance: beat mapping, continuity, easing and timeline discipline"
+    },
+    {
+      "path": "open-design/LICENSE",
+      "source": "nexu-io/open-design LICENSE",
+      "purpose": "Apache-2.0 license text for the vendored skill documents"
+    }
+  ],
+  "adaptations": "Skill documents are vendored verbatim for provenance. The renderer implements the same deterministic-timeline principles (pure draw(ctx, t) scene functions, no wall-clock or unseeded randomness) that the HyperFrames contract requires, and emits per-scene frame markers plus a HYPERFRAMES_META JSON block in the generated composition manifest.",
+  "note": "The full OpenDesign desktop/daemon workspace is not required; this project consumes the open authoring surface, as the earlier courses in this repository did."
+}

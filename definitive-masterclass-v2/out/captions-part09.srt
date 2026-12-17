@@ -1,0 +1,111 @@
+1
+00:00:00,400 --> 00:00:08,251
+Part 05: Networking, APIs & Security. HTTP: verbs, idempotency, cacheability. TCP: guarantees and
+
+2
+00:00:08,251 --> 00:00:16,103
+their price. UDP: speed over certainty. RPC: procedures as a service. REST: resources
+
+3
+00:00:16,103 --> 00:00:23,954
+as a service. RPC vs REST, side by side. Security fundamentals. Capstone: one
+
+4
+00:00:23,954 --> 00:00:26,370
+request, end to end.
+
+5
+00:00:27,967 --> 00:00:34,684
+Request/response, self-contained, hop-by-hop. Clients issue requests; servers return content + completion status. A
+
+6
+00:00:34,684 --> 00:00:41,402
+basic request = a verb (method) + a resource (endpoint). HTTP sits on
+
+7
+00:00:41,402 --> 00:00:48,120
+top of TCP (and UDP) — application layer only. Idempotent = calling it
+
+8
+00:00:48,120 --> 00:00:51,220
+many times has the same outcome.
+
+9
+00:00:52,833 --> 00:00:58,771
+The five verbs you must know cold. GET, Reads a resource, Yes, Yes,
+
+10
+00:00:58,771 --> 00:01:04,708
+Yes. POST, Creates a resource / triggers a process, No, No, If freshness
+
+11
+00:01:04,708 --> 00:01:10,645
+info. PUT, Creates or replaces a resource, Yes, No, No. PATCH, Partially updates
+
+12
+00:01:10,645 --> 00:01:16,582
+a resource, No, No, If freshness info. DELETE, Deletes a resource, Yes, No,
+
+13
+00:01:16,582 --> 00:01:17,039
+No.
+
+14
+00:01:18,633 --> 00:01:26,161
+Connection-oriented, guaranteed delivery. Connection established and terminated with a handshake. Sequence numbers +
+
+15
+00:01:26,161 --> 00:01:33,688
+checksums keep packets ordered and intact. Flow control and congestion control prevent overwhelming
+
+16
+00:01:33,688 --> 00:01:41,216
+receivers/networks. Cost: delays, less efficient than UDP. Use for: web servers, databases, SMTP,
+
+17
+00:01:41,216 --> 00:01:44,690
+FTP, SSH — reliability over timeliness.
+
+18
+00:01:46,300 --> 00:01:51,660
+Connectionless: fast, unordered, lossy. Datagrams guaranteed only at the datagram level — may
+
+19
+00:01:51,660 --> 00:01:57,020
+arrive late, out of order, or never. No congestion control → generally more
+
+20
+00:01:57,020 --> 00:02:02,380
+efficient. Can BROADCAST to the whole subnet — DHCP needs it before an
+
+21
+00:02:02,380 --> 00:02:07,741
+IP exists. Use for: VoIP, video chat, streaming, realtime multiplayer — lowest latency
+
+22
+00:02:07,741 --> 00:02:13,101
+wins. Late data is worse than loss · you implement your own error
+
+23
+00:02:13,101 --> 00:02:13,513
+correction.
+
+24
+00:02:15,100 --> 00:02:20,699
+The reliability trade-off. Use TCP when: You need ALL data to arrive intact.
+
+25
+00:02:20,699 --> 00:02:26,298
+You want automatic throughput estimation. Correctness beats milliseconds. Use UDP when: You need
+
+26
+00:02:26,298 --> 00:02:31,897
+the lowest latency. Late data is worse than lost data. You will write
+
+27
+00:02:31,897 --> 00:02:37,496
+your own error correction. Scaling memcached at Facebook showed: at massive scale, even
+
+28
+00:02:37,496 --> 00:02:40,080
+"reliable" protocols sometimes move to UDP.

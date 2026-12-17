@@ -1,0 +1,90 @@
+name: Publish verified Definitive masterclass
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'definitive-masterclass/release/publish-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-definitive-masterclass
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: system-design-masterclass-v1-8bc64717
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reconstruct and checksum-gate the staged master
+        run: python3 definitive-masterclass/scripts/publish_definitive.py
+      - name: Upload the verified film as a candidate asset
+        if: env.PUBLISH_DEFINITIVE == 'true'
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/system-design-masterclass.mp4"
+          expected="sha256:$(cut -d ' ' -f1 definitive-masterclass/out/SHA256SUMS)"
+          test "$(sha256sum "$D" | cut -d ' ' -f1)" = "$(cut -d ' ' -f1 definitive-masterclass/out/SHA256SUMS)"
+          cp "$D" "$RUNNER_TEMP/system-design-masterclass-candidate.mp4"
+          gh release upload "$TAG" "$RUNNER_TEMP/system-design-masterclass-candidate.mp4" --clobber
+          base="repos/$GITHUB_REPOSITORY/releases"
+          rid=$(gh api "$base/tags/$TAG" --jq .id)
+          staged=$(gh api "$base/$rid/assets" --jq '[.[] | select(.name=="system-design-masterclass-candidate.mp4")][0]')
+          test "$(echo "$staged" | jq -r .digest)" = "$expected"
+          test "$(echo "$staged" | jq -r .size)" = "$(stat -c %s "$RUNNER_TEMP/system-design-masterclass-candidate.mp4")"
+          echo "STAGED_ASSET_ID=$(echo "$staged" | jq -r .id)" >> "$GITHUB_ENV"
+          echo "RELEASE_ID=$rid" >> "$GITHUB_ENV"
+      - name: Promote the candidate and archive the previous asset
+        if: env.PUBLISH_DEFINITIVE == 'true'
+        run: |
+          set -euo pipefail
+          base="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets"
+          old=$(gh api "$base" --jq '[.[] | select(.name=="system-design-masterclass.mp4")][0].id // empty')
+          if [ -n "$old" ]; then
+            gh api --method DELETE "$base/$old"
+          fi
+          gh api --method PATCH "$base/$STAGED_ASSET_ID" -f name=system-design-masterclass.mp4 >/dev/null
+      - name: Upload companion files
+        if: env.PUBLISH_DEFINITIVE == 'true'
+        run: |
+          set -euo pipefail
+          out=definitive-masterclass/out
+          gh release upload "$TAG" \
+            "$out/SHA256SUMS" \
+            "$out/RELEASE-NOTES.md" \
+            "$out/verification.json" \
+            "$out/manifest.json" \
+            "$out/motion.json" \
+            "$out/transcript.md" \
+            "$out/study-guide.md" \
+            "$out/source-coverage.json" \
+            "$out/chapters.json" \
+            "$out/chapters.txt" \
+            "$out/captions.en.srt" \
+            "$out/captions.en.vtt" --clobber
+          # Canonical sidecar names, matching the previous release entrypoints.
+          cp "$out/captions.en.srt" "$RUNNER_TEMP/captions.srt"
+          cp "$out/captions.en.vtt" "$RUNNER_TEMP/captions.vtt"
+          gh release upload "$TAG" "$RUNNER_TEMP/captions.srt" "$RUNNER_TEMP/captions.vtt" --clobber
+      - name: Remove stale reports that describe the previous film
+        if: env.PUBLISH_DEFINITIVE == 'true'
+        run: |
+          set -euo pipefail
+          base="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets"
+          for name in render-report.json layout-verification.json visual-review.json browser-verification.json SOURCE-REVIEW-NOTES.md; do
+            id=$(gh api "$base" --jq --arg n "$name" '[.[] | select(.name==$n)][0].id // empty')
+            if [ -n "$id" ]; then gh api --method DELETE "$base/$id"; fi
+          done
+      - name: Update the release notes
+        if: env.PUBLISH_DEFINITIVE == 'true'
+        run: gh release edit "$TAG" --notes-file definitive-masterclass/out/RELEASE-NOTES.md

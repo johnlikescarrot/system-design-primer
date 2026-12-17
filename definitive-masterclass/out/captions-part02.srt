@@ -1,0 +1,163 @@
+1
+00:00:00,400 --> 00:00:06,674
+Part 01B: Interview Mastery & Core Concepts — continued. Latency numbers every programmer
+
+2
+00:00:06,674 --> 00:00:12,949
+should know. Handy throughput metrics. Performance vs scalability. Latency vs throughput. CAP theorem:
+
+3
+00:00:12,949 --> 00:00:18,741
+you can only pick two. CP vs AP — what to choose.
+
+4
+00:00:20,333 --> 00:00:27,425
+Latency numbers every programmer should know. Compress 1 KB with Zippy: 10 µs
+
+5
+00:00:27,425 --> 00:00:34,517
+· Send 1 KB over 1 Gbps network: 10 µs · Read 1
+
+6
+00:00:34,517 --> 00:00:41,609
+MB sequentially from memory: 250 µs. L1 cache reference, 0.5 ns. Main memory
+
+7
+00:00:41,609 --> 00:00:48,701
+reference, 100 ns, 20× L2, 200× L1. Read 4 KB randomly from SSD,
+
+8
+00:00:48,701 --> 00:00:55,793
+150 µs, ~1 GB/sec SSD. Round trip within same datacenter, 500 µs, 2,000
+
+9
+00:00:55,793 --> 00:01:02,885
+RTTs per second. HDD seek, 10 ms, 20× datacenter roundtrip. Send packet CA
+
+10
+00:01:02,885 --> 00:01:08,886
+→ Netherlands → CA, 150 ms, 6–7 worldwide RTTs per second.
+
+11
+00:01:10,500 --> 00:01:16,664
+Handy throughput metrics. Sequential reads: HDD 30 MB/s · Ethernet 100 MB/s ·
+
+12
+00:01:16,664 --> 00:01:22,828
+SSD 1 GB/s · memory 4 GB/s. 2,000 round trips per second within
+
+13
+00:01:22,828 --> 00:01:28,992
+a data center. 6–7 worldwide round trips per second. Use these to sanity-check
+
+14
+00:01:28,992 --> 00:01:35,156
+any capacity estimate out loud. "100 thumbnails/sec × 100 KB each ≈ 10
+
+15
+00:01:35,156 --> 00:01:38,949
+MB/s — a single disk can do that"
+
+16
+00:01:40,533 --> 00:01:46,581
+Performance vs scalability. Performance: A performance problem: your system is slow for a
+
+17
+00:01:46,581 --> 00:01:52,628
+SINGLE user. Optimizes latency for one request. Caching an individual query, faster algorithms.
+
+18
+00:01:52,628 --> 00:01:58,676
+Scalability: A scalability problem: fast for one user, SLOW under heavy load. Serving
+
+19
+00:01:58,676 --> 00:02:04,724
+more units of work as resources are added. Proportional gains from added hardware.
+
+20
+00:02:04,724 --> 00:02:09,376
+A service is scalable if adding resources increases performance proportionally.
+
+21
+00:02:10,967 --> 00:02:17,629
+Latency vs throughput. Latency: Time to perform ONE action / produce one result.
+
+22
+00:02:17,629 --> 00:02:24,292
+Measured in ms per request. Optimize when users wait interactively. Throughput: Number of
+
+23
+00:02:24,292 --> 00:02:30,955
+actions per unit of time. Requests/sec, jobs/sec, bytes/sec. Optimize for batch and background
+
+24
+00:02:30,955 --> 00:02:35,055
+work. Aim for MAXIMAL throughput with ACCEPTABLE latency.
+
+25
+00:02:36,667 --> 00:02:42,930
+CAP theorem: you can only pick two. Consistency Every read = most recent
+
+26
+00:02:42,930 --> 00:02:49,194
+write. Availability Every request gets a response. Partition tolerance Survives network failures. CP.
+
+27
+00:02:49,194 --> 00:02:55,457
+AP. Networks are not reliable — partition tolerance is mandatory. The real choice
+
+28
+00:02:55,457 --> 00:02:57,384
+is consistency vs availability.
+
+29
+00:02:59,000 --> 00:03:04,662
+CP vs AP — what to choose. CP — consistency + partition tolerance:
+
+30
+00:03:04,662 --> 00:03:10,323
+Waiting on a partitioned node may time out. Good when business needs require
+
+31
+00:03:10,323 --> 00:03:15,985
+atomic reads and writes. Banking ledgers, inventory reservations. AP — availability + partition
+
+32
+00:03:15,985 --> 00:03:21,646
+tolerance: Responses return the most readily available version — maybe not the latest.
+
+33
+00:03:21,646 --> 00:03:27,308
+Writes propagate after the partition resolves. Good for eventual consistency or systems that
+
+34
+00:03:27,308 --> 00:03:28,615
+must keep working.
+
+35
+00:03:30,200 --> 00:03:35,467
+Three ways to synchronize replicas. Weak consistency — reads may or may not
+
+36
+00:03:35,467 --> 00:03:40,734
+see a write (best effort). Eventual consistency — reads eventually see the write,
+
+37
+00:03:40,734 --> 00:03:46,002
+typically within milliseconds. Strong consistency — after a write, reads WILL see it
+
+38
+00:03:46,002 --> 00:03:51,269
+(synchronous replication). The CAP definition of consistency: every read receives the most recent
+
+39
+00:03:51,269 --> 00:03:52,889
+write or an error.
+
+40
+00:03:54,500 --> 00:03:58,616
+Everything is a trade-off. The motto of the entire primer — say it
+
+41
+00:03:58,616 --> 00:04:00,199
+out loud in every interview.
