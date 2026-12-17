@@ -114,9 +114,16 @@ motion series can be read without rendering anything.
 
 ## Publishing
 
-`scripts/publish.sh` uploads the rendered master to the release first (largest asset
-first), then the sidecars, using `--clobber` so the public URL keeps serving
-`system-design-masterclass.mp4`.
+Two paths, same output:
+
+- **From a machine with normal network access:** `scripts/publish.sh` uploads the
+  rendered master first (largest asset first), then the sidecars, with `--clobber` so the
+  public URL keeps serving `system-design-masterclass.mp4`.
+- **From CI:** `.github/workflows/render-definitive-masterclass.yml` renders, scores,
+  muxes, verifies and uploads in one run — `gh workflow run
+  render-definitive-masterclass.yml -f crf=17 -f preset=faster`. This exists because the
+  authoring sandbox cannot reach `uploads.github.com`; the workflow runs where the asset
+  upload does work, and a failed verification stops it before anything public changes.
 
 ## Verification
 
