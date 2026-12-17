@@ -114,3 +114,5 @@ replace it. A new release would require an actual content review, new motion
 and appropriately licensed music, a full render, and fresh checks of audio,
 visuals, captions, chapters, checksums and browser playback. Increasing file
 size alone does not improve visual or audio quality.
+
+The optional `--soundtrack` flag on the source renderer uses a continuous synthesized bed. A short mixer test covers silent narration; full-length subjective and technical verification remains necessary for any new release.

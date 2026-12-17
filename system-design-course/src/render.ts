@@ -9,6 +9,7 @@ import { loadChapters } from './curriculum.js';
 import { resolveHyperFramesBrowserRuntimePath } from '../vendor/open-design/hyperframes-runtime.js';
 import { ROOT,FFMPEG,FFPROBE,exists,run,main } from './util.js';
 import type { TimedScene } from './types.js';
+import { AMBIENT_SOURCE, AMBIENT_MIX } from './soundtrack.js';
 export function frameSchedule(scenes:TimedScene[],duration:number,continuous=false):number[]{
  if(!Number.isFinite(duration)||duration<=0)throw new Error('duration must be positive and finite');
  // Full-rate capture preserves continuously moving timeline indicators.
@@ -84,10 +85,9 @@ export async function renderCourse(){
  }else console.log('Normalized BT.709 video cached.');
  const destination=resolve('output/system-design-masterclass.mp4'),temporary=resolve('.cache/render/final-mux.mp4');
  console.log('Muxing narration with AAC headroom, captions, and chapters…');
- // Original synthesized ambient bed, kept deliberately quiet under speech.
- const bed='0.006*(sin(2*PI*110*t)+0.55*sin(2*PI*164.81*t)+0.4*sin(2*PI*220*t))*(0.75+0.25*sin(2*PI*0.07*t))';
- const audioInput=music?['-f','lavfi','-i',`aevalsrc=${bed}:s=24000:d=${course.duration.toFixed(8)}`]:[];
- const audioMap=music?['-filter_complex','[1:a][4:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-3.5:LRA=11[a]','-map','[a]']:['-map','1:a:0','-af','loudnorm=I=-16:TP=-3.5:LRA=11'];
+ // One continuous synthesized source; normalize narration before mixing.
+ const audioInput=music?['-f','lavfi','-i',AMBIENT_SOURCE]:[];
+ const audioMap=music?['-filter_complex',AMBIENT_MIX,'-map','[a]']:['-map','1:a:0','-af','loudnorm=I=-16:TP=-3.5:LRA=11'];
  await run(FFMPEG,['-hide_banner','-loglevel','error','-y','-i',normalized,'-i',resolve('.cache/audio/master.wav'),'-f','ffmetadata','-i',resolve('.cache/chapters.ffmeta'),'-i',resolve('output/captions.srt'),...audioInput,'-map','0:v:0',...audioMap,'-map','3:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','64k','-ac','1','-ar','24000','-c:s','mov_text','-metadata:s:s:0','language=eng','-metadata:s:a:0','language=eng','-t',course.duration.toFixed(8),'-movflags','+faststart',temporary]);
  await rename(temporary,destination);
  await writeFile('output/render-report.json',JSON.stringify({renderer:'TypeScript sparse capture of OpenDesign HyperFrames compositions',motionFps:24,continuousMotion:continuous,staticHolds:continuous?'None: full 24 fps capture':'Intentional variable-frame-rate holds between explanatory changes',width:1920,height:1080,finalVideoEncoding:{codec:'H.264',pixelFormat:'yuv420p',range:'limited',matrix:'BT.709',crf:18,reason:'Normalize full-range BT.601 JPEG-derived chapter caches to explicitly tagged, broadly compatible limited-range BT.709.'},normalizedVideoHash:normalizedHash,audioEncoding:{codec:'AAC',bitrateKbps:64,targetIntegratedLufs:-16,limiterTruePeakDb:-3.5,soundtrack:music?'original synthesized ambient bed':'none'},chapters:chapterReports,bytes:(await stat(destination)).size},null,2)+'\n');
