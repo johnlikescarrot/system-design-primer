@@ -112,7 +112,7 @@ still describe the original film; do not publish an experimental output in their
 place without re-verifying and updating all dependent release artifacts.
 ### Motion edition of the release master
 
-The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
+The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. Its locally synthesized stereo score follows a gentle four-chord progression with a restrained bell pulse, looped seamlessly and mixed beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
 
 With FFmpeg (including libass), FFprobe, DejaVu Sans and the root npm dependencies installed:
 
