@@ -1,0 +1,2260 @@
+{
+  "title": "System Design Masterclass — Definitive Edition",
+  "edition": "v2 · 2026",
+  "generatedBy": "masterclass/src (TypeScript · OpenDesign HyperFrames motion model · procedural score)",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationSeconds": 897.7,
+  "totalFrames": 26931,
+  "beatCount": 119,
+  "actCount": 13,
+  "acts": [
+    {
+      "number": "00",
+      "name": "COLD OPEN",
+      "start": 0,
+      "end": 31.9,
+      "beats": 4,
+      "key": "D minor"
+    },
+    {
+      "number": "01",
+      "name": "THE INTERVIEW",
+      "start": 31.9,
+      "end": 110.1,
+      "beats": 10,
+      "key": "D minor"
+    },
+    {
+      "number": "02",
+      "name": "ESTIMATION",
+      "start": 110.1,
+      "end": 181.8,
+      "beats": 10,
+      "key": "A minor"
+    },
+    {
+      "number": "03",
+      "name": "SCALING & EDGE",
+      "start": 181.8,
+      "end": 259.2,
+      "beats": 11,
+      "key": "B♭ major"
+    },
+    {
+      "number": "04",
+      "name": "DATA AT SCALE",
+      "start": 259.2,
+      "end": 358.3,
+      "beats": 13,
+      "key": "E minor"
+    },
+    {
+      "number": "05",
+      "name": "CORRECTNESS",
+      "start": 358.3,
+      "end": 422.90000000000003,
+      "beats": 9,
+      "key": "C minor"
+    },
+    {
+      "number": "06",
+      "name": "ASYNC SYSTEMS",
+      "start": 422.90000000000003,
+      "end": 485.9000000000001,
+      "beats": 9,
+      "key": "F major"
+    },
+    {
+      "number": "07",
+      "name": "RELIABILITY",
+      "start": 485.9000000000001,
+      "end": 564.3999999999999,
+      "beats": 11,
+      "key": "G major"
+    },
+    {
+      "number": "08",
+      "name": "NETWORK · API · SECURITY",
+      "start": 564.3999999999999,
+      "end": 628.8999999999999,
+      "beats": 9,
+      "key": "A major"
+    },
+    {
+      "number": "09",
+      "name": "WORKED DESIGNS I",
+      "start": 628.8999999999999,
+      "end": 699.9,
+      "beats": 9,
+      "key": "E minor"
+    },
+    {
+      "number": "10",
+      "name": "WORKED DESIGNS II",
+      "start": 699.9,
+      "end": 792.6999999999999,
+      "beats": 11,
+      "key": "D minor"
+    },
+    {
+      "number": "11",
+      "name": "OBJECT DESIGN",
+      "start": 792.6999999999999,
+      "end": 839.9999999999999,
+      "beats": 6,
+      "key": "B minor"
+    },
+    {
+      "number": "12",
+      "name": "PLAYBOOK",
+      "start": 839.9999999999999,
+      "end": 897.6999999999998,
+      "beats": 7,
+      "key": "G major"
+    }
+  ],
+  "beats": [
+    {
+      "id": "s001",
+      "index": 0,
+      "act": "00",
+      "actName": "COLD OPEN",
+      "kind": "thesis",
+      "start": 0,
+      "end": 7.6,
+      "duration": 7.6,
+      "kicker": "00 · COLD OPEN",
+      "title": "Design systems that survive success.",
+      "lead": "A definitive field guide to large-scale system design — and to the interview that asks for it."
+    },
+    {
+      "id": "s002",
+      "index": 1,
+      "act": "00",
+      "actName": "COLD OPEN",
+      "kind": "list",
+      "start": 7.6,
+      "end": 15.9,
+      "duration": 8.3,
+      "kicker": "WHAT THIS FILM INSTALLS",
+      "title": "One film, the whole discipline",
+      "bullets": [
+        "A repeatable loop: clarify → estimate → sketch → stress → close",
+        "The primitives: load balancing, caching, replication, sharding, queues",
+        "The trade-offs: consistency, availability, latency, durability, cost",
+        "Ten worked designs, the object-design round, and the interview playbook"
+      ],
+      "takeaway": "Reason from requirements; memorize only the numbers that change decisions."
+    },
+    {
+      "id": "s003",
+      "index": 2,
+      "act": "00",
+      "actName": "COLD OPEN",
+      "kind": "steps",
+      "start": 15.9,
+      "end": 24.5,
+      "duration": 8.6,
+      "kicker": "00 · COLD OPEN",
+      "title": "The loop behind every design in this film",
+      "lead": "Six steps. Use them whether the prompt is a URL shortener or a global payments ledger.",
+      "takeaway": "A design is a chain of justified decisions, not a diagram of products.",
+      "steps": [
+        "Clarify",
+        "Estimate",
+        "Sketch",
+        "Deep dive",
+        "Stress",
+        "Close"
+      ]
+    },
+    {
+      "id": "s004",
+      "index": 3,
+      "act": "00",
+      "actName": "COLD OPEN",
+      "kind": "stats",
+      "start": 24.5,
+      "end": 31.9,
+      "duration": 7.4,
+      "kicker": "DIMENSIONS OF SCALE",
+      "title": "What “large-scale” actually measures",
+      "takeaway": "Scale is four numbers, not one. Interviewers want to see you separate them.",
+      "stats": [
+        {
+          "value": "QPS",
+          "label": "Arrival rate"
+        },
+        {
+          "value": "TB/day",
+          "label": "Data growth"
+        },
+        {
+          "value": "p99",
+          "label": "Tail latency"
+        },
+        {
+          "value": "RPO",
+          "label": "Tolerated loss"
+        }
+      ]
+    },
+    {
+      "id": "s005",
+      "index": 4,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "list",
+      "start": 31.9,
+      "end": 39.1,
+      "duration": 7.2,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "An interview is a design review, not a quiz",
+      "bullets": [
+        "The interviewer is testing how you reason with incomplete information",
+        "Narrate assumptions, expose alternatives, invite correction early",
+        "A polished diagram is evidence — the reasoning behind it is the answer",
+        "Optimize for a coherent chain of decisions under a fixed clock"
+      ],
+      "takeaway": "Make your thinking observable; never silently invent a giant solution."
+    },
+    {
+      "id": "s006",
+      "index": 5,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "steps",
+      "start": 39.1,
+      "end": 47,
+      "duration": 7.9,
+      "kicker": "TIME MANAGEMENT",
+      "title": "The 45-minute clock",
+      "takeaway": "Protect the last fifteen minutes: that is where seniority is visible.",
+      "steps": [
+        "0–5",
+        "5–10",
+        "10–18",
+        "18–33",
+        "33–40",
+        "40–45"
+      ]
+    },
+    {
+      "id": "s007",
+      "index": 6,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "list",
+      "start": 47,
+      "end": 54.4,
+      "duration": 7.4,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "Define the product before the platform",
+      "bullets": [
+        "Name two or three user journeys and one core success metric",
+        "Separate must-have behavior from explicit out-of-scope features",
+        "Ask about read/write ratio, fanout, freshness, retention, geography",
+        "Turn vague words — fast, global, reliable — into measurable targets"
+      ],
+      "takeaway": "A design without a workload is just a collection of technologies."
+    },
+    {
+      "id": "s008",
+      "index": 7,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "compare",
+      "start": 54.4,
+      "end": 62.7,
+      "duration": 8.3,
+      "kicker": "REQUIREMENTS",
+      "title": "Functional scope vs quality attributes",
+      "takeaway": "Use cases set behavior; quality attributes decide the architecture.",
+      "compare": [
+        "Functional",
+        "Quality attributes",
+        "Constraints"
+      ]
+    },
+    {
+      "id": "s009",
+      "index": 8,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "list",
+      "start": 62.7,
+      "end": 70.8,
+      "duration": 8.1,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "Five questions that change the architecture",
+      "bullets": [
+        "What is the largest fanout — a celebrity, a tenant, a file?",
+        "Is the workload read-heavy, write-heavy, or bursty?",
+        "How stale may a read be, and for how long?",
+        "Which numbers must never be wrong — money, inventory, permissions?",
+        "What must survive a zone loss, and what is the error budget?"
+      ],
+      "takeaway": "Ask about skew and failure, not only the average."
+    },
+    {
+      "id": "s010",
+      "index": 9,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "diagram",
+      "start": 70.8,
+      "end": 79.3,
+      "duration": 8.5,
+      "kicker": "THE FIRST SKETCH",
+      "title": "Trace one request end to end",
+      "lead": "Client → edge → load balancer → stateless API → cache → durable store, with async work off the critical path.",
+      "takeaway": "Draw the simplest path that satisfies the requirements, then evolve it.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s011",
+      "index": 10,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "list",
+      "start": 79.3,
+      "end": 87,
+      "duration": 7.7,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "Pick the deep dive from your riskiest assumption",
+      "bullets": [
+        "Hot partition? Explain key choice, distribution, and rebalancing",
+        "Tail latency? Explain fanout, deadlines, caching, and concurrency",
+        "Write contention? Explain quorums, transactions, or partitioning",
+        "Huge payloads? Explain chunking, signed URLs, and resumability",
+        "Global correctness? Explain ownership, lag, and conflict resolution"
+      ],
+      "takeaway": "A deep dive earns trust when it follows directly from the workload."
+    },
+    {
+      "id": "s012",
+      "index": 11,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "code",
+      "start": 87,
+      "end": 95.1,
+      "duration": 8.1,
+      "kicker": "COMMUNICATION",
+      "title": "Put the decision log on the board",
+      "takeaway": "Written trade-offs are how you survive follow-up questions.",
+      "codeLang": "design log"
+    },
+    {
+      "id": "s013",
+      "index": 12,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "matrix",
+      "start": 95.1,
+      "end": 103.4,
+      "duration": 8.3,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "What interviewers actually score",
+      "takeaway": "Every dimension rewards the same habit: justify, then check.",
+      "matrix": [
+        "Dimension",
+        "Strong signal",
+        "Weak signal"
+      ]
+    },
+    {
+      "id": "s014",
+      "index": 13,
+      "act": "01",
+      "actName": "THE INTERVIEW",
+      "kind": "list",
+      "start": 103.4,
+      "end": 110.1,
+      "duration": 6.7,
+      "kicker": "01 · THE INTERVIEW",
+      "title": "Close like an engineer",
+      "bullets": [
+        "Restate the target and the architecture in one minute",
+        "Name the main trade-off and the most likely bottleneck",
+        "Describe the first dashboard, load test, and failure drill",
+        "Offer the next step when traffic grows by 10×"
+      ],
+      "takeaway": "A design is not complete until you can explain how you know it works."
+    },
+    {
+      "id": "s015",
+      "index": 14,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "list",
+      "start": 110.1,
+      "end": 116.9,
+      "duration": 6.8,
+      "kicker": "02 · ESTIMATION",
+      "title": "Estimate to make decisions",
+      "bullets": [
+        "Estimates choose components: cache, replica, shard, queue",
+        "Round to one significant digit; precision hides assumptions",
+        "Say the numbers out loud so the interviewer can correct them",
+        "If an estimate sits near a limit, say you would benchmark"
+      ],
+      "takeaway": "Order-of-magnitude arithmetic beats false precision every time."
+    },
+    {
+      "id": "s016",
+      "index": 15,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "stats",
+      "start": 116.9,
+      "end": 124.3,
+      "duration": 7.4,
+      "kicker": "MEMORIZE THESE",
+      "title": "Four constants carry most estimates",
+      "takeaway": "Memorize the ratios; verify the digits on the hardware you will run.",
+      "stats": [
+        {
+          "value": "86,400",
+          "label": "Seconds per day"
+        },
+        {
+          "value": "31.5M",
+          "label": "Seconds per year"
+        },
+        {
+          "value": "2²⁰",
+          "label": "≈ 1 million"
+        },
+        {
+          "value": "~150 ms",
+          "label": "Cross-continent RTT"
+        }
+      ]
+    },
+    {
+      "id": "s017",
+      "index": 16,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "code",
+      "start": 124.3,
+      "end": 132.8,
+      "duration": 8.5,
+      "kicker": "BACK OF THE ENVELOPE",
+      "title": "A napkin that drives decisions",
+      "takeaway": "If an estimate does not change a design choice, it was decoration.",
+      "codeLang": "capacity"
+    },
+    {
+      "id": "s018",
+      "index": 17,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "bars",
+      "start": 132.8,
+      "end": 140.5,
+      "duration": 7.7,
+      "kicker": "WORKED EXAMPLE",
+      "title": "URL shortener: what the numbers say",
+      "takeaway": "Read-heavy traffic plus 85% cacheability makes the cache the design.",
+      "visual": "bars"
+    },
+    {
+      "id": "s019",
+      "index": 18,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "list",
+      "start": 140.5,
+      "end": 147.3,
+      "duration": 6.8,
+      "kicker": "02 · ESTIMATION",
+      "title": "Latency numbers are ratios",
+      "bullets": [
+        "L1 cache ~1 ns; main memory ~100 ns; SSD read ~100 µs",
+        "Same-datacenter round trip ~0.5 ms; cross-continent ~150 ms",
+        "Disk seeks and cross-region calls dominate most budgets",
+        "The ratio survives hardware changes; the digits do not"
+      ],
+      "takeaway": "Spend latency where users feel it; batch everywhere else."
+    },
+    {
+      "id": "s020",
+      "index": 19,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "list",
+      "start": 147.3,
+      "end": 154.5,
+      "duration": 7.2,
+      "kicker": "02 · ESTIMATION",
+      "title": "Little's law and the tail",
+      "bullets": [
+        "L = λ × W: in-flight work = arrival rate × time in system",
+        "10,000 rps at 200 ms means about 2,000 requests in flight",
+        "Fanout multiplies tails: one slow dependency slows the request",
+        "Bound concurrency, set deadlines, and hedge only where it pays"
+      ],
+      "takeaway": "Throughput collapses near saturation; queueing delay is non-linear."
+    },
+    {
+      "id": "s021",
+      "index": 20,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "diagram",
+      "start": 154.5,
+      "end": 162.4,
+      "duration": 7.9,
+      "kicker": "FIND THE BOTTLENECK",
+      "title": "Scale the constraint, not every box",
+      "takeaway": "Adding app servers to a database bottleneck only increases the queue.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s022",
+      "index": 21,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "compare",
+      "start": 162.4,
+      "end": 169.4,
+      "duration": 7,
+      "kicker": "02 · ESTIMATION",
+      "title": "Vertical vs horizontal scaling",
+      "takeaway": "Start vertical, plan horizontal: statelessness and partition keys early.",
+      "compare": [
+        "Vertical (scale up)",
+        "Horizontal (scale out)"
+      ]
+    },
+    {
+      "id": "s023",
+      "index": 22,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "list",
+      "start": 169.4,
+      "end": 176.4,
+      "duration": 7,
+      "kicker": "02 · ESTIMATION",
+      "title": "Headroom is a feature",
+      "bullets": [
+        "Run steady-state near 50–60% so bursts and failover have room",
+        "Size for N+1: one zone or one node must be expendable",
+        "Load test at 2× peak and at peak with a dependency degraded",
+        "Cost per request belongs in the design review"
+      ],
+      "takeaway": "Capacity plans that assume no failures are capacity plans that fail."
+    },
+    {
+      "id": "s024",
+      "index": 23,
+      "act": "02",
+      "actName": "ESTIMATION",
+      "kind": "thesis",
+      "start": 176.4,
+      "end": 181.8,
+      "duration": 5.4,
+      "kicker": "02 · ESTIMATION",
+      "title": "Rough is fine. Unexplained is not.",
+      "lead": "Say the assumption, show the arithmetic, then name the decision it unlocks."
+    },
+    {
+      "id": "s025",
+      "index": 24,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "thesis",
+      "start": 181.8,
+      "end": 187.7,
+      "duration": 5.9,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "Scale is a property of shape, not size.",
+      "lead": "The same throughput can be centralized, partitioned, or fan-out — and each shape fails differently."
+    },
+    {
+      "id": "s026",
+      "index": 25,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "diagram",
+      "start": 187.7,
+      "end": 195.6,
+      "duration": 7.9,
+      "kicker": "THE STATELESS TIER",
+      "title": "Any server can serve any request",
+      "lead": "Push session state into a shared store so the load balancer can route anywhere, including away from a failing node.",
+      "takeaway": "Statelessness is what turns servers into replaceable capacity.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s027",
+      "index": 26,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "compare",
+      "start": 195.6,
+      "end": 202.4,
+      "duration": 6.8,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "L4 vs L7 load balancing",
+      "takeaway": "Terminate TLS and route by path at L7; keep bulk transport at L4.",
+      "compare": [
+        "Layer 4",
+        "Layer 7"
+      ]
+    },
+    {
+      "id": "s028",
+      "index": 27,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "diagram",
+      "start": 202.4,
+      "end": 210.5,
+      "duration": 8.1,
+      "kicker": "THE READ PATH",
+      "title": "Spend a cache before you spend a query",
+      "lead": "Each layer removes work: edge, service cache, then the database. Each layer also adds a staleness contract.",
+      "takeaway": "Caching is a latency strategy and a staleness negotiation.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s029",
+      "index": 28,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "list",
+      "start": 210.5,
+      "end": 218.2,
+      "duration": 7.7,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "Cache patterns and their failure modes",
+      "bullets": [
+        "Cache-aside: simple, app-managed, prone to stampedes",
+        "Write-through: consistent writes, slower write path",
+        "Write-behind: fast writes, risk of lost buffered data",
+        "Refresh-ahead: hides expiry latency, wastes work on cold keys",
+        "Always add TTL jitter, request coalescing, and a bypass switch"
+      ],
+      "takeaway": "Every cache is a bet about reuse; size the bet and cap the damage."
+    },
+    {
+      "id": "s030",
+      "index": 29,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "compare",
+      "start": 218.2,
+      "end": 224.9,
+      "duration": 6.7,
+      "kicker": "CONTENT DELIVERY",
+      "title": "CDN pull vs push",
+      "takeaway": "Pull for the long tail, push for launches, purge for correctness.",
+      "compare": [
+        "Pull",
+        "Push"
+      ]
+    },
+    {
+      "id": "s031",
+      "index": 30,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "list",
+      "start": 224.9,
+      "end": 231.6,
+      "duration": 6.7,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "DNS and global traffic management",
+      "bullets": [
+        "Geo and latency routing steer users to the nearest healthy region",
+        "TTL is a trade-off between agility and query volume",
+        "Anycast absorbs floods and shortens paths",
+        "DNS failover is coarse: pair it with health checks and drains"
+      ],
+      "takeaway": "DNS decides where a user goes before your code ever runs."
+    },
+    {
+      "id": "s032",
+      "index": 31,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "diagram",
+      "start": 231.6,
+      "end": 239.5,
+      "duration": 7.9,
+      "kicker": "ABSORB THE SPIKE",
+      "title": "Queues turn a crowd into a schedule",
+      "takeaway": "Queue to decouple arrival from capacity, never to hide overload.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s033",
+      "index": 32,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "list",
+      "start": 239.5,
+      "end": 246,
+      "duration": 6.5,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "Autoscaling has a cold-start tax",
+      "bullets": [
+        "CPU metrics lag demand by minutes; scale on queue depth and RPS too",
+        "Pre-warm pools and keep a floor large enough for failover",
+        "Scale-in slowly; aggressive removal causes oscillation",
+        "Budget for the startup path: JIT, connections, caches"
+      ],
+      "takeaway": "Elasticity helps only if a new node is useful within the spike."
+    },
+    {
+      "id": "s034",
+      "index": 33,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "list",
+      "start": 246,
+      "end": 252.7,
+      "duration": 6.7,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "Session state: pick your poison",
+      "bullets": [
+        "Sticky sessions: cheap, fragile during failure and deploys",
+        "Shared session store: consistent, adds a dependency on every request",
+        "Signed tokens: stateless and fast, painful to revoke",
+        "Choose by revocation needs, not by fashion"
+      ],
+      "takeaway": "Session strategy is a revocation and failure question."
+    },
+    {
+      "id": "s035",
+      "index": 34,
+      "act": "03",
+      "actName": "SCALING & EDGE",
+      "kind": "list",
+      "start": 252.7,
+      "end": 259.2,
+      "duration": 6.5,
+      "kicker": "03 · SCALING & EDGE",
+      "title": "Edge compute: move code, not data",
+      "bullets": [
+        "Run stateless logic close to users; keep durable state in regions",
+        "Edge caches are per-pop, so invalidation is approximate",
+        "Cold starts and runtime limits shape what belongs there",
+        "Great for auth, personalization, rewrites, and A/B splits"
+      ],
+      "takeaway": "Push computation to the edge; never push the source of truth there."
+    },
+    {
+      "id": "s036",
+      "index": 35,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "thesis",
+      "start": 259.2,
+      "end": 265.1,
+      "duration": 5.9,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Data outlives every service you write.",
+      "lead": "Schemas, partition keys, and replication choices are the decisions that are expensive to reverse."
+    },
+    {
+      "id": "s037",
+      "index": 36,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 265.1,
+      "end": 272.3,
+      "duration": 7.2,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Start from the access pattern",
+      "bullets": [
+        "List entities, relationships, and who owns each record",
+        "Name the uniqueness rules and the transaction boundaries",
+        "Write the hottest queries with filters and sort order",
+        "Estimate record size, read amplification, and write rate"
+      ],
+      "takeaway": "The query shapes the schema; the schema shapes the scale limit."
+    },
+    {
+      "id": "s038",
+      "index": 37,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "matrix",
+      "start": 272.3,
+      "end": 281.7,
+      "duration": 9.4,
+      "kicker": "STORAGE FAMILIES",
+      "title": "SQL vs NoSQL by workload",
+      "takeaway": "Polyglot persistence is fine; polyglot transactions are not.",
+      "matrix": [
+        "Workload",
+        "Default",
+        "Reason"
+      ]
+    },
+    {
+      "id": "s039",
+      "index": 38,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 281.7,
+      "end": 289.1,
+      "duration": 7.4,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "ACID and isolation, precisely",
+      "bullets": [
+        "Atomicity is all-or-nothing; durability is survive-the-crash",
+        "Read committed still allows non-repeatable reads",
+        "Snapshot isolation allows write skew — enforce invariants explicitly",
+        "Serializable costs retries; measure conflict rate before choosing"
+      ],
+      "takeaway": "Name the anomaly you must prevent, then pick the weakest isolation that does."
+    },
+    {
+      "id": "s040",
+      "index": 39,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "diagram",
+      "start": 289.1,
+      "end": 297.2,
+      "duration": 8.1,
+      "kicker": "REPLICATION",
+      "title": "One writer, many readers",
+      "lead": "A single primary gives writes a total order. Replicas scale reads and survive failure — but they lag.",
+      "takeaway": "Read replicas scale reads; they never scale writes.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s041",
+      "index": 40,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 297.2,
+      "end": 304.2,
+      "duration": 7,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Replication lag is a product decision",
+      "bullets": [
+        "Read-your-writes: route a user to the primary after their write",
+        "Monotonic reads: pin each session to one replica",
+        "Lag alarms on p99, not average; lag spikes during compaction",
+        "Synchronous commit costs latency but bounds data loss"
+      ],
+      "takeaway": "Decide what a user may see stale, and for how long."
+    },
+    {
+      "id": "s042",
+      "index": 41,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "quorum",
+      "start": 304.2,
+      "end": 312.3,
+      "duration": 8.1,
+      "kicker": "QUORUMS",
+      "title": "R + W > N guarantees overlap",
+      "lead": "With five replicas, writing to three and reading from three always share at least one node — if the protocol is honest.",
+      "takeaway": "Quorum arithmetic is necessary, not sufficient, for linearizability.",
+      "visual": "quorum"
+    },
+    {
+      "id": "s043",
+      "index": 42,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "diagram",
+      "start": 312.3,
+      "end": 321.1,
+      "duration": 8.8,
+      "kicker": "PARTITIONING",
+      "title": "Sharding: hash, range, directory",
+      "takeaway": "The partition key determines the failure mode; choose it with the queries.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s044",
+      "index": 43,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "diagram",
+      "start": 321.1,
+      "end": 328.7,
+      "duration": 7.6,
+      "kicker": "THE HOT KEY PROBLEM",
+      "title": "Hot keys survive every hash",
+      "lead": "Uniform hashing balances distinct keys, not popularity. One celebrity or one tenant can still melt a single shard.",
+      "takeaway": "Design for the head of the distribution, not the mean.",
+      "visual": "shards"
+    },
+    {
+      "id": "s045",
+      "index": 44,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 328.7,
+      "end": 335.5,
+      "duration": 6.8,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Resharding without an outage",
+      "bullets": [
+        "Version the routing map so every client can detect an owner change",
+        "Dual-write or capture a change log while copying a range",
+        "Verify counts and checksums before switching reads",
+        "Keep the old location readable until rollback is no longer needed"
+      ],
+      "takeaway": "A shard move is a migration project, not a config change."
+    },
+    {
+      "id": "s046",
+      "index": 45,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 335.5,
+      "end": 342.3,
+      "duration": 6.8,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Denormalization is a cache with obligations",
+      "bullets": [
+        "Duplicating data removes joins and adds propagation work",
+        "Store immutable facts; derive the rest where possible",
+        "Give each copy an owner, a freshness target, and a repair job",
+        "Reconcile drift with periodic audits, not hope"
+      ],
+      "takeaway": "If you copy data, you now own a consistency protocol."
+    },
+    {
+      "id": "s047",
+      "index": 46,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "list",
+      "start": 342.3,
+      "end": 349.5,
+      "duration": 7.2,
+      "kicker": "04 · DATA AT SCALE",
+      "title": "Transactions across services",
+      "bullets": [
+        "Keep invariants inside one database whenever you can",
+        "Transactional outbox: commit the change and the event together",
+        "Saga: explicit steps, compensations, and a recovery state machine",
+        "Consumers must be idempotent because delivery repeats"
+      ],
+      "takeaway": "Distributed transactions are workflows with visible failure states."
+    },
+    {
+      "id": "s048",
+      "index": 47,
+      "act": "04",
+      "actName": "DATA AT SCALE",
+      "kind": "matrix",
+      "start": 349.5,
+      "end": 358.3,
+      "duration": 8.8,
+      "kicker": "DECISION TABLE",
+      "title": "Choosing the datastore",
+      "takeaway": "Choose the simplest store that satisfies the strongest invariant.",
+      "matrix": [
+        "If the requirement is…",
+        "Reach for",
+        "Watch out for"
+      ]
+    },
+    {
+      "id": "s049",
+      "index": 48,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "thesis",
+      "start": 358.3,
+      "end": 364.1,
+      "duration": 5.8,
+      "kicker": "05 · CORRECTNESS",
+      "title": "Correctness is a promise, not a setting.",
+      "lead": "Every consistency choice is a statement about what a user can observe after a write."
+    },
+    {
+      "id": "s050",
+      "index": 49,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "spectrum",
+      "start": 364.1,
+      "end": 372.2,
+      "duration": 8.1,
+      "kicker": "CONSISTENCY",
+      "title": "Choose the weakest promise that is safe",
+      "lead": "Weak is not wrong; unexplained is wrong. Name the model and the staleness bound.",
+      "takeaway": "Different operations in one product may need different models.",
+      "visual": "spectrum"
+    },
+    {
+      "id": "s051",
+      "index": 50,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 372.2,
+      "end": 379.6,
+      "duration": 7.4,
+      "kicker": "05 · CORRECTNESS",
+      "title": "CAP without the folklore",
+      "bullets": [
+        "Partitions happen; you cannot opt out of P",
+        "During a partition, choose consistency or availability per operation",
+        "Formal availability means every request gets a non-error response",
+        "Returning “try again” is a consistency-preserving availability loss"
+      ],
+      "takeaway": "CAP is a per-operation partition policy, not a product label."
+    },
+    {
+      "id": "s052",
+      "index": 51,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 379.6,
+      "end": 386.6,
+      "duration": 7,
+      "kicker": "05 · CORRECTNESS",
+      "title": "PACELC: the other half",
+      "bullets": [
+        "If Partition: trade Availability vs Consistency",
+        "Else: trade Latency vs Consistency — every single day",
+        "Cross-region synchronous writes pay in milliseconds",
+        "Most real choices are latency decisions, not partition decisions"
+      ],
+      "takeaway": "The steady-state cost of consistency is latency; budget for it."
+    },
+    {
+      "id": "s053",
+      "index": 52,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 386.6,
+      "end": 393.8,
+      "duration": 7.2,
+      "kicker": "05 · CORRECTNESS",
+      "title": "Idempotency makes retries safe",
+      "bullets": [
+        "Client sends a stable operation key with a request fingerprint",
+        "Atomically claim the key and commit the business change",
+        "Return the stored result for duplicates; reject key reuse",
+        "Keep dedupe records longer than any retry window"
+      ],
+      "takeaway": "A timeout tells you nothing about whether the work happened."
+    },
+    {
+      "id": "s054",
+      "index": 53,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 393.8,
+      "end": 400.8,
+      "duration": 7,
+      "kicker": "05 · CORRECTNESS",
+      "title": "Versioning and conflict resolution",
+      "bullets": [
+        "Vector clocks and version vectors detect concurrency, not clocks",
+        "Last-write-wins is a policy that silently discards data",
+        "CRDTs merge automatically when the data type fits",
+        "For money and inventory, serialize through an owner"
+      ],
+      "takeaway": "Pick a conflict policy before the conflict, not during an incident."
+    },
+    {
+      "id": "s055",
+      "index": 54,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 400.8,
+      "end": 407.8,
+      "duration": 7,
+      "kicker": "05 · CORRECTNESS",
+      "title": "Exactly-once is a myth; effects are not",
+      "bullets": [
+        "At-least-once delivery plus idempotent effects equals once",
+        "At-most-once avoids duplicates by risking loss",
+        "Deduplicate on a business key, not a message id alone",
+        "Test the retry path with duplicated and reordered events"
+      ],
+      "takeaway": "Delivery semantics are a property of the consumer, not the broker."
+    },
+    {
+      "id": "s056",
+      "index": 55,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "diagram",
+      "start": 407.8,
+      "end": 415.9,
+      "duration": 8.1,
+      "kicker": "DURABILITY",
+      "title": "Follow the write to its promise",
+      "takeaway": "Define RPO/RTO, then prove them with restore drills.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s057",
+      "index": 56,
+      "act": "05",
+      "actName": "CORRECTNESS",
+      "kind": "list",
+      "start": 415.9,
+      "end": 422.9,
+      "duration": 7,
+      "kicker": "05 · CORRECTNESS",
+      "title": "Test correctness, not just endpoints",
+      "bullets": [
+        "Encode invariants as executable checks that run under load",
+        "Inject duplicate, delayed, and reordered messages",
+        "Run failure drills: kill the primary, partition a zone, expire credentials",
+        "Verify convergence: replicas must agree after writes stop"
+      ],
+      "takeaway": "If you cannot test the invariant, you do not have one."
+    },
+    {
+      "id": "s058",
+      "index": 57,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "thesis",
+      "start": 422.9,
+      "end": 428.7,
+      "duration": 5.8,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Decouple the user from the work.",
+      "lead": "Acknowledge quickly, do the expensive thing durably, and make every consumer safe to repeat."
+    },
+    {
+      "id": "s059",
+      "index": 58,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "compare",
+      "start": 428.7,
+      "end": 435.9,
+      "duration": 7.2,
+      "kicker": "MESSAGING PRIMITIVES",
+      "title": "Queue vs log",
+      "takeaway": "Queues distribute work; logs distribute facts.",
+      "compare": [
+        "Queue",
+        "Log"
+      ]
+    },
+    {
+      "id": "s060",
+      "index": 59,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "diagram",
+      "start": 435.9,
+      "end": 444.2,
+      "duration": 8.3,
+      "kicker": "EVENT-DRIVEN ORDER FLOW",
+      "title": "One durable fact, many derived views",
+      "takeaway": "The log is the contract between the write model and every derived view.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s061",
+      "index": 60,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 444.2,
+      "end": 451.8,
+      "duration": 7.6,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Delivery semantics and the outbox",
+      "bullets": [
+        "Publish after commit risks a lost event; publish before commit risks a ghost",
+        "Write the event in the same transaction as the state change",
+        "A relay publishes committed events; consumers deduplicate",
+        "Retention decides whether you can replay after a bad deploy"
+      ],
+      "takeaway": "Atomic state plus event is the outbox pattern, and it is table stakes."
+    },
+    {
+      "id": "s062",
+      "index": 61,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 451.8,
+      "end": 458.6,
+      "duration": 6.8,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Backpressure, not buffering",
+      "bullets": [
+        "Bound every queue; unbounded buffers convert overload into outages",
+        "Use load shedding and admission control at the edge",
+        "Apply client-side rate limits and fair queueing per tenant",
+        "Alert on age of oldest message, not just depth"
+      ],
+      "takeaway": "A queue that never fills is a queue that never tells you to scale."
+    },
+    {
+      "id": "s063",
+      "index": 62,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 458.6,
+      "end": 465.4,
+      "duration": 6.8,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Idempotent consumers and dedupe keys",
+      "bullets": [
+        "Deduplicate on business identity: order id plus transition",
+        "Store processed keys with the same transaction as the effect",
+        "Make external side effects idempotent: upserts, not inserts",
+        "Design a replay path; rebuild views instead of patching them"
+      ],
+      "takeaway": "Retries are guaranteed; make the second one boring."
+    },
+    {
+      "id": "s064",
+      "index": 63,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 465.4,
+      "end": 472.4,
+      "duration": 7,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Event sourcing and CQRS — when",
+      "bullets": [
+        "Event sourcing gives audit, replay, and temporal queries",
+        "It costs schema evolution discipline and read-model rebuilds",
+        "CQRS separates write invariants from read optimization",
+        "Skip both when a CRUD table plus indexes meets the SLO"
+      ],
+      "takeaway": "Use derived read models when read shapes diverge; not before."
+    },
+    {
+      "id": "s065",
+      "index": 64,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 472.4,
+      "end": 479.1,
+      "duration": 6.7,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Retries, schedules, dead letters",
+      "bullets": [
+        "Exponential backoff with jitter prevents synchronized retry storms",
+        "Cap attempts, then park messages for inspection",
+        "Schedules need a durable trigger store and leader election",
+        "Every retry policy needs a max age and a poison-message path"
+      ],
+      "takeaway": "Unbounded retries are an outage with extra steps."
+    },
+    {
+      "id": "s066",
+      "index": 65,
+      "act": "06",
+      "actName": "ASYNC SYSTEMS",
+      "kind": "list",
+      "start": 479.1,
+      "end": 485.9,
+      "duration": 6.8,
+      "kicker": "06 · ASYNC SYSTEMS",
+      "title": "Stream processing: windows and watermarks",
+      "bullets": [
+        "Tumbling, sliding, and session windows answer different questions",
+        "Event time needs watermarks and late-data policy",
+        "Stateful operators require checkpointing and recovery",
+        "Approximate results are acceptable when the error bound is stated"
+      ],
+      "takeaway": "For streams, define lateness and state before choosing a framework."
+    },
+    {
+      "id": "s067",
+      "index": 66,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "thesis",
+      "start": 485.9,
+      "end": 491.8,
+      "duration": 5.9,
+      "kicker": "07 · RELIABILITY",
+      "title": "Reliability is engineered, not wished for.",
+      "lead": "Assume components fail, decide what users still get, and rehearse the failure before it happens."
+    },
+    {
+      "id": "s068",
+      "index": 67,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "nines",
+      "start": 491.8,
+      "end": 500.3,
+      "duration": 8.5,
+      "kicker": "AVAILABILITY",
+      "title": "The nines ladder",
+      "lead": "Each additional nine multiplies cost, coordination, and operational discipline.",
+      "takeaway": "Availability is a target with a price, not a moral position.",
+      "visual": "nines"
+    },
+    {
+      "id": "s069",
+      "index": 68,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 500.3,
+      "end": 507.5,
+      "duration": 7.2,
+      "kicker": "07 · RELIABILITY",
+      "title": "Failure domains and blast radius",
+      "bullets": [
+        "Rack, zone, region, cell, tenant: failure is nested and independent",
+        "Deploy new code to one cell first; cap the blast radius",
+        "Cell-based architecture contains the noisy neighbor",
+        "Correlated failure hides in shared DNS, auth, and config"
+      ],
+      "takeaway": "The question is not whether it fails, but how much fails with it."
+    },
+    {
+      "id": "s070",
+      "index": 69,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 507.5,
+      "end": 514.7,
+      "duration": 7.2,
+      "kicker": "07 · RELIABILITY",
+      "title": "Timeouts, retries, backoff, jitter",
+      "bullets": [
+        "Set timeouts below the caller deadline, and pass the remaining budget down",
+        "Retry only idempotent or keyed operations, with capped attempts",
+        "Backoff with full jitter prevents synchronized retry storms",
+        "Retry budgets stop client and server from amplifying each other"
+      ],
+      "takeaway": "Unbounded retries turn a blip into a cascade."
+    },
+    {
+      "id": "s071",
+      "index": 70,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 514.7,
+      "end": 521.5,
+      "duration": 6.8,
+      "kicker": "07 · RELIABILITY",
+      "title": "Circuit breakers and bulkheads",
+      "bullets": [
+        "Open the breaker on error rate, not on a single failure",
+        "Half-open probes test recovery with a trickle of traffic",
+        "Bulkheads isolate pools per dependency or tenant",
+        "Bound queue depth and thread pools so failure is local"
+      ],
+      "takeaway": "Fail fast and fail small; slow failure consumes everything."
+    },
+    {
+      "id": "s072",
+      "index": 71,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 521.5,
+      "end": 528.3,
+      "duration": 6.8,
+      "kicker": "07 · RELIABILITY",
+      "title": "Graceful degradation and load shedding",
+      "bullets": [
+        "Decide in advance which features can be dropped under stress",
+        "Serve stale cache with an explicit freshness header",
+        "Shed lowest-value traffic first; protect the paying path",
+        "Return 429 with a retry hint instead of timing out"
+      ],
+      "takeaway": "A degraded product that answers beats a perfect one that hangs."
+    },
+    {
+      "id": "s073",
+      "index": 72,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "diagram",
+      "start": 528.3,
+      "end": 536.8,
+      "duration": 8.5,
+      "kicker": "MULTI-REGION",
+      "title": "Active-passive vs active-active",
+      "takeaway": "Global routing is easy; globally correct mutable state is not.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s074",
+      "index": 73,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 536.8,
+      "end": 543.6,
+      "duration": 6.8,
+      "kicker": "07 · RELIABILITY",
+      "title": "Backups restore; replicas fail over",
+      "bullets": [
+        "A replica is not a backup: it replicates deletes and corruption",
+        "Test restores on a schedule and record the real RTO",
+        "Keep point-in-time recovery for logical mistakes",
+        "Encrypt backups and manage keys separately from data"
+      ],
+      "takeaway": "An untested backup is a rumour about durability."
+    },
+    {
+      "id": "s075",
+      "index": 74,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 543.6,
+      "end": 550.4,
+      "duration": 6.8,
+      "kicker": "07 · RELIABILITY",
+      "title": "Chaos engineering and game days",
+      "bullets": [
+        "Inject realistic faults in staging first, then in production with a blast-radius cap",
+        "Kill a node, add 300 ms of latency, expire a credential, partition a zone",
+        "Require a hypothesis, an abort switch, and a rollback plan",
+        "Turn every incident into an automated drill"
+      ],
+      "takeaway": "You learn the failure modes you practise, not the ones you document."
+    },
+    {
+      "id": "s076",
+      "index": 75,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 550.4,
+      "end": 557.4,
+      "duration": 7,
+      "kicker": "07 · RELIABILITY",
+      "title": "Observability: the three signals",
+      "bullets": [
+        "Metrics for rates and trends; alert on symptoms users feel",
+        "Structured logs with request and tenant identifiers",
+        "Distributed traces to expose fanout and tail latency",
+        "Exemplars and sampling keep cost proportional to value"
+      ],
+      "takeaway": "Dashboards answer known questions; traces answer new ones."
+    },
+    {
+      "id": "s077",
+      "index": 76,
+      "act": "07",
+      "actName": "RELIABILITY",
+      "kind": "list",
+      "start": 557.4,
+      "end": 564.4,
+      "duration": 7,
+      "kicker": "07 · RELIABILITY",
+      "title": "SLI, SLO, error budget",
+      "bullets": [
+        "SLI is a measured ratio: successes ÷ valid requests",
+        "SLO is the target over a window, e.g. 99.9% over 30 days",
+        "The error budget funds launches, migrations, and risk",
+        "Freeze releases when the budget is exhausted; review, do not argue"
+      ],
+      "takeaway": "Alert on burn rate, not on every spike."
+    },
+    {
+      "id": "s078",
+      "index": 77,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "thesis",
+      "start": 564.4,
+      "end": 570,
+      "duration": 5.6,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "The network is hostile and slow.",
+      "lead": "Every boundary is a place to authenticate, validate, limit, and observe."
+    },
+    {
+      "id": "s079",
+      "index": 78,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 570,
+      "end": 577.6,
+      "duration": 7.6,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "DNS → TLS → HTTP/2/3",
+      "bullets": [
+        "DNS resolution is often the slowest first-request step; cache and preconnect",
+        "TLS handshakes add round trips; session resumption and 0-RTT help",
+        "HTTP/2 multiplexes streams; HTTP/3 removes head-of-line blocking over QUIC",
+        "Keep connections warm between services; pool and reuse"
+      ],
+      "takeaway": "Latency budgets are spent on handshakes before the first byte of work."
+    },
+    {
+      "id": "s080",
+      "index": 79,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "compare",
+      "start": 577.6,
+      "end": 585.9,
+      "duration": 8.3,
+      "kicker": "API STYLES",
+      "title": "REST vs gRPC vs GraphQL",
+      "takeaway": "Choose by contract, caching, and streaming needs — not by trend.",
+      "compare": [
+        "REST",
+        "gRPC",
+        "GraphQL"
+      ]
+    },
+    {
+      "id": "s081",
+      "index": 80,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 585.9,
+      "end": 592.9,
+      "duration": 7,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "An API contract includes failure",
+      "bullets": [
+        "Define success, error codes, retries, and idempotency up front",
+        "Validate size, schema, identity, and ownership at the boundary",
+        "Version compatibly: add fields, never silently change meaning",
+        "Document limits and pagination; clients depend on them"
+      ],
+      "takeaway": "Error semantics are part of the interface, not an afterthought."
+    },
+    {
+      "id": "s082",
+      "index": 81,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 592.9,
+      "end": 599.6,
+      "duration": 6.7,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "Pagination and idempotent writes",
+      "bullets": [
+        "Offset pagination skips and repeats under concurrent writes",
+        "Cursor pagination uses a stable sort key plus a tiebreaker",
+        "Cap page size and query cost to protect the backend",
+        "Idempotency keys turn an unsafe retry into a safe one"
+      ],
+      "takeaway": "Every list endpoint needs a stable order and a bounded cost."
+    },
+    {
+      "id": "s083",
+      "index": 82,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 599.6,
+      "end": 606.6,
+      "duration": 7,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "Rate limiting algorithms",
+      "bullets": [
+        "Token bucket allows bursts; leaky bucket smooths output",
+        "Fixed windows are cheap but allow boundary spikes",
+        "Sliding window counters approximate fair limits",
+        "Enforce at the edge per key, tenant, and endpoint; return Retry-After"
+      ],
+      "takeaway": "Decide the fairness unit and the failure behaviour before the algorithm."
+    },
+    {
+      "id": "s084",
+      "index": 83,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "diagram",
+      "start": 606.6,
+      "end": 615.1,
+      "duration": 8.5,
+      "kicker": "IDENTITY",
+      "title": "Authentication and authorization, in order",
+      "takeaway": "Identity is verified at the edge; permission is verified at the resource.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s085",
+      "index": 84,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 615.1,
+      "end": 622.1,
+      "duration": 7,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "Data protection",
+      "bullets": [
+        "Encrypt in transit with TLS and at rest with managed keys",
+        "Rotate secrets; never bake them into images or client code",
+        "Tokenize or hash sensitive fields; minimize what you store",
+        "Tenant isolation must be enforced in code and tested with adversarial queries"
+      ],
+      "takeaway": "Collect less, encrypt more, and prove isolation with tests."
+    },
+    {
+      "id": "s086",
+      "index": 85,
+      "act": "08",
+      "actName": "NETWORK · API · SECURITY",
+      "kind": "list",
+      "start": 622.1,
+      "end": 628.9,
+      "duration": 6.8,
+      "kicker": "08 · NETWORK · API · SECURITY",
+      "title": "DDoS, abuse, and trust boundaries",
+      "bullets": [
+        "Absorb volume at anycast and CDN before it reaches origin",
+        "Validate payload size, content type, and rate per identity",
+        "Detect abuse patterns: scraping, enumeration, credential stuffing",
+        "Treat every input, including internal services, as untrusted"
+      ],
+      "takeaway": "Availability attacks are a product risk, not only an infrastructure one."
+    },
+    {
+      "id": "s087",
+      "index": 86,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "case",
+      "start": 628.9,
+      "end": 638.1,
+      "duration": 9.2,
+      "kicker": "CASE 01",
+      "title": "URL shortener",
+      "lead": "Read-heavy, tiny records, one durable mapping. The design is decided by the read path and ID strategy.",
+      "bullets": [
+        "10M new links/day, 100M redirects/day, 8× peak",
+        "Target: p99 redirect under 50 ms",
+        "Writes must be durable before returning the short URL"
+      ],
+      "takeaway": "Read-heavy plus immutable mappings equals cache aggressively, write simply.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s088",
+      "index": 87,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "list",
+      "start": 638.1,
+      "end": 645.7,
+      "duration": 7.6,
+      "kicker": "09 · WORKED DESIGNS I",
+      "title": "URL shortener · generating unique codes",
+      "bullets": [
+        "Random Base62 with collision check: simple, needs a retry path",
+        "Allocated ranges or a Snowflake-style ID: no collisions, no coordination per write",
+        "Hash the URL for dedupe; store the canonical mapping separately",
+        "Never expose sequential IDs if enumeration is a privacy risk"
+      ],
+      "takeaway": "Pick an ID strategy that matches the write rate and privacy promise."
+    },
+    {
+      "id": "s089",
+      "index": 88,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "list",
+      "start": 645.7,
+      "end": 653.3,
+      "duration": 7.6,
+      "kicker": "09 · WORKED DESIGNS I",
+      "title": "URL shortener · scale and abuse",
+      "bullets": [
+        "Shard by code; a small cache holds the entire hot set",
+        "Async analytics events; never count clicks on the redirect path",
+        "Rate-limit creation per account; scan targets for malware",
+        "Cold links expire or tier to cheaper storage; keep deletes explicit"
+      ],
+      "takeaway": "Keep the redirect path pure: one lookup, one response, no side effects."
+    },
+    {
+      "id": "s090",
+      "index": 89,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "case",
+      "start": 653.3,
+      "end": 661.9,
+      "duration": 8.6,
+      "kicker": "CASE 02",
+      "title": "Distributed rate limiter",
+      "lead": "A tiny service on the critical path of every other service. Correctness and latency both matter.",
+      "bullets": [
+        "Enforce per API key, tenant, and endpoint",
+        "Local token buckets plus a shared counter for global fairness",
+        "Fail open for low-risk paths, fail closed for abuse"
+      ],
+      "takeaway": "Rate limiting is a distributed counter problem with a UX contract.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s091",
+      "index": 90,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "list",
+      "start": 661.9,
+      "end": 669.1,
+      "duration": 7.2,
+      "kicker": "09 · WORKED DESIGNS I",
+      "title": "Rate limiter · the distributed details",
+      "bullets": [
+        "Use atomic Lua scripts or compare-and-set to avoid double counting",
+        "Batch token grants per window to cut round trips",
+        "Clock skew across nodes breaks window boundaries; use the server clock",
+        "Return limit, remaining, reset, and Retry-After so clients can behave"
+      ],
+      "takeaway": "Roughly fair and fast beats exactly fair and slow."
+    },
+    {
+      "id": "s092",
+      "index": 91,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "case",
+      "start": 669.1,
+      "end": 677.9,
+      "duration": 8.8,
+      "kicker": "CASE 03",
+      "title": "Notification platform",
+      "lead": "One event, many channels, hard preferences and hard rate limits. Delivery is a pipeline, not a call.",
+      "bullets": [
+        "Email, push, SMS, in-app with per-user preferences",
+        "Deduplicate, batch, respect quiet hours, retry with backoff",
+        "Provider failover and delivery receipts"
+      ],
+      "takeaway": "Notifications are a fanout pipeline with consent and dedupe at the core.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s093",
+      "index": 92,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "case",
+      "start": 677.9,
+      "end": 686.4,
+      "duration": 8.5,
+      "kicker": "CASE 04",
+      "title": "Typeahead search",
+      "lead": "Sub-100 ms suggestions over a corpus that changes every minute. Ranking and freshness fight each other.",
+      "bullets": [
+        "Prefix index in memory, rebuilt from a stream",
+        "Personalize at the edge, not in the index",
+        "Serve stale suggestions rather than timing out"
+      ],
+      "takeaway": "Typeahead is a bounded-cost cache problem, not a search problem.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s094",
+      "index": 93,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "list",
+      "start": 686.4,
+      "end": 693.6,
+      "duration": 7.2,
+      "kicker": "09 · WORKED DESIGNS I",
+      "title": "Typeahead · structure and freshness",
+      "bullets": [
+        "Trie or finite-state transducer gives prefix lookup in bounded time",
+        "Keep top-K per prefix; update from aggregated counts, not raw events",
+        "Shard by prefix hash and replicate for read volume",
+        "Filter unsafe suggestions before ranking, never after"
+      ],
+      "takeaway": "Precompute the answer; the user types faster than you can rank."
+    },
+    {
+      "id": "s095",
+      "index": 94,
+      "act": "09",
+      "actName": "WORKED DESIGNS I",
+      "kind": "thesis",
+      "start": 693.6,
+      "end": 699.9,
+      "duration": 6.3,
+      "kicker": "09 · WORKED DESIGNS I",
+      "title": "The recurring shape: a stateless read path over derived data.",
+      "lead": "Shortener, limiter, notifications, typeahead — all cache plus a durable source plus async derivation."
+    },
+    {
+      "id": "s096",
+      "index": 95,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 699.9,
+      "end": 709.3,
+      "duration": 9.4,
+      "kicker": "CASE 05",
+      "title": "Home timeline (Twitter-style)",
+      "lead": "The fanout decision: pay at write time for fast reads, or pay at read time for cheap writes.",
+      "bullets": [
+        "500M posts/day, average 200 followers, celebrity outliers",
+        "Target: first page under 200 ms at p99",
+        "Deletes and privacy changes must propagate"
+      ],
+      "takeaway": "Fanout-on-write for the many, fanout-on-read for the few.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s097",
+      "index": 96,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "list",
+      "start": 709.3,
+      "end": 716.7,
+      "duration": 7.4,
+      "kicker": "10 · WORKED DESIGNS II",
+      "title": "Timeline · the write path",
+      "bullets": [
+        "Persist the post, then publish an event from an outbox",
+        "Fan out asynchronously; deduplicate and bound worker concurrency",
+        "Cap the materialized window; older history is fetched on demand",
+        "High-degree accounts merge at read time instead of fanning out"
+      ],
+      "takeaway": "A materialized feed is derived state: rebuild it, never trust it blindly."
+    },
+    {
+      "id": "s098",
+      "index": 97,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "list",
+      "start": 716.7,
+      "end": 724.1,
+      "duration": 7.4,
+      "kicker": "10 · WORKED DESIGNS II",
+      "title": "Timeline · the read path",
+      "bullets": [
+        "Read recent ids, hydrate in batches, filter blocks, then rank",
+        "Cache timelines and post objects separately with different TTLs",
+        "Cursor on a stable ordering key; never offset into a live feed",
+        "Delete and privacy events invalidate both layers explicitly"
+      ],
+      "takeaway": "Optimize time-to-first-page; do not eagerly materialize infinity."
+    },
+    {
+      "id": "s099",
+      "index": 98,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 724.1,
+      "end": 732.9,
+      "duration": 8.8,
+      "kicker": "CASE 06",
+      "title": "Chat and presence",
+      "lead": "Durable message history plus ephemeral presence, with an explicit owner for each session.",
+      "bullets": [
+        "WebSocket gateway with reconnect tokens",
+        "Per-conversation ordering, per-user delivery state",
+        "Presence is best-effort and expires"
+      ],
+      "takeaway": "Separate durable messages from ephemeral presence and connection state.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s100",
+      "index": 99,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "list",
+      "start": 732.9,
+      "end": 740.1,
+      "duration": 7.2,
+      "kicker": "10 · WORKED DESIGNS II",
+      "title": "Chat · ordering and delivery",
+      "bullets": [
+        "Sequence numbers per conversation give a stable order",
+        "Client-generated ids make retries idempotent",
+        "Delivery states: sent, stored, delivered, read — per recipient",
+        "Offline devices get push plus a sync cursor on reconnect"
+      ],
+      "takeaway": "One conversation is one ordering domain; keep it small."
+    },
+    {
+      "id": "s101",
+      "index": 100,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 740.1,
+      "end": 748.7,
+      "duration": 8.6,
+      "kicker": "CASE 07",
+      "title": "Web crawler",
+      "lead": "A politeness-constrained pipeline: schedule, fetch, deduplicate, parse, index, refresh.",
+      "bullets": [
+        "Frontier with per-host rate limits and robots.txt",
+        "URL normalization and content fingerprints for dedupe",
+        "Refresh policy by change rate, not by uniform TTL"
+      ],
+      "takeaway": "Crawling is an ingestion pipeline where politeness is a correctness rule.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s102",
+      "index": 101,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 748.7,
+      "end": 757.5,
+      "duration": 8.8,
+      "kicker": "CASE 08",
+      "title": "Video platform",
+      "lead": "Upload once, transcode many, stream from the edge. The control plane and the data plane are separate systems.",
+      "bullets": [
+        "Resumable multipart upload to object storage",
+        "Transcode ladder + manifest; immutable, content-addressed segments",
+        "CDN serves segments; playback selects the bitrate"
+      ],
+      "takeaway": "Never proxy video bytes through application servers.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s103",
+      "index": 102,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 757.5,
+      "end": 766.1,
+      "duration": 8.6,
+      "kicker": "CASE 09",
+      "title": "Payments and ledger",
+      "lead": "Correctness beats latency. Every number is append-only, idempotent, and auditable.",
+      "bullets": [
+        "Double-entry ledger; balances are derived, never overwritten",
+        "Idempotency keys on every mutating call",
+        "Reconciliation with the provider is a first-class job"
+      ],
+      "takeaway": "Model money as facts with compensating entries, not as mutable balances.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s104",
+      "index": 103,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 766.1,
+      "end": 774.6,
+      "duration": 8.5,
+      "kicker": "CASE 10",
+      "title": "Ticket sales and contention",
+      "lead": "Everyone wants the same seat at the same instant. Contention is the whole problem.",
+      "bullets": [
+        "Short-lived reservations with expiry, not long locks",
+        "Serializable claim per seat row or per event partition",
+        "Queue or virtual waiting room to shape arrival"
+      ],
+      "takeaway": "Handle contention with reservations and admission control, not with retries.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s105",
+      "index": 104,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "case",
+      "start": 774.6,
+      "end": 783.2,
+      "duration": 8.6,
+      "kicker": "CASE 11",
+      "title": "File sync and sharing",
+      "lead": "Metadata is the product; bytes belong in object storage. Conflict handling is the user-visible design.",
+      "bullets": [
+        "Chunked, resumable uploads with checksums",
+        "Version history and tombstones per file",
+        "Delta sync: manifests plus change cursors per device"
+      ],
+      "takeaway": "Sync is a change-log problem with checksums and idempotent chunk uploads.",
+      "visual": "diagram"
+    },
+    {
+      "id": "s106",
+      "index": 105,
+      "act": "10",
+      "actName": "WORKED DESIGNS II",
+      "kind": "matrix",
+      "start": 783.2,
+      "end": 792.7,
+      "duration": 9.5,
+      "kicker": "PATTERN RECOGNITION",
+      "title": "Eleven designs, one decision pattern",
+      "takeaway": "Recognize the shape, name the deciding number, then reuse the pattern.",
+      "matrix": [
+        "Shape you meet",
+        "Answer that usually wins",
+        "The number that decides"
+      ]
+    },
+    {
+      "id": "s107",
+      "index": 106,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "thesis",
+      "start": 792.7,
+      "end": 798.6,
+      "duration": 5.9,
+      "kicker": "11 · OBJECT DESIGN",
+      "title": "Object design is about boundaries.",
+      "lead": "Small, testable classes with explicit responsibilities — and an interface you can explain in one breath."
+    },
+    {
+      "id": "s108",
+      "index": 107,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "steps",
+      "start": 798.6,
+      "end": 806.7,
+      "duration": 8.1,
+      "kicker": "THE METHOD",
+      "title": "How to answer an object-design prompt",
+      "takeaway": "Design the interface first; the data structure serves the interface.",
+      "steps": [
+        "Clarify",
+        "Entities",
+        "Interfaces",
+        "Model",
+        "Extend"
+      ]
+    },
+    {
+      "id": "s109",
+      "index": 108,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "code",
+      "start": 806.7,
+      "end": 815.7,
+      "duration": 9,
+      "kicker": "CLASSIC · LRU CACHE",
+      "title": "O(1) reads and evictions",
+      "takeaway": "Name the invariant (recency order) and the two structures that preserve it.",
+      "codeLang": "typescript"
+    },
+    {
+      "id": "s110",
+      "index": 109,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "matrix",
+      "start": 815.7,
+      "end": 824.5,
+      "duration": 8.8,
+      "kicker": "11 · OBJECT DESIGN",
+      "title": "The five classics and what each tests",
+      "takeaway": "Object design rewards explicit state transitions over cleverness.",
+      "matrix": [
+        "Prompt",
+        "Core structure",
+        "What they probe"
+      ]
+    },
+    {
+      "id": "s111",
+      "index": 110,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "code",
+      "start": 824.5,
+      "end": 833,
+      "duration": 8.5,
+      "kicker": "WORKED · PARKING LOT",
+      "title": "Entities with honest responsibilities",
+      "takeaway": "Separate allocation, pricing, and payment; each is independently testable.",
+      "codeLang": "typescript"
+    },
+    {
+      "id": "s112",
+      "index": 111,
+      "act": "11",
+      "actName": "OBJECT DESIGN",
+      "kind": "list",
+      "start": 833,
+      "end": 840,
+      "duration": 7,
+      "kicker": "11 · OBJECT DESIGN",
+      "title": "From classes to contracts",
+      "bullets": [
+        "Single responsibility, open for extension, small interfaces",
+        "Favour composition; expose behaviour, not data",
+        "Constructor injection makes concurrency and storage testable",
+        "Mention thread safety, idempotency, and failure at the class level"
+      ],
+      "takeaway": "The design is done when each class has one reason to change."
+    },
+    {
+      "id": "s113",
+      "index": 112,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "steps",
+      "start": 840,
+      "end": 848.3,
+      "duration": 8.3,
+      "kicker": "REHEARSAL",
+      "title": "The 45-minute answer, end to end",
+      "takeaway": "Practise the clock until the structure is automatic.",
+      "steps": [
+        "Scope",
+        "Estimate",
+        "Contract",
+        "Sketch",
+        "Deep dive",
+        "Stress"
+      ]
+    },
+    {
+      "id": "s114",
+      "index": 113,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "matrix",
+      "start": 848.3,
+      "end": 857.7,
+      "duration": 9.4,
+      "kicker": "CHEAT SHEET",
+      "title": "Requirement → pattern, in one table",
+      "takeaway": "Patterns are answers; requirements are the questions that license them.",
+      "matrix": [
+        "If you hear…",
+        "Reach for",
+        "Then prove"
+      ]
+    },
+    {
+      "id": "s115",
+      "index": 114,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "list",
+      "start": 857.7,
+      "end": 866.5,
+      "duration": 8.8,
+      "kicker": "12 · PLAYBOOK",
+      "title": "Twelve ways candidates fail",
+      "bullets": [
+        "Skipping requirements and drawing immediately",
+        "Choosing technologies before naming constraints",
+        "Pretending there is no single point of failure",
+        "Ignoring hot keys, skew, and the largest tenant",
+        "Forgetting timeouts, retries, and idempotency",
+        "Treating caches as free consistency",
+        "No plan for failover, restore, or rollback",
+        "No numbers: no QPS, no storage, no latency budget",
+        "Over-engineering a product that needs one database",
+        "Silent assumptions that contradict the interviewer",
+        "Running out of time before trade-offs",
+        "Refusing to change the design when requirements change"
+      ],
+      "takeaway": "Most failures are process failures, not knowledge gaps."
+    },
+    {
+      "id": "s116",
+      "index": 115,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "list",
+      "start": 866.5,
+      "end": 874.1,
+      "duration": 7.6,
+      "kicker": "12 · PLAYBOOK",
+      "title": "A four-week preparation plan",
+      "bullets": [
+        "Week 1: primitives, estimation drills, one design per day",
+        "Week 2: data and correctness — replication, sharding, transactions",
+        "Week 3: reliability, security, and operations deep dives",
+        "Week 4: timed mocks, recorded, reviewed against the rubric"
+      ],
+      "takeaway": "Volume of designs matters less than feedback on each one."
+    },
+    {
+      "id": "s117",
+      "index": 116,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "thesis",
+      "start": 874.1,
+      "end": 880.6,
+      "duration": 6.5,
+      "kicker": "12 · PLAYBOOK",
+      "title": "The one question that keeps you honest",
+      "lead": "“What breaks first — and what does the user experience when it does?”"
+    },
+    {
+      "id": "s118",
+      "index": 117,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "list",
+      "start": 880.6,
+      "end": 887.8,
+      "duration": 7.2,
+      "kicker": "12 · PLAYBOOK",
+      "title": "When you do not know",
+      "bullets": [
+        "Say what you would measure before choosing",
+        "Offer two options with the cost of each",
+        "State the assumption that makes your choice valid",
+        "Name the experiment that would change your mind"
+      ],
+      "takeaway": "Calibrated honesty reads as seniority; confident guessing does not."
+    },
+    {
+      "id": "s119",
+      "index": 118,
+      "act": "12",
+      "actName": "PLAYBOOK",
+      "kind": "closing",
+      "start": 887.8,
+      "end": 897.7,
+      "duration": 9.9,
+      "kicker": "FINALE",
+      "title": "Design deliberately. Prove it works. Then simplify.",
+      "lead": "Requirements → estimates → sketch → deep dive → failure → evidence. That loop is the whole discipline.",
+      "bullets": [
+        "System Design Primer · CC BY 4.0 · Donne Martin",
+        "Rendered with TypeScript, OpenDesign HyperFrames motion, and a continuous original score",
+        "Every second animated · 1080p · chaptered, captioned, and reproducible"
+      ]
+    }
+  ]
+}

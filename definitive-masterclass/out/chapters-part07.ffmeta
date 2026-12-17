@@ -1,0 +1,52 @@
+;FFMETADATA1
+title=System Design: From First Principles to Production — Definitive Edition — Caching & Asynchronism
+artist=System Design Primer (Donne Martin and contributors), CC BY 4.0\; Definitive Edition production in TypeScript/OpenDesign
+comment=Definitive Edition redesigned in TypeScript via the nexu-io/open-design HyperFrames workflow. Continuous 30fps motion in every second\; original synthesized ambient soundtrack throughout\; synthetic eSpeak NG English narration (labelled synthetic). Adapted from Donne Martin, System Design Primer contributors, CC BY 4.0.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=22133
+title=PART 07 · CACHING & ASYNCHRONISM — Caching & Asynchronism
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=22133
+END=47467
+title=PART 07 · CACHING & ASYNCHRONISM — Faster pages, lighter databases
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=47467
+END=70633
+title=PART 07 · CACHING & ASYNCHRONISM — Where you can put a cache
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=70633
+END=95667
+title=PART 07 · CACHING & ASYNCHRONISM — In-memory stores between app and data
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95667
+END=128433
+title=PART 07 · CACHING & ASYNCHRONISM — Caching at the query level vs the object level
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=128433
+END=149433
+title=PART 07 · CACHING & ASYNCHRONISM — Cache-aside (lazy loading)
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=149433
+END=169433
+title=PART 07 · CACHING & ASYNCHRONISM — Cache-aside in code
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=169433
+END=188733
+title=PART 07 · CACHING & ASYNCHRONISM — Write-through: the cache is the source of truth

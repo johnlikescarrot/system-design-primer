@@ -1,0 +1,101 @@
+{
+  "part": 3,
+  "slug": "infrastructure-a",
+  "name": "High Availability & Core Infrastructure",
+  "filename": "part-03-infrastructure-a.mp4",
+  "label": "PART 03 · HIGH AVAILABILITY & CORE INFRASTRUCTURE",
+  "crf": 18,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "musicOffsetSeconds": 3.1666666666666288,
+  "fadeOut": false,
+  "totalFrames": 7394,
+  "totalDuration": 246.46666666666667,
+  "narrationWords": 431,
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/part-03-infrastructure-a.mp4",
+  "bytes": 79008766,
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "chapter",
+      "title": "High Availability & Core Infrastructure",
+      "start": 0,
+      "duration": 29.4,
+      "narrationSeconds": 27.80263038548753,
+      "say": "Part 02: High Availability & Core Infrastructure. Failover: active-passive & active-active. Replication as availability. Availability in numbers — the 9s. Availability in sequence vs parallel. DNS: records, caching, routing. CDNs: push vs pull. Load balancing: L4 vs L7. Reverse proxies. Application layer & microservices. Service discovery."
+    },
+    {
+      "index": 1,
+      "kind": "diagram",
+      "title": "Active-passive failover with heartbeats",
+      "start": 29.4,
+      "duration": 20,
+      "narrationSeconds": 17.544580498866214,
+      "say": "Active-passive failover with heartbeats. Clients. Virtual IP. Active server handles all traffic. Passive server hot or cold standby. heartbeat. Heartbeat interrupted → passive takes over the active IP. Downtime depends on hot vs cold standby."
+    },
+    {
+      "index": 2,
+      "kind": "diagram",
+      "title": "Active-active: both servers serve traffic",
+      "start": 49.4,
+      "duration": 18.933333333333334,
+      "narrationSeconds": 17.345850340136053,
+      "say": "Active-active: both servers serve traffic. Clients. DNS / app logic knows both IPs. Server A. Server B. Public-facing: DNS must know both IPs. Internal-facing: application logic routes to both. Also called master-master."
+    },
+    {
+      "index": 3,
+      "kind": "bullets",
+      "title": "Failover costs and replication",
+      "start": 68.33333333333333,
+      "duration": 20.633333333333333,
+      "narrationSeconds": 19.028934240362812,
+      "say": "Failover costs and replication. Failover adds hardware and complexity. Replication comes in two flavors: master-slave and master-master. Only the active server handles traffic in active-passive — simpler, but idle capacity. Active-active spreads load but needs smarter routing."
+    },
+    {
+      "index": 4,
+      "kind": "table",
+      "title": "What the 9s actually cost you",
+      "start": 88.96666666666667,
+      "duration": 30.533333333333335,
+      "narrationSeconds": 28.918321995464854,
+      "say": "What the 9s actually cost you. A service with 99.99% availability is described as having four 9s. Budget your error rate before writing code. Per year, 8 h 45 min 57 s, 52 min 35.7 s. Per month, 43 min 49.7 s, 4 min 23 s. Per week, 10 min 4.8 s, 1 min 5 s. Per day, 1 min 26.4 s, 8.6 s."
+    },
+    {
+      "index": 5,
+      "kind": "stats",
+      "title": "Sequence vs parallel changes everything",
+      "start": 119.5,
+      "duration": 39.9,
+      "narrationSeconds": 38.3156462585034,
+      "say": "Sequence vs parallel changes everything. 99.8%: Two 99.9% components IN SEQUENCE: 0.999 × 0.999. 99.9999%: Two 99.9% components IN PARALLEL: 1 − (0.001 × 0.001). ×: Serial reliability multiplies down. 1−: Parallel redundancy subtracts failures. Overall availability decreases in sequence, increases in parallel — design redundant paths, not longer chains."
+    },
+    {
+      "index": 6,
+      "kind": "diagram",
+      "title": "Domain Name System: name → IP, hierarchically",
+      "start": 159.4,
+      "duration": 24.966666666666665,
+      "narrationSeconds": 23.35074829931973,
+      "say": "Domain Name System: name → IP, hierarchically. Browser / OS cache. ISP / router DNS caches with TTL. Root servers..com TLD. Authoritative NS. 93.184.216.34. Lower-level servers cache mappings — results can be stale until TTL expiry (DNS propagation delay)."
+    },
+    {
+      "index": 7,
+      "kind": "bullets",
+      "title": "Records, routing, and risks",
+      "start": 184.36666666666667,
+      "duration": 24.266666666666666,
+      "narrationSeconds": 22.65061224489796,
+      "say": "Records, routing, and risks. NS record → name servers · MX → mail servers · A → IP address. Managed DNS (CloudFlare, Route 53) can route by policy. Costs: slight lookup delay (mitigated by caching), complex management. DNS is a high-value DDoS target — Dyn attack took down major sites in 2016"
+    },
+    {
+      "index": 8,
+      "kind": "compare",
+      "title": "Push CDNs vs pull CDNs",
+      "start": 208.63333333333333,
+      "duration": 37.833333333333336,
+      "narrationSeconds": 36.23446712018141,
+      "say": "Push CDNs vs pull CDNs. Push CDN: You upload content when it changes, rewrite URLs. Configure expiry and updates yourself. Low traffic or rarely-updated content. Minimizes traffic — maximizes storage. Pull CDN: CDN fetches from your server on FIRST request. TTL decides how long content stays cached. Heavy traffic sites — evenly spread load. Minimizes storage — may re-pull unchanged files. Serving from the CDN: users hit nearby data centers AND your servers do less work."
+    }
+  ]
+}

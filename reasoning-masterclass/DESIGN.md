@@ -19,7 +19,7 @@ A restrained technical classroom: dark navy canvas, high-contrast off-white typo
 
 ## Motion and pacing
 
-The authored scenes retain three staged states per lesson: initial focus, expanded reasoning/architecture, and recap. The motion-and-music mastering pass converts the slide-led 5 fps source to a 24 fps H.264 master and adds a seamless 12-second edge animation: traveling signal packets, subtly lit corner routes, and a slow border scan. Motion stays in the 18-pixel frame margin, with no rapid flashing or moving content over text. Narration remains foreground; a procedural, original ambient score is mixed continuously beneath it. This offline FFmpeg pass is intentionally not represented as a native OpenDesign daemon capture.
+The authored scenes retain three staged states per lesson: initial focus, expanded reasoning/architecture, and recap. The motion-and-music mastering pass converts the slide-led 5 fps source to a 24 fps H.264 master and adds a seamless 12-second edge animation: traveling signal packets, subtly lit corner routes, and a slow border scan. Motion stays in the 18-pixel frame margin, with no rapid flashing or moving content over text. Narration remains foreground; a procedural, original ambient score is synthesized locally by TypeScript and mixed continuously beneath it, with a short fade at the program boundaries. This offline FFmpeg pass is intentionally not represented as a native OpenDesign daemon capture.
 
 Narration has a 0.4s lead-in and at least 1.2s review space. Scene lengths follow the generated audio, not an arbitrary fixed slide timer. Captions are optional soft subtitles plus SRT/VTT companions. They are approximately word-timed, not speech-aligned.
 
