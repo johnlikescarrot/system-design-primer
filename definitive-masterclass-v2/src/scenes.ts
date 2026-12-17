@@ -565,7 +565,7 @@ function renderCode(
     ctx.save();
     ctx.globalAlpha = a * la.a;
     const ly = y + dy + padY + 44 + i * lineH;
-    if (highlightIndex(ENV.globalT, 1.4, s.code.length) === i) {
+    if (highlightIndex(ENV.globalT, 0.6, s.code.length) === i) { // 0.6s/step: any 1s sample crosses a highlight change
       ctx.fillStyle = 'rgba(94, 234, 212, 0.10)';
       ctx.fillRect(M + padX + 52, ly - lineH + 8, w - padX - 90, lineH + 4);
     }

@@ -1,0 +1,742 @@
+[
+  {
+    "start": 0,
+    "kind": "chapter",
+    "title": "Interview Mastery & Core Concepts"
+  },
+  {
+    "start": 25.9,
+    "kind": "quote",
+    "title": "Learn how to design large-scale systems. Prep for the system design interview."
+  },
+  {
+    "start": 36.9,
+    "kind": "bullets",
+    "title": "One course. Every topic in the primer."
+  },
+  {
+    "start": 72.033,
+    "kind": "timeline",
+    "title": "Plan by your interview timeline"
+  },
+  {
+    "start": 98.8,
+    "kind": "bullets",
+    "title": "What actually determines what you are asked"
+  },
+  {
+    "start": 119.5,
+    "kind": "flow",
+    "title": "How to approach a system design interview question"
+  },
+  {
+    "start": 139.5,
+    "kind": "bullets",
+    "title": "Outline use cases, constraints, and assumptions"
+  },
+  {
+    "start": 160.667,
+    "kind": "bullets",
+    "title": "High-level design → core components → scale"
+  },
+  {
+    "start": 186.567,
+    "kind": "stats",
+    "title": "Powers of two — memorize these"
+  },
+  {
+    "start": 240.067,
+    "kind": "chapter",
+    "title": "Interview Mastery & Core Concepts — continued"
+  },
+  {
+    "start": 260,
+    "kind": "table",
+    "title": "Latency numbers every programmer should know"
+  },
+  {
+    "start": 310.167,
+    "kind": "bullets",
+    "title": "Handy throughput metrics"
+  },
+  {
+    "start": 340.2,
+    "kind": "compare",
+    "title": "Performance vs scalability"
+  },
+  {
+    "start": 370.633,
+    "kind": "compare",
+    "title": "Latency vs throughput"
+  },
+  {
+    "start": 396.333,
+    "kind": "diagram",
+    "title": "CAP theorem: you can only pick two"
+  },
+  {
+    "start": 418.667,
+    "kind": "compare",
+    "title": "CP vs AP — what to choose"
+  },
+  {
+    "start": 449.867,
+    "kind": "bullets",
+    "title": "Three ways to synchronize replicas"
+  },
+  {
+    "start": 474.167,
+    "kind": "quote",
+    "title": "Everything is a trade-off."
+  },
+  {
+    "start": 483.167,
+    "kind": "chapter",
+    "title": "High Availability & Core Infrastructure"
+  },
+  {
+    "start": 512.567,
+    "kind": "diagram",
+    "title": "Active-passive failover with heartbeats"
+  },
+  {
+    "start": 532.567,
+    "kind": "diagram",
+    "title": "Active-active: both servers serve traffic"
+  },
+  {
+    "start": 551.5,
+    "kind": "bullets",
+    "title": "Failover costs and replication"
+  },
+  {
+    "start": 572.133,
+    "kind": "table",
+    "title": "What the 9s actually cost you"
+  },
+  {
+    "start": 602.667,
+    "kind": "stats",
+    "title": "Sequence vs parallel changes everything"
+  },
+  {
+    "start": 642.567,
+    "kind": "diagram",
+    "title": "Domain Name System: name → IP, hierarchically"
+  },
+  {
+    "start": 667.533,
+    "kind": "bullets",
+    "title": "Records, routing, and risks"
+  },
+  {
+    "start": 691.8,
+    "kind": "compare",
+    "title": "Push CDNs vs pull CDNs"
+  },
+  {
+    "start": 729.633,
+    "kind": "chapter",
+    "title": "High Availability & Core Infrastructure — continued"
+  },
+  {
+    "start": 752.867,
+    "kind": "bullets",
+    "title": "When a CDN is (and is not) worth it"
+  },
+  {
+    "start": 774.933,
+    "kind": "diagram",
+    "title": "The load balancer in front of everything"
+  },
+  {
+    "start": 798.267,
+    "kind": "bullets",
+    "title": "Benefits, routing metrics, and costs"
+  },
+  {
+    "start": 827.467,
+    "kind": "compare",
+    "title": "Layer 4 vs Layer 7 load balancing"
+  },
+  {
+    "start": 863.9,
+    "kind": "compare",
+    "title": "Vertical vs horizontal scaling"
+  },
+  {
+    "start": 898.067,
+    "kind": "bullets",
+    "title": "One unified face for your internal services"
+  },
+  {
+    "start": 921.333,
+    "kind": "diagram",
+    "title": "Separate the web tier from the application tier"
+  },
+  {
+    "start": 943.5,
+    "kind": "bullets",
+    "title": "Independently deployable, small, modular services"
+  },
+  {
+    "start": 971.9,
+    "kind": "quote",
+    "title": "The single responsibility principle advocates for small and autonomous services that work together."
+  },
+  {
+    "start": 983.733,
+    "kind": "chapter",
+    "title": "Databases at Scale"
+  },
+  {
+    "start": 1008.6,
+    "kind": "bullets",
+    "title": "Relational databases and ACID"
+  },
+  {
+    "start": 1037.167,
+    "kind": "diagram",
+    "title": "Master-slave: one writer, many readers"
+  },
+  {
+    "start": 1057.167,
+    "kind": "diagram",
+    "title": "Master-master: both nodes take reads and writes"
+  },
+  {
+    "start": 1076.567,
+    "kind": "bullets",
+    "title": "The shared costs of replication"
+  },
+  {
+    "start": 1101.2,
+    "kind": "diagram",
+    "title": "Functional partitioning: split by function, not by row"
+  },
+  {
+    "start": 1123.4,
+    "kind": "diagram",
+    "title": "Sharding: each DB owns a subset of the rows"
+  },
+  {
+    "start": 1145.967,
+    "kind": "bullets",
+    "title": "Sharding pitfalls"
+  },
+  {
+    "start": 1164.433,
+    "kind": "chapter",
+    "title": "Databases at Scale — continued"
+  },
+  {
+    "start": 1186.4,
+    "kind": "bullets",
+    "title": "Trade writes for reads — on purpose"
+  },
+  {
+    "start": 1211.033,
+    "kind": "bullets",
+    "title": "Benchmark and profile first — then tighten the schema"
+  },
+  {
+    "start": 1236.367,
+    "kind": "bullets",
+    "title": "Indexes: the double-edged sword"
+  },
+  {
+    "start": 1260.167,
+    "kind": "diagram",
+    "title": "BASE — the NoSQL counterpart to ACID"
+  },
+  {
+    "start": 1281.3,
+    "kind": "compare",
+    "title": "Key-value store & document store"
+  },
+  {
+    "start": 1323.267,
+    "kind": "compare",
+    "title": "Wide-column store & graph database"
+  },
+  {
+    "start": 1371.7,
+    "kind": "compare",
+    "title": "SQL or NoSQL?"
+  },
+  {
+    "start": 1407.4,
+    "kind": "quote",
+    "title": "A relational database like SQL is a collection of data items organized in tables. NoSQL favors availability over consistency."
+  },
+  {
+    "start": 1420.233,
+    "kind": "chapter",
+    "title": "Caching & Asynchronism"
+  },
+  {
+    "start": 1442.367,
+    "kind": "bullets",
+    "title": "Faster pages, lighter databases"
+  },
+  {
+    "start": 1467.7,
+    "kind": "flow",
+    "title": "Where you can put a cache"
+  },
+  {
+    "start": 1490.867,
+    "kind": "bullets",
+    "title": "In-memory stores between app and data"
+  },
+  {
+    "start": 1515.9,
+    "kind": "compare",
+    "title": "Caching at the query level vs the object level"
+  },
+  {
+    "start": 1548.667,
+    "kind": "diagram",
+    "title": "Cache-aside (lazy loading)"
+  },
+  {
+    "start": 1569.667,
+    "kind": "code",
+    "title": "Cache-aside in code"
+  },
+  {
+    "start": 1589.667,
+    "kind": "diagram",
+    "title": "Write-through: the cache is the source of truth"
+  },
+  {
+    "start": 1608.967,
+    "kind": "chapter",
+    "title": "Caching & Asynchronism — continued"
+  },
+  {
+    "start": 1626.967,
+    "kind": "compare",
+    "title": "Write-through vs write-behind"
+  },
+  {
+    "start": 1655.567,
+    "kind": "bullets",
+    "title": "Refresh-ahead & the invalidation problem"
+  },
+  {
+    "start": 1681.033,
+    "kind": "flow",
+    "title": "Message queue workflow"
+  },
+  {
+    "start": 1701.9,
+    "kind": "compare",
+    "title": "Pick your broker carefully"
+  },
+  {
+    "start": 1732.1,
+    "kind": "bullets",
+    "title": "Back pressure keeps queues honest"
+  },
+  {
+    "start": 1755.167,
+    "kind": "bullets",
+    "title": "When NOT to go async"
+  },
+  {
+    "start": 1773.867,
+    "kind": "quote",
+    "title": "Cache invalidation is one of the hard problems — and it is the interviewer’s favorite follow-up."
+  },
+  {
+    "start": 1786.433,
+    "kind": "chapter",
+    "title": "Networking, APIs & Security"
+  },
+  {
+    "start": 1814,
+    "kind": "bullets",
+    "title": "Request/response, self-contained, hop-by-hop"
+  },
+  {
+    "start": 1838.867,
+    "kind": "table",
+    "title": "The five verbs you must know cold"
+  },
+  {
+    "start": 1864.667,
+    "kind": "bullets",
+    "title": "Connection-oriented, guaranteed delivery"
+  },
+  {
+    "start": 1892.333,
+    "kind": "bullets",
+    "title": "Connectionless: fast, unordered, lossy"
+  },
+  {
+    "start": 1921.133,
+    "kind": "compare",
+    "title": "The reliability trade-off"
+  },
+  {
+    "start": 1947.7,
+    "kind": "chapter",
+    "title": "Networking, APIs & Security — continued"
+  },
+  {
+    "start": 1971.633,
+    "kind": "diagram",
+    "title": "Remote procedure call: a local call, remotely"
+  },
+  {
+    "start": 1998.3,
+    "kind": "bullets",
+    "title": "Representational state transfer: resources, not procedures"
+  },
+  {
+    "start": 2033.133,
+    "kind": "table",
+    "title": "Same operations, two styles"
+  },
+  {
+    "start": 2082.7,
+    "kind": "compare",
+    "title": "Costs of each style"
+  },
+  {
+    "start": 2113.9,
+    "kind": "bullets",
+    "title": "The security basics every candidate should say"
+  },
+  {
+    "start": 2136.6,
+    "kind": "flow",
+    "title": "One request, end to end"
+  },
+  {
+    "start": 2160.5,
+    "kind": "chapter",
+    "title": "Interview Playbook: Case Studies & OOD"
+  },
+  {
+    "start": 2187.5,
+    "kind": "bullets",
+    "title": "Design Pastebin.com (or Bit.ly)"
+  },
+  {
+    "start": 2217.7,
+    "kind": "diagram",
+    "title": "Pastebin high-level design"
+  },
+  {
+    "start": 2241.6,
+    "kind": "diagram",
+    "title": "Design the Twitter timeline and search"
+  },
+  {
+    "start": 2265.467,
+    "kind": "bullets",
+    "title": "Design a web crawler"
+  },
+  {
+    "start": 2291.7,
+    "kind": "bullets",
+    "title": "Design Mint.com"
+  },
+  {
+    "start": 2312.967,
+    "kind": "bullets",
+    "title": "Design the data structures for a social network"
+  },
+  {
+    "start": 2338.2,
+    "kind": "bullets",
+    "title": "Design a key-value cache for recent queries"
+  },
+  {
+    "start": 2361.3,
+    "kind": "bullets",
+    "title": "Design Amazon's sales rank by category"
+  },
+  {
+    "start": 2383.067,
+    "kind": "chapter",
+    "title": "Interview Playbook: Case Studies & OOD — continued"
+  },
+  {
+    "start": 2407.933,
+    "kind": "flow",
+    "title": "Scale to millions of users on AWS"
+  },
+  {
+    "start": 2436.633,
+    "kind": "bullets",
+    "title": "OOD questions — with full solutions in the repo"
+  },
+  {
+    "start": 2457.633,
+    "kind": "diagram",
+    "title": "LRU cache: hash map + doubly linked list"
+  },
+  {
+    "start": 2478.633,
+    "kind": "table",
+    "title": "Additional system design interview questions"
+  },
+  {
+    "start": 2525.133,
+    "kind": "table",
+    "title": "Real-world architectures to study"
+  },
+  {
+    "start": 2561.8,
+    "kind": "bullets",
+    "title": "Company architectures & engineering blogs"
+  },
+  {
+    "start": 2583.5,
+    "kind": "timeline",
+    "title": "Your 4-week interview sprint"
+  },
+  {
+    "start": 2617.633,
+    "kind": "stats",
+    "title": "The five moves of every strong answer"
+  },
+  {
+    "start": 2642.5,
+    "kind": "quote",
+    "title": "Learn from the open source community — then go design something great."
+  },
+  {
+    "start": 2653.5,
+    "kind": "chapter",
+    "title": "Estimates, tails, and abuse resistance"
+  },
+  {
+    "start": 2669.467,
+    "kind": "bullets",
+    "title": "Little's law sizes your concurrency"
+  },
+  {
+    "start": 2687.267,
+    "kind": "stats",
+    "title": "Spend the budget where users feel it"
+  },
+  {
+    "start": 2700.833,
+    "kind": "bullets",
+    "title": "Fan-out multiplies your worst case"
+  },
+  {
+    "start": 2717.267,
+    "kind": "flow",
+    "title": "Retry storms and load shedding"
+  },
+  {
+    "start": 2733.233,
+    "kind": "diagram",
+    "title": "A circuit breaker has three states"
+  },
+  {
+    "start": 2748.7,
+    "kind": "bullets",
+    "title": "Backpressure is a contract, end to end"
+  },
+  {
+    "start": 2765.333,
+    "kind": "diagram",
+    "title": "Authentication happens once, authorization everywhere"
+  },
+  {
+    "start": 2782.2,
+    "kind": "compare",
+    "title": "Opaque sessions vs bearer tokens"
+  },
+  {
+    "start": 2797.967,
+    "kind": "bullets",
+    "title": "Design for the hostile client"
+  },
+  {
+    "start": 2813.167,
+    "kind": "table",
+    "title": "Name the threat, the control, the cost"
+  },
+  {
+    "start": 2829.7,
+    "kind": "bullets",
+    "title": "Privacy by design is an architecture input"
+  },
+  {
+    "start": 2846.067,
+    "kind": "quote",
+    "title": "Hope is not a capacity plan."
+  },
+  {
+    "start": 2858.6,
+    "kind": "chapter",
+    "title": "Evolve safely, stay correct, pay knowingly"
+  },
+  {
+    "start": 2872.533,
+    "kind": "flow",
+    "title": "Expand, migrate, contract — in that order"
+  },
+  {
+    "start": 2890.533,
+    "kind": "bullets",
+    "title": "Backfills are production jobs, safely"
+  },
+  {
+    "start": 2907.1,
+    "kind": "diagram",
+    "title": "The outbox makes database + message atomic"
+  },
+  {
+    "start": 2923.3,
+    "kind": "bullets",
+    "title": "Exactly-once is a property you build, not buy"
+  },
+  {
+    "start": 2941.167,
+    "kind": "compare",
+    "title": "2PC vs sagas: block everyone, or compensate"
+  },
+  {
+    "start": 2957.933,
+    "kind": "diagram",
+    "title": "Choreographed saga: order, pay, reserve, notify"
+  },
+  {
+    "start": 2974.067,
+    "kind": "stats",
+    "title": "Quorum arithmetic guards every decision"
+  },
+  {
+    "start": 2990.267,
+    "kind": "bullets",
+    "title": "Terms, leaders, and why wall clocks lie"
+  },
+  {
+    "start": 3006.633,
+    "kind": "compare",
+    "title": "Active-active vs active-passive"
+  },
+  {
+    "start": 3022.733,
+    "kind": "bullets",
+    "title": "Cost engineering is design, not accounting"
+  },
+  {
+    "start": 3040.033,
+    "kind": "quote",
+    "title": "Migrations are a product feature."
+  },
+  {
+    "start": 3052.133,
+    "kind": "chapter",
+    "title": "Chat, media, payments, and search"
+  },
+  {
+    "start": 3066.067,
+    "kind": "bullets",
+    "title": "Messages need order inside the conversation"
+  },
+  {
+    "start": 3081.133,
+    "kind": "diagram",
+    "title": "Chat path: socket, sequencer, store, push"
+  },
+  {
+    "start": 3095.667,
+    "kind": "bullets",
+    "title": "Notifications: fan-out with manners"
+  },
+  {
+    "start": 3112.367,
+    "kind": "diagram",
+    "title": "Upload once, derive many renditions"
+  },
+  {
+    "start": 3127.967,
+    "kind": "bullets",
+    "title": "Payments: invariants before features"
+  },
+  {
+    "start": 3144.867,
+    "kind": "flow",
+    "title": "Hold generously, capture carefully"
+  },
+  {
+    "start": 3161,
+    "kind": "bullets",
+    "title": "Search is an inverted index plus ranking"
+  },
+  {
+    "start": 3177.2,
+    "kind": "quote",
+    "title": "Scale the pattern, not the special case."
+  },
+  {
+    "start": 3189.233,
+    "kind": "chapter",
+    "title": "Recommendations to the mock interview"
+  },
+  {
+    "start": 3203.667,
+    "kind": "bullets",
+    "title": "Recommend: candidates, rank, feedback"
+  },
+  {
+    "start": 3221.733,
+    "kind": "bullets",
+    "title": "Collaborative editing: order the operations"
+  },
+  {
+    "start": 3241.033,
+    "kind": "bullets",
+    "title": "Location and dispatch: index space, match markets"
+  },
+  {
+    "start": 3258.533,
+    "kind": "bullets",
+    "title": "Ads and experiments: auctions meet statistics"
+  },
+  {
+    "start": 3275.4,
+    "kind": "timeline",
+    "title": "Your 45 minutes, minute by minute"
+  },
+  {
+    "start": 3292.933,
+    "kind": "bullets",
+    "title": "Follow-ups the interviewer is really asking"
+  },
+  {
+    "start": 3309.967,
+    "kind": "code",
+    "title": "LRU cache: hash map plus doubly linked list"
+  },
+  {
+    "start": 3324.333,
+    "kind": "bullets",
+    "title": "Model behavior first, data second"
+  },
+  {
+    "start": 3341.9,
+    "kind": "timeline",
+    "title": "Pick your runway and rehearse accordingly"
+  },
+  {
+    "start": 3358.7,
+    "kind": "bullets",
+    "title": "Your 60-second close, every time"
+  },
+  {
+    "start": 3374,
+    "kind": "quote",
+    "title": "Design is a conversation with constraints."
+  }
+]

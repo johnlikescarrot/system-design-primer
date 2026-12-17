@@ -1,0 +1,2275 @@
+1
+00:00:00,400 --> 00:00:07,742
+Part 01: Interview Mastery & Core Concepts. How to use this course. The
+
+2
+00:00:07,742 --> 00:00:15,084
+study guide: short, medium, long. The 4-step interview method. Back-of-the-envelope calculations. Powers of
+
+3
+00:00:15,084 --> 00:00:22,426
+two & latency numbers. Performance vs scalability. Latency vs throughput. Availability vs consistency
+
+4
+00:00:22,426 --> 00:00:24,685
+— CAP. Consistency patterns.
+
+5
+00:00:26,300 --> 00:00:31,193
+Learn how to design large-scale systems. Prep for the system design interview. The
+
+6
+00:00:31,193 --> 00:00:35,710
+System Design Primer — the guide this entire course is built on.
+
+7
+00:00:37,300 --> 00:00:44,220
+One course. Every topic in the primer. Built from the complete System Design
+
+8
+00:00:44,220 --> 00:00:51,140
+Primer: README + full solutions library. Part 01–02: interview method, trade-offs, availability, infrastructure.
+
+9
+00:00:51,140 --> 00:00:58,060
+Part 03–05: databases, caching, asynchronism, networking & APIs. Part 06: 8 full case
+
+10
+00:00:58,060 --> 00:01:04,980
+studies + OOD + the question bank. Everything is a trade-off — every
+
+11
+00:01:04,980 --> 00:01:10,835
+screen shows the costs too. Interviewers grade judgment, not memorized diagrams
+
+12
+00:01:12,433 --> 00:01:18,721
+Plan by your interview timeline. Short timeline: Aim for breadth. Review the topics,
+
+13
+00:01:18,721 --> 00:01:25,009
+solve SOME interview questions. Medium timeline: Breadth + some depth. Work through MANY
+
+14
+00:01:25,009 --> 00:01:31,296
+interview questions. Long timeline: Breadth + more depth. Work through MOST interview questions.
+
+15
+00:01:31,296 --> 00:01:37,584
+All timelines: Read company engineering blogs and real-world architectures for your target companies.
+
+16
+00:01:39,200 --> 00:01:43,976
+What actually determines what you are asked. Your experience level, technical background, and
+
+17
+00:01:43,976 --> 00:01:48,751
+target role. Which companies you are interviewing with. Start broad, then go deep
+
+18
+00:01:48,751 --> 00:01:53,527
+in a few areas. No — you do NOT need to know everything
+
+19
+00:01:53,527 --> 00:01:58,303
+here to pass. The guide adapts to your timeline; depth comes after breadth
+
+20
+00:01:59,900 --> 00:02:05,216
+How to approach a system design interview question. The steps are. Outline use
+
+21
+00:02:05,216 --> 00:02:10,532
+cases, constraints & assumptions. Create a high-level design. Design the core components. Scale
+
+22
+00:02:10,532 --> 00:02:15,848
+the design. The interview is an open-ended conversation — YOU are expected to
+
+23
+00:02:15,848 --> 00:02:18,301
+lead it with these four steps.
+
+24
+00:02:19,900 --> 00:02:25,813
+Outline use cases, constraints, and assumptions. Ask questions to clarify use cases and
+
+25
+00:02:25,813 --> 00:02:31,726
+constraints — then discuss assumptions. Define what the system does. Quantify the workload.
+
+26
+00:02:31,726 --> 00:02:37,639
+Write the constraints on the board before designing anything. Scope creep is the
+
+27
+00:02:37,639 --> 00:02:39,459
+#1 time-killer in interviews
+
+28
+00:02:41,067 --> 00:02:46,705
+High-level design → core components → scale. Step 2: sketch the main components
+
+29
+00:02:46,705 --> 00:02:52,343
+and connections — justify each idea. Step 3: dive into each core component.
+
+30
+00:02:52,343 --> 00:02:57,981
+Step 3 cont.: translate the hashed URL back — database lookup. Step 4:
+
+31
+00:02:57,981 --> 00:03:03,620
+identify bottlenecks and scale. Load balancer · horizontal scaling · caching · database
+
+32
+00:03:03,620 --> 00:03:05,355
+sharding — with trade-offs
+
+33
+00:03:06,967 --> 00:03:19,018
+Powers of two — memorize these. 2^10: 1,024 ≈ 1 thousand = 1
+
+34
+00:03:19,018 --> 00:03:31,070
+KB. 2^20: 1,048,576 ≈ 1 million = 1 MB. 2^30: 1,073,741,824 ≈ 1
+
+35
+00:03:31,070 --> 00:03:43,122
+billion = 1 GB. 2^40: 1,099,511,627,776 ≈ 1 trillion = 1 TB. Also:
+
+36
+00:03:43,122 --> 00:03:55,174
+2^7 = 128, 2^8 = 256, 2^16 = 65,536 (64 KB), 2^32 ≈
+
+37
+00:03:55,174 --> 00:03:58,882
+4.3 billion (4 GB).
+
+38
+00:04:00,467 --> 00:04:06,741
+Part 01B: Interview Mastery & Core Concepts — continued. Latency numbers every programmer
+
+39
+00:04:06,741 --> 00:04:13,016
+should know. Handy throughput metrics. Performance vs scalability. Latency vs throughput. CAP theorem:
+
+40
+00:04:13,016 --> 00:04:18,807
+you can only pick two. CP vs AP — what to choose.
+
+41
+00:04:20,400 --> 00:04:27,492
+Latency numbers every programmer should know. Compress 1 KB with Zippy: 10 µs
+
+42
+00:04:27,492 --> 00:04:34,584
+· Send 1 KB over 1 Gbps network: 10 µs · Read 1
+
+43
+00:04:34,584 --> 00:04:41,676
+MB sequentially from memory: 250 µs. L1 cache reference, 0.5 ns. Main memory
+
+44
+00:04:41,676 --> 00:04:48,768
+reference, 100 ns, 20× L2, 200× L1. Read 4 KB randomly from SSD,
+
+45
+00:04:48,768 --> 00:04:55,860
+150 µs, ~1 GB/sec SSD. Round trip within same datacenter, 500 µs, 2,000
+
+46
+00:04:55,860 --> 00:05:02,952
+RTTs per second. HDD seek, 10 ms, 20× datacenter roundtrip. Send packet CA
+
+47
+00:05:02,952 --> 00:05:08,953
+→ Netherlands → CA, 150 ms, 6–7 worldwide RTTs per second.
+
+48
+00:05:10,567 --> 00:05:16,731
+Handy throughput metrics. Sequential reads: HDD 30 MB/s · Ethernet 100 MB/s ·
+
+49
+00:05:16,731 --> 00:05:22,894
+SSD 1 GB/s · memory 4 GB/s. 2,000 round trips per second within
+
+50
+00:05:22,894 --> 00:05:29,058
+a data center. 6–7 worldwide round trips per second. Use these to sanity-check
+
+51
+00:05:29,058 --> 00:05:35,222
+any capacity estimate out loud. "100 thumbnails/sec × 100 KB each ≈ 10
+
+52
+00:05:35,222 --> 00:05:39,015
+MB/s — a single disk can do that"
+
+53
+00:05:40,600 --> 00:05:46,648
+Performance vs scalability. Performance: A performance problem: your system is slow for a
+
+54
+00:05:46,648 --> 00:05:52,695
+SINGLE user. Optimizes latency for one request. Caching an individual query, faster algorithms.
+
+55
+00:05:52,695 --> 00:05:58,743
+Scalability: A scalability problem: fast for one user, SLOW under heavy load. Serving
+
+56
+00:05:58,743 --> 00:06:04,790
+more units of work as resources are added. Proportional gains from added hardware.
+
+57
+00:06:04,790 --> 00:06:09,442
+A service is scalable if adding resources increases performance proportionally.
+
+58
+00:06:11,033 --> 00:06:17,696
+Latency vs throughput. Latency: Time to perform ONE action / produce one result.
+
+59
+00:06:17,696 --> 00:06:24,359
+Measured in ms per request. Optimize when users wait interactively. Throughput: Number of
+
+60
+00:06:24,359 --> 00:06:31,022
+actions per unit of time. Requests/sec, jobs/sec, bytes/sec. Optimize for batch and background
+
+61
+00:06:31,022 --> 00:06:35,122
+work. Aim for MAXIMAL throughput with ACCEPTABLE latency.
+
+62
+00:06:36,733 --> 00:06:42,997
+CAP theorem: you can only pick two. Consistency Every read = most recent
+
+63
+00:06:42,997 --> 00:06:49,260
+write. Availability Every request gets a response. Partition tolerance Survives network failures. CP.
+
+64
+00:06:49,260 --> 00:06:55,524
+AP. Networks are not reliable — partition tolerance is mandatory. The real choice
+
+65
+00:06:55,524 --> 00:06:57,451
+is consistency vs availability.
+
+66
+00:06:59,067 --> 00:07:04,728
+CP vs AP — what to choose. CP — consistency + partition tolerance:
+
+67
+00:07:04,728 --> 00:07:10,390
+Waiting on a partitioned node may time out. Good when business needs require
+
+68
+00:07:10,390 --> 00:07:16,052
+atomic reads and writes. Banking ledgers, inventory reservations. AP — availability + partition
+
+69
+00:07:16,052 --> 00:07:21,713
+tolerance: Responses return the most readily available version — maybe not the latest.
+
+70
+00:07:21,713 --> 00:07:27,375
+Writes propagate after the partition resolves. Good for eventual consistency or systems that
+
+71
+00:07:27,375 --> 00:07:28,681
+must keep working.
+
+72
+00:07:30,267 --> 00:07:35,534
+Three ways to synchronize replicas. Weak consistency — reads may or may not
+
+73
+00:07:35,534 --> 00:07:40,801
+see a write (best effort). Eventual consistency — reads eventually see the write,
+
+74
+00:07:40,801 --> 00:07:46,068
+typically within milliseconds. Strong consistency — after a write, reads WILL see it
+
+75
+00:07:46,068 --> 00:07:51,335
+(synchronous replication). The CAP definition of consistency: every read receives the most recent
+
+76
+00:07:51,335 --> 00:07:52,956
+write or an error.
+
+77
+00:07:54,567 --> 00:07:58,683
+Everything is a trade-off. The motto of the entire primer — say it
+
+78
+00:07:58,683 --> 00:08:00,266
+out loud in every interview.
+
+79
+00:08:03,567 --> 00:08:11,424
+Part 02: High Availability & Core Infrastructure. Failover: active-passive & active-active. Replication as
+
+80
+00:08:11,424 --> 00:08:19,281
+availability. Availability in numbers — the 9s. Availability in sequence vs parallel. DNS:
+
+81
+00:08:19,281 --> 00:08:27,138
+records, caching, routing. CDNs: push vs pull. Load balancing: L4 vs L7. Reverse
+
+82
+00:08:27,138 --> 00:08:31,369
+proxies. Application layer & microservices. Service discovery.
+
+83
+00:08:32,967 --> 00:08:39,483
+Active-passive failover with heartbeats. Clients. Virtual IP. Active server handles all traffic. Passive
+
+84
+00:08:39,483 --> 00:08:46,000
+server hot or cold standby. heartbeat. Heartbeat interrupted → passive takes over the
+
+85
+00:08:46,000 --> 00:08:50,511
+active IP. Downtime depends on hot vs cold standby.
+
+86
+00:08:52,967 --> 00:09:00,013
+Active-active: both servers serve traffic. Clients. DNS / app logic knows both IPs.
+
+87
+00:09:00,013 --> 00:09:07,060
+Server A. Server B. Public-facing: DNS must know both IPs. Internal-facing: application logic
+
+88
+00:09:07,060 --> 00:09:10,313
+routes to both. Also called master-master.
+
+89
+00:09:11,900 --> 00:09:18,586
+Failover costs and replication. Failover adds hardware and complexity. Replication comes in two
+
+90
+00:09:18,586 --> 00:09:25,272
+flavors: master-slave and master-master. Only the active server handles traffic in active-passive —
+
+91
+00:09:25,272 --> 00:09:30,929
+simpler, but idle capacity. Active-active spreads load but needs smarter routing.
+
+92
+00:09:32,533 --> 00:09:38,407
+What the 9s actually cost you. A service with 99.99% availability is described
+
+93
+00:09:38,407 --> 00:09:44,281
+as having four 9s. Budget your error rate before writing code. Per year,
+
+94
+00:09:44,281 --> 00:09:50,155
+8 h 45 min 57 s, 52 min 35.7 s. Per month, 43
+
+95
+00:09:50,155 --> 00:09:56,029
+min 49.7 s, 4 min 23 s. Per week, 10 min 4.8 s,
+
+96
+00:09:56,029 --> 00:10:01,452
+1 min 5 s. Per day, 1 min 26.4 s, 8.6 s.
+
+97
+00:10:03,067 --> 00:10:13,029
+Sequence vs parallel changes everything. 99.8%: Two 99.9% components IN SEQUENCE: 0.999 ×
+
+98
+00:10:13,029 --> 00:10:22,991
+0.999. 99.9999%: Two 99.9% components IN PARALLEL: 1 − (0.001 × 0.001). ×:
+
+99
+00:10:22,991 --> 00:10:32,953
+Serial reliability multiplies down. 1−: Parallel redundancy subtracts failures. Overall availability decreases in
+
+100
+00:10:32,953 --> 00:10:41,382
+sequence, increases in parallel — design redundant paths, not longer chains.
+
+101
+00:10:42,967 --> 00:10:50,750
+Domain Name System: name → IP, hierarchically. Browser / OS cache. ISP /
+
+102
+00:10:50,750 --> 00:10:58,534
+router DNS caches with TTL. Root servers..com TLD. Authoritative NS. 93.184.216.34. Lower-level servers
+
+103
+00:10:58,534 --> 00:11:06,317
+cache mappings — results can be stale until TTL expiry (DNS propagation delay).
+
+104
+00:11:07,933 --> 00:11:13,596
+Records, routing, and risks. NS record → name servers · MX → mail
+
+105
+00:11:13,596 --> 00:11:19,259
+servers · A → IP address. Managed DNS (CloudFlare, Route 53) can route
+
+106
+00:11:19,259 --> 00:11:24,921
+by policy. Costs: slight lookup delay (mitigated by caching), complex management. DNS is
+
+107
+00:11:24,921 --> 00:11:30,584
+a high-value DDoS target — Dyn attack took down major sites in 2016
+
+108
+00:11:32,200 --> 00:11:38,398
+Push CDNs vs pull CDNs. Push CDN: You upload content when it changes,
+
+109
+00:11:38,398 --> 00:11:44,596
+rewrite URLs. Configure expiry and updates yourself. Low traffic or rarely-updated content. Minimizes
+
+110
+00:11:44,596 --> 00:11:50,794
+traffic — maximizes storage. Pull CDN: CDN fetches from your server on FIRST
+
+111
+00:11:50,794 --> 00:11:56,992
+request. TTL decides how long content stays cached. Heavy traffic sites — evenly
+
+112
+00:11:56,992 --> 00:12:03,190
+spread load. Minimizes storage — may re-pull unchanged files. Serving from the CDN:
+
+113
+00:12:03,190 --> 00:12:08,434
+users hit nearby data centers AND your servers do less work.
+
+114
+00:12:10,033 --> 00:12:15,895
+Part 02B: High Availability & Core Infrastructure — continued. When a CDN is
+
+115
+00:12:15,895 --> 00:12:21,757
+(and is not) worth it. The load balancer in front of everything. Benefits,
+
+116
+00:12:21,757 --> 00:12:27,619
+routing metrics, and costs. Layer 4 vs Layer 7 load balancing. Vertical vs
+
+117
+00:12:27,619 --> 00:12:31,678
+horizontal scaling. One unified face for your internal services.
+
+118
+00:12:33,267 --> 00:12:39,049
+When a CDN is (and is not) worth it. Static files first: HTML,
+
+119
+00:12:39,049 --> 00:12:44,831
+CSS, JS, photos, videos. Costs can be significant — weigh against serving everything
+
+120
+00:12:44,831 --> 00:12:50,614
+yourself. Content can be STALE if updated before the TTL expires. Requires rewriting
+
+121
+00:12:50,614 --> 00:12:53,727
+static URLs to point at the CDN.
+
+122
+00:12:55,333 --> 00:13:01,609
+The load balancer in front of everything. Clients. Load balancer HAProxy / NGINX
+
+123
+00:13:01,609 --> 00:13:07,885
+/ ELB. Web / app 1. Web / app 2. Web / app
+
+124
+00:13:07,885 --> 00:13:14,160
+3. Routes away from unhealthy servers, prevents overload, eliminates a single point of
+
+125
+00:13:14,160 --> 00:13:17,057
+failure. Hardware (expensive) or software (HAProxy).
+
+126
+00:13:18,667 --> 00:13:24,451
+Benefits, routing metrics, and costs. SSL termination — decrypt once, spare every backend
+
+127
+00:13:24,451 --> 00:13:30,234
+server. Session persistence — pin a client to one instance via cookies. Routing:
+
+128
+00:13:30,234 --> 00:13:36,018
+random · least loaded · session/cookies · round robin · weighted RR ·
+
+129
+00:13:36,018 --> 00:13:41,802
+L4 · L7. Costs: a misconfigured LB becomes the bottleneck; HA pairs add
+
+130
+00:13:41,802 --> 00:13:46,251
+complexity. Run multiple LBs in active-passive or active-active for protection
+
+131
+00:13:47,867 --> 00:13:54,336
+Layer 4 vs Layer 7 load balancing. Layer 4 — transport: Reads source/destination
+
+132
+00:13:54,336 --> 00:14:00,805
+IP + ports only. Forwards packets with NAT — blind to content. Less
+
+133
+00:14:00,805 --> 00:14:07,274
+CPU, lower latency, fewer features. Layer 7 — application: Reads headers, message body,
+
+134
+00:14:07,274 --> 00:14:13,743
+cookies. Terminates traffic, decides, opens a new connection. Route video to video servers,
+
+135
+00:14:13,743 --> 00:14:20,212
+billing to hardened servers. L4 = speed. L7 = intelligence. Modern commodity hardware
+
+136
+00:14:20,212 --> 00:14:22,700
+makes the perf gap small.
+
+137
+00:14:24,300 --> 00:14:30,622
+Vertical vs horizontal scaling. Vertical — scale up: Bigger single machine. Expensive specialized
+
+138
+00:14:30,622 --> 00:14:36,944
+hardware. Harder to hire for, single point of failure. Horizontal — scale out:
+
+139
+00:14:36,944 --> 00:14:43,266
+More commodity machines behind the LB. Cost efficient, higher availability. Requires STATELESS servers.
+
+140
+00:14:43,266 --> 00:14:49,588
+Stateless: no sessions or profile pics on the box — store sessions in
+
+141
+00:14:49,588 --> 00:14:55,910
+SQL/NoSQL or Redis/Memcached. Downstream caches and DBs must handle more connections as you
+
+142
+00:14:55,910 --> 00:14:56,883
+scale out.
+
+143
+00:14:58,467 --> 00:15:04,730
+One unified face for your internal services. Security: hide backend IPs, blacklist, limit
+
+144
+00:15:04,730 --> 00:15:10,994
+connections per client. SSL termination, compression, caching of responses. Useful even with ONE
+
+145
+00:15:10,994 --> 00:15:17,257
+server — unlike a load balancer, which needs several. Cost: another moving part,
+
+146
+00:15:17,257 --> 00:15:20,148
+another possible single point of failure.
+
+147
+00:15:21,733 --> 00:15:28,768
+Separate the web tier from the application tier. Clients. Reverse proxy. Web tier
+
+148
+00:15:28,768 --> 00:15:35,802
+HTTP, static. App tier business logic. Workers async jobs. Scale and configure each
+
+149
+00:15:35,802 --> 00:15:42,296
+layer independently. Workers enable asynchronism. Small autonomous services = single responsibility principle.
+
+150
+00:15:43,900 --> 00:15:50,473
+Independently deployable, small, modular services. Each service runs a unique process over a
+
+151
+00:15:50,473 --> 00:15:57,045
+lightweight mechanism. Small teams with small services plan aggressively for rapid growth. Service
+
+152
+00:15:57,045 --> 00:16:03,618
+discovery: Consul, Etcd, Zookeeper track names, addresses, ports. Cost: different architectural, operational, and
+
+153
+00:16:03,618 --> 00:16:10,190
+process thinking vs a monolith. Deployments and operations get harder — not free
+
+154
+00:16:10,190 --> 00:16:10,696
+speed
+
+155
+00:16:12,300 --> 00:16:18,341
+The single responsibility principle advocates for small and autonomous services that work together.
+
+156
+00:16:18,341 --> 00:16:22,523
+Application layer — Intro to architecting systems for scale.
+
+157
+00:16:24,133 --> 00:16:32,305
+Part 03: Databases at Scale. RDBMS and ACID transactions. Master-slave & master-master replication.
+
+158
+00:16:32,305 --> 00:16:40,476
+Federation (functional partitioning). Sharding & consistent hashing. Denormalization. SQL tuning & indexing. NoSQL:
+
+159
+00:16:40,476 --> 00:16:47,390
+BASE, key-value, document, wide-column, graph. SQL or NoSQL — deciding deliberately.
+
+160
+00:16:49,000 --> 00:16:54,391
+Relational databases and ACID. Atomicity — each transaction is all or nothing. Consistency
+
+161
+00:16:54,391 --> 00:16:59,783
+— any transaction moves the DB from one valid state to another. Isolation
+
+162
+00:16:59,783 --> 00:17:05,174
+— concurrent transactions behave as if run serially. Durability — once committed, a
+
+163
+00:17:05,174 --> 00:17:10,566
+transaction remains. Six ways to scale: replication · federation · sharding · denormalization
+
+164
+00:17:10,566 --> 00:17:15,957
+· SQL tuning. We cover each in this part — with their costs
+
+165
+00:17:17,567 --> 00:17:23,934
+Master-slave: one writer, many readers. Application. Master reads + writes. Slave — reads.
+
+166
+00:17:23,934 --> 00:17:30,302
+Slave — reads. Slave (tree). Master offline → read-only mode until a slave
+
+167
+00:17:30,302 --> 00:17:33,730
+is promoted. Extra logic needed for promotion.
+
+168
+00:17:37,567 --> 00:17:43,075
+Master-master: both nodes take reads and writes. Application / LB. Master A reads
+
+169
+00:17:43,075 --> 00:17:48,582
++ writes. Master B reads + writes. Sync both ways. Either node can
+
+170
+00:17:48,582 --> 00:17:54,090
+fail and the system keeps serving reads AND writes — but routing and
+
+171
+00:17:54,090 --> 00:17:55,361
+conflicts get harder.
+
+172
+00:17:56,967 --> 00:18:02,726
+The shared costs of replication. Data loss window: master fails before new writes
+
+173
+00:18:02,726 --> 00:18:08,486
+replicate. Write replay can bog down replicas — fewer reads while catching up.
+
+174
+00:18:08,486 --> 00:18:14,246
+More read slaves = more replication = greater replication lag. Masters may write
+
+175
+00:18:14,246 --> 00:18:20,006
+in parallel threads; replicas often apply sequentially. More hardware, more complexity — always.
+
+176
+00:18:21,600 --> 00:18:27,553
+Functional partitioning: split by function, not by row. Application. Forums DB. Users DB.
+
+177
+00:18:27,553 --> 00:18:33,505
+Products DB. Hot data fits in memory. Less traffic per DB → less
+
+178
+00:18:33,505 --> 00:18:39,458
+lag, better cache locality, parallel writes. Cross-DB joins need server links — app
+
+179
+00:18:39,458 --> 00:18:42,205
+must know which DB to hit.
+
+180
+00:18:43,800 --> 00:18:49,144
+Sharding: each DB owns a subset of the rows. Application. Sharding function hash
+
+181
+00:18:49,144 --> 00:18:54,487
+/ geography / range. Shard A users a–f. Shard B users g–m. Shard
+
+182
+00:18:54,487 --> 00:18:59,831
+C users n–z. Add shards as users grow: less traffic, less replication, smaller
+
+183
+00:18:59,831 --> 00:19:04,763
+indexes, parallel writes — one shard dying does not stop the others.
+
+184
+00:19:06,367 --> 00:19:12,814
+Sharding pitfalls. Application logic must understand shards — complex SQL results. Lopsided data:
+
+185
+00:19:12,814 --> 00:19:19,262
+power users overload one shard → rebalancing. Cross-shard joins are painful. Replicate shards
+
+186
+00:19:19,262 --> 00:19:23,230
+too, or a lost shard = lost data.
+
+187
+00:19:24,833 --> 00:19:30,851
+Part 03B: Databases at Scale — continued. Trade writes for reads — on
+
+188
+00:19:30,851 --> 00:19:36,868
+purpose. Benchmark and profile first — then tighten the schema. Indexes: the double-edged
+
+189
+00:19:36,868 --> 00:19:42,885
+sword. BASE — the NoSQL counterpart to ACID. Key-value store & document store.
+
+190
+00:19:42,885 --> 00:19:45,200
+Wide-column store & graph database.
+
+191
+00:19:46,800 --> 00:19:53,931
+Trade writes for reads — on purpose. Redundant copies in multiple tables avoid
+
+192
+00:19:53,931 --> 00:20:01,062
+expensive joins. Reads often outnumber writes 100:1 — even 1000:1. After federation/sharding, cross-DC
+
+193
+00:20:01,062 --> 00:20:08,193
+joins get worse — denormalize around them. Cost: duplicated data, sync constraints, heavy-write
+
+194
+00:20:08,193 --> 00:20:09,839
+workloads may suffer.
+
+195
+00:20:11,433 --> 00:20:16,328
+Benchmark and profile first — then tighten the schema. Benchmark with ab ·
+
+196
+00:20:16,328 --> 00:20:21,222
+profile with the slow query log. CHAR over VARCHAR for fixed length ·
+
+197
+00:20:21,222 --> 00:20:26,117
+TEXT for large blocks · INT up to 2^32. VARCHAR(255) fits a byte-length
+
+198
+00:20:26,117 --> 00:20:31,011
+count in 8-bit systems · add NOT NULL where applicable. Partition tables: move
+
+199
+00:20:31,011 --> 00:20:35,152
+hot spots to their own table to keep it in memory.
+
+200
+00:20:36,767 --> 00:20:42,214
+Indexes: the double-edged sword. Index the columns you SELECT, GROUP BY, ORDER BY,
+
+201
+00:20:42,214 --> 00:20:47,661
+JOIN on. Indexes keep data in memory — more space, better reads. Writes
+
+202
+00:20:47,661 --> 00:20:53,108
+slow down: every index must be updated too. Bulk loading: disable indexes →
+
+203
+00:20:53,108 --> 00:20:58,555
+load → rebuild. And watch the query cache — it can cause performance
+
+204
+00:20:58,555 --> 00:20:58,974
+issues
+
+205
+00:21:00,567 --> 00:21:06,765
+BASE — the NoSQL counterpart to ACID. Basically Available guarantees availability. Soft State
+
+206
+00:21:06,765 --> 00:21:12,963
+state may change over time. Eventual Consistency consistent given no new input. In
+
+207
+00:21:12,963 --> 00:21:19,161
+CAP terms, BASE chooses availability over consistency. Data is denormalized; joins happen in
+
+208
+00:21:19,161 --> 00:21:20,114
+application code.
+
+209
+00:21:21,700 --> 00:21:29,304
+Key-value store & document store. Key-value store: Abstraction: hash table. O(1) reads/writes, memory
+
+210
+00:21:29,304 --> 00:21:36,909
+or SSD backed. Lexicographic key order → fast key ranges. Redis, Memcached —
+
+211
+00:21:36,909 --> 00:21:44,513
+the in-memory cache layer. Document store: Abstraction: KV store with documents as values.
+
+212
+00:21:44,513 --> 00:21:52,117
+JSON/XML/binary documents in collections. Query by internal structure; SQL-like languages. MongoDB, CouchDB, DynamoDB.
+
+213
+00:21:52,117 --> 00:21:59,722
+KV is the basis for document stores (and sometimes graph DBs). Documents: high
+
+214
+00:21:59,722 --> 00:22:02,062
+flexibility for changing data.
+
+215
+00:22:03,667 --> 00:22:11,092
+Wide-column store & graph database. Wide column: Nested map: ColumnFamily<RowKey, Columns<ColKey, Value, Timestamp>>.
+
+216
+00:22:11,092 --> 00:22:18,518
+Column = basic unit; column families ≈ SQL tables. Timestamps for versioning and
+
+217
+00:22:18,518 --> 00:22:25,943
+conflict resolution. Bigtable → HBase, Cassandra — keys in lex order. Graph database:
+
+218
+00:22:25,943 --> 00:22:33,368
+Abstraction: graph — nodes are records, arcs are relationships. Optimized for many foreign
+
+219
+00:22:33,368 --> 00:22:40,794
+keys / many-to-many. Great for social networks; high performance on complex relations. Neo4j,
+
+220
+00:22:40,794 --> 00:22:48,219
+FlockDB — newer, fewer tools, often REST-only. Wide column: very large datasets, high
+
+221
+00:22:48,219 --> 00:22:50,504
+availability. Graph: relationship-heavy models.
+
+222
+00:22:52,100 --> 00:22:59,876
+SQL or NoSQL? Choose SQL when: Structured data, strict schema, relations. Complex joins
+
+223
+00:22:59,876 --> 00:23:07,652
+and transactions matter. Clear patterns for scaling; mature tools. Fast index lookups. Choose
+
+224
+00:23:07,652 --> 00:23:15,428
+NoSQL when: Semi-structured, flexible schema, non-relational. No complex joins; many TB–PB of data.
+
+225
+00:23:15,428 --> 00:23:23,204
+Data-intensive workloads. Very high IOPS throughput. Sample NoSQL wins: clickstream ingest, leaderboards, shopping
+
+226
+00:23:23,204 --> 00:23:26,195
+carts, hot tables, metadata lookups.
+
+227
+00:23:27,800 --> 00:23:33,018
+A relational database like SQL is a collection of data items organized in
+
+228
+00:23:33,018 --> 00:23:38,235
+tables. NoSQL favors availability over consistency. Database section — know BOTH sides before
+
+229
+00:23:38,235 --> 00:23:39,038
+the interview.
+
+230
+00:23:40,633 --> 00:23:48,044
+Part 04: Caching & Asynchronism. Why caching wins (and when it lies). Cache
+
+231
+00:23:48,044 --> 00:23:55,455
+layers: client to database. Query-level vs object-level caching. Cache-aside, write-through, write-behind. Refresh-ahead &
+
+232
+00:23:55,455 --> 00:24:01,156
+invalidation. Message queues & task queues. Back pressure & retries.
+
+233
+00:24:02,767 --> 00:24:08,818
+Faster pages, lighter databases. Dispatcher checks for a previous result BEFORE executing the
+
+234
+00:24:08,818 --> 00:24:14,870
+work. Absorbs uneven load: popular items skew partitions and cause bottlenecks. Improve page
+
+235
+00:24:14,870 --> 00:24:20,922
+load times AND reduce load on servers and databases. Databases like uniform read/write
+
+236
+00:24:20,922 --> 00:24:26,508
+distribution across partitions — caches keep hot keys off that hot path.
+
+237
+00:24:28,100 --> 00:24:34,624
+Where you can put a cache. The steps are. Client (OS / browser).
+
+238
+00:24:34,624 --> 00:24:41,149
+CDN (static edge). Web server (reverse proxy). Application (Redis / Memcached). Database (built-in).
+
+239
+00:24:41,149 --> 00:24:47,673
+Each layer trades freshness, cost, and invalidation complexity. Avoid file-based caching — it
+
+240
+00:24:47,673 --> 00:24:49,680
+breaks cloning and autoscaling.
+
+241
+00:24:51,267 --> 00:24:56,804
+In-memory stores between app and data. Memcached and Redis hold data in RAM
+
+242
+00:24:56,804 --> 00:25:02,342
+— far faster than disk databases. RAM is scarce: LRU invalidation evicts cold
+
+243
+00:25:02,342 --> 00:25:07,879
+entries, keeps hot data. Redis extras: persistence option + built-in sorted sets, lists.
+
+244
+00:25:07,879 --> 00:25:13,417
+What to cache: user sessions · fully rendered pages · activity streams ·
+
+245
+00:25:13,417 --> 00:25:14,694
+user graph data.
+
+246
+00:25:16,300 --> 00:25:21,496
+Caching at the query level vs the object level. Query level: Hash the
+
+247
+00:25:21,496 --> 00:25:26,692
+query → store the result. Hard to delete one cached result for complex
+
+248
+00:25:26,692 --> 00:25:31,888
+queries. One cell changes → purge every query that touches it. Object level:
+
+249
+00:25:31,888 --> 00:25:37,084
+Treat data as objects your app already builds. Invalidate the object when underlying
+
+250
+00:25:37,084 --> 00:25:42,280
+data changes. Workers can assemble objects from the latest cached object. Object level
+
+251
+00:25:42,280 --> 00:25:47,477
+survives schema churn better — but requires app cooperation on every write path.
+
+252
+00:25:49,067 --> 00:25:54,728
+Cache-aside (lazy loading). Application. Cache 1. get → MISS. Database 2. load entry.
+
+253
+00:25:54,728 --> 00:26:00,389
+3. add to cache → 4. return. The app owns storage reads/writes; the
+
+254
+00:26:00,389 --> 00:26:06,050
+cache never talks to the DB. Memcached works this way. Also called lazy
+
+255
+00:26:06,050 --> 00:26:06,485
+loading.
+
+256
+00:26:10,067 --> 00:26:15,607
+Cache-aside in code. Only requested data is cached. Costs: every miss = 3
+
+257
+00:26:15,607 --> 00:26:21,147
+trips; staleness until TTL or write-through; a new node starts EMPTY (cold start).
+
+258
+00:26:21,147 --> 00:26:25,409
+Follow the highlighted line as it sweeps through the code.
+
+259
+00:26:30,067 --> 00:26:35,298
+Write-through: the cache is the source of truth. Application add / update entry.
+
+260
+00:26:35,298 --> 00:26:40,530
+Cache main data store. Database SYNCHRONOUS write. Slow overall (every write hits disk)
+
+261
+00:26:40,530 --> 00:26:45,761
+but reads of fresh data are instant and never stale. Users tolerate write
+
+262
+00:26:45,761 --> 00:26:47,773
+latency more than read latency.
+
+263
+00:26:49,367 --> 00:26:56,030
+Part 04B: Caching & Asynchronism — continued. Write-through vs write-behind. Refresh-ahead & the
+
+264
+00:26:56,030 --> 00:27:02,694
+invalidation problem. Message queue workflow. Pick your broker carefully. Back pressure keeps queues
+
+265
+00:27:02,694 --> 00:27:05,769
+honest. When NOT to go async.
+
+266
+00:27:07,367 --> 00:27:13,217
+Write-through vs write-behind. Write-through: Cache synchronously writes to the store. Never stale; predictable.
+
+267
+00:27:13,217 --> 00:27:19,067
+New node caches nothing until updates arrive. Much of what is written may
+
+268
+00:27:19,067 --> 00:27:24,918
+never be read (use TTL). Write-behind (write-back): Cache ASYNCHRONOUSLY flushes to the store.
+
+269
+00:27:24,918 --> 00:27:30,768
+Fast writes — improved write performance. Data loss risk if cache dies before
+
+270
+00:27:30,768 --> 00:27:34,368
+flush. Harder to implement than cache-aside / write-through.
+
+271
+00:27:35,967 --> 00:27:42,169
+Refresh-ahead & the invalidation problem. Refresh-ahead: auto-refresh recently accessed entries before expiry. Bad
+
+272
+00:27:42,169 --> 00:27:48,371
+predictions make performance WORSE than no refresh-ahead. Cache invalidation is a difficult problem
+
+273
+00:27:48,371 --> 00:27:54,573
+— know when to update the cache. You must maintain consistency between cache
+
+274
+00:27:54,573 --> 00:27:59,821
+and the source of truth. Adding Redis/memcached means application changes everywhere
+
+275
+00:28:01,433 --> 00:28:07,121
+Message queue workflow. The steps are. User posts a tweet. App publishes job
+
+276
+00:28:07,121 --> 00:28:12,809
+to queue. User sees instant confirmation. Worker pulls job, processes. Result delivered to
+
+277
+00:28:12,809 --> 00:28:18,496
+followers. The user is not blocked; the job runs in the background. Queues
+
+278
+00:28:18,496 --> 00:28:20,684
+defer expensive work done in-line.
+
+279
+00:28:22,300 --> 00:28:29,314
+Pick your broker carefully. Message brokers: Redis — simple broker, messages CAN be
+
+280
+00:28:29,314 --> 00:28:36,329
+lost. RabbitMQ — popular, but AMQP protocol + self-managed nodes. Amazon SQS —
+
+281
+00:28:36,329 --> 00:28:43,343
+hosted, higher latency, at-least-once delivery. Task queues: Receive tasks + data, run them,
+
+282
+00:28:43,343 --> 00:28:50,358
+deliver results. Support scheduling. Computationally intensive background jobs. Celery — scheduling support, mostly
+
+283
+00:28:50,358 --> 00:28:50,897
+Python.
+
+284
+00:28:52,500 --> 00:28:58,080
+Back pressure keeps queues honest. Queues larger than memory → cache misses, disk
+
+285
+00:28:58,080 --> 00:29:03,660
+reads, slower everything. Limit queue size to protect throughput and response times for
+
+286
+00:29:03,660 --> 00:29:09,239
+queued jobs. Full queue → server busy / HTTP 503 — client retries
+
+287
+00:29:09,239 --> 00:29:13,961
+later. Retry with exponential backoff — never hammer a saturated system.
+
+288
+00:29:15,567 --> 00:29:21,420
+When NOT to go async. Inexpensive calculations — queueing costs more than doing
+
+289
+00:29:21,420 --> 00:29:27,272
+it. Realtime workflows — queues add unacceptable delay. Introducing queues adds delays AND
+
+290
+00:29:27,272 --> 00:29:32,675
+complexity. Design the happy path synchronously, THEN move the expensive tail async.
+
+291
+00:29:34,267 --> 00:29:39,974
+Cache invalidation is one of the hard problems — and it is the
+
+292
+00:29:39,974 --> 00:29:45,243
+interviewer’s favorite follow-up. Caching section — prepare TTL, invalidation, and cold-start answers.
+
+293
+00:29:46,833 --> 00:29:54,685
+Part 05: Networking, APIs & Security. HTTP: verbs, idempotency, cacheability. TCP: guarantees and
+
+294
+00:29:54,685 --> 00:30:02,536
+their price. UDP: speed over certainty. RPC: procedures as a service. REST: resources
+
+295
+00:30:02,536 --> 00:30:10,387
+as a service. RPC vs REST, side by side. Security fundamentals. Capstone: one
+
+296
+00:30:10,387 --> 00:30:12,803
+request, end to end.
+
+297
+00:30:14,400 --> 00:30:21,118
+Request/response, self-contained, hop-by-hop. Clients issue requests; servers return content + completion status. A
+
+298
+00:30:21,118 --> 00:30:27,836
+basic request = a verb (method) + a resource (endpoint). HTTP sits on
+
+299
+00:30:27,836 --> 00:30:34,553
+top of TCP (and UDP) — application layer only. Idempotent = calling it
+
+300
+00:30:34,553 --> 00:30:37,654
+many times has the same outcome.
+
+301
+00:30:39,267 --> 00:30:45,204
+The five verbs you must know cold. GET, Reads a resource, Yes, Yes,
+
+302
+00:30:45,204 --> 00:30:51,141
+Yes. POST, Creates a resource / triggers a process, No, No, If freshness
+
+303
+00:30:51,141 --> 00:30:57,078
+info. PUT, Creates or replaces a resource, Yes, No, No. PATCH, Partially updates
+
+304
+00:30:57,078 --> 00:31:03,016
+a resource, No, No, If freshness info. DELETE, Deletes a resource, Yes, No,
+
+305
+00:31:03,016 --> 00:31:03,472
+No.
+
+306
+00:31:05,067 --> 00:31:12,594
+Connection-oriented, guaranteed delivery. Connection established and terminated with a handshake. Sequence numbers +
+
+307
+00:31:12,594 --> 00:31:20,122
+checksums keep packets ordered and intact. Flow control and congestion control prevent overwhelming
+
+308
+00:31:20,122 --> 00:31:27,649
+receivers/networks. Cost: delays, less efficient than UDP. Use for: web servers, databases, SMTP,
+
+309
+00:31:27,649 --> 00:31:31,123
+FTP, SSH — reliability over timeliness.
+
+310
+00:31:32,733 --> 00:31:38,093
+Connectionless: fast, unordered, lossy. Datagrams guaranteed only at the datagram level — may
+
+311
+00:31:38,093 --> 00:31:43,454
+arrive late, out of order, or never. No congestion control → generally more
+
+312
+00:31:43,454 --> 00:31:48,814
+efficient. Can BROADCAST to the whole subnet — DHCP needs it before an
+
+313
+00:31:48,814 --> 00:31:54,174
+IP exists. Use for: VoIP, video chat, streaming, realtime multiplayer — lowest latency
+
+314
+00:31:54,174 --> 00:31:59,534
+wins. Late data is worse than loss · you implement your own error
+
+315
+00:31:59,534 --> 00:31:59,946
+correction.
+
+316
+00:32:01,533 --> 00:32:07,132
+The reliability trade-off. Use TCP when: You need ALL data to arrive intact.
+
+317
+00:32:07,132 --> 00:32:12,731
+You want automatic throughput estimation. Correctness beats milliseconds. Use UDP when: You need
+
+318
+00:32:12,731 --> 00:32:18,330
+the lowest latency. Late data is worse than lost data. You will write
+
+319
+00:32:18,330 --> 00:32:23,929
+your own error correction. Scaling memcached at Facebook showed: at massive scale, even
+
+320
+00:32:23,929 --> 00:32:26,513
+"reliable" protocols sometimes move to UDP.
+
+321
+00:32:28,100 --> 00:32:35,184
+Part 05B: Networking, APIs & Security — continued. Remote procedure call: a local
+
+322
+00:32:35,184 --> 00:32:42,268
+call, remotely. Representational state transfer: resources, not procedures. Same operations, two styles. Costs
+
+323
+00:32:42,268 --> 00:32:49,353
+of each style. The security basics every candidate should say. One request, end
+
+324
+00:32:49,353 --> 00:32:50,442
+to end.
+
+325
+00:32:52,033 --> 00:32:59,444
+Remote procedure call: a local call, remotely. Client program calls the stub. Client
+
+326
+00:32:59,444 --> 00:33:06,855
+stub marshals args + proc id. Network (client ↔ server modules). Server stub
+
+327
+00:33:06,855 --> 00:33:14,266
+unmarshals, dispatches. Server procedure executes. Frameworks: Protobuf, Thrift, Avro. RPC exposes BEHAVIORS —
+
+328
+00:33:14,266 --> 00:33:17,116
+often internal, hand-crafted for performance.
+
+329
+00:33:18,700 --> 00:33:25,450
+Representational state transfer: resources, not procedures. Client/server model — the server manages a
+
+330
+00:33:25,450 --> 00:33:32,199
+set of resources. All communication must be STATELESS and CACHEABLE. Identify resources with
+
+331
+00:33:32,199 --> 00:33:38,949
+URIs — same URI for every operation. Change representations with verbs/headers/body · self-descriptive
+
+332
+00:33:38,949 --> 00:33:45,698
+errors (status codes). HATEOAS: the web service fully accessible in a browser. REST
+
+333
+00:33:45,698 --> 00:33:51,929
+exposes DATA — minimal coupling, great for public APIs, horizontal scaling, partitioning
+
+334
+00:33:53,533 --> 00:34:04,671
+Same operations, two styles. RPC = verbs over endpoints (behaviors). REST = CRUD
+
+335
+00:34:04,671 --> 00:34:15,809
+over nouns (data). Public APIs usually prefer REST. Signup, POST /signup, POST /persons.
+
+336
+00:34:15,809 --> 00:34:26,947
+Resign, POST /resign {personid}, DELETE /persons/1234. Read a person, GET /readPerson?personid=1234, GET /persons/1234.
+
+337
+00:34:26,947 --> 00:34:38,085
+Update an item, POST /modifyItem {itemid, key}, PUT /persons/1234/items. Delete an item, POST
+
+338
+00:34:38,085 --> 00:34:41,512
+/removeItem {itemid}, DELETE /persons/1234/items.
+
+339
+00:34:43,100 --> 00:34:49,211
+Costs of each style. RPC drawbacks: Clients tightly coupled to the service. A
+
+340
+00:34:49,211 --> 00:34:55,322
+new API per operation/use case. Hard to debug. Caching needs extra effort (Squid
+
+341
+00:34:55,322 --> 00:35:01,433
+etc.). REST drawbacks: Awkward for non-hierarchical resources (e.g. "all updates in the past
+
+342
+00:35:01,433 --> 00:35:07,544
+hour"). Five verbs may not fit (archive expired docs?). Nested data = multiple
+
+343
+00:35:07,544 --> 00:35:12,715
+round trips per view. API growth over-fetches fields for old clients.
+
+344
+00:35:14,300 --> 00:35:20,019
+The security basics every candidate should say. Encrypt in transit AND at rest.
+
+345
+00:35:20,019 --> 00:35:25,738
+Sanitize all user inputs and exposed parameters. Use parameterized queries to prevent SQL
+
+346
+00:35:25,738 --> 00:35:31,457
+injection. Apply the principle of least privilege. Go deeper with: API security checklist
+
+347
+00:35:31,457 --> 00:35:35,417
+· OWASP top ten · security guide for developers.
+
+348
+00:35:37,000 --> 00:35:42,085
+One request, end to end. The steps are. DNS resolves domain → IP.
+
+349
+00:35:42,085 --> 00:35:47,170
+CDN serves static if cached. Load balancer routes to web tier. Reverse proxy
+
+350
+00:35:47,170 --> 00:35:52,256
+/ app server. Cache lookup → DB only on miss. Every part of
+
+351
+00:35:52,256 --> 00:35:57,341
+this course lives on this path. Interviewers love candidates who can narrate a
+
+352
+00:35:57,341 --> 00:35:59,297
+request across ALL of it.
+
+353
+00:36:00,900 --> 00:36:08,405
+Part 06: Interview Playbook: Case Studies & OOD. 8 system design case studies.
+
+354
+00:36:08,405 --> 00:36:15,910
+Pastebin & Twitter, deep dives. Web crawler, Mint, social graph. Query cache, sales
+
+355
+00:36:15,910 --> 00:36:23,416
+rank, AWS scaling. Object-oriented design questions. The 24-question practice bank. Real-world architectures &
+
+356
+00:36:23,416 --> 00:36:26,302
+blogs. Your 4-week study plan.
+
+357
+00:36:27,900 --> 00:36:33,531
+Design Pastebin.com (or Bit.ly). Use cases: paste text → get random link ·
+
+358
+00:36:33,531 --> 00:36:39,163
+open link → view contents. Core: generate & store a hash of the
+
+359
+00:36:39,163 --> 00:36:44,794
+full URL — MD5 + Base62. Lookup path: hash → database fetch →
+
+360
+00:36:44,794 --> 00:36:50,426
+return original. Scale: cache hot pastes, expire async via queue, shard by key.
+
+361
+00:36:50,426 --> 00:36:56,057
+Talk track extras: caching · async workers · communications · security · latency
+
+362
+00:36:56,057 --> 00:36:56,490
+numbers.
+
+363
+00:36:58,100 --> 00:37:04,693
+Pastebin high-level design. Client. Load balancer. Web servers. Hash service MD5 → Base62.
+
+364
+00:37:04,693 --> 00:37:11,287
+Cache hot pastes. SQL / NoSQL store + index. Queue → workers analytics,
+
+365
+00:37:11,287 --> 00:37:17,880
+expiry. Follow the 4 steps out loud: requirements → sketch → hash/schema deep
+
+366
+00:37:17,880 --> 00:37:20,416
+dive → bottlenecks & sharding.
+
+367
+00:37:22,000 --> 00:37:27,789
+Design the Twitter timeline and search. User posts tweet. Fanout service push to
+
+368
+00:37:27,789 --> 00:37:33,578
+followers. Timeline service home / user timeline. Timeline cache (Redis). Search index keywords
+
+369
+00:37:33,578 --> 00:37:39,367
+→ tweets. Search queries. Fanout on write for timelines, cache the hot head
+
+370
+00:37:39,367 --> 00:37:44,265
+of the list, index separately for search — discuss read:write ratio.
+
+371
+00:37:45,867 --> 00:37:51,386
+Design a web crawler. Crawl from a list of URLs: fetch → parse
+
+372
+00:37:51,386 --> 00:37:56,906
+→ extract links → enqueue. Handling duplicates: hash table of seen URLs. Determining
+
+373
+00:37:56,906 --> 00:38:02,426
+when to update: priority by page rank / TTL per site. Search use
+
+374
+00:38:02,426 --> 00:38:07,945
+case: input term → list of pages with titles and snippets. Scale: frontier
+
+375
+00:38:07,945 --> 00:38:10,493
+queue, distributed fetchers, storage by domain
+
+376
+00:38:12,100 --> 00:38:19,409
+Design Mint.com. Connect a financial account → aggregate transactions. Service extracts transactions, then
+
+377
+00:38:19,409 --> 00:38:26,719
+recommends a budget. Three use-case flows map directly onto 3 microservices. Scale: caching
+
+378
+00:38:26,719 --> 00:38:31,779
+hot accounts, latency numbers for bank APIs, eventual consistency.
+
+379
+00:38:33,367 --> 00:38:39,160
+Design the data structures for a social network. Core use case: search for
+
+380
+00:38:39,160 --> 00:38:44,954
+a person → shortest path between users. Store: adjacency lists in SQL (friends
+
+381
+00:38:44,954 --> 00:38:50,748
+table) or a graph DB. SQL scaling patterns: index user_id, cache hot profiles,
+
+382
+00:38:50,748 --> 00:38:56,542
+shard by user. Trade-offs: SQL + app-side BFS vs Neo4j traversals — justify
+
+383
+00:38:56,542 --> 00:38:56,987
+either.
+
+384
+00:38:58,600 --> 00:39:04,815
+Design a key-value cache for recent queries. Cache hit → return immediately; miss
+
+385
+00:39:04,815 --> 00:39:11,030
+→ run query, store result. Memory-bound: LRU eviction, bounded entry size, TTL. Expanding
+
+386
+00:39:11,030 --> 00:39:17,244
+to many machines: consistent hashing, replication per node. Track: hit rate, eviction rate
+
+387
+00:39:17,244 --> 00:39:20,113
+— tune cache size vs cost.
+
+388
+00:39:21,700 --> 00:39:27,941
+Design Amazon's sales rank by category. Batch: compute the past week’s most popular
+
+389
+00:39:27,941 --> 00:39:34,181
+products per category. Scheduled workers → denormalized ranking table per category. Serve reads
+
+390
+00:39:34,181 --> 00:39:40,422
+from the precomputed table — cache aggressively. Scale: partition order stream, incremental updates,
+
+391
+00:39:40,422 --> 00:39:41,862
+expire old weeks.
+
+392
+00:39:43,467 --> 00:39:49,767
+Part 06B: Interview Playbook: Case Studies & OOD — continued. Scale to millions
+
+393
+00:39:49,767 --> 00:39:56,067
+of users on AWS. OOD questions — with full solutions in the repo.
+
+394
+00:39:56,067 --> 00:40:02,367
+LRU cache: hash map + doubly linked list. Additional system design interview questions.
+
+395
+00:40:02,367 --> 00:40:06,728
+Real-world architectures to study. Company architectures & engineering blogs.
+
+396
+00:40:08,333 --> 00:40:14,979
+Scale to millions of users on AWS. The steps are. Users+ LB +
+
+397
+00:40:14,979 --> 00:40:21,624
+web/app tiers. Users++ RDS primary + replicas. Users+++ ElastiCache layer. Users++++ S3 +
+
+398
+00:40:21,624 --> 00:40:28,269
+CloudFront CDN. Users+++++ SQS workers + sharding. Each step answers a bottleneck: more
+
+399
+00:40:28,269 --> 00:40:34,914
+app servers → read replicas → cache → static offload → decouple with
+
+400
+00:40:34,914 --> 00:40:35,425
+queues.
+
+401
+00:40:37,033 --> 00:40:41,582
+OOD questions — with full solutions in the repo. Design a hash map
+
+402
+00:40:41,582 --> 00:40:46,131
+· Design an LRU cache. Design a call center · Design a deck
+
+403
+00:40:46,131 --> 00:40:50,679
+of cards. Design a parking lot · Design a chat server. Follow the
+
+404
+00:40:50,679 --> 00:40:54,178
+same structure: requirements → core objects → behavior → trade-offs.
+
+405
+00:40:58,033 --> 00:41:03,966
+LRU cache: hash map + doubly linked list. Hash map key → node.
+
+406
+00:41:03,966 --> 00:41:09,898
+HEAD. recent. older. TAIL. Get/promote to head in O(1); evict from tail in
+
+407
+00:41:09,898 --> 00:41:14,005
+O(1). The interview classic that combines BOTH data structures.
+
+408
+00:41:19,033 --> 00:41:26,519
+Additional system design interview questions. Full table with 24+ questions lives in the
+
+409
+00:41:26,519 --> 00:41:34,005
+primer README — solve them in order of your target company’s domain. File
+
+410
+00:41:34,005 --> 00:41:41,491
+sync service like Dropbox, youtube.com — Dropbox scaling talk. Search engine like Google,
+
+411
+00:41:41,491 --> 00:41:48,977
+queue.acm.org · Stanford InfoLab. Google Docs, mobwrite · neil.fraser.name sync. Key-value store like
+
+412
+00:41:48,977 --> 00:41:56,462
+Redis, Dynamo paper (Amazon). WhatsApp-style chat app, highscalability.com. Instagram-style photo sharing, highscalability.com. API
+
+413
+00:41:56,462 --> 00:42:03,948
+rate limiter, stripe.com/blog/rate-limiters. Stock exchange (NASDAQ / Binance), Jane Street · limit-order-engine posts.
+
+414
+00:42:05,533 --> 00:42:11,953
+Real-world architectures to study. Don’t chase details: identify shared principles, what problem each
+
+415
+00:42:11,953 --> 00:42:18,372
+component solves, where it works and where it fails. Data processing, MapReduce ·
+
+416
+00:42:18,372 --> 00:42:24,792
+Spark · Storm, Distributed batch & streaming. Data store, Bigtable · HBase ·
+
+417
+00:42:24,792 --> 00:42:31,212
+Cassandra, Column-oriented at scale. Data store, DynamoDB · MongoDB · Spanner, Document &
+
+418
+00:42:31,212 --> 00:42:37,631
+globally-distributed. File system, GFS · HDFS, Commodity-disk storage. Misc, Kafka · Zookeeper ·
+
+419
+00:42:37,631 --> 00:42:40,594
+Chubby · Dapper, Queues, coordination, tracing.
+
+420
+00:42:42,200 --> 00:42:47,764
+Company architectures & engineering blogs. Architectures: Twitter · Uber · WhatsApp · YouTube
+
+421
+00:42:47,764 --> 00:42:53,328
+· Netflix · Facebook · Google. Blogs: Netflix Tech Blog · Uber Engineering
+
+422
+00:42:53,328 --> 00:42:58,891
+· Stripe · High Scalability. Study articles for SHARED principles and patterns —
+
+423
+00:42:58,891 --> 00:43:02,315
+not nitty-gritty details. Lessons learned > component checklists.
+
+424
+00:43:03,900 --> 00:43:11,324
+Your 4-week interview sprint. Week 1: Parts 01–02: method, trade-offs, infrastructure. Flashcard the
+
+425
+00:43:11,324 --> 00:43:18,747
+latency numbers. Week 2: Parts 03–05: databases, caching, async, networking. Sketch one architecture
+
+426
+00:43:18,747 --> 00:43:26,171
+daily. Week 3: Part 06: solve 8 case studies on paper, timed, out
+
+427
+00:43:26,171 --> 00:43:33,594
+loud (45 min each). Week 4: Question bank + company blogs. Mock interviews.
+
+428
+00:43:33,594 --> 00:43:36,449
+Review only your weak spots.
+
+429
+00:43:38,033 --> 00:43:44,470
+The five moves of every strong answer. 1: Clarify use cases, constraints, assumptions.
+
+430
+00:43:44,470 --> 00:43:50,906
+2: Sketch the high-level design, justify it. 3: Deep-dive core components. 4: Scale:
+
+431
+00:43:50,906 --> 00:43:57,342
+LB, caches, sharding — with trade-offs. Then back it up with numbers: latency
+
+432
+00:43:57,342 --> 00:44:01,303
+table, powers of two, and your 9s budget.
+
+433
+00:44:02,900 --> 00:44:09,692
+Learn from the open source community — then go design something great. github.com/johnlikescarrot/system-design-primer
+
+434
+00:44:09,692 --> 00:44:12,304
+· Everything is a trade-off.
+
+435
+00:44:13,900 --> 00:44:21,091
+Part thirteen: production depth. We drill estimation arithmetic, tail latency mathematics, overload protection,
+
+436
+00:44:21,091 --> 00:44:28,283
+and then security, privacy, and abuse resistance as first-class design axes, not afterthoughts.
+
+437
+00:44:29,867 --> 00:44:35,127
+Little's law: concurrency equals throughput times latency. A thousand requests per second at
+
+438
+00:44:35,127 --> 00:44:40,387
+two hundred milliseconds means two hundred requests in flight, so size your connection
+
+439
+00:44:40,387 --> 00:44:45,647
+pools from that arithmetic, and always state whether you sized for average or
+
+440
+00:44:45,647 --> 00:44:46,051
+peak.
+
+441
+00:44:47,667 --> 00:44:52,384
+Split a three hundred millisecond budget across layers before you design: ninety for
+
+442
+00:44:52,384 --> 00:44:57,101
+the client and network, one twenty for edge and API, ninety for data.
+
+443
+00:44:57,101 --> 00:44:59,641
+A budget with owners beats a hope.
+
+444
+00:45:01,233 --> 00:45:06,439
+Fan-out multiplies tails. With a hundred parallel calls and one percent slow, there
+
+445
+00:45:06,439 --> 00:45:11,645
+is a sixty-three percent chance at least one is slow, so your users
+
+446
+00:45:11,645 --> 00:45:16,051
+live at the tail. Defend with deadlines, cancellation, and hedged requests.
+
+447
+00:45:17,667 --> 00:45:23,009
+Under overload, retries amplify the failure. Bound the queues, time out fast, retry
+
+448
+00:45:23,009 --> 00:45:28,351
+with jitter and a strict attempt budget, open circuit breakers per dependency, and
+
+449
+00:45:28,351 --> 00:45:32,050
+shed low-priority work early while protecting the core path.
+
+450
+00:45:33,633 --> 00:45:38,933
+A circuit breaker cycles through three states. Closed means calls flow. Too many
+
+451
+00:45:38,933 --> 00:45:44,232
+errors opens it, and calls fail fast without touching the struggling dependency. After
+
+452
+00:45:44,232 --> 00:45:47,493
+a cooldown, a single probe call tests recovery.
+
+453
+00:45:49,100 --> 00:45:53,870
+Backpressure is a contract. Every queue needs a bound, a policy, and a
+
+454
+00:45:53,870 --> 00:45:58,639
+metric. Producers must feel pressure through rate signals and retry hints, admission control
+
+455
+00:45:58,639 --> 00:46:03,409
+at the edge beats collapse at the core, and you should autoscale on
+
+456
+00:46:03,409 --> 00:46:04,143
+queue age.
+
+457
+00:46:05,733 --> 00:46:11,576
+Authenticate once at the edge, but authorize everywhere. The gateway terminates TLS and
+
+458
+00:46:11,576 --> 00:46:17,419
+verifies tokens, while every service re-checks tenant and object-level permissions before touching data,
+
+459
+00:46:17,419 --> 00:46:21,015
+because a single missing check leaks across tenants.
+
+460
+00:46:22,600 --> 00:46:27,451
+Opaque sessions give instant revocation at the cost of a lookup per request.
+
+461
+00:46:27,451 --> 00:46:32,302
+Signed bearer tokens avoid the lookup but are hard to revoke before expiry,
+
+462
+00:46:32,302 --> 00:46:36,780
+so keep lifetimes short with a refresh flow. Choose by revocation needs.
+
+463
+00:46:38,367 --> 00:46:43,276
+Design for the hostile client. Rate-limit per user, per IP, per tenant, and
+
+464
+00:46:43,276 --> 00:46:48,185
+per endpoint. Defend credential stuffing with slow failures and anomaly signals, and give
+
+465
+00:46:48,185 --> 00:46:51,961
+every public write an abuse case with a cost cap.
+
+466
+00:46:53,567 --> 00:46:58,963
+Present threats as a table: the threat, the primary control, and what it
+
+467
+00:46:58,963 --> 00:47:04,359
+costs. Account takeover wants multi-factor and anomaly checks. Tenant leaks want authorization in
+
+468
+00:47:04,359 --> 00:47:08,509
+the data layer. Every control has a price; name it.
+
+469
+00:47:10,100 --> 00:47:15,435
+Privacy by design: collect the minimum, encrypt in transit and at rest, rotate
+
+470
+00:47:15,435 --> 00:47:20,770
+keys, and design retention and deletion as owned features. Remember that logs and
+
+471
+00:47:20,770 --> 00:47:24,874
+traces are data stores too, and must redact personal data.
+
+472
+00:47:26,467 --> 00:47:31,937
+Hope is not a capacity plan. Estimate with arithmetic, budget latency per layer,
+
+473
+00:47:31,937 --> 00:47:37,407
+shed load deliberately, and measure everything. That discipline is what scale actually means.
+
+474
+00:47:39,000 --> 00:47:46,291
+Part fourteen: evolution and correctness. Zero-downtime migrations, reliable side effects with the outbox
+
+475
+00:47:46,291 --> 00:47:51,339
+pattern, consensus and quorums, multi-region strategies, and cost engineering.
+
+476
+00:47:52,933 --> 00:47:58,853
+Zero-downtime migration follows expand, migrate, contract. Add the new schema alongside the old,
+
+477
+00:47:58,853 --> 00:48:04,773
+dual-write and backfill with checkpoints, cut reads over, and only then contract by
+
+478
+00:48:04,773 --> 00:48:09,327
+dropping the old shape. Every step before contract is reversible.
+
+479
+00:48:10,933 --> 00:48:17,011
+Treat backfills as production jobs: small batches, checkpoints, idempotent writes, throttled to a
+
+480
+00:48:17,011 --> 00:48:23,090
+latency budget. Verify with counts, checksums, and shadow reads before cutover, and write
+
+481
+00:48:23,090 --> 00:48:25,895
+the rollback trigger down in advance.
+
+482
+00:48:27,500 --> 00:48:32,776
+The outbox pattern writes the business state and the event in one database
+
+483
+00:48:32,776 --> 00:48:38,052
+transaction. A relay publishes marked rows to the queue, and consumers stay idempotent,
+
+484
+00:48:38,052 --> 00:48:42,111
+because delivery is at-least-once. This removes the dual-write window entirely.
+
+485
+00:48:43,700 --> 00:48:48,733
+Exactly-once delivery across a network is not a product feature, it is a
+
+486
+00:48:48,733 --> 00:48:53,765
+property you build. Clients retry with an idempotency key per logical operation, you
+
+487
+00:48:53,765 --> 00:48:58,798
+store the key with its result, and at-least-once delivery plus idempotent handling gives
+
+488
+00:48:58,798 --> 00:48:59,959
+you effectively once.
+
+489
+00:49:01,567 --> 00:49:07,546
+Two-phase commit gives atomicity across participants but blocks everyone while locks are held,
+
+490
+00:49:07,546 --> 00:49:13,525
+and coordinator failure blocks the world. Sagas instead run local transactions with compensating
+
+491
+00:49:13,525 --> 00:49:16,745
+actions like refunds, which fits across services.
+
+492
+00:49:18,333 --> 00:49:23,580
+In a choreographed saga, each service reacts to events and publishes the next.
+
+493
+00:49:23,580 --> 00:49:28,827
+The interview move is drawing the compensations before the happy path: if reservation
+
+494
+00:49:28,827 --> 00:49:32,863
+fails, refund the payment; if payment fails, cancel the order.
+
+495
+00:49:34,467 --> 00:49:39,459
+Quorum arithmetic: two f plus one nodes tolerate f failures. Three nodes survive
+
+496
+00:49:39,459 --> 00:49:44,450
+one loss, five survive two. And whenever reads plus writes exceed the replica
+
+497
+00:49:44,450 --> 00:49:49,058
+count, the quorums overlap at a node that remembers the latest write.
+
+498
+00:49:50,667 --> 00:49:56,482
+Consensus protocols elect a leader per term, and only majority-committed entries survive, because
+
+499
+00:49:56,482 --> 00:50:02,298
+any two majorities intersect. Wall clocks skew across machines, so ordering must follow
+
+500
+00:50:02,298 --> 00:50:05,429
+causality with logical or hybrid logical clocks.
+
+501
+00:50:07,033 --> 00:50:13,316
+Active-passive keeps one writer region and simple failover. Active-active serves local latency everywhere
+
+502
+00:50:13,316 --> 00:50:19,599
+but forces you to solve conflicts, usually by geo-partitioning ownership or merging with
+
+503
+00:50:19,599 --> 00:50:21,533
+conflict-free replicated data types.
+
+504
+00:50:23,133 --> 00:50:28,970
+Cost engineering is design. Quote unit economics, like cost per thousand requests. Tier
+
+505
+00:50:28,970 --> 00:50:34,807
+storage by lifecycle with deletion dates. Watch egress, which often dominates at scale,
+
+506
+00:50:34,807 --> 00:50:38,848
+and shift flexible work to batch and spot capacity.
+
+507
+00:50:40,433 --> 00:50:46,123
+Migrations are a product feature. Ship reversible steps, explicit compensations, and known costs,
+
+508
+00:50:46,123 --> 00:50:50,937
+and your system can evolve for years without a heroic rewrite.
+
+509
+00:50:52,533 --> 00:50:59,824
+Part fifteen: extended case studies. Chat with per-conversation sequencing, notifications with manners, media
+
+510
+00:50:59,824 --> 00:51:04,871
+upload pipelines, payment ledgers with idempotency, and search indexes.
+
+511
+00:51:06,467 --> 00:51:11,767
+Design chat around per-conversation sequence numbers from a single writer. Presence is ephemeral
+
+512
+00:51:11,767 --> 00:51:17,067
+and lossy by design. Read state is a per-user cursor. And fan-out choices
+
+513
+00:51:17,067 --> 00:51:19,921
+follow the familiar hybrid rule from timelines.
+
+514
+00:51:21,533 --> 00:51:26,629
+The chat path runs from persistent socket gateways through a per-conversation sequencer to
+
+515
+00:51:26,629 --> 00:51:31,724
+an append-only store, then fan-out and push. Persist before pushing, because the store
+
+516
+00:51:31,724 --> 00:51:34,467
+is the truth that clients resync from.
+
+517
+00:51:36,067 --> 00:51:42,013
+Notifications need manners. Each channel multiplies volume and cost, so budget them. Preferences,
+
+518
+00:51:42,013 --> 00:51:47,959
+quiet hours, and digests are core logic. Throttle and coalesce bursts, and make
+
+519
+00:51:47,959 --> 00:51:51,161
+every send idempotent with a reconciled ledger.
+
+520
+00:51:52,767 --> 00:51:58,457
+Media pipelines upload heavy bytes directly to object storage with presigned URLs, so
+
+521
+00:51:58,457 --> 00:52:04,148
+your servers never carry the payload. Workers then derive renditions and thumbnails asynchronously,
+
+522
+00:52:04,148 --> 00:52:06,775
+and the CDN serves adaptive streaming.
+
+523
+00:52:08,367 --> 00:52:13,744
+Payments design starts with invariants. A double-entry ledger where every cent has a
+
+524
+00:52:13,744 --> 00:52:19,121
+debit and a credit. An idempotency key per charge. An explicit money state
+
+525
+00:52:19,121 --> 00:52:23,671
+machine. And webhooks treated as signals to reconcile, never as truth.
+
+526
+00:52:25,267 --> 00:52:30,987
+Authorize and hold first, capture on fulfilment, settle in batches, and record refunds
+
+527
+00:52:30,987 --> 00:52:36,708
+as reversal entries, never edits. Reservations reuse this shape: a time-to-live hold on
+
+528
+00:52:36,708 --> 00:52:39,788
+seats or stock that converts or expires.
+
+529
+00:52:41,400 --> 00:52:47,152
+Search is an inverted index from term to posting lists, sharded and replicated,
+
+530
+00:52:47,152 --> 00:52:52,904
+with ranking that blends explainable signals. Analyzer consistency between indexing and querying is
+
+531
+00:52:52,904 --> 00:52:56,001
+critical, and zero-result logs drive the improvements.
+
+532
+00:52:57,600 --> 00:53:03,772
+Scale the pattern, not the special case. Sequencing, fan-out, idempotency, holds, and indexes
+
+533
+00:53:03,772 --> 00:53:08,044
+recur across every extended case study in this course.
+
+534
+00:53:09,633 --> 00:53:16,879
+Part sixteen: recommendations, collaborative editing, location dispatch, ads and experimentation, and finally the
+
+535
+00:53:16,879 --> 00:53:22,452
+timed mock-interview lab with object-oriented rapid-fire and your closing checklist.
+
+536
+00:53:24,067 --> 00:53:30,361
+Recommendation systems have three stages. Generate candidates cheaply from collaborative and content signals,
+
+537
+00:53:30,361 --> 00:53:36,655
+rank dozens carefully with explainable blends, and close the feedback loop with logged
+
+538
+00:53:36,655 --> 00:53:40,529
+impressions, guarding position bias and reserving exploration slots.
+
+539
+00:53:42,133 --> 00:53:48,713
+Collaborative editing means ordering concurrent operations. Operational transformation transforms them against a server
+
+540
+00:53:48,713 --> 00:53:55,293
+sequence. Conflict-free replicated data types merge commutatively without a center. Either way, presence
+
+541
+00:53:55,293 --> 00:53:59,849
+rides a separate channel and snapshots bound the log.
+
+542
+00:54:01,433 --> 00:54:07,180
+Location systems grid the earth into cells so two-dimensional search becomes key ranges.
+
+543
+00:54:07,180 --> 00:54:12,926
+Dispatch is matching under time pressure, balancing ETA and supply. Location streams are
+
+544
+00:54:12,926 --> 00:54:17,346
+lossy by design, and cold-start markets need liquidity before algorithms.
+
+545
+00:54:18,933 --> 00:54:24,604
+Ad systems rank by bid times quality, so junk winners do not degrade
+
+546
+00:54:24,604 --> 00:54:30,275
+the user experience. Frequency capping and pacing smooth budgets. And experiments need sample-size
+
+547
+00:54:30,275 --> 00:54:34,201
+math plus predeclared guardrail metrics that veto harmful wins.
+
+548
+00:54:35,800 --> 00:54:40,855
+Run the forty-five minutes in five acts: clarify invariants, put numbers on the
+
+549
+00:54:40,855 --> 00:54:45,910
+board and sketch, deep-dive the core component, scale the measured bottleneck, and close
+
+550
+00:54:45,910 --> 00:54:50,965
+with failure modes and trade-offs. The clock is a design tool; use it
+
+551
+00:54:50,965 --> 00:54:51,743
+out loud.
+
+552
+00:54:53,333 --> 00:54:59,069
+Decode the follow-ups. What fails first probes measurement versus guessing. A celebrity breaking
+
+553
+00:54:59,069 --> 00:55:04,804
+the system probes hot partitions and fan-out. How consistent probes whether you can
+
+554
+00:55:04,804 --> 00:55:08,774
+walk the spectrum per data type. Cost probes seniority.
+
+555
+00:55:10,367 --> 00:55:14,973
+For the LRU cache, state the invariant first: a hash map gives O
+
+556
+00:55:14,973 --> 00:55:19,579
+one lookups, and a doubly linked list maintains recency order. Gets and puts
+
+557
+00:55:19,579 --> 00:55:23,122
+move the node to the head; eviction removes the tail.
+
+558
+00:55:24,733 --> 00:55:31,221
+In object-oriented design, model behavior first and data second. Enumerate parking spot states,
+
+559
+00:55:31,221 --> 00:55:37,709
+chain call-center escalation by rank, compose decks from cards, and specify hash-map resizing
+
+560
+00:55:37,709 --> 00:55:40,704
+and collision policy as observable behavior.
+
+561
+00:55:42,300 --> 00:55:47,644
+Pick your runway. Two weeks is a breadth sprint with one mock. Four
+
+562
+00:55:47,644 --> 00:55:52,989
+weeks adds daily timed deep-dives. Eight weeks specializes into production depth and weekly
+
+563
+00:55:52,989 --> 00:55:57,511
+mocks. Either way, rehearse estimation and failure drills daily, out loud.
+
+564
+00:55:59,100 --> 00:56:04,187
+Close every interview the same way: restate the invariants and their mechanisms, quote
+
+565
+00:56:04,187 --> 00:56:09,275
+the numbers that shaped the design, name the top failure mode and first
+
+566
+00:56:09,275 --> 00:56:12,797
+response, and end with the trade-off you consciously accepted.
+
+567
+00:56:14,400 --> 00:56:19,298
+Design is a conversation with constraints. Lead it, quantify it, and close it.
+
+568
+00:56:19,298 --> 00:56:24,197
+You now have the complete method, the numbers, the patterns, and the rehearsal
+
+569
+00:56:24,197 --> 00:56:27,588
+plan. Go build, and good luck in the room.

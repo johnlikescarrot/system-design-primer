@@ -5,6 +5,7 @@
   "filename": "part-16-interview-lab.mp4",
   "label": "PART 16 · EXTENDED CASES II & THE INTERVIEW LAB",
   "crf": 18,
+  "motionBoost": 1.4,
   "fps": 30,
   "width": 1920,
   "height": 1080,
@@ -14,7 +15,7 @@
   "totalDuration": 199.56666666666666,
   "narrationWords": 414,
   "file": "/home/user/system-design-primer/definitive-masterclass-v2/out/part-16-interview-lab.mp4",
-  "bytes": 72060173,
+  "bytes": 76433784,
   "scenes": [
     {
       "index": 0,
