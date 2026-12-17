@@ -2,7 +2,7 @@
 
 ## Style
 
-A restrained technical classroom: dark navy canvas, high-contrast off-white typography, amber teaching highlights and cool blue system boundaries. Diagrams prioritize readable relationships over decorative animation. No stock imagery or flashy transitions. A quiet, original four-tone synthesized ambient bed runs continuously beneath the narration; it is generated locally by FFmpeg and fades gently at course boundaries.
+A restrained technical classroom: dark navy canvas, high-contrast off-white typography, amber teaching highlights and cool blue system boundaries. Diagrams prioritize readable relationships over decorative animation. No stock imagery or flashy transitions. A quiet original ambient score and a fine animated network motif add energy without competing with the lesson.
 
 ## Palette
 
@@ -19,9 +19,15 @@ A restrained technical classroom: dark navy canvas, high-contrast off-white typo
 
 ## Motion and pacing
 
-Five-frame-per-second slide-led master, with staged states per lesson: initial focus, expanded reasoning/architecture, and recap. The offline render adds a gentle, continuously changing 3.5% Ken Burns drift (at five frames per second) over every scene, plus fades at lesson starts; no rapid flashing. Narration is mixed with a restrained four-tone ambient soundtrack generated locally, which is continuous within and across the lesson clips. The editable HyperFrames source adds short opacity entrances. This is intentionally not a claim of pixel-identical native OpenDesign capture.
+The authored scenes retain three staged states per lesson: initial focus, expanded reasoning/architecture, and recap. The motion-and-music mastering pass converts the slide-led 5 fps source to a 24 fps H.264 master and adds a seamless 12-second edge animation: traveling signal packets, subtly lit corner routes, and a slow border scan. Motion stays in the 18-pixel frame margin, with no rapid flashing or moving content over text. Narration remains foreground; a procedural, original ambient score is synthesized locally by TypeScript and mixed continuously beneath it, with a short fade at the program boundaries. This offline FFmpeg pass is intentionally not represented as a native OpenDesign daemon capture.
 
 Narration has a 0.4s lead-in and at least 1.2s review space. Scene lengths follow the generated audio, not an arbitrary fixed slide timer. Captions are optional soft subtitles plus SRT/VTT companions. They are approximately word-timed, not speech-aligned.
+
+## Audio and access
+
+- The voice remains synthetic English; the music is a locally generated, instrumental ambient bed, not a studio score.
+- English subtitle/caption timing is still approximate and word-proportional, not forced-aligned.
+- The looped animation is subtle by design; it does not replace scene-specific movement or explain every architecture flow.
 
 ## Avoid
 

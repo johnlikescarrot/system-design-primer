@@ -1,18 +1,22 @@
 {
-  "fullDecode": "passed",
+  "fullDecode": "passed after motion-and-music remaster",
   "chapterCount": 23,
   "sceneCount": 76,
   "durationSeconds": 4532.200000000002,
-  "decimalMB": 43.936495,
-  "MiB": 41.90110683441162,
+  "decimalMB": 98.035397,
+  "MiB": 93.49384021759033,
   "captionCues": 714,
   "hyperframesLintErrors": 0,
   "hyperframesLintWarnings": 2,
-  "sha256": "7ecaa3af1224fd8edc79fa3a5de78ab9c5244d1f436431c20dfd24a7b593119c",
+  "sha256": "4413d76af674d1fad5a592f9a3fa7be1b001c87fb7a80e1e222cc27a139fb600",
   "limitations": [
     "Offline synthetic narration; not human auditioned",
     "Captions proportionally timed, not forced aligned",
     "OpenDesign-compatible format linted; native daemon render not executed",
     "Not a guarantee of all-interview or all-system coverage"
-  ]
+  ],
+  "resolution": "1280x720",
+  "fps": 24,
+  "soundtrack": "Original procedural ambient composition; continuously mixed under narration for full duration",
+  "motion": "Seamless 12-second animated network-edge motif; 24 fps output"
 }
