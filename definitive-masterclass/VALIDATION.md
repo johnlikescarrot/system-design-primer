@@ -86,8 +86,8 @@ qualified as *effect*, not delivery.
 The per-second series is shipped as `out/motion.json` so the claim can be re-checked
 without trusting this document.
 
-Result on the shipped master (1,531,180,652 bytes, SHA-256
-`701194732ba24e252d35cc46e252fb47a65a86c5e97bc81e93eef199531af9ed`):
+Result on the shipped master (1,471,034,027 bytes, SHA-256
+`a7a01bb1cb9d052f4e6d853d1ee63a9dbe8c9f9e7be5bf3fc870e1d2ceb2d8f5`, rendered in CI):
 
 ```
 PASS  h264 video stream · 1920x1080 · 30 fps
@@ -97,15 +97,16 @@ PASS  duration within 1 s of the authored timeline
 PASS  score audible in every second · motion reported for every second
 PASS  no second without motion
 
-VERIFIED · 3934.0 s · 1531.18 MB · 3.11 Mbit/s
+VERIFIED · 3934.0 s · 1471.03 MB · 2.99 Mbit/s
 ```
 
 Lowest per-second motion energy across the film is 0.065 against a 0.02 threshold, and
 the quietest second still carries the score above the 0.002 RMS floor.
 
-The release asset itself is uploaded with `scripts/publish.sh`. Uploads go to
-`uploads.github.com`, which a restricted sandbox cannot reach (every request fails with
-`EOF`); run the script from a normal network to replace the asset at the release URL.
+The release asset is published by `.github/workflows/render-definitive-masterclass.yml`,
+which renders, verifies and only then uploads. That exists because the authoring sandbox
+cannot reach `uploads.github.com` (every request fails at the TLS handshake); from a
+normal network `scripts/publish.sh` does the same thing with an already-rendered file.
 
 ## 5. Relationship to the other video editions
 

@@ -33,17 +33,21 @@ last.
 | | |
 |---|---|
 | File | `system-design-masterclass.mp4` |
-| Size | **1,531,180,652 bytes (1.53 GB)** — 3.11 Mbit/s average, 6× the edition it replaces |
-| SHA-256 | `701194732ba24e252d35cc46e252fb47a65a86c5e97bc81e93eef199531af9ed` |
+| Size | **1,471,034,027 bytes (1.47 GB)** — 2.99 Mbit/s average, 6× the 243 MB edition it replaced |
+| SHA-256 | `a7a01bb1cb9d052f4e6d853d1ee63a9dbe8c9f9e7be5bf3fc870e1d2ceb2d8f5` |
 | Runtime | 65:34 (3934 s), 1920×1080, 30 fps, H.264 High, yuv420p |
 | Audio | AAC stereo 48 kHz, −16 LUFS, true peak below −1 dBTP |
 | Tracks | English `mov_text` subtitles, 15 chapter markers |
 | Motion | 3,934 / 3,934 seconds animated, lowest second at 0.065 energy (threshold 0.02) |
 | Score | Audible in 3,934 / 3,934 seconds |
-| Render | 130.2 min picture at 15.1 fps (`--preset=faster --crf=17`), 2 vCPU, then mux |
+| Render | 130.2 min picture at 15.1 fps (`--preset=faster --crf=17`) on 2 vCPU, then mux |
 
-`npm run verify` on this exact file prints `VERIFIED` and writes
-[`out/verification.json`](out/verification.json) with every check listed below.
+`npm run verify` on this file prints `VERIFIED` and writes `out/verification.json` with
+every check listed below. The published asset was rendered by
+[`render-definitive-masterclass.yml`](../.github/workflows/render-definitive-masterclass.yml)
+(run 50126178598) with the same engine and settings, which is why its byte count differs
+slightly from the local build in [`deliverables/`](deliverables): x264 is not
+bit-identical across CPUs. Both builds verify; the SHA-256 above is the published one.
 
 > **Publishing note.** The public URL above is served by release
 > `system-design-masterclass-v1-8bc64717`. Uploading requires
