@@ -26,12 +26,6 @@ The full OpenDesign desktop/agent workspace is not required to reproduce the cou
 
 All **139 original tracked files** are inventoried, hashed, and content-reviewed. The completed semantic-review ledger is separate from the hash inventory in `content/source-review.json`; hashes alone are not evidence of reading. The review includes all three translated README editions and eight translated cases, all Python and notebook differences, all **56 Anki fronts and backs**, all **59 source images**, all **17 Graffle label sets**, and supporting metadata. [Reading notes and concrete corrections](docs/SOURCE-REVIEW-NOTES.md) document snapshot drift, unit errors, and incomplete skeletons. This is not independent native-speaker translation certification. Linked external articles and videos are references, **not** represented as having been read or watched in full. Historic numbers are assumptions, not current vendor benchmarks.
 
-## Current remaster source status
-
-The next TypeScript/OpenDesign remaster now has a deterministic, original 96-second ambient score loop (loop-safe PCM, continuously repeated and sidechain-ducked below narration), a 4-second restrained visual breathe, and a deterministic capture at least every 0.5 seconds so diagram focus and the lesson-progress glow do not freeze during long explanations. H.264 remains CRF 18 / 1080p; AAC is raised to 128 kbit/s to carry the music without needlessly inflating the video stream.
-
-**The release asset and measured reports linked above are still the previous verified edition, without music.** This source change does not silently replace that binary: a complete rerender, listening/playback review, full-decode verification, checksum update, browser checks, and checksum-gated release publication must all pass before the release URL is updated. The renderer is intentionally designed to fail closed rather than claim a soundtrack or motion cadence that was not actually rendered.
-
 ## Licensing
 
 Primer-derived educational content: Donne Martin and contributors, **CC BY 4.0**, with adaptations/corrections. OpenDesign-derived code: **Apache-2.0**. Original production code: MIT. See `docs/ATTRIBUTION.md` for details and dependency/model licenses.
@@ -63,6 +57,13 @@ Large generated media and model weights are excluded from Git. The final MP4 is 
 
 A release maintainer with an authenticated `gh` CLI can run `npm run release:stage` **after both media and browser verification pass**. The TypeScript stager uploads checksummed binary parts through the Git Data API without putting them in a commit or branch; it writes `output/publish-request.json`. Pushing that request on the current branch starts `.github/workflows/publish-system-design-course.yml`. Its GitHub-hosted runner reconstructs the exact MP4, checks every part and the full SHA-256 against the final reports, and uploads the release assets through GitHub's separate upload service. The binary's durable home is the published release, not temporary unreferenced staging objects. After success, set the request state to `published` so subsequent merges do not re-upload it. No token is embedded in the request or sent to the course viewer.
 
+## Experimental continuous-motion and soundtrack render
+
+The linked release asset and its measured reports remain the previous verified edition, without a continuous music bed. For a new render, use
+`npm run render -- --continuous-motion --soundtrack` after building and generating narration. The normal capture schedule now samples every 0.5 seconds plus scene and narration beats; `--continuous-motion` raises capture to all 24 fps frames. The OpenDesign compositions include an original loop-safe 96-second ambient pad, while the final MP4 mux repeats the same generated score and sidechain-ducks it beneath narration. AAC is 128 kbit/s for this soundtracked edition. This is a restrained procedural score, not a professionally performed composition.
+
+The full-rate 2½-hour render entails over 220,000 browser screenshots, substantial runtime, and temporary disk use. This source update has not rebuilt or subjectively reviewed the full release asset. The validator now requires score signal in speech-free opening and closing windows and enforces the motion-capture cadence, in addition to the existing full decode, browser and checksum gates. Run all checks, listen to the complete render, and regenerate its release reports and companions before publishing. Bigger files alone are not higher quality.
+
 ## Final validation
 
 - All 139 pinned source blobs verified; semantic review complete, zero pending files.
@@ -76,3 +77,58 @@ A release maintainer with an authenticated `gh` CLI can run `npm run release:sta
 The audio probe is an automated signal check, **not a claim of full subjective listening**. Captions use measured sentence timings with proportional phrase splits, not word-level forced alignment. Simplified diagrams and synthetic Kokoro narration are intentional. OpenDesign's standalone scaffold/runtime integration is pinned and attributed under `vendor/open-design/`.
 
 This course is namespaced separately to preserve the other tutorial implementations already merged into the repository.
+
+### Experimental post-production treatment (not the published film)
+
+`npm run enhance -- INPUT.mp4 NEW-OUTPUT.mp4` is a separate TypeScript/FFmpeg
+experiment for an **already rendered** film such as the OpenDesign-based master.
+It transcodes to 24 fps H.264 CRF 18, retains chapters, global metadata and
+compatible embedded subtitles, mixes a quiet original four-oscillator ambient
+bed under the first audio stream, and moves a small turquoise beacon along the
+bottom edge. It refuses to overwrite an existing file. Supply a recent FFmpeg
+(e.g. imageio-ffmpeg 0.8.2) via `FFMPEG_PATH` and a compatible FFprobe via
+`FFPROBE_PATH`; the bundled older FFmpeg may not support the required filters.
+Use a fresh output path on a filesystem with sufficient free space.
+
+This is **not** a full animation redesign: the beacon does not animate the
+underlying diagrams, the simple synthesized tone is not a professionally mixed
+score, and no new educational content is added. Re-encoding cannot recover
+quality already lost in the source, and a larger file is not inherently better.
+The three-second synthetic smoke test checks changing frames, non-silent audio,
+stream presence, and overwrite protection; it does not establish uninterrupted
+motion or music across the full course, subtitle/chapter fidelity, perceptual
+quality, loudness, or speech intelligibility. These require full-file decode,
+measurement and human review. The unchanged release and its historical reports
+still describe the original film; do not publish an experimental output in their
+place without re-verifying and updating all dependent release artifacts.
+### Motion edition of the release master
+
+The finishing pass uses the pinned Open Design HyperFrames master as its input. It preserves all 33 chapters, 203 lessons, narration and embedded captions on the original timebase, rather than regenerating speech. The TypeScript pass adds a color-coded transport rail: mint marks progress within each chapter; blue packets keep moving during explanatory holds. The original ambient score interleaves four overlapping harmonies in a seam-safe stereo loop, mixed quietly beneath the voice. The 1080p/24 fps encode uses quality-based H.264 with a bitrate ceiling rather than padding the file to reach a size target.
+
+With FFmpeg (including libass), FFprobe, DejaVu Sans and the root npm dependencies installed:
+
+```sh
+mkdir -p /tmp/master /tmp/motion-edition
+gh release download system-design-masterclass-v1-8bc64717 -p system-design-masterclass.mp4 -D /tmp/master
+npx tsx system-design-course/src/motion-edition.ts /tmp/master/system-design-masterclass.mp4 /tmp/motion-edition
+```
+
+`--preview` renders the first 12 seconds of any local input that has a narration track; it skips the release input checksum and chapter/subtitle parity checks. The full release job checks the input hash, streams, duration, chapter count, file size, full decode and remote asset digest before promoting the candidate. It retains the original MP4 under a separate name. This is a motion and sound finishing pass, not a replacement curriculum or a new set of diagrams.
+## Repository video inventory
+
+Run `npm run inventory:tracked-videos` from this directory to regenerate
+[`output/video-inventory.json`](output/video-inventory.json). It probes and
+hashes each tracked MP4 in the checkout, ordered by file size. This is a
+technical inventory, **not** a content review: it cannot establish what a
+video teaches, whether motion occurs every second, or whether music plays
+throughout. GitHub release assets are not in the tracked-file inventory; the
+published masterclass linked above is a distinct 243,451,055-byte asset.
+
+The released masterclass currently uses sparse variable-frame-rate holds and
+narration without a continuous music bed. This inventory does not redesign or
+replace it. A new release would require an actual content review, new motion
+and appropriately licensed music, a full render, and fresh checks of audio,
+visuals, captions, chapters, checksums and browser playback. Increasing file
+size alone does not improve visual or audio quality.
+
+The optional `--soundtrack` flag on the source renderer uses a continuous synthesized bed. A short mixer test covers silent narration; full-length subjective and technical verification remains necessary for any new release.

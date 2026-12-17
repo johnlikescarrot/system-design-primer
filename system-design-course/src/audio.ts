@@ -1,8 +1,8 @@
 import { readFile,open,mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 export const SAMPLE_RATE=24000;
-/** Final mux filter; input 1 is narration and input 2 is the looping score. */
-export const MUSIC_MIX_FILTER="[2:a]aformat=sample_fmts=fltp:sample_rates=24000:channel_layouts=mono,volume=1.0[bed];[1:a]aformat=sample_fmts=fltp:sample_rates=24000:channel_layouts=mono,asplit=2[sidechain][voice];[bed][sidechain]sidechaincompress=threshold=0.04:ratio=4:attack=100:release=900:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:dropout_transition=0:weights='1 1',loudnorm=I=-16:TP=-3.5:LRA=11[aout]";
+/** Final mux filter; input 1 is narration and input 4 is the looping score. */
+export const MUSIC_MIX_FILTER="[4:a]aformat=sample_fmts=fltp:sample_rates=24000:channel_layouts=mono,volume=1.0[bed];[1:a]aformat=sample_fmts=fltp:sample_rates=24000:channel_layouts=mono,asplit=2[sidechain][voice];[bed][sidechain]sidechaincompress=threshold=0.04:ratio=4:attack=100:release=900:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:dropout_transition=0:weights='1 1',loudnorm=I=-16:TP=-3.5:LRA=11[aout]";
 export async function readPcm(path:string):Promise<Buffer> {
  const b=await readFile(path);if(b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WAVE')throw new Error(`not WAV: ${path}`);
  let pcm:Buffer|undefined,valid=false;
