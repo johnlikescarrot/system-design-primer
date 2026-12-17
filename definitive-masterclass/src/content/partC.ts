@@ -724,7 +724,7 @@ export const PART_C: Scene[] = [
       ],
       note: 'Acknowledge after durable append, not after fan-out. Delivery is at-least-once with client-side dedupe by message id.',
     },
-    source: 'solutions/system_design/online_chat/README.md',
+    source: 'solutions/object_oriented_design/online_chat',
   },
   {
     id: 'j12-notify',
@@ -1116,7 +1116,7 @@ export const PART_C: Scene[] = [
       ],
       note: 'Name design patterns only when they solve a stated problem. “Strategy for pricing” beats a list of twenty patterns.',
     },
-    source: 'solutions/object_oriented_design/README.md',
+    source: 'README.md — object-oriented design interview questions',
   },
   {
     id: 'l14-parking',
