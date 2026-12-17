@@ -5,14 +5,14 @@ import { stat, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { ROOT, FFPROBE, main, run } from './util.js';
 
-export type VideoProbe = { format?: { duration?: string }; streams?: Array<{ codec_type?: string; codec_name?: string; width?: number; height?: number; sample_rate?: string; channels?: number }> };
+export type VideoProbe = { format?: { duration?: string }; streams?: Array<{ codec_type?: string; codec_name?: string; width?: number; height?: number; avg_frame_rate?: string; sample_rate?: string; channels?: number }> };
 export function summarizeProbe(probe: VideoProbe) {
  const video=probe.streams?.find(s=>s.codec_type==='video');
  if(!video) throw new Error('MP4 has no video stream');
  const duration=Number(probe.format?.duration);
  if(!Number.isFinite(duration)||duration<=0) throw new Error('MP4 has no valid duration');
  const audio=probe.streams?.filter(s=>s.codec_type==='audio')??[];
- return {durationSeconds:duration,video:{codec:video.codec_name??null,width:video.width??null,height:video.height??null},audio:audio.map(s=>({codec:s.codec_name??null,sampleRate:s.sample_rate?Number(s.sample_rate):null,channels:s.channels??null}))};
+ return {durationSeconds:duration,video:{codec:video.codec_name??null,width:video.width??null,height:video.height??null,averageFrameRate:video.avg_frame_rate??null},audio:audio.map(s=>({codec:s.codec_name??null,sampleRate:s.sample_rate?Number(s.sample_rate):null,channels:s.channels??null}))};
 }
 async function sha256(path:string):Promise<string>{
  const hash=createHash('sha256');for await(const chunk of createReadStream(path))hash.update(chunk);return hash.digest('hex');
@@ -20,11 +20,11 @@ async function sha256(path:string):Promise<string>{
 export async function inventoryVideos(){
  const repo=resolve(ROOT,'..');
  // NUL delimiters keep spaces and newlines in tracked paths unambiguous.
- const files=(await run('git',['ls-files','-z','--','*.mp4'],{cwd:repo})).split('\0').filter(Boolean);
+ const files=(await run('git',['ls-files','-z','--','*.mp4','*.MP4'],{cwd:repo})).split('\0').filter(Boolean);
  const videos=[];
  for(const path of files){
   const absolute=resolve(repo,path);
-  const [info,digest,raw]=await Promise.all([stat(absolute),sha256(absolute),run(FFPROBE,['-v','error','-show_entries','format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels','-of','json',absolute])]);
+  const [info,digest,raw]=await Promise.all([stat(absolute),sha256(absolute),run(FFPROBE,['-v','error','-show_entries','format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels','-of','json',absolute])]);
   videos.push({path,bytes:info.size,sha256:digest,...summarizeProbe(JSON.parse(raw))});
  }
  videos.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
