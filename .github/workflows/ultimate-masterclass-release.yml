@@ -30,8 +30,10 @@ jobs:
             ultimate-masterclass/out/captions.vtt
             ultimate-masterclass/out/verification.json
             ultimate-masterclass/RELEASE-NOTES.md
-      - name: Tool versions
+      - name: Install ffmpeg
         run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
           ffmpeg -version | head -2
           ffprobe -version | head -1
       - name: Verify reels present
