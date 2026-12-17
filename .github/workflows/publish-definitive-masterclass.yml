@@ -49,11 +49,23 @@ jobs:
         run: |
           set -euo pipefail
           base="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets"
-          old=$(gh api "$base" --jq '[.[] | select(.name=="system-design-masterclass.mp4")][0].id // empty')
-          if [ -n "$old" ]; then
-            gh api --method DELETE "$base/$old"
-          fi
-          gh api --method PATCH "$base/$STAGED_ASSET_ID" -f name=system-design-masterclass.mp4 >/dev/null
+          # Retry: the asset API occasionally 5xxs right after a large upload.
+          for attempt in 1 2 3; do
+            old=$(gh api "$base" --jq '[.[] | select(.name=="system-design-masterclass.mp4")][0].id // empty' || true)
+            if [ -n "$old" ] && [ "$old" != "$STAGED_ASSET_ID" ]; then
+              gh api --method DELETE "$base/$old" || true
+            fi
+            if gh api --method PATCH "$base/$STAGED_ASSET_ID" -f name=system-design-masterclass.mp4 >/dev/null 2>&1; then
+              echo 'candidate promoted to system-design-masterclass.mp4'
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo '::error::failed to promote the staged candidate'
+              exit 1
+            fi
+            echo "promote attempt $attempt failed; retrying"
+            sleep 10
+          done
       - name: Restore the narrated edition as its own asset (best effort)
         if: env.PUBLISH_DEFINITIVE == 'true'
         run: |
