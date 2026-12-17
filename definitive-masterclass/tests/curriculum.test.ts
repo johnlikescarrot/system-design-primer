@@ -39,9 +39,9 @@ test('part ids are sequential and filenames unique', () => {
 test('every Primer topic family is covered somewhere in the full curriculum', () => {
   const all = [...PARTS, trailer].flatMap((p) => p.scenes);
   const hay = all.map((s) => JSON.stringify(s)).join('\n').toLowerCase();
-  // Trailer alone cannot cover these; the check is over whatever parts exist,
-  // and becomes strict once Parts 01-09 land. For now assert trailer-scale sanity.
-  assert.ok(hay.includes('trade-off'));
+  for (const topic of ['trade-off', 'cap theorem', 'load balanc', 'sharding', 'cache', 'pastebin', 'timeline', 'crawler', 'social graph', 'lru', 'consistent hashing']) {
+    assert.ok(hay.includes(topic), `curriculum missing topic: ${topic}`);
+  }
 });
 
 test('speechText expands acronyms for the voice', () => {

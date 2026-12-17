@@ -12,7 +12,7 @@
 | Animation in **every second** | 24 fps entrances, then frozen frames; 75–95 % of sampled seconds static in repo editions | **Constant 30 fps, deterministic continuous motion in every frame** — drifting particle field, packets flowing along every diagram edge, sweeping highlights, pulsing nodes, rotating chapter ring. Verified second-by-second: 0 static seconds allowed. |
 | **Background soundtrack, start to finish** | No music at all | **Original ambient score synthesized in TypeScript** (`src/soundtrack.ts`): chord pads + arpeggio pulse + sub bass, looped seamlessly, sidechain-ducked under narration, full level in chapter intros. Verified non-silent in every 10 s window. |
 | Highest quality / largest sensible file | 243 MB, VFR, mono 24 kHz 64 kbps narration | **1920×1080, 30 fps CFR, H.264 CRF 18 (`veryfast`, near-transparent for flat-design slides), stereo AAC 192 kbps, embedded chapters + selectable English captions, fast-start.** Motion in every frame naturally raises bitrate; no padding or fake grain is added. |
-| Comprehensive interview reference | 33 chapters / 203 lessons (textbook of record) | **9 parts**: the complete OpenDesign course (method, trade-offs, infrastructure, databases, caching/async, networking/APIs/security, 8 case studies + OOD) **plus** new parts closing the audited gaps — production depth (security/privacy, observability/SLOs, migrations, consensus/clocks/idempotency, multi-region, cost), extended case studies (chat, media, payments, search/recs, collaboration, location, ads), and a timed mock-interview lab. Ships with transcript, captions, chapter list and study guide generated from the same scene source as the picture. |
+| Comprehensive interview reference | 33 chapters / 203 lessons (textbook of record) | **16 parts**: the complete OpenDesign course (method, trade-offs, infrastructure, databases, caching/async, networking/APIs/security, 8 case studies + OOD) as Parts 01–12, **plus** Parts 13–16 closing the audited gaps — production depth (security/privacy, observability/SLOs, migrations, consensus/clocks/idempotency, multi-region, cost), extended case studies (chat, media, payments, search/recs, collaboration, location, ads), and a timed mock-interview lab. Ships with transcript, captions, chapter list and study guide generated from the same scene source as the picture. |
 
 ## Honest scope
 
@@ -39,9 +39,11 @@ definitive-masterclass/
 │   ├── scenes.ts       scene renderers wired to the motion layer
 │   ├── soundtrack.ts   original ambient score synth (WAV, seamless loop)
 │   ├── narrate.ts      eSpeak NG scene narration (cached per scene fingerprint)
-│   ├── curriculum.ts   the 9 parts
-│   ├── content/        part01..part09 scene data (on-screen text + `say`)
+│   ├── adapt-content.ts  generates Parts 01-12 from ../opendesign-video (narration + halves)
+│   ├── curriculum.ts   the 16 parts
+│   ├── content/        part01..part16 scene data (on-screen text + `say`)
 │   ├── render.ts       canvas frames + narration + ducked soundtrack -> MP4 parts
+│   ├── stage-release.ts  stage complete film as Git blobs for the publish workflow
 │   ├── guide.ts        transcript / captions / chapters / study guide from manifest
 │   └── verify.ts       probe + per-second motion check + audio continuity check
 ├── tests/              curriculum coverage, motion determinism, soundtrack checks
