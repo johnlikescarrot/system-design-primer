@@ -1,6 +1,11 @@
 # System design course deliverables and reconciliation
 
-## Verified narrated masterclass
+## Current release file — Ultimate Masterclass v2 (17 Dec 2026)
+
+- [Permanent MP4 and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717): **system-design-masterclass.mp4, 1,195,143,041 bytes (1.11 GiB), 33:13**, 1920×1080 H.264 @30fps + AAC 320k, 8 acts / 17 reels / 104 scenes. Animation verified in every second; continuous TypeScript-synthesized original score. Assembled losslessly from the in-repo reels by `.github/workflows/ultimate-masterclass-release.yml` (see `SHA256SUMS.ultimate` on the release).
+- [TypeScript + open-design source, curriculum, and verification](ultimate-masterclass/README.md).
+
+## Verified narrated masterclass (previous release file, preserved history)
 
 - [Permanent MP4 and companion files](https://github.com/johnlikescarrot/system-design-primer/releases/tag/system-design-masterclass-v1-8bc64717): **243.451055 MB**, **02:35:44.208**, 1920×1080 H.264/AAC, 33 chapters / 203 lessons. Published successfully by the checksum-gated workflow; the release asset size and SHA-256 match the verified local film.
 - [TypeScript + OpenDesign source and measured verification](system-design-course/README.md).
