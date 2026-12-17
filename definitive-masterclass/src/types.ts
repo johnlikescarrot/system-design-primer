@@ -141,3 +141,20 @@ export interface PlacedScene extends Scene {
   indexInChapter: number;
   chapterSceneCount: number;
 }
+
+/**
+ * Legacy parallel-generation model, preserved for the adapted OpenDesign-course
+ * parts (`src/content/part01.ts` … `part12.ts`, written by `src/adapt-content.ts`).
+ * Those data files belong to the earlier part-series edition whose rendered
+ * MP4s remain committed under `out/part-*.mp4`; the current film is assembled
+ * from `partA`–`partC` via `src/curriculum.ts`. Kept loose so both generations
+ * coexist without coupling the active engine to retired scene shapes.
+ */
+export interface Part {
+  id: number;
+  slug: string;
+  name: string;
+  /** Output filename (MP4) for this part. */
+  filename: string;
+  scenes: Array<Record<string, unknown>>;
+}
