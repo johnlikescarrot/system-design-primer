@@ -409,10 +409,25 @@ async function main() {
   const motionPath = resolve(OUT, 'motion.json');
 
   // Score: synthesised in parallel with the picture. It covers the full film
-  // even for limited test renders so the mux always has audio.
+  // even for limited test renders so the mux always has audio. An existing
+  // score.m4a is only reused when it actually spans this cut — a stale score
+  // from a shorter preview must never be muxed into a full-length render.
   let scorePromise: Promise<number> | null = null;
   if (args.audio) {
-    if (!existsSync(audioFile) || statSync(audioFile).size < 1024) {
+    let usable = false;
+    if (existsSync(audioFile) && statSync(audioFile).size >= 1024) {
+      try {
+        const scored = Number(
+          execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audioFile])
+            .toString()
+            .trim(),
+        );
+        usable = Number.isFinite(scored) && scored >= total;
+      } catch {
+        usable = false;
+      }
+    }
+    if (!usable) {
       console.log('synthesising score…');
       scorePromise = renderScore({
         duration: scoreSeconds,
@@ -436,13 +451,6 @@ async function main() {
   console.log(`picture encoded in ${(encodeSeconds / 60).toFixed(1)} min${scoreDuration ? `, score ${clockFmt(scoreDuration)}` : ''}`);
 
   let motion: MotionReport = report;
-  if (args.audio) {
-    console.log('analysing score coverage…');
-    const { rms, silent } = await analyseAudio(audioFile, total);
-    const audible = rms.slice(0, Math.floor(total)).filter((v) => v >= 0.002).length;
-    motion = { ...report, silentSeconds: silent.filter((s) => s < total), animatedSeconds: report.animatedSeconds, totalSeconds: report.totalSeconds };
-    console.log(`audio: ${audible}/${Math.floor(total)} seconds above the silence floor (${((audible / total) * 100).toFixed(1)}%)`);
-  }
 
   // Mux: video + score + captions + chapter metadata.
   if (args.audio) {
@@ -471,6 +479,20 @@ async function main() {
     if (existsSync(videoOnly)) unlinkSync(videoOnly);
   } else if (videoOnly !== args.out) {
     writeFileSync(args.out, readFileSync(videoOnly));
+  }
+
+  // Score coverage is asserted on the FINISHED film, never on the score file:
+  // every second of the muxed output must be above the silence floor, or the
+  // build fails loudly instead of publishing a film with silent stretches.
+  if (args.audio) {
+    console.log('analysing score coverage on the finished film…');
+    const { rms, silent } = await analyseAudio(args.out, total);
+    const audible = rms.slice(0, Math.floor(total)).filter((v) => v >= 0.002).length;
+    motion = { ...report, silentSeconds: silent.filter((s) => s < total), animatedSeconds: report.animatedSeconds, totalSeconds: report.totalSeconds };
+    console.log(`audio: ${audible}/${Math.floor(total)} seconds above the silence floor (${((audible / total) * 100).toFixed(1)}%)`);
+    if (audible < Math.floor(total)) {
+      throw new Error(`score coverage ${audible}/${Math.floor(total)} seconds — refusing to finish a film with silent gaps`);
+    }
   }
 
   const manifest = buildSidecars(scenes.filter((s) => s.start < total), total, args.fps, args.out, motion);

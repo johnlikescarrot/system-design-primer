@@ -80,8 +80,13 @@ async function main() {
   const expected = placed[placed.length - 1].end;
 
   const silent: number[] = [];
+  // How many one-second windows the decoder actually produced. A score that
+  // stops early yields a short rms array; without this the silent list would
+  // only cover the seconds that exist and a truncated track would pass.
+  let audioSecondsMeasured = 0;
   if (audio) {
     const rms = await audioRms(file);
+    audioSecondsMeasured = rms.length;
     rms.slice(0, Math.floor(duration)).forEach((v, i) => {
       if (v < 0.002) silent.push(i);
     });
@@ -102,7 +107,10 @@ async function main() {
     { check: 'embedded English subtitle track', pass: Boolean(subs) },
     { check: '15 chapter markers', pass: (info.chapters ?? []).length === 15 },
     { check: 'duration within 1 s of the authored timeline', pass: Math.abs(duration - expected) <= 1 },
-    { check: 'score audible in every second', pass: silent.length === 0 },
+    {
+      check: 'score audible in every second',
+      pass: silent.length === 0 && audioSecondsMeasured >= Math.floor(duration) - 1,
+    },
     { check: 'motion reported for every second', pass: Boolean(motion) && motion.totalSeconds >= Math.floor(duration) },
     { check: 'no second without motion', pass: Boolean(motion) && motion.animatedSeconds === motion.totalSeconds },
   ];
