@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:25.650
+A single operating system for system design: how to reason, what to
+estimate, which trade-offs to name, and how to defend them under pressure.
+
+00:00:26.400 --> 00:00:59.650
+Every strong interview is the same loop: scope the problem, estimate the
+pressure, design the path, then attack your own design before the interviewer does.
+
+00:01:00.400 --> 00:01:29.650
+Not the diagram. They score how you navigate ambiguity, how deep you go
+when probed, whether your trade-offs are explicit, and whether you are pleasant to design with.
+
+00:01:30.400 --> 00:02:01.650
+Functional scope sets the API; non-functional targets set the topology;
+constraints eliminate options; explicit non-goals keep the next forty minutes honest.
+
+00:02:02.400 --> 00:02:31.650
+Orders of magnitude, not decimals. Every design decision is about which
+rung of this ladder a request is allowed to touch inside its latency budget.
+
+00:02:32.400 --> 00:03:01.650
+Requests per second = daily actives × actions per user ÷ 86,400, times a
+peak factor. Storage = records × bytes × replication. Cache = hot set only.
+
+00:03:02.400 --> 00:03:29.650
+Each nine costs roughly an order of magnitude more engineering. Pick the
+number your product actually needs, then spend redundancy only where the math demands it.
+
+00:03:30.400 --> 00:04:01.650
+A repeatable spine frees your working memory for the hard part.
+Requirements, API, data model, high-level path, then bottleneck-by-bottleneck scaling with numbers.
+
+00:04:02.400 --> 00:04:29.650
+Weak answers name technologies. Strong answers name forces: the read/write
+ratio, the consistency requirement, the failure they are buying insurance against.
+
+00:04:30.400 --> 00:04:53.650
+Before components, learn the physics: performance versus scalability,
+latency versus throughput, availability versus consistency. Every later choice is a consequence.
+
+00:04:54.400 --> 00:05:21.650
+Performance asks how fast one request is. Scalability asks whether adding
+resources keeps that speed as load grows. A system can be fast and unscalable at once.
+
+00:05:22.400 --> 00:05:47.650
+Batching raises throughput and ruins latency. Concurrency hides latency
+until queues form. Little’s Law ties them together: concurrency equals arrival rate times time in system.
+
+00:05:48.400 --> 00:06:17.650
+When a network partition happens you must choose: refuse writes to stay
+consistent, or accept writes and reconcile later. Partitions are not optional; the choice is.
+
+00:06:18.400 --> 00:06:47.650
+Strong consistency means every read sees the latest write. Eventual means
+replicas converge. Between them sit read-your-writes, monotonic reads and causal ordering.
+
+00:06:48.400 --> 00:07:17.650
+Active-passive buys simplicity with idle capacity; active-active buys
+utilisation with conflict resolution. Replication buys read scale and survival, and costs consistency.
+
+00:07:18.400 --> 00:07:43.650
+Serial components multiply their failures, so a chain of five 99.9%
+services is only 99.5%. Redundant pairs add availability — but only if their failures are independent.
+
+00:07:44.400 --> 00:08:11.650
+Every scaling problem is a shared resource. Name it, measure its
+saturation, then shard it, cache it, replicate it, or make the work asynchronous.
+
+00:08:12.400 --> 00:08:35.650
+The first thirty milliseconds of every request are decided before your
+code runs. Own the edge and the core gets dramatically simpler.
+
+00:08:36.400 --> 00:09:05.650
+Memorise this spine. Every scaling conversation is an edit to one hop: add
+a cache here, terminate TLS there, push static bytes to the edge.
+
+00:09:06.400 --> 00:09:37.650
+L4 balances connections fast and blindly; L7 reads the request and routes
+by path, header or tenant. Algorithms matter most when request cost is uneven.
+
+00:09:38.400 --> 00:10:07.650
+A balancer is only as good as its health signal. Shallow checks lie, deep
+checks cascade. Drain connections before removal, and cap retries with jitter.
+
+00:10:08.400 --> 00:10:35.650
+Low TTLs enable fast failover and raise query load. Geo and latency
+routing send users to the nearest healthy region, but resolvers and caches ignore you more than you think.
+
+00:10:36.400 --> 00:11:05.650
+Pull CDNs fill on demand and are the default. Push CDNs pre-seed content
+for launches and large files. Immutable, content-hashed assets get near-100% hit ratios.
+
+00:11:06.400 --> 00:11:31.650
+Origin load equals requests times miss rate. Moving a 92% hit ratio to 97%
+cuts origin traffic by more than a third — usually cheaper than any database upgrade.
+
+00:11:32.400 --> 00:11:59.650
+Push session state into a shared store or a signed token so any node can
+serve any request. Then autoscaling becomes a queue-length decision, not a migration.
+
+00:12:00.400 --> 00:12:27.650
+CPU is a lagging signal: by the time it is hot, users are already waiting.
+Scale on queue depth or concurrency, keep headroom, and make startup fast.
+
+00:12:28.400 --> 00:12:53.650
+TLS termination, HTTP/2 multiplexing, compression, request buffering,
+static serving, and slow-client protection. They also hide your app servers from the internet.
+
+00:12:54.400 --> 00:13:23.650
+Serving reads from three regions is easy. Writing to three regions forces
+a choice: single-writer with async replication, or consensus with higher write latency.
+
+00:13:24.400 --> 00:13:49.650
+The database is where interviews are won. Know exactly what ACID costs,
+when a replica lies, and why your shard key is the most consequential decision you will make.
+
+00:13:50.400 --> 00:14:19.650
+Atomicity means all-or-nothing. Consistency means invariants hold.
+Isolation means concurrent transactions do not corrupt each other. Durability means the log hit disk.
+
+00:14:20.400 --> 00:14:49.650
+B-trees give ordered range scans in O(log n); hash indexes give equality
+in O(1). Composite index order matters: leftmost prefix, then range, then sort.
+
+00:14:50.400 --> 00:15:21.650
+Single-leader is simple and consistent-ish. Multi-leader accepts writes
+everywhere but must resolve conflicts. Leaderless with quorums trades latency against freshness.
+
+00:15:22.400 --> 00:15:51.650
+Read your own write, then read a stale replica: the post you just
+published vanishes. Fix with sticky routing, session tokens, or reading from the leader after writes.
+
+00:15:52.400 --> 00:16:23.650
+Range sharding keeps scans local but creates hot ranges. Hash sharding
+spreads load evenly but destroys range queries. Directory sharding is flexible and adds a lookup hop.
+
+00:16:24.400 --> 00:16:53.650
+Modulo hashing remaps almost every key when N changes. Consistent hashing
+moves only the keys between neighbouring points, and virtual nodes smooth the distribution.
+
+00:16:54.400 --> 00:17:21.650
+Users, posts and payments rarely need joins with each other. Vertical
+splits reduce blast radius and let each service pick its own store, at the cost of cross-domain consistency.
+
+00:17:22.400 --> 00:17:51.650
+Measure first. Then: is it a missing index, an N+1 query, a bad plan, lock
+contention, or simply too much data in one table? Each has a different fix.
+
+00:17:52.400 --> 00:18:25.650
+Key-value for opaque blobs, document for aggregates, wide-column for huge
+write volume with known queries, graph for traversal. Each optimises a shape of access.
+
+00:18:26.400 --> 00:18:53.650
+Start relational unless you can name the constraint it violates. Then
+choose the store whose limitations you can live with for five years, not the one that demos best.
+
+00:18:54.400 --> 00:19:23.650
+Expand, migrate, contract. Add nullable columns and dual-write before you
+backfill; never lock a hot table; and keep old and new code compatible during the roll.
+
+00:19:24.400 --> 00:19:47.650
+Caching is not a component, it is a promise about staleness. Choose the
+layer, the pattern, and the invalidation strategy before you choose the product.
+
+00:19:48.400 --> 00:20:17.650
+Browser, CDN, reverse proxy, application, database query cache, and CPU.
+Each layer has a different invalidation cost — and the cheapest hit is the one closest to the user.
+
+00:20:18.400 --> 00:20:47.650
+The application owns the cache: read miss, load from the store, populate,
+serve. Simple and resilient — if the cache dies, you merely get slower.
+
+00:20:48.400 --> 00:21:17.650
+Write-through keeps cache and store in sync at write latency. Write-behind
+batches writes and risks loss. Refresh-ahead hides refresh latency for predictably hot keys.
+
+00:21:18.400 --> 00:21:45.650
+LRU assumes recency predicts reuse. LFU assumes frequency does. TTL
+assumes freshness matters. Random is cheap and surprisingly robust under scan-heavy load.
+
+00:21:46.400 --> 00:22:13.650
+Origin load equals misses. Going from 80% to 95% cuts origin traffic by
+75%. Below roughly 70%, the cache mostly adds a network hop and an inconsistency surface.
+
+00:22:14.400 --> 00:22:45.650
+A hot key expires and 10,000 requests hit the database at once. A missing
+key is queried forever. A whole cache restarts and the origin sees the entire load.
+
+00:22:46.400 --> 00:23:15.650
+One celebrity post can exceed an entire shard. Detect per-key QPS, then
+split the key, add a local tier, or precompute the value at write time.
+
+00:23:16.400 --> 00:23:45.650
+TTL is simple and bounded-stale. Write-through is precise but couples
+write paths. Event-driven invalidation is precise and decoupled, but needs a reliable bus.
+
+00:23:46.400 --> 00:24:09.650
+Queues convert latency into throughput: acknowledge fast, process
+reliably, and design every consumer to be retried safely. This is where most production maturity lives.
+
+00:24:10.400 --> 00:24:39.650
+Producers write at peak rate; consumers drain at sustainable rate. The
+queue survives traffic spikes, but it converts overload into latency — and unbounded queues hide outages.
+
+00:24:40.400 --> 00:25:09.650
+Exactly-once delivery is impossible across a network; exactly-once effect
+is achievable with idempotency keys and deduplication. Say it that way and interviewers relax.
+
+00:25:10.400 --> 00:25:39.650
+Store the key, the request hash and the response atomically. A retry
+returns the stored response instead of charging the card twice.
+
+00:25:40.400 --> 00:26:07.650
+When consumers fall behind you can queue, drop, sample, or refuse. Each is
+a product decision. What you cannot do is pretend the queue is infinite.
+
+00:26:08.400 --> 00:26:39.650
+Writing to the database and publishing to a broker are two systems. The
+outbox pattern makes the event a row in the same transaction, then relays it — no lost events.
+
+00:26:40.400 --> 00:27:11.650
+A saga is a sequence of local transactions with compensating actions. It
+gives up isolation, so you must design for partially completed states being visible.
+
+00:27:12.400 --> 00:27:41.650
+Kafka guarantees order within a partition. Key by entity id so all events
+for one user or order land together, and you get per-entity ordering for free.
+
+00:27:42.400 --> 00:28:09.650
+Naive retries triple load exactly when a dependency is failing. Use
+exponential backoff with full jitter, cap attempts, and reserve retries for idempotent operations.
+
+00:28:10.400 --> 00:28:33.650
+Interfaces outlive implementations. Know what each transport guarantees,
+how each API style shapes coupling, and how to evolve a contract without breaking clients.
+
+00:28:34.400 --> 00:29:03.650
+TCP gives ordered, reliable, congestion-controlled bytes at the cost of
+head-of-line blocking. UDP gives datagrams: cheap, lossy, and perfect for real-time media.
+
+00:29:04.400 --> 00:29:31.650
+HTTP/1.1 pipelines poorly and needs many connections. HTTP/2 multiplexes
+streams over one connection. HTTP/3 moves to QUIC to remove TCP head-of-line blocking.
+
+00:29:32.400 --> 00:30:05.650
+REST is a stable resource contract for public consumers. gRPC is a typed,
+streaming internal contract. GraphQL lets clients choose fields at the cost of query complexity control.
+
+00:30:06.400 --> 00:30:35.650
+Polling is simple and wasteful. Long-polling holds a request open. SSE is
+one-way server push over HTTP. WebSockets are bidirectional and stateful, so they need their own scaling story.
+
+00:30:36.400 --> 00:31:05.650
+Design the resource, the identifiers, the error model and the pagination
+first. Then version by addition: new fields, new endpoints, never a breaking rename.
+
+00:31:06.400 --> 00:31:35.650
+Fixed windows allow bursts at boundaries; sliding windows smooth them;
+token buckets allow controlled bursts; leaky buckets enforce a constant drain rate.
+
+00:31:36.400 --> 00:32:03.650
+Offset pagination duplicates and skips rows under concurrent writes.
+Cursor pagination is stable. And a list endpoint that fans out one call per item is an outage in slow motion.
+
+00:32:04.400 --> 00:32:27.650
+The network is not reliable, clocks lie, and processes pause. Every
+distributed design is a strategy for making decisions safely despite all three.
+
+00:32:28.400 --> 00:32:55.650
+The network is not reliable, latency is not zero, bandwidth is not
+infinite, topology changes, and the one-way delay you measured will double under load.
+
+00:32:56.400 --> 00:33:25.650
+With N replicas, a write acknowledged by W and a read contacting R is
+fresh when W + R > N. Majority quorums (N/2 + 1) tolerate N/2 failures.
+
+00:33:26.400 --> 00:33:59.650
+Followers wait for heartbeats. A timeout triggers an election with a
+higher term. A candidate with a majority becomes leader and appends entries to a replicated log.
+
+00:34:00.400 --> 00:34:29.650
+Two nodes both believe they are primary and both accept writes. Prevent
+with quorum leases and fencing tokens; recover with last-writer-wins only if you can lose updates.
+
+00:34:30.400 --> 00:34:57.650
+Lamport clocks order events without wall time; vector clocks detect
+concurrency; hybrid logical clocks stay near wall time while preserving causality.
+
+00:34:58.400 --> 00:35:27.650
+Two-phase commit blocks while the coordinator decides. It is correct and
+slow. Sagas are available and eventually consistent, but expose intermediate states.
+
+00:35:28.400 --> 00:35:55.650
+Last-writer-wins is simple and loses data. CRDTs converge mathematically
+for counters, sets and text. Application merge keeps human intent but needs a UI for conflicts.
+
+00:35:56.400 --> 00:36:23.650
+Brokers can deduplicate inside their own transaction boundary. The moment
+your side effect leaves that boundary — an email, a charge — you need your own idempotency.
+
+00:36:24.400 --> 00:36:51.650
+Different features in one product need different guarantees. Balances and
+inventory need strong reads; a follower count can be eventual; a feed can be stale by seconds.
+
+00:36:52.400 --> 00:37:15.650
+Transactional systems answer “what is true now”. Analytics answers “what
+happened”. Search answers “what matches”. Each needs a different storage shape.
+
+00:37:16.400 --> 00:37:47.650
+Upload directly to object storage with a presigned URL, keep only metadata
+and the object key in your database, and serve reads through a CDN.
+
+00:37:48.400 --> 00:38:19.650
+Tokenize, normalise, then map each term to a posting list of document ids.
+Ranking by term frequency and rarity (BM25) is what makes results feel relevant.
+
+00:38:20.400 --> 00:38:49.650
+Transactional stores are row-oriented and serve point updates. Analytical
+stores are columnar and scan billions of rows. Keep them separate and move data by pipeline.
+
+00:38:50.400 --> 00:39:21.650
+Unbounded data needs windows and a notion of when a window is complete.
+Event time plus watermarks handles late data; state must be checkpointed for recovery.
+
+00:39:22.400 --> 00:39:51.650
+Read the database log instead of polling tables. CDC gives ordered,
+low-latency changes that feed search indexes, caches, warehouses and event consumers.
+
+00:39:52.400 --> 00:40:19.650
+Batch is cheap, reproducible and easy to backfill. Streaming is fresh but
+operationally heavier. The log is the source of truth; both are views of it.
+
+00:40:20.400 --> 00:40:45.650
+Hot data lives in memory or SSD, warm in object storage, cold in archives.
+Retention policy is an architecture decision, not a compliance afterthought.
+
+00:40:46.400 --> 00:41:09.650
+Production excellence is mostly boring discipline: define the objective,
+measure it, alert on burn rate, and rehearse failure before it rehearses you.
+
+00:41:10.400 --> 00:41:39.650
+An SLI is a measurement, an SLO is a target, an SLA is a contract with
+consequences. The error budget is the gap — spend it on velocity, not on surprise outages.
+
+00:41:40.400 --> 00:42:07.650
+Metrics say something is wrong and how big. Traces say where. Logs say
+why. Correlate them with one request id, and sample aggressively at high volume.
+
+00:42:08.400 --> 00:42:37.650
+A trace is a waterfall. Find the widest bar, then ask whether it is
+compute, a lock, a retry, or a queue. The fix is almost always at the widest bar, not the deepest.
+
+00:42:38.400 --> 00:43:07.650
+A breaker stops calling a failing dependency. Bulkheads isolate pools so
+one tenant cannot starve the rest. Timeouts bound every wait, including the ones you forgot.
+
+00:43:08.400 --> 00:43:35.650
+Size for peak, then add headroom for zone loss and deploys. Know your
+bottleneck resource, your scale-up time, and the load at which quality collapses.
+
+00:43:36.400 --> 00:44:09.650
+Backup and restore is cheap and slow. Pilot light keeps data only. Warm
+standby keeps a scaled-down stack. Active-active is expensive and forces conflict resolution.
+
+00:44:10.400 --> 00:44:35.650
+Chaos engineering validates assumptions: kill a node, add 200 ms of
+latency, expire a certificate. Start in staging with a hypothesis and a rollback.
+
+00:44:36.400 --> 00:45:03.650
+Declare, assign a commander, stop the bleeding, then investigate.
+Communicate in a fixed cadence and write the timeline as you go — memory is the first casualty.
+
+00:45:04.400 --> 00:45:27.650
+Every design gets asked “what if this is hostile?”. Assume breach, scope
+every credential, encrypt the paths, and keep tenants apart by construction.
+
+00:45:28.400 --> 00:45:57.650
+Authenticate once at the edge, then propagate a signed, short-lived token.
+Authorise at the resource, not just the route — and never trust a client-supplied tenant id.
+
+00:45:58.400 --> 00:46:29.650
+The browser never sees a client secret. The app exchanges a short-lived
+code plus a PKCE verifier for tokens, validates the signature, and keeps refresh tokens server-side.
+
+00:46:30.400 --> 00:46:57.650
+TLS in transit, AES at rest, envelope encryption with a KMS, and
+field-level encryption for the most sensitive columns. Key rotation must not require a redeploy.
+
+00:46:58.400 --> 00:47:23.650
+No secrets in repos or images. Workload identity over static keys, scoped
+IAM roles, signed artifacts, and dependency scanning in CI.
+
+00:47:24.400 --> 00:47:53.650
+Shared tables are cheap and noisy. Schema-per-tenant balances isolation
+and operations. Database-per-tenant is strongest and most expensive — and sometimes legally required.
+
+00:47:54.400 --> 00:48:21.650
+Anycast absorbs volumetric floods; WAF blocks patterns; rate limits stop
+credential stuffing; and per-tenant quotas stop one customer from spending your budget.
+
+00:48:22.400 --> 00:48:45.650
+Now the method earns its keep. Each design below is a reusable pattern:
+encode, fan out, crawl, reserve, notify, suggest.
+
+00:48:46.400 --> 00:49:19.650
+Reads outnumber writes 100:1. Map a base62-encoded id to a URL, cache the
+hot keys, and make the redirect the only latency-critical path.
+
+00:49:20.400 --> 00:49:51.650
+Base62 of an auto-increment id is collision-free and predictable. Hashing
+needs collision checks. Random keys need a uniqueness retry. Say the trade-off out loud.
+
+00:49:52.400 --> 00:50:23.650
+A Lua script makes check-and-increment atomic. Keys expire on the window
+boundary. For multi-region, allow local buckets with a global sync, or accept approximate fairness.
+
+00:50:24.400 --> 00:50:59.650
+Precompute each user’s timeline into a Redis list on write. For accounts
+with millions of followers, skip the fan-out and merge their tweets at read time.
+
+00:51:00.400 --> 00:51:33.650
+Frontier queue, DNS cache, fetch workers, dedupe by content hash, and a
+per-host politeness budget. Robots.txt and rate limits are correctness, not etiquette.
+
+00:51:34.400 --> 00:52:07.650
+Sockets live at the edge; a registry maps user to connection; messages go
+through a per-conversation log so ordering and replay are free. Presence is ephemeral state.
+
+00:52:08.400 --> 00:52:39.650
+One event becomes many deliveries. A rules service resolves channel and
+quiet hours, a queue isolates providers, and a dedupe store prevents the 3 a.m. duplicate.
+
+00:52:40.400 --> 00:53:09.650
+Prefix lookups want a trie or a precomputed top-k table per prefix, cached
+at the edge. Recompute aggregates offline; never scan a document store per keystroke.
+
+00:53:10.400 --> 00:53:33.650
+Payments, video, sync, bookings and geo. These designs are defined by
+their invariants: never double-charge, never lose a file, never double-book a seat.
+
+00:53:34.400 --> 00:54:07.650
+Upload to object storage, transcode into a ladder of resolutions
+asynchronously, package into segments, then serve through a CDN with adaptive bitrate playback.
+
+00:54:08.400 --> 00:54:39.650
+Split files into content-addressed chunks, upload only changed chunks,
+keep a versioned metadata tree, and sync a change log to every device.
+
+00:54:40.400 --> 00:55:13.650
+Double-entry bookkeeping, append-only entries, idempotency keys, and a
+reconciliation job against the provider. The database is the truth; the provider is a counterparty.
+
+00:55:14.400 --> 00:55:45.650
+Index drivers by geohash or S2 cell, query the neighbouring cells, then
+rank by ETA. Location updates are high-volume writes; matching is a short, stateful workflow.
+
+00:55:46.400 --> 00:56:17.650
+Seats are scarce and contended. Use a short-lived reservation with a
+database constraint or atomic conditional write, then confirm or expire. Never hold a transaction open.
+
+00:56:18.400 --> 00:56:47.650
+Exact counts over unbounded streams are expensive. Count-min sketch plus a
+heap gives approximate top-k in fixed memory; batch recomputation keeps it honest.
+
+00:56:48.400 --> 00:57:17.650
+Consistent hashing places keys, replication survives a node loss, and a
+gossip membership view keeps clients current. The hard parts are rebalancing and hot keys.
+
+00:57:18.400 --> 00:57:47.650
+A durable queue plus leases gives at-least-once execution. Workers renew
+leases, expired leases return to the queue, and idempotency makes retries safe.
+
+00:57:48.400 --> 00:58:15.650
+Geohash prefixes bucket locations; query the cell plus eight neighbours,
+then filter by true distance. S2 and H3 give better shape control near poles and cities.
+
+00:58:16.400 --> 00:58:47.650
+Single-threaded per symbol, in-memory order book, price-time priority, and
+an append-only journal for recovery. Determinism beats parallelism here.
+
+00:58:48.400 --> 00:59:11.650
+OO interviews test structure, not trivia. Enumerate entities, define
+responsibilities and interfaces, then handle the state transitions and concurrency.
+
+00:59:12.400 --> 00:59:41.650
+Clarify scope, list nouns as classes, assign responsibilities, define
+interfaces and relationships, then walk a use case end to end and add concurrency.
+
+00:59:42.400 --> 01:00:13.650
+Levels contain spots by size; an allocator finds the nearest compatible
+free spot atomically; a ticket binds vehicle to spot; payment releases it.
+
+01:00:14.400 --> 01:00:45.650
+O(1) lookups from the map, O(1) recency updates from the list. Move a hit
+to the head, evict from the tail, and guard mutations with a lock or shard the cache.
+
+01:00:46.400 --> 01:01:15.650
+Calls queue by topic, employees have roles and availability, and a
+dispatcher assigns the highest-priority call to the first free capable employee.
+
+01:01:16.400 --> 01:01:43.650
+A Card is a value object; a Deck owns the order and supports shuffle, deal
+and discard; a Hand scores itself; the Game enforces turn order and rules.
+
+01:01:44.400 --> 01:02:13.650
+Hash to a bucket, resolve collisions by chaining or open addressing, and
+resize when the load factor passes ~0.7. Amortised O(1) is a consequence of resizing.
+
+01:02:14.400 --> 01:02:35.650
+The last chapter is choreography: how to open, how to keep the interviewer
+with you, how to recover from a blank, and how to close with a summary that lands.
+
+01:02:36.400 --> 01:03:07.650
+Open with scope, write the estimate down, sketch the spine, then go deep
+on the two components the interviewer cares about. Close with failure modes and next steps.
+
+01:03:08.400 --> 01:03:37.650
+Short, quantified, reversible. Each template signals that you know the
+cost of your own choice before the interviewer points it out.
+
+01:03:38.400 --> 01:04:05.650
+Practise out loud, on a timer, with a whiteboard. Review recordings for
+filler, missing numbers, and skipped requirements. Then repeat the same problem a week later.
+
+01:04:06.400 --> 01:04:35.650
+Two weeks of foundations, two of storage and scale, one of worked designs,
+one of mock interviews. Consistent 90-minute sessions beat weekend marathons.
+
+01:04:36.400 --> 01:05:09.650
+If you remember nothing else, remember the spine, the ladder, the order of
+scaling, and the four failure modes. Everything else is a lookup.
+
+01:05:10.400 --> 01:05:33.650
+Fifteen chapters, one method: make the constraints explicit, choose
+deliberately, price the trade-off, and design for the failure you can actually afford.
+

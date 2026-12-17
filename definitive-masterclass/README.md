@@ -6,12 +6,25 @@ interview**. Built in TypeScript with [OpenDesign](https://github.com/nexu-io/op
 HyperFrames/GSAP motion workflow, rendered offline with Skia + FFmpeg.
 
 > **Watch:** [`system-design-masterclass.mp4`](https://github.com/johnlikescarrot/system-design-primer/releases/download/system-design-masterclass-v1-8bc64717/system-design-masterclass.mp4)
-> — 15 chapters · 134 scenes · 65 min · 1920×1080 · 30 fps · H.264 High · AAC stereo 48 kHz · English captions.
+> — 15 chapters · 134 scenes · **65:34** · 1920×1080 · 30 fps · H.264 High · AAC stereo 48 kHz · English captions.
 
 This edition replaces the earlier narration-led asset at the same release URL. It is a
 ground-up redesign, not a re-cut: a new visual system, a new curriculum, a new
 scene engine, and an original procedural score that runs from the first frame to the
 last.
+
+## Production status (measured)
+
+| | |
+|---|---|
+| File | **1,726,939,655 bytes (1.727 GB)** — 7.1× the edition it replaces |
+| Runtime | **1:05:34** (3,934.0 s) · 118,020 frames at 30 fps |
+| Streams | H.264 High yuv420p, CRF 16, tune animation, bt709 (3.51 Mbit/s) · AAC stereo 48 kHz · mov_text English captions · 15 chapter markers |
+| SHA-256 | `b004cf1624753d56423f766fc219bd8b385647c3dac04877eb0ce8aaf3ffbdcf` |
+| Motion | **3934/3934 seconds animated**, min per-second energy 0.065 (threshold 0.02) — zero static seconds |
+| Score | **audible in every second** of the finished film (asserted by the build; the build fails on silent gaps) |
+| Checks | all 11 PASS in [`out/verification.json`](out/verification.json) |
+| Publication | staged as 44 Git Data API blob parts → checksum-gated [publish workflow](../.github/workflows/publish-definitive-masterclass.yml) → `--clobber` on the release, **largest asset first**; the 155-minute narrated edition is preserved as `system-design-masterclass-narrated-155min.mp4` |
 
 ---
 
@@ -114,16 +127,24 @@ motion series can be read without rendering anything.
 
 ## Publishing
 
-Two paths, same output:
+Two paths, same output — the public URL keeps serving `system-design-masterclass.mp4`:
 
-- **From a machine with normal network access:** `scripts/publish.sh` uploads the
-  rendered master first (largest asset first), then the sidecars, with `--clobber` so the
-  public URL keeps serving `system-design-masterclass.mp4`.
-- **From CI:** `.github/workflows/render-definitive-masterclass.yml` renders, scores,
-  muxes, verifies and uploads in one run — `gh workflow run
-  render-definitive-masterclass.yml -f crf=17 -f preset=faster`. This exists because the
-  authoring sandbox cannot reach `uploads.github.com`; the workflow runs where the asset
-  upload does work, and a failed verification stops it before anything public changes.
+- **Checksum-gated staging (used for the shipped edition):** `node scripts/stage.mjs`
+  uploads the MP4 as 40 MB Git Data API blob parts (never committed) and writes
+  the release request; the request's push to master runs
+  [`.github/workflows/publish-definitive-masterclass.yml`](../.github/workflows/publish-definitive-masterclass.yml),
+  which reassembles the film (`scripts/publish_definitive.py`), re-verifies every
+  part against the full SHA-256, `verification.json` and `manifest.json`, uploads
+  it as a candidate, and only then promotes it to the canonical asset name —
+  largest asset first, with the companion files after it.
+- **Render in CI:** `.github/workflows/render-definitive-masterclass.yml` renders,
+  scores, muxes, verifies and uploads in one run — `gh workflow run
+  render-definitive-masterclass.yml -f crf=17 -f preset=faster`. This exists
+  because the authoring sandbox cannot reach `uploads.github.com`; the workflow
+  runs where the asset upload does work, and a failed verification stops it
+  before anything public changes.
+- **Manual:** `scripts/publish.sh` performs the ordered upload from a maintainer
+  machine with an authenticated `gh`.
 
 ## Verification
 

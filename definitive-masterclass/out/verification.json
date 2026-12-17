@@ -1,178 +1,95 @@
 {
-  "generatedAt": "2026-12-17T16:21:23.492Z",
-  "files": [
+  "file": "/home/user/system-design-primer/definitive-masterclass/out/system-design-masterclass.mp4",
+  "bytes": 1726939655,
+  "megabytes": 1726.94,
+  "duration": 3934,
+  "bitRate": 3511824,
+  "sha256": "b004cf1624753d56423f766fc219bd8b385647c3dac04877eb0ce8aaf3ffbdcf",
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "bitRate": 243292
+  },
+  "subtitles": true,
+  "chapters": 15,
+  "chapterTitles": [
+    "01 Orientation & method",
+    "02 Foundations",
+    "03 Scaling the edge",
+    "04 Data at scale",
+    "05 Caching",
+    "06 Asynchronism",
+    "07 Protocols & APIs",
+    "08 The distributed core",
+    "09 Storage & analytics",
+    "10 Reliability",
+    "11 Security & tenancy",
+    "12 Worked designs I",
+    "13 Worked designs II",
+    "14 Object-oriented design",
+    "15 Interview playbook"
+  ],
+  "motion": {
+    "seconds": 3934,
+    "animatedSeconds": 3934,
+    "minEnergy": 0.065,
+    "minCoverage": 0,
+    "threshold": 0.02,
+    "metric": "per-second motion energy: mean absolute 100 ms luminance delta across a 202k-point lattice; a second is animated when any frame in it exceeds the threshold"
+  },
+  "silentSeconds": [],
+  "checks": [
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-05-databases-a.mp4",
-      "bytes": 60521673,
-      "durationSeconds": 180.7,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "5421"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 180,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 46,
-        "minMAD": 1.126,
-        "medianMAD": 3.849,
-        "meanMAD": 4.101
-      },
-      "audioCheck": {
-        "windowsOf10s": 18,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.4,
-        "medianWindowDb": -18.6
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
+      "check": "h264 video stream",
+      "pass": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-06-databases-b.mp4",
-      "bytes": 75342034,
-      "durationSeconds": 255.8,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "7674"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 255,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 63,
-        "minMAD": 1.124,
-        "medianMAD": 3.786,
-        "meanMAD": 4.117
-      },
-      "audioCheck": {
-        "windowsOf10s": 25,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.8,
-        "medianWindowDb": -18.8
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
+      "check": "1920x1080",
+      "pass": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-07-caching-async-a.mp4",
-      "bytes": 60876704,
-      "durationSeconds": 188.73,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "5662"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 188,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 58,
-        "minMAD": 1.11,
-        "medianMAD": 3.601,
-        "meanMAD": 3.983
-      },
-      "audioCheck": {
-        "windowsOf10s": 18,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.4,
-        "medianWindowDb": -18.8
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
+      "check": "30 fps",
+      "pass": true
     },
     {
-      "file": "/home/user/system-design-primer/definitive-masterclass/out/part-08-caching-async-b.mp4",
-      "bytes": 64358146,
-      "durationSeconds": 177.47,
-      "video": {
-        "codec": "h264",
-        "width": 1920,
-        "height": 1080,
-        "fps": 30,
-        "frames": "5324"
-      },
-      "audio": {
-        "codec": "aac",
-        "channels": 2,
-        "sampleRate": "48000"
-      },
-      "subtitleStreams": 1,
-      "motion": {
-        "secondsSampled": 176,
-        "staticSeconds": 0,
-        "staticSecondNumbersFirst20": [],
-        "nearStaticSeconds": 46,
-        "minMAD": 0.702,
-        "medianMAD": 3.833,
-        "meanMAD": 4.165
-      },
-      "audioCheck": {
-        "windowsOf10s": 17,
-        "silentWindows": 0,
-        "silentWindowIndexes": [],
-        "minWindowDb": -19.9,
-        "medianWindowDb": -18.7
-      },
-      "checks": {
-        "is1080p": true,
-        "is30fps": true,
-        "hasStereoAAC": true,
-        "hasSubtitles": true,
-        "zeroStaticSeconds": true,
-        "noSilentAudioWindows": true
-      },
-      "passed": true
+      "check": "aac stereo audio",
+      "pass": true
+    },
+    {
+      "check": "48 kHz audio",
+      "pass": true
+    },
+    {
+      "check": "embedded English subtitle track",
+      "pass": true
+    },
+    {
+      "check": "15 chapter markers",
+      "pass": true
+    },
+    {
+      "check": "duration within 1 s of the authored timeline",
+      "pass": true
+    },
+    {
+      "check": "score audible in every second",
+      "pass": true
+    },
+    {
+      "check": "motion reported for every second",
+      "pass": true
+    },
+    {
+      "check": "no second without motion",
+      "pass": true
     }
   ],
-  "allPassed": true
+  "passed": true
 }
